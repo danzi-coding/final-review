@@ -1,0 +1,252 @@
+/* 全站深色模式：只改颜色，不反转图片 */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1417;
+  --paper: #171f23;
+  --card: #171f23;
+  --ink: #e9e4da;
+  --muted: #a6adaa;
+  --line: #2b373c;
+  --accent: #e08a72;
+  --accent-dark: #f0a38b;
+  --teal: #59c3c5;
+  --rust: #e08a72;
+  --gold: #d7af6b;
+  --soft: #1b272b;
+  --soft2: #202c31;
+}
+html[data-theme="dark"] body {
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+}
+html[data-theme="dark"] header,
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .site-header {
+  background: rgba(15,20,23,.94) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+html[data-theme="dark"] .topbar nav a,
+html[data-theme="dark"] .nav a,
+html[data-theme="dark"] .top a,
+html[data-theme="dark"] .brand,
+html[data-theme="dark"] .brand span { color: var(--muted) !important; }
+html[data-theme="dark"] .topbar nav a:hover,
+html[data-theme="dark"] .nav a:hover { background: var(--soft2) !important; color: var(--ink) !important; }
+html[data-theme="dark"] .topbar nav a.active,
+html[data-theme="dark"] .nav a.active { background: var(--accent) !important; color: #101517 !important; }
+html[data-theme="dark"] .hero,
+html[data-theme="dark"] .page-hero { background: transparent !important; }
+html[data-theme="dark"] .wrap,
+html[data-theme="dark"] main,
+html[data-theme="dark"] article,
+html[data-theme="dark"] .markdown,
+html[data-theme="dark"] .article,
+html[data-theme="dark"] .content { color: var(--ink) !important; }
+
+/* 卡片、面板、题目 */
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .step-card,
+html[data-theme="dark"] .qcard,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .setup,
+html[data-theme="dark"] .quiz,
+html[data-theme="dark"] .quiz-card,
+html[data-theme="dark"] .summary,
+html[data-theme="dark"] .article-card,
+html[data-theme="dark"] .toc,
+html[data-theme="dark"] .toc-rail,
+html[data-theme="dark"] .toc-sheet,
+html[data-theme="dark"] .page-toc,
+html[data-theme="dark"] .filterbar,
+html[data-theme="dark"] .qnav,
+html[data-theme="dark"] .drawer,
+html[data-theme="dark"] .modal,
+html[data-theme="dark"] .box,
+html[data-theme="dark"] .note,
+html[data-theme="dark"] .callout,
+html[data-theme="dark"] .tip,
+html[data-theme="dark"] .hint,
+html[data-theme="dark"] .meta,
+html[data-theme="dark"] .info {
+  background: var(--paper) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+html[data-theme="dark"] .qhead,
+html[data-theme="dark"] .qbody,
+html[data-theme="dark"] .qfoot,
+html[data-theme="dark"] .qcard > * { border-color: var(--line) !important; }
+html[data-theme="dark"] blockquote,
+html[data-theme="dark"] .callout,
+html[data-theme="dark"] .note,
+html[data-theme="dark"] .tip,
+html[data-theme="dark"] .hint,
+html[data-theme="dark"] .info {
+  background: var(--soft) !important;
+  border-left-color: var(--accent) !important;
+}
+html[data-theme="dark"] .answer,
+html[data-theme="dark"] .ans-block,
+html[data-theme="dark"] .reveal[open] .ans-block,
+html[data-theme="dark"] .answer-box {
+  background: #17272a !important;
+  border-color: #2d4749 !important;
+  color: var(--ink) !important;
+}
+html[data-theme="dark"] .hook,
+html[data-theme="dark"] .memory,
+html[data-theme="dark"] .remember {
+  background: #25251d !important;
+  border-color: #4b4530 !important;
+  color: #ded6c2 !important;
+}
+
+/* 表格 */
+html[data-theme="dark"] table,
+html[data-theme="dark"] .quicktable { background: var(--paper) !important; color: var(--ink) !important; }
+html[data-theme="dark"] th {
+  background: #223039 !important;
+  color: #f1eee7 !important;
+  border-color: var(--line) !important;
+}
+html[data-theme="dark"] td { background: var(--paper) !important; border-color: var(--line) !important; color: var(--ink) !important; }
+html[data-theme="dark"] tr:nth-child(even) td { background: #1b2529 !important; }
+html[data-theme="dark"] .table-wrap { border-color: var(--line) !important; }
+
+/* 代码 */
+html[data-theme="dark"] pre,
+html[data-theme="dark"] code,
+html[data-theme="dark"] .code,
+html[data-theme="dark"] .code-para,
+html[data-theme="dark"] kbd {
+  background: #0b1114 !important;
+  color: #d8e6e3 !important;
+  border-color: #2b3b3f !important;
+}
+html[data-theme="dark"] pre { border: 1px solid #26363b !important; }
+html[data-theme="dark"] .diagram,
+html[data-theme="dark"] .mermaid { background: var(--paper) !important; }
+
+/* 表单与按钮 */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background: #10181b !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+html[data-theme="dark"] .btn,
+html[data-theme="dark"] .start,
+html[data-theme="dark"] .submit,
+html[data-theme="dark"] .qnav-toggle,
+html[data-theme="dark"] .print-btn,
+html[data-theme="dark"] .chip.active,
+html[data-theme="dark"] .pill.active {
+  background: var(--accent) !important;
+  color: #101517 !important;
+  border-color: var(--accent) !important;
+}
+html[data-theme="dark"] .chip,
+html[data-theme="dark"] .pill,
+html[data-theme="dark"] .qtag {
+  background: var(--soft) !important;
+  color: var(--muted) !important;
+  border-color: var(--line) !important;
+}
+html[data-theme="dark"] a { color: var(--accent); }
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] .lead,
+html[data-theme="dark"] .sub,
+html[data-theme="dark"] small { color: var(--muted) !important; }
+html[data-theme="dark"] footer { border-color: var(--line) !important; color: var(--muted) !important; }
+html[data-theme="dark"] .theme-toggle {
+  background: var(--soft) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+
+/* 开关按钮 */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 38px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--line, #ddd);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted, #666);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.theme-toggle:hover { border-color: var(--accent, #a83a2a); color: var(--accent, #a83a2a); }
+@media print { .theme-toggle { display: none !important; } }
+html[data-theme="dark"] .qhead,
+html[data-theme="dark"] .qcard .qhead { background: #1b272b !important; }
+html[data-theme="dark"] .qhead .qno,
+html[data-theme="dark"] .qhead .qtag,
+html[data-theme="dark"] .qhead .qtype { background: #263337 !important; color: var(--ink) !important; border-color: var(--line) !important; }
+html[data-theme="dark"] .qnav a,
+html[data-theme="dark"] .qnav .qlink { background: #1b272b !important; color: var(--ink) !important; border-color: var(--line) !important; }
+html[data-theme="dark"] .qnav a:hover { background: #263337 !important; }
+html[data-theme="dark"] .qnav a.active,
+html[data-theme="dark"] .qnav .active { background: var(--accent) !important; color: #101517 !important; border-color: var(--accent) !important; }
+html[data-theme="dark"] .qnav-toggle { background: var(--soft) !important; color: var(--ink) !important; border-color: var(--line) !important; }
+html[data-theme="dark"] .print-btn { background: var(--soft) !important; color: var(--ink) !important; border-color: var(--line) !important; }
+html[data-theme="dark"] .markdown article.qcard .qhead,
+html[data-theme="dark"] article.qcard .qhead { background: #1b272b !important; border-color: var(--line) !important; }
+html[data-theme="dark"] .markdown,
+html[data-theme="dark"] .article,
+html[data-theme="dark"] .content,
+html[data-theme="dark"] .qsection,
+html[data-theme="dark"] .section,
+html[data-theme="dark"] .main-card { background: var(--paper) !important; }
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] .qsection h2,
+html[data-theme="dark"] .section-title { color: var(--ink) !important; }
+html[data-theme="dark"] .opt,
+html[data-theme="dark"] .option,
+html[data-theme="dark"] .opts label,
+html[data-theme="dark"] .choice,
+html[data-theme="dark"] .qbody label,
+html[data-theme="dark"] .qbody .opt {
+  background: var(--soft) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+html[data-theme="dark"] .opt:hover,
+html[data-theme="dark"] .option:hover,
+html[data-theme="dark"] .opts label:hover { border-color: var(--accent) !important; }
+html[data-theme="dark"] .badge,
+html[data-theme="dark"] .qbadge { background: #263337 !important; color: var(--ink) !important; }
+html[data-theme="dark"] .topic,
+html[data-theme="dark"] .qtag,
+html[data-theme="dark"] .tag {
+  background: #263337 !important;
+  color: var(--muted) !important;
+  border-color: var(--line) !important;
+}
+html[data-theme="dark"] .setup-card,
+html[data-theme="dark"] .quiz-card,
+html[data-theme="dark"] .summary-card { background: var(--paper) !important; border-color: var(--line) !important; color: var(--ink) !important; }
+html[data-theme="dark"] .setup-card h2,
+html[data-theme="dark"] .quiz-card h2,
+html[data-theme="dark"] .summary-card h2 { color: var(--ink) !important; }
+html[data-theme="dark"] .type-btn {
+  background: var(--soft) !important; color: var(--ink) !important; border-color: var(--line) !important;
+}
+html[data-theme="dark"] .type-btn.active { background: var(--accent) !important; color: #101517 !important; border-color: var(--accent) !important; }
+html[data-theme="dark"] .start-btn,
+html[data-theme="dark"] .submit-btn,
+html[data-theme="dark"] .next-btn { background: var(--accent) !important; color: #101517 !important; border-color: var(--accent) !important; }
+html[data-theme="dark"] strong,
+html[data-theme="dark"] .markdown strong,
+html[data-theme="dark"] .markdown b { color: var(--ink) !important; }
