@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html data-version="2026-12-06.1" lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度学习 · 4 天冲刺计划</title>
+<style>
+:root {
+  --ink: #1d2433;
+  --muted: #667085;
+  --paper: #fffdf9;
+  --bg: #f3efe7;
+  --accent: #a83a2a;
+  --accent-dark: #7f281c;
+  --blue: #1f5f8b;
+  --line: #e4ddd2;
+  --code-bg: #172033;
+  --code-ink: #e9eef7;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 0%, rgba(168, 58, 42, .08), transparent 32rem),
+    radial-gradient(circle at 88% 8%, rgba(31, 95, 139, .08), transparent 30rem),
+    var(--bg);
+  font-family: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: 17px;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px max(18px, calc((100vw - 1120px) / 2));
+  background: rgba(255, 253, 249, .9);
+  border-bottom: 1px solid rgba(228, 221, 210, .9);
+  backdrop-filter: blur(14px);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: .02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px rgba(168, 58, 42, .12);
+}
+.topbar nav { display: flex; gap: 6px; margin-left: auto; }
+.topbar nav a {
+  padding: 7px 12px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.topbar nav a:hover { background: #f3ece2; color: var(--ink); }
+.topbar nav a.active { background: var(--ink); color: #fff; }
+.print-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.print-btn:hover { border-color: var(--accent); color: var(--accent); }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 26px 24px 90px; }
+.hero {
+  padding: 42px 0 30px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 36px;
+}
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.kicker::before { content: ""; width: 22px; height: 2px; background: var(--accent); }
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.22;
+  letter-spacing: -.02em;
+}
+.lead { max-width: 760px; margin: 0; color: #4b5565; font-size: 17px; }
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255,255,255,.6);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.markdown { max-width: 900px; }
+.markdown h1 { display: none; }
+.markdown h2 {
+  margin: 2.5em 0 .9em;
+  padding-left: 15px;
+  border-left: 5px solid var(--accent);
+  font-size: 25px;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+}
+.markdown h3 {
+  margin: 1.8em 0 .6em;
+  color: var(--accent-dark);
+  font-size: 19.5px;
+}
+.markdown h4 { margin: 1.5em 0 .5em; font-size: 17px; }
+.markdown p { margin: .75em 0; }
+.markdown ul, .markdown ol { margin: .6em 0 1.1em; padding-left: 1.55em; }
+.markdown li { margin: .22em 0; }
+.markdown li::marker { color: var(--accent); }
+.markdown strong { color: #121826; }
+.markdown blockquote {
+  margin: 1.4em 0;
+  padding: 15px 19px;
+  border-left: 4px solid #d99a3d;
+  border-radius: 0 12px 12px 0;
+  background: #fff7e8;
+  color: #5b4a32;
+}
+.markdown blockquote p { margin: .3em 0; white-space: pre-line; }
+.markdown .answer {
+  margin: 1.15em 0;
+  padding: 13px 17px;
+  border: 1px solid #eadfce;
+  border-left: 4px solid #b4482f;
+  border-radius: 0 11px 11px 0;
+  background: #fffdf9;
+}
+.markdown .answer strong { color: #9f3a26; }
+.markdown hr { border: 0; border-top: 1px solid var(--line); margin: 2.4em 0; }
+.markdown table {
+  width: 100%;
+  margin: 1.2em 0 1.6em;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.55;
+  box-shadow: 0 8px 24px rgba(29, 36, 51, .04);
+}
+.markdown th {
+  padding: 9px 10px;
+  background: #263247;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  border: 1px solid #263247;
+}
+.markdown td {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  text-align: center;
+  vertical-align: top;
+}
+.markdown tbody tr:nth-child(even) td { background: #fbf7f0; }
+.markdown code {
+  padding: .14em .38em;
+  border-radius: 5px;
+  background: #f0e9df;
+  color: #8b2f22;
+  font-family: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: .88em;
+}
+.markdown pre {
+  margin: 1.2em 0 1.5em;
+  padding: 17px 19px;
+  overflow: auto;
+  border-radius: 13px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  box-shadow: 0 14px 34px rgba(23, 32, 51, .14);
+  line-height: 1.65;
+}
+.markdown pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 13.5px;
+}
+.markdown img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.3em auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(29, 36, 51, .08);
+}
+.markdown .question {
+  margin-top: 1.65em;
+  padding-top: 1.25em;
+  border-top: 1px dashed #ddd2c3;
+}
+.markdown .qnum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 28px;
+  margin-right: 7px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+}
+mjx-container {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  font-size: 1.03em !important;
+}
+.to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 20;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(29, 36, 51, .14);
+  opacity: 0;
+  pointer-events: none;
+  transition: .2s ease;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.footer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.footer a { color: var(--accent-dark); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 30px 0 18px;
+}
+.card {
+  display: block;
+  padding: 24px 24px 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 12px 30px rgba(29, 36, 51, .06);
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.card:hover { transform: translateY(-3px); border-color: #cbb8a3; box-shadow: 0 18px 44px rgba(29, 36, 51, .11); color: var(--ink); }
+.card .num { color: var(--accent); font-size: 13px; font-weight: 800; letter-spacing: .12em; }
+.card h2 { margin: 8px 0 8px; font-size: 25px; }
+.card p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.7; }
+.card .go { display: inline-block; margin-top: 16px; color: var(--accent); font-weight: 800; font-size: 14px; }
+.note {
+  margin-top: 28px;
+  padding: 18px 20px;
+  border: 1px solid #ecd9bd;
+  border-radius: 14px;
+  background: #fff8ea;
+  color: #5b4a32;
+  font-size: 14.5px;
+}
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .topbar { gap: 8px; padding: 10px 14px; }
+  .brand { font-size: 14px; }
+  .topbar nav a { padding: 6px 8px; font-size: 12.5px; }
+  .print-btn { display: none; }
+  .wrap { padding: 18px 16px 70px; }
+  .hero { padding-top: 28px; }
+  .markdown table { display: block; overflow-x: auto; white-space: nowrap; }
+  .cards { grid-template-columns: 1fr; }
+}
+@media print {
+  body { background: #fff; font-size: 11.5pt; }
+  .topbar, .to-top, .print-btn, .hero-meta { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
+  .hero { padding-top: 0; }
+  .markdown { max-width: none; }
+  .markdown h2, .markdown h3 { break-after: avoid; }
+  .markdown table, .markdown pre, .markdown img { break-inside: avoid; }
+  .markdown pre { white-space: pre-wrap; }
+  a { color: inherit; text-decoration: none; }
+}
+
+.markdown article.qcard { border:1px solid #e5e0d6; border-radius:10px; background:#fff; margin:13px 0; overflow:hidden; }
+.markdown article.qcard .qhead { padding:10px 14px; display:flex; gap:8px; align-items:center; background:#fbf8f1; border-bottom:1px solid #e5e0d6; }
+.markdown article.qcard .qbody { padding:11px 16px 14px; }
+.markdown .qno { font:600 12px/1.4 ui-monospace,Consolas,monospace; color:#8a3e1f; background:#f2e4dc; padding:2px 6px; border-radius:4px; }
+.markdown .badge { font-size:12px; color:#fff; background:#a64b2a; padding:2px 7px; border-radius:4px; }
+.markdown details.reveal { margin-top:9px; border-top:1px dashed #ded6c8; padding-top:8px; }
+.markdown details.reveal > summary { cursor:pointer; color:#8a3e1f; font-weight:600; font-size:14px; list-style:none; }
+.markdown details.reveal > summary::-webkit-details-marker { display:none; }
+.markdown details.reveal > summary::before { content:"▸ "; }
+.markdown details.reveal[open] > summary::before { content:"▾ "; }
+.markdown .section-hint { background:#f7f3ea; border-left:3px solid #c49a5a; padding:8px 12px; font-size:14px; margin:10px 0 6px; }
+
+
+.plan-lead{border:1px solid #efd9b8;background:#fff9ef;border-radius:12px;padding:14px 16px;margin:16px 0;line-height:1.8}
+.schedule{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:13.5px}
+.schedule th,.schedule td{border-bottom:1px solid #e4ece9;padding:8px 9px;text-align:left;vertical-align:top}
+.schedule th{background:#f2f8f6;color:#28544d;font-size:12px}
+.schedule td:first-child{white-space:nowrap;font-weight:700;color:#145c53}
+.day{border:1px solid #e3ece9;border-left:4px solid #1f7a6d;border-radius:0 12px 12px 0;padding:14px 16px;margin:14px 0;background:#fff}
+.day h4{margin:0 0 8px;font-size:16px;color:#145c53}
+.day ul{margin:4px 0 0 1.1em;padding:0}.day li{margin:4px 0;line-height:1.7}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.plan-box{background:#f7fbfa;border:1px solid #e0ece8;border-radius:12px;padding:13px 15px}
+.plan-box h4{margin:0 0 6px;font-size:14px;color:#145c53}
+.plan-box ul{margin:4px 0 0 1.1em;padding:0;font-size:13.5px;line-height:1.7}
+.plan-box p{font-size:13.5px;line-height:1.7;margin:4px 0}
+.plan-links{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.plan-links a{display:inline-block;padding:8px 12px;border:1px solid #cfe2dd;border-radius:9px;background:#fff;color:#145c53;font-size:13px;font-weight:600}
+@media (max-width:760px){.plan-grid{grid-template-columns:1fr}.schedule{font-size:12.5px}}
+
+.plan-wide .layout{display:block}.plan-wide .markdown{max-width:980px;margin:0 auto}
+
+/* ---- 打卡清单 ---- */
+.checkin{margin:0 0 26px;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(18,60,54,.06)}
+.checkin-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.checkin-kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800}
+.checkin-count{margin-top:4px;font-size:20px;color:var(--ink)}
+.checkin-count strong{font-size:30px;line-height:1;color:var(--accent)}
+.checkin-pct{font-size:34px;font-weight:800;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.checkin-bar{height:10px;border-radius:999px;background:#edf3f1;overflow:hidden;margin:14px 0 10px}
+.checkin-bar span{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--gold,#c9a227));transition:width .2s ease}
+.checkin-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.checkin-foot button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
+.checkin-foot button:hover{border-color:var(--accent);color:var(--accent)}
+.day h4{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.day-tools{display:inline-flex;align-items:center;gap:8px;font-weight:400;font-size:12px;color:var(--muted)}
+.day-count{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:700}
+.day-all{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px;color:var(--muted);font:inherit;font-size:11.5px;cursor:pointer}
+.day-all:hover{border-color:var(--accent);color:var(--accent)}
+.day.today{border-color:var(--accent);box-shadow:0 0 0 3px rgba(11,101,115,.10)}
+.day.today h4::after{content:"今天";margin-left:8px;padding:2px 7px;border-radius:999px;background:var(--accent);color:#fff;font-size:10px;letter-spacing:.08em;font-weight:700}
+.day.done{border-left-color:var(--accent);background:#fbfefd}
+.day li.task{list-style:none;display:flex;gap:10px;align-items:flex-start;padding-left:0}
+.day li.task input.task-check{margin-top:4px;width:16px;height:16px;flex:none;accent-color:var(--accent);cursor:pointer}
+.day li.task.done{opacity:.55;text-decoration:line-through}
+@media print{.checkin,.day-tools{display:none}.day li.task{list-style:disc;display:list-item;padding-left:0}.day li.task input{display:none}}
+@media (max-width:700px){.checkin{padding:16px}.checkin-pct{font-size:26px}.checkin-count strong{font-size:24px}}
+
+</style>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script defer src="_assets/tex-svg.js"></script>
+<style>@media print{@page{size:A4;margin:14mm}html,body{margin:0!important;padding:0!important}}</style>
+</head>
+<body class="plan-wide">
+<header class="topbar">
+  <a class="brand" href="index.html">深度学习 · 期末复习</a>
+  <nav>
+<a href="index.html">入口</a>
+<a href="00_知识点体系.html">知识点</a>
+<a href="01_复习题目.html">题目</a>
+<a href="02_参考答案与解析.html">答案与解析</a>
+<a href="05_动手学深度学习.html">教材</a>
+  <a href="04_复习计划.html" class="active">计划</a><a href="06_随机抽题.html">抽题</a>
+</nav>
+  <button class="print-btn" type="button" onclick="window.print()">打印 / 存 PDF</button>
+</header>
+<main class="wrap">
+  <section class="hero">
+<div class="kicker">期末机试 · 排期</div>
+<h1>深度学习 · 4 天冲刺计划</h1>
+<p class="lead">12/3–12/6 四天，12/7 只是自定的极限截止（老师尚未公布考试日）。目标：178 题全部过一遍（15 填空 + 77 单选 + 52 多选 + 34 判断），再用错题二刷。</p>
+<div class="hero-meta"><span class="chip">4 天</span><span class="chip">178 题</span><span class="chip">4 种题型</span><span class="chip">11 个知识点</span><span class="chip">12/7 极限截止</span></div>
+</section>
+  <article class="markdown">
+
+<div class="plan-lead"><strong>适用：</strong>老师尚未公布考试日期；2026-12-07 只是你自定的<strong>极限截止</strong>。若考试延后，按 Day1→Day4 顺延，不重开新资料。<br><strong>全覆盖目标：</strong>178 题统一题库（15 填空、77 单选、52 多选、34 判断）<strong>每道至少做一遍</strong>；先按题型过一遍，再用知识点筛选补弱。<br><strong>注意：</strong>178 是<strong>练习题库</strong>；考试卷面仍按原 82 题结构（单选 40 + 多选 30 + 判断 10），下面的考场时间分配按卷面算。12/3–12/6 只攻深度学习，自动控制每天最多 15 分钟翻公式。</div>
+<div class="plan-box" style="margin:18px 0 24px">
+<h4>先认四个页面</h4>
+<ul>
+<li><strong>知识点页</strong>：概念、公式、易错点，先看懂再做题。</li>
+<li><strong>题库页</strong>：178 道题全部在这里，可按“题型”和“知识点”筛选，答案折叠在每题下面。</li>
+<li><strong>答案页</strong>：原 82 题的完整答案册；178 题不用翻这里，题库页每题展开就有答案。</li>
+<li><strong>计划页</strong>：就是当前这一页，按天执行、打卡。</li>
+</ul>
+</div>
+<h2 id="overview">0. 四天时间轴</h2>
+<table class="schedule"><thead><tr><th>日期</th><th>阶段</th><th>当天必须完成</th><th>不做什么</th></tr></thead><tbody>
+<tr><td>12/3 周四（今天）</td><td>诊断 + 骨架</td><td>知识点页第 1–6 节；题库页的 77 道单选 + 15 道填空</td><td>不追 题库导出（242 条，含实验/概率）</td></tr>
+<tr><td>12/4 周五</td><td>补全题型</td><td>知识点页第 7–11 节；题库页的 52 道多选 + 34 道判断；补完 178 题</td><td>不按顺序从头再刷</td></tr>
+<tr><td>12/5 周六</td><td>套卷 + 复盘</td><td>题库页的 178 题限时 120 分钟；错题按知识点补漏</td><td>不对完答案就结束</td></tr>
+<tr><td>12/6 周日</td><td>回收</td><td>15 填空默写、错题表、6 条公式纸</td><td>不开新题、不熬夜</td></tr>
+<tr><td>12/7 周一</td><td>自定极限截止</td><td>30 分钟看公式纸+错题表</td><td>不临时学新章节</td></tr>
+</tbody></table>
+<h2 id="days">1. 每天做什么</h2>
+
+<div class="day"><h4>DAY 1 · 12/3 周四：诊断 + 骨架（约 4–5 小时）</h4><ul><li>先学 知识点页第 1–6 节：张量/广播、自动微分、数据流程、线性模型、MLP、Softmax+交叉熵。</li><li>题库页的 77 道单选 + 15 道填空做一遍（不限时）；代码题只判断考什么。</li><li>错题标红：题干关键词 + 对应知识点。</li><li>建错题表：模块 / 题号 / 错因 / 正确一句话。今天只求知道“哪块最虚”。</li><li>不要从 题库导出（242 条，含实验/概率）开始；不要一题一题抄解析。</li></ul></div>
+<div class="day"><h4>DAY 2 · 12/4 周五：补硬模块（约 5 小时）</h4><ul><li>学 知识点页第 7–11 节：优化/权重衰减、泛化/Dropout、CNN、梯度消失/爆炸、代码模板。</li><li>做题库页剩下的 52 道多选 + 34 道判断，把 178 题全部过完；多选最后集中处理。</li><li>代码题只抓四件事：optimizer.zero_grad()、loss.backward()、optimizer.step()、model.train()/eval() 的顺序。</li><li>回看 Day1 错题；某模块正确率低于 50%，回知识点页对应小节，不硬刷。</li></ul></div>
+<div class="day"><h4>DAY 3 · 12/5 周六：套卷 + 重复题（120 分钟 + 复盘）</h4><ul><li>上午：题库页的 178 题限时 120 分钟，按考场节奏；不翻知识点页，不查答案。</li><li>下午：错题按知识点筛选复盘，重点看“为什么错”，不是背题。</li><li>晚上：检查 178 题是否全部做过；没做完的必须补完，不把“没做过”留到 Day4。</li><li>已完成全覆盖后，优先复盘错得最多的两个模块；不要用“刷完”代替“会做”。</li></ul></div>
+<div class="day"><h4>DAY 4 · 12/6 周日：回收（约 3 小时）</h4><ul><li>15 道填空闭卷默写一遍；错题表过一遍；6 条公式纸默写一遍。</li><li>只看错题和 知识点页第 12 节公式速查，不再开新题。</li><li>晚上 22:30 前睡；考试当天上午只看公式纸和错题表。</li></ul></div>
+<h2 id="formulas">2. 考前 6 条公式纸</h2>
+<div class="plan-grid">
+<div class="plan-box"><h4>① 形状</h4><p>CNN 输出：H_out=⌊(H+2p-k)/s⌋+1；参数量：C_out(C_in·k²+1)。</p></div>
+<div class="plan-box"><h4>② 交叉熵</h4><p>CE+logits：log∑exp(z_j)-z_c；CrossEntropyLoss 要 logits + 类别索引，不要先 softmax。</p></div>
+<div class="plan-box"><h4>③ 权重衰减</h4><p>L2：λ‖w‖²/2；梯度 g+λw；等价于 weight_decay。</p></div>
+<div class="plan-box"><h4>④ Dropout</h4><p>训练保留概率 1-p，保留的值除以 1-p；测试不 dropout。</p></div>
+<div class="plan-box"><h4>⑤ 训练三步</h4><p>zero_grad() → backward() → step()；.grad 会累加，不清零就叠加上一 batch。</p></div>
+<div class="plan-box"><h4>⑥ 广播</h4><p>从最后一维对齐；相等或其中一个为 1 才可广播，否则报错。</p></div>
+</div>
+<h2 id="exam">3. 考场时间分配</h2>
+<table class="schedule"><thead><tr><th>题型</th><th>分值</th><th>建议时间</th><th>策略</th></tr></thead><tbody>
+<tr><td>单选 40 题</td><td>40 分</td><td>35 分钟</td><td>先做会的；不会的标记，最后再选，不空题</td></tr>
+<tr><td>多选 30 题</td><td>45 分</td><td>45 分钟</td><td>1.5 分/题，最值钱；先排除绝对化选项，不确定不要瞎加</td></tr>
+<tr><td>判断 10 题</td><td>15 分</td><td>15 分钟</td><td>抓“一定/所有/必须”等绝对词；能举反例就判错</td></tr>
+<tr><td>检查</td><td>—</td><td>15 分钟</td><td>查多选漏选、代码顺序、公式符号</td></tr>
+</tbody></table>
+<p><strong>多选原则：</strong>能确定 2 个就先拿 2 个；第 3 个没有 80% 把握不加。多选题丢分主要不是不会，是“瞎加一个”。</p>
+<h2 id="min">4. 时间不够时的最低配</h2>
+<div class="plan-grid"><div class="plan-box"><h4>必须保住</h4><ul><li>178 题每道做一遍</li><li>15 道填空</li><li>6 条公式纸</li></ul></div><div class="plan-box"><h4>可以砍</h4><ul><li>题库导出（242 条，含实验/概率）</li><li>全部 178 题的第二遍</li><li>代码题手写实现</li><li>任何新视频/新教材</li></ul></div></div>
+<p><strong>如果今天只剩 3 天：</strong>直接保 178 题一遍 + 15 填空 + 6 条公式；先做单选/判断，多选按知识点补。不要从知识点页第 1 节重新抄笔记。</p>
+<h2 id="rules">5. 每天固定动作</h2>
+<ul><li><strong>最后 20 分钟闭卷 recall：</strong>合上书，写 3 个公式/判断，再对照。</li><li><strong>错题表：</strong>模块 / 题号 / 错因 / 正确一句话；第二天先看昨天那一行。</li><li><strong>睡前 1 分钟：</strong>写下明天要补的 1 个知识点，只写 1 个。</li></ul>
+<div class="plan-links"><a href="00_知识点体系.html">知识点体系</a><a href="01_复习题目.html">178 题（全部，可筛选）</a><a href="02_参考答案与解析.html">答案对照</a><a href="index.html">回入口</a></div>
+
+</article>
+</main>
+<button class="to-top" id="toTop" type="button" title="回到顶部">↑</button>
+<script>
+(function () {
+  var btn = document.getElementById('toTop');
+  function onScroll() {
+    if (window.scrollY > 600) btn.classList.add('show');
+    else btn.classList.remove('show');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  window.addEventListener('load', function () {
+    if (!window.MathJax || !window.MathJax.startup) {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/mathjax@3/es5/tex-svg.js';
+      document.head.appendChild(s);
+    }
+  });
+})();
+</script>
+
+<script>
+(() => {
+  const KEY = "dsh-checkin:dl:v1";
+  const root = document.querySelector('.markdown');
+  const h2 = document.getElementById('days');
+  if (!root || !h2) return;
+  const days = [...root.querySelectorAll('.day')];
+  if (!days.length) return;
+
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (_) { saved = []; }
+  const checked = new Set(Array.isArray(saved) ? saved : []);
+  const items = [];
+
+  const now = new Date();
+  const todayKey = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+
+  days.forEach((day, di) => {
+    const h4 = day.querySelector('h4');
+    const ul = day.querySelector('ul');
+    if (!h4 || !ul) return;
+    const raw = h4.textContent || '';
+    const m = raw.match(/(\d{1,2})\/(\d{1,2})/);
+    const dateKey = m ? `2026-${String(+m[1]).padStart(2,'0')}-${String(+m[2]).padStart(2,'0')}` : '';
+    day.dataset.date = dateKey;
+    day.dataset.day = String(di + 1);
+
+    const lis = [...ul.children].filter(el => el.tagName === 'LI');
+    const dayTasks = [];
+    lis.forEach((li, ti) => {
+      const id = `d${di+1}-t${ti+1}`;
+      li.classList.add('task');
+      li.dataset.taskId = id;
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.className = 'task-check';
+      input.checked = checked.has(id);
+      input.setAttribute('aria-label', (li.textContent || '').trim().slice(0, 48));
+      input.addEventListener('change', () => {
+        if (input.checked) checked.add(id); else checked.delete(id);
+        save(); update();
+      });
+      li.prepend(input);
+      const rec = { id, li, input, day };
+      items.push(rec);
+      dayTasks.push(rec);
+    });
+    day._tasks = dayTasks;
+
+    const tools = document.createElement('span');
+    tools.className = 'day-tools';
+    const count = document.createElement('span');
+    count.className = 'day-count';
+    const all = document.createElement('button');
+    all.type = 'button';
+    all.className = 'day-all';
+    all.addEventListener('click', () => {
+      const complete = dayTasks.length > 0 && dayTasks.every(t => t.input.checked);
+      dayTasks.forEach(t => { t.input.checked = !complete; if (!complete) checked.add(t.id); else checked.delete(t.id); });
+      save(); update();
+    });
+    tools.append(count, all);
+    h4.append(tools);
+    day._count = count;
+    day._all = all;
+  });
+
+  const dash = document.createElement('div');
+  dash.className = 'checkin';
+  dash.id = 'checkin';
+  dash.innerHTML = `
+    <div class="checkin-head">
+      <div><div class="checkin-kicker">打卡进度</div><div class="checkin-count"><strong id="ci-done">0</strong> / <span id="ci-total">0</span> 项</div></div>
+      <div class="checkin-pct" id="ci-pct">0%</div>
+    </div>
+    <div class="checkin-bar"><span id="ci-bar"></span></div>
+    <div class="checkin-foot"><span id="ci-days">0 / 0 天完成</span><span id="ci-today"></span><button type="button" id="ci-reset">清空打卡</button></div>`;
+  h2.insertAdjacentElement('afterend', dash);
+
+  const $ = id => document.getElementById(id);
+  function save() { try { localStorage.setItem(KEY, JSON.stringify([...checked])); } catch (_) {} }
+
+  function update() {
+    let done = 0;
+    let daysDone = 0;
+    days.forEach(day => {
+      const tasks = day._tasks || [];
+      const n = tasks.filter(t => t.input.checked).length;
+      done += n;
+      const complete = tasks.length > 0 && n === tasks.length;
+      if (complete) daysDone++;
+      day.classList.toggle('done', complete);
+      day.classList.toggle('today', day.dataset.date === todayKey);
+      if (day._count) day._count.textContent = `${n}/${tasks.length}`;
+      if (day._all) day._all.textContent = complete ? '取消' : '全选';
+      tasks.forEach(t => t.li.classList.toggle('done', t.input.checked));
+    });
+    const total = items.length;
+    const pct = total ? Math.round(done * 100 / total) : 0;
+    $('ci-done').textContent = done;
+    $('ci-total').textContent = total;
+    $('ci-pct').textContent = pct + '%';
+    $('ci-bar').style.width = pct + '%';
+    $('ci-days').textContent = `${daysDone} / ${days.length} 天完成`;
+    const todayDay = days.find(d => d.dataset.date === todayKey);
+    const dates = days.map(d => d.dataset.date).filter(Boolean).sort();
+    if (todayDay) {
+      $('ci-today').textContent = `今天 ${todayKey.slice(5).replace('-', '/')}：DAY ${todayDay.dataset.day}`;
+    } else if (dates.length && todayKey < dates[0]) {
+      $('ci-today').textContent = `今天 ${todayKey.slice(5).replace('-', '/')}：计划 ${dates[0].slice(5).replace('-', '/')} 开始`;
+    } else {
+      $('ci-today').textContent = `今天 ${todayKey.slice(5).replace('-', '/')}：不在计划日期内`;
+    }
+  }
+
+  $('ci-reset').addEventListener('click', () => {
+    if (!confirm('清空本页所有打卡记录？')) return;
+    checked.clear();
+    items.forEach(t => { t.input.checked = false; });
+    save(); update();
+  });
+
+  update();
+})();
+</script>
+
+<script src="../update.js"></script>
+</body>
+</html>

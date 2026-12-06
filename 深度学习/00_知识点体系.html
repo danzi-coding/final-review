@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html data-version="2026-12-06.1" lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度学习知识点体系 · 期末复习</title>
+<style>
+:root {
+  --ink: #1d2433;
+  --muted: #667085;
+  --paper: #fffdf9;
+  --bg: #f3efe7;
+  --accent: #a83a2a;
+  --accent-dark: #7f281c;
+  --blue: #1f5f8b;
+  --line: #e4ddd2;
+  --code-bg: #172033;
+  --code-ink: #e9eef7;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 0%, rgba(168, 58, 42, .08), transparent 32rem),
+    radial-gradient(circle at 88% 8%, rgba(31, 95, 139, .08), transparent 30rem),
+    var(--bg);
+  font-family: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: 17px;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px max(18px, calc((100vw - 1120px) / 2));
+  background: rgba(255, 253, 249, .9);
+  border-bottom: 1px solid rgba(228, 221, 210, .9);
+  backdrop-filter: blur(14px);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: .02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px rgba(168, 58, 42, .12);
+}
+.topbar nav { display: flex; gap: 6px; margin-left: auto; }
+.topbar nav a {
+  padding: 7px 12px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.topbar nav a:hover { background: #f3ece2; color: var(--ink); }
+.topbar nav a.active { background: var(--ink); color: #fff; }
+.print-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.print-btn:hover { border-color: var(--accent); color: var(--accent); }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 26px 24px 90px; }
+.hero {
+  padding: 42px 0 30px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 36px;
+}
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.kicker::before { content: ""; width: 22px; height: 2px; background: var(--accent); }
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.22;
+  letter-spacing: -.02em;
+}
+.lead { max-width: 760px; margin: 0; color: #4b5565; font-size: 17px; }
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255,255,255,.6);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.markdown { max-width: 900px; }
+.markdown h1 { display: none; }
+.markdown h2 {
+  margin: 2.5em 0 .9em;
+  padding-left: 15px;
+  border-left: 5px solid var(--accent);
+  font-size: 25px;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+}
+.markdown h3 {
+  margin: 1.8em 0 .6em;
+  color: var(--accent-dark);
+  font-size: 19.5px;
+}
+.markdown h4 { margin: 1.5em 0 .5em; font-size: 17px; }
+.markdown p { margin: .75em 0; }
+.markdown ul, .markdown ol { margin: .6em 0 1.1em; padding-left: 1.55em; }
+.markdown li { margin: .22em 0; }
+.markdown li::marker { color: var(--accent); }
+.markdown strong { color: #121826; }
+.markdown blockquote {
+  margin: 1.4em 0;
+  padding: 15px 19px;
+  border-left: 4px solid #d99a3d;
+  border-radius: 0 12px 12px 0;
+  background: #fff7e8;
+  color: #5b4a32;
+}
+.markdown blockquote p { margin: .3em 0; white-space: pre-line; }
+.markdown .answer {
+  margin: 1.15em 0;
+  padding: 13px 17px;
+  border: 1px solid #eadfce;
+  border-left: 4px solid #b4482f;
+  border-radius: 0 11px 11px 0;
+  background: #fffdf9;
+}
+.markdown .answer strong { color: #9f3a26; }
+.markdown hr { border: 0; border-top: 1px solid var(--line); margin: 2.4em 0; }
+.markdown table {
+  width: 100%;
+  margin: 1.2em 0 1.6em;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.55;
+  box-shadow: 0 8px 24px rgba(29, 36, 51, .04);
+}
+.markdown th {
+  padding: 9px 10px;
+  background: #263247;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  border: 1px solid #263247;
+}
+.markdown td {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  text-align: center;
+  vertical-align: top;
+}
+.markdown tbody tr:nth-child(even) td { background: #fbf7f0; }
+.markdown code {
+  padding: .14em .38em;
+  border-radius: 5px;
+  background: #f0e9df;
+  color: #8b2f22;
+  font-family: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: .88em;
+}
+.markdown pre {
+  margin: 1.2em 0 1.5em;
+  padding: 17px 19px;
+  overflow: auto;
+  border-radius: 13px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  box-shadow: 0 14px 34px rgba(23, 32, 51, .14);
+  line-height: 1.65;
+}
+.markdown pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 13.5px;
+}
+.markdown img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.3em auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(29, 36, 51, .08);
+}
+.markdown .question {
+  margin-top: 1.65em;
+  padding-top: 1.25em;
+  border-top: 1px dashed #ddd2c3;
+}
+.markdown .qnum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 28px;
+  margin-right: 7px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+}
+mjx-container {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  font-size: 1.03em !important;
+}
+.to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 20;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(29, 36, 51, .14);
+  opacity: 0;
+  pointer-events: none;
+  transition: .2s ease;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.footer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.footer a { color: var(--accent-dark); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 30px 0 18px;
+}
+.card {
+  display: block;
+  padding: 24px 24px 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 12px 30px rgba(29, 36, 51, .06);
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.card:hover { transform: translateY(-3px); border-color: #cbb8a3; box-shadow: 0 18px 44px rgba(29, 36, 51, .11); color: var(--ink); }
+.card .num { color: var(--accent); font-size: 13px; font-weight: 800; letter-spacing: .12em; }
+.card h2 { margin: 8px 0 8px; font-size: 25px; }
+.card p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.7; }
+.card .go { display: inline-block; margin-top: 16px; color: var(--accent); font-weight: 800; font-size: 14px; }
+.note {
+  margin-top: 28px;
+  padding: 18px 20px;
+  border: 1px solid #ecd9bd;
+  border-radius: 14px;
+  background: #fff8ea;
+  color: #5b4a32;
+  font-size: 14.5px;
+}
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .topbar { gap: 8px; padding: 10px 14px; }
+  .brand { font-size: 14px; }
+  .topbar nav a { padding: 6px 8px; font-size: 12.5px; }
+  .print-btn { display: none; }
+  .wrap { padding: 18px 16px 70px; }
+  .hero { padding-top: 28px; }
+  .markdown table { display: block; overflow-x: auto; white-space: nowrap; }
+  .cards { grid-template-columns: 1fr; }
+}
+@media print {
+  body { background: #fff; font-size: 11.5pt; }
+  .topbar, .to-top, .print-btn, .hero-meta { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
+  .hero { padding-top: 0; }
+  .markdown { max-width: none; }
+  .markdown h2, .markdown h3 { break-after: avoid; }
+  .markdown table, .markdown pre, .markdown img { break-inside: avoid; }
+  .markdown pre { white-space: pre-wrap; }
+  a { color: inherit; text-decoration: none; }
+}
+
+/* ---- 固定目录 ---- */
+h2,h3{scroll-margin-top:96px}
+.toc-rail{position:fixed;right:24px;top:96px;width:218px;max-height:calc(100vh - 120px);overflow:auto;padding:16px 14px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(80,40,30,.10);z-index:40}
+.toc-title{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800;margin:0 0 8px;padding:0 8px}
+.toc-rail nav{display:flex;flex-direction:column;gap:1px}
+.toc-rail a{display:block;padding:6px 8px;border-left:2px solid transparent;border-radius:0 7px 7px 0;color:var(--muted);font-size:12.5px;line-height:1.45;text-decoration:none}
+.toc-rail a:hover{background:var(--accent-soft,#f7f0ec);color:var(--accent)}
+.toc-rail a.active{background:var(--accent-soft,#f7f0ec);border-left-color:var(--accent);color:var(--accent);font-weight:700}
+.toc-fab{display:none;position:fixed;right:18px;bottom:22px;z-index:80;align-items:center;gap:7px;padding:11px 15px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--accent);font:inherit;font-size:13px;font-weight:700;box-shadow:0 10px 30px rgba(80,40,30,.16);cursor:pointer}
+.toc-sheet{display:none;position:fixed;inset:0;z-index:90;background:rgba(40,25,20,.38);align-items:flex-end}
+.toc-sheet.open{display:flex}
+.toc-sheet-panel{width:100%;max-height:78vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:18px 20px 28px}
+.toc-sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.toc-sheet-head strong{font-size:13px;letter-spacing:.1em;color:var(--accent)}
+.toc-sheet-close{border:0;background:transparent;font-size:24px;line-height:1;color:var(--muted);cursor:pointer}
+.toc-sheet nav{display:flex;flex-direction:column;gap:2px}
+.toc-sheet nav a{display:block;padding:9px 8px;border-bottom:1px solid #f2ece9;color:var(--ink);font-size:14px;text-decoration:none}
+.toc-sheet nav a:active{color:var(--accent)}
+@media(min-width:1281px){.page-toc{display:none}}
+@media(max-width:1280px){.toc-rail{display:none}.toc-fab{display:flex}}
+@media print{.toc-rail,.toc-fab,.toc-sheet{display:none!important}.page-toc{display:none!important}}
+
+</style>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script defer src="_assets/tex-svg.js"></script>
+<style>
+.page-toc { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 0 0 26px; padding: 18px 20px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.page-toc strong { width: 100%; color: var(--accent); font-size: 13px; letter-spacing: .08em; }
+.page-toc a { color: var(--muted); font-size: 13.5px; text-decoration: none; }
+.page-toc a:hover { color: var(--ink); }
+@media print { .page-toc { break-inside: avoid; } }
+</style>
+<style>/* toc-override */
+@media(min-width:1281px){.page-toc{display:none!important}}
+@media(max-width:1280px){.toc-fab{display:flex!important}}
+</style>
+<style>@media print{@page{size:A4;margin:14mm}html,body{margin:0!important;padding:0!important}}</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">深度学习 · 期末复习</a>
+  <nav>
+    <a href="index.html">入口</a>
+    <a href="00_知识点体系.html" class="active">知识点</a>
+    <a href="01_复习题目.html">题目</a>
+    <a href="02_参考答案与解析.html">答案与解析</a>
+  <a href="05_动手学深度学习.html">教材</a>
+  <a href="04_复习计划.html">计划</a><a href="06_随机抽题.html">抽题</a>
+</nav>
+  <button class="print-btn" type="button" onclick="window.print()">打印 / 存 PDF</button>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">期末机试 · 知识点</div>
+    <h1>深度学习知识点体系</h1>
+    <p class="lead">从张量、自动微分、线性模型，到 MLP、交叉熵、优化与正则化、CNN 和代码模板；每个模块都对应到 82 道题的具体题号。</p>
+    <div class="hero-meta"><span class="chip">7 个模块</span><span class="chip">82 题映射</span><span class="chip">公式速查</span><span class="chip">3 天计划</span></div>
+  </section>
+  <article class="markdown">
+<nav class="page-toc"><strong>本页目录</strong><a href="#0-先看地图-这门课在考什么">0. 先看地图：这门课在考什么</a><a href="#1-张量-形状与广播">1. 张量、形状与广播</a><a href="#2-自动微分与计算图">2. 自动微分与计算图</a><a href="#3-数据-训练流程与评估">3. 数据、训练流程与评估</a><a href="#4-线性模型-回归与分类的起点">4. 线性模型：回归与分类的起点</a><a href="#5-mlp-与激活函数">5. MLP 与激活函数</a><a href="#6-分类-softmax-与交叉熵">6. 分类、Softmax 与交叉熵</a><a href="#7-优化器-学习率与权重衰减">7. 优化器、学习率与权重衰减</a><a href="#8-泛化-过拟合与正则化">8. 泛化、过拟合与正则化</a><a href="#9-卷积神经网络-cnn">9. 卷积神经网络（CNN）</a><a href="#10-梯度消失与梯度爆炸">10. 梯度消失与梯度爆炸</a><a href="#11-pytorch-代码模板">11. PyTorch 代码模板</a><a href="#12-公式速查">12. 公式速查</a><a href="#13-题目映射与易错点">13. 题目映射与易错点</a><a href="#14-三天复习计划">14. 三天复习计划</a><a href="#15-怎样算-学懂了">15. 怎样算“学懂了”</a></nav><blockquote>
+<p><strong>适用</strong>：23 人工智能《深度学习》期末机试<br />
+<strong>配套题目</strong>：<a href="01_%E5%A4%8D%E4%B9%A0%E9%A2%98%E7%9B%AE.html">01_复习题目.html</a>　<strong>配套答案</strong>：<a href="02_%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88%E4%B8%8E%E8%A7%A3%E6%9E%90.html">02_参考答案与解析.html</a><br />
+<strong>HTML 版</strong>：<a href="00_%E7%9F%A5%E8%AF%86%E7%82%B9%E4%BD%93%E7%B3%BB.html">00_知识点体系.html</a>（浏览器本地渲染公式；需与 <code>_assets/</code> 同目录）</p>
+</blockquote>
+<p>这份文档按“先懂概念，再做统一题库”的顺序整理。它不替代教材，而是把题库涉及的知识点串成一条链：<strong>张量与自动微分 → 线性模型 → MLP → 分类损失 → 优化与正则化 → CNN → 代码与易错点</strong>。<br><span style="color:#8a5a2b">注意：题库已合并为 178 题并按题型重排；本文中的旧题号只对应原 82 题，练题请到 <a href="01_复习题目.html">01 题目页</a>用“知识点”筛选。</span></p>
+<hr />
+<h2 id="0-先看地图-这门课在考什么">0. 先看地图：这门课在考什么</h2>
+<h3 id="0-1-一条主线">0.1 一条主线</h3>
+<pre><code class="language-text">数据（张量、Dataset/DataLoader）
+        ↓
+模型（线性层 → MLP → CNN）
+        ↓
+损失（MSE / 交叉熵）
+        ↓
+优化（梯度下降 / SGD / 权重衰减）
+        ↓
+泛化（过拟合、欠拟合、Dropout、正则化）
+        ↓
+代码（训练循环、评估循环、形状计算）
+</code></pre>
+<h3 id="0-2-七个模块与题目分布">0.2 七个模块与题目分布</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>核心问题</th>
+<th>主要题号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>张量与广播</td>
+<td>形状怎么对齐、<code>torch.zeros</code> 怎么用</td>
+<td>单选 16、40；多选 1、5、8</td>
+</tr>
+<tr>
+<td>自动微分</td>
+<td>梯度怎么算、<code>.grad</code> 为什么累加</td>
+<td>单选 3、6、13、23–26、30；多选 7、26；判断 5</td>
+</tr>
+<tr>
+<td>数据与训练流程</td>
+<td>Dataset/DataLoader、train/val/test、batch</td>
+<td>单选 1、7、9；多选 3、4、12、30；判断 7、9</td>
+</tr>
+<tr>
+<td>线性模型与损失</td>
+<td>正规方程、MSE、交叉熵</td>
+<td>单选 10、11、18、31、35；多选 15、18</td>
+</tr>
+<tr>
+<td>MLP 与激活</td>
+<td>为什么需要非线性、ReLU/Sigmoid/Tanh</td>
+<td>单选 4；多选 9、13、16、21</td>
+</tr>
+<tr>
+<td>CNN 与池化</td>
+<td>输出尺寸、参数量、池化、感受野</td>
+<td>单选 2、14、19、28、29；多选 2、6、14、19、20、23–25</td>
+</tr>
+<tr>
+<td>优化与泛化</td>
+<td>学习率、权重衰减、Dropout、过/欠拟合</td>
+<td>单选 5、12、15、17、21、22、32–39；多选 11、17、27–29；判断 1、8</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>这只是“主关联”，很多题会跨模块。例如单选 20 同时考 <code>CrossEntropyLoss</code> 的 reduction、batch 平均和准确率。</p>
+</blockquote>
+<hr />
+<h2 id="1-张量-形状与广播">1. 张量、形状与广播</h2>
+<h3 id="1-1-张量是什么">1.1 张量是什么</h3>
+<p>张量就是多维数组。深度学习中所有输入、权重、输出都是张量。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维数</th>
+<th>例子</th>
+<th>典型含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 维</td>
+<td><code>torch.tensor(3.0)</code></td>
+<td>标量</td>
+</tr>
+<tr>
+<td>1 维</td>
+<td><code>torch.tensor([1,2,3])</code></td>
+<td>向量、一组特征</td>
+</tr>
+<tr>
+<td>2 维</td>
+<td><code>(batch, features)</code></td>
+<td>一批样本的特征矩阵</td>
+</tr>
+<tr>
+<td>3 维</td>
+<td><code>(C, H, W)</code></td>
+<td>一张彩色图片</td>
+</tr>
+<tr>
+<td>4 维</td>
+<td><code>(N, C, H, W)</code></td>
+<td>一批图片</td>
+</tr>
+</tbody>
+</table></div>
+<p>PyTorch 的图像卷积默认使用 <strong>NCHW</strong>：batch、channel、height、width。看代码题时先找这四个维度，很多形状错误都是把 N/C/H/W 搞混。</p>
+<h3 id="1-2-创建张量">1.2 创建张量</h3>
+<pre><code class="language-python">torch.zeros(2, 3)          # 形状 (2,3)，全 0
+torch.zeros((2, 3))        # 同上
+torch.ones(2, 3)           # 全 1
+torch.randn(2, 3)          # 标准正态
+torch.tensor([[1, 2], [3, 4]])
+</code></pre>
+<p><code>torch.zeros([2,3])</code> 在 PyTorch 中也能执行，但考试按最标准的 <code>torch.zeros(2,3)</code> 或 <code>torch.zeros((2,3))</code> 选。<strong>没有 <code>torch.Zeros</code> 这种大写写法。</strong></p>
+<h3 id="1-3-广播-broadcasting">1.3 广播（broadcasting）</h3>
+<p>规则：从<strong>最后一维</strong>开始向前对齐，每一维必须满足：</p>
+<ol>
+<li>两维相等；或</li>
+<li>其中一个为 1；或</li>
+<li>其中一个不存在（补 1）。</li>
+</ol>
+<p>例子：</p>
+<ul>
+<li><span class="math inline">\((4,3)\)</span> 与 <span class="math inline">\((3,)\)</span> → <span class="math inline">\((4,3)\)</span> 与 <span class="math inline">\((1,3)\)</span> → <span class="math inline">\((4,3)\)</span>，可以。</li>
+<li><span class="math inline">\((5,3)\)</span> 与 <span class="math inline">\((5,)\)</span> → <span class="math inline">\((5,3)\)</span> 与 <span class="math inline">\((1,5)\)</span>，最后一维 <span class="math inline">\(3\ne5\)</span> 且都不是 1，<strong>不可以</strong>。</li>
+<li><span class="math inline">\((2,1,6)\)</span> 与 <span class="math inline">\((8,6)\)</span> → <span class="math inline">\((2,1,6)\)</span> 与 <span class="math inline">\((1,8,6)\)</span> → <span class="math inline">\((2,8,6)\)</span>，可以。</li>
+<li><span class="math inline">\((3,1)\)</span> 与 <span class="math inline">\((1,4)\)</span> → <span class="math inline">\((3,4)\)</span>，可以。</li>
+</ul>
+<blockquote>
+<p>做题时不要只看“总元素数一样”，广播看的是<strong>从右往左的每一维</strong>。</p>
+</blockquote>
+<h3 id="1-4-形状变换">1.4 形状变换</h3>
+<ul>
+<li><code>x.view(...)</code> / <code>x.reshape(...)</code>：改形状，元素总数不变。</li>
+<li><code>x.squeeze()</code>：去掉长度为 1 的维度。</li>
+<li><code>x.unsqueeze(dim)</code>：插入一个长度为 1 的维度。</li>
+<li><code>x.flatten(start_dim=1)</code>：把除 batch 外的维度拉平，常接全连接层。</li>
+</ul>
+<p>CNN 接全连接层前常见写法：</p>
+<pre><code class="language-python">x = x.view(x.size(0), -1)   # 保留 batch 维
+</code></pre>
+<hr />
+<h2 id="2-自动微分与计算图">2. 自动微分与计算图</h2>
+<h3 id="2-1-前向与反向">2.1 前向与反向</h3>
+<p>前向传播：按计算图从输入算到输出，并保存中间结果。<br />
+反向传播：从损失出发，按链式法则把局部导数乘起来，得到每个参数的梯度。</p>
+<pre><code class="language-python">x = torch.tensor(2.0, requires_grad=True)
+y = 3 * x + 4
+z = y ** 2
+z.backward()
+print(x.grad)      # dz/dx = 2y * 3 = 2*(3*2+4)*3 = 60
+</code></pre>
+<p>关键点：</p>
+<ul>
+<li><code>requires_grad=True</code> 才会追踪该张量。</li>
+<li><code>.backward()</code> 从标量损失出发；若不是标量，要传 <code>gradient=</code>。</li>
+<li><code>.grad</code> 是<strong>累加</strong>的，不会自动清零。</li>
+</ul>
+<h3 id="2-2-梯度累加">2.2 梯度累加</h3>
+<pre><code class="language-python">x = torch.tensor(2.0, requires_grad=True)
+y = 3 * x ** 2
+y.backward()
+print(x.grad)      # 12
+
+z = 2 * x
+z.backward()
+print(x.grad)      # 14，不是 2
+</code></pre>
+<p>原因：第二次反向把新梯度 <strong>加到</strong> 原来的 <code>.grad</code> 上。解决：</p>
+<pre><code class="language-python">x.grad.zero_()
+# 或训练循环里：
+optimizer.zero_grad()
+</code></pre>
+<h3 id="2-3-常用求导结果">2.3 常用求导结果</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>导数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(\|x\|^2=\sum_i x_i^2\)</span></td>
+<td><span class="math inline">\(2x\)</span>（分子布局下是行向量 <span class="math inline">\(2x^{\mathsf T}\)</span>）</td>
+</tr>
+<tr>
+<td><span class="math inline">\((\langle x,w\rangle-y)^2\)</span> 对 <span class="math inline">\(w\)</span></td>
+<td><span class="math inline">\(2(\langle x,w\rangle-y)x^{\mathsf T}\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\sigma(x)\)</span></td>
+<td><span class="math inline">\(\sigma(x)(1-\sigma(x))\in(0,0.25]\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\tanh x\)</span></td>
+<td><span class="math inline">\(1-\tanh^2 x\in(0,1]\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\mathrm{ReLU}(x)=\max(x,0)\)</span></td>
+<td><span class="math inline">\(x>0\)</span> 时为 1，<span class="math inline">\(x<0\)</span> 时为 0</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-4-计算图手算">2.4 计算图手算</h3>
+<p>例：<span class="math inline">\(z=3x+y,\ L=z^2,\ x=2,\ y=4\)</span>。</p>
+<p>前向：<span class="math inline">\(z=10,\ L=100\)</span>。<br />
+反向：<span class="math inline">\(\dfrac{\partial L}{\partial z}=2z=20\)</span>，<span class="math inline">\(\dfrac{\partial z}{\partial x}=3\)</span>，所以</p>
+<div class="math block">\[\frac{\partial L}{\partial x}=20\times3=60.\]</div>
+<p>这类题先写“前向值”，再写“局部导数”，最后相乘，不要跳步。</p>
+<h3 id="2-5-no_grad-与-eval">2.5 <code>no_grad</code> 与 <code>eval</code></h3>
+<ul>
+<li><code>torch.no_grad()</code>：关闭计算图构建，测试/推理时省显存、加速；<strong>不更新参数</strong>。</li>
+<li><code>model.eval()</code>：切换 Dropout、BatchNorm 等层到评估模式；<strong>不会自动关闭梯度</strong>。</li>
+<li><code>optimizer.zero_grad()</code>：清空梯度；<strong>不是</strong>“关闭梯度”。</li>
+</ul>
+<hr />
+<h2 id="3-数据-训练流程与评估">3. 数据、训练流程与评估</h2>
+<h3 id="3-1-dataset-与-dataloader">3.1 Dataset 与 DataLoader</h3>
+<p>自定义数据集继承 <code>torch.utils.data.Dataset</code>，必须实现三个方法：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>__init__</code></td>
+<td>初始化，记录路径、读入标注等</td>
+</tr>
+<tr>
+<td><code>__getitem__(idx)</code></td>
+<td>按索引返回一个样本（和标签）</td>
+</tr>
+<tr>
+<td><code>__len__</code></td>
+<td>返回样本总数</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>__iter__</code> <strong>不是必须的</strong>；DataLoader 通过索引采样。</p>
+<pre><code class="language-python">from torch.utils.data import Dataset, DataLoader
+
+class MyDataset(Dataset):
+    def __init__(self, X, y):
+        self.X, self.y = X, y
+    def __getitem__(self, i):
+        return self.X[i], self.y[i]
+    def __len__(self):
+        return len(self.X)
+
+loader = DataLoader(MyDataset(X, y), batch_size=32, shuffle=True)
+</code></pre>
+<h3 id="3-2-训练集-验证集-测试集">3.2 训练集、验证集、测试集</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>集合</th>
+<th>用途</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练集</td>
+<td>更新参数</td>
+<td>参与反向传播</td>
+</tr>
+<tr>
+<td>验证集</td>
+<td>选模型、调超参数、早停</td>
+<td>不参与训练</td>
+</tr>
+<tr>
+<td>测试集</td>
+<td>最后评估泛化</td>
+<td>训练前划分，全程不碰</td>
+</tr>
+</tbody>
+</table></div>
+<p>验证集和测试集不能混用；用测试集调参会造成信息泄露，评估结果虚高。</p>
+<h3 id="3-3-epoch-batch-iteration">3.3 epoch、batch、iteration</h3>
+<ul>
+<li><strong>batch size</strong>：一次前向/反向用多少样本。</li>
+<li><strong>iteration</strong>：参数更新一次，通常对应一个 batch。</li>
+<li><strong>epoch</strong>：把训练集完整过一遍。</li>
+</ul>
+<p>若训练集有 <span class="math inline">\(N\)</span> 个样本、batch size 为 <span class="math inline">\(B\)</span>，则一个 epoch 的 batch 数约为 <span class="math inline">\(\lceil N/B\rceil\)</span>。例如 200 个样本、batch size=10 → 20 个 batch，参数更新 20 次（不是 10 次）。</p>
+<h3 id="3-4-batch-size-的权衡">3.4 batch size 的权衡</h3>
+<ul>
+<li>太小：梯度噪声大、更新抖动、训练不稳定；但显存省、更新次数多。</li>
+<li>太大：梯度估计稳定、可利用矩阵并行；但显存大、单次计算慢、更新次数少，可能泛化略差。</li>
+<li>全批量（batch = 整个训练集）：梯度最准，但一次计算全部样本，通常不现实。</li>
+</ul>
+<h3 id="3-5-一个-batch-的标准三步">3.5 一个 batch 的标准三步</h3>
+<pre><code class="language-python">optimizer.zero_grad()   # 1. 清梯度
+loss.backward()         # 2. 反向传播，算梯度
+optimizer.step()        # 3. 按梯度更新参数
+</code></pre>
+<p>顺序不能反：先清、再算、再更新。<code>model.eval()</code> 不属于每个 batch 的训练步骤。</p>
+<hr />
+<h2 id="4-线性模型-回归与分类的起点">4. 线性模型：回归与分类的起点</h2>
+<h3 id="4-1-线性回归">4.1 线性回归</h3>
+<div class="math block">\[\hat y = Xw+b\]</div>
+<p>损失用均方误差：</p>
+<div class="math block">\[L(w)=\frac1n\sum_{i=1}^n(\hat y_i-y_i)^2\]</div>
+<p>最小二乘的闭式解（正规方程）：</p>
+<div class="math block">\[w^*=(X^{\mathsf T}X)^{-1}X^{\mathsf T}y\]</div>
+<p>前提是 <span class="math inline">\(X^{\mathsf T}X\)</span> 可逆；不可逆时用伪逆或正则化。</p>
+<h3 id="4-2-梯度下降">4.2 梯度下降</h3>
+<div class="math block">\[w\leftarrow w-\eta\nabla_w L\]</div>
+<ul>
+<li><span class="math inline">\(\eta\)</span> 太大：跨过最优点，损失震荡甚至发散。</li>
+<li><span class="math inline">\(\eta\)</span> 太小：收敛极慢，容易困在鞍点/平坦区。</li>
+<li>负号表示沿<strong>负梯度</strong>方向下降；写正号就是梯度上升。</li>
+</ul>
+<h3 id="4-3-线性回归-单层神经网络">4.3 线性回归 = 单层神经网络</h3>
+<p>线性回归可以看作“只有输入层和输出层、没有隐藏层、没有激活函数”的网络，所以是单层神经网络。它的表达能力有限，不能解决 XOR 这类线性不可分问题。</p>
+<h3 id="4-4-线性分类与感知机">4.4 线性分类与感知机</h3>
+<p>线性分类器用 <span class="math inline">\(w^{\mathsf T}x+b\)</span> 的符号/分数判类别。感知机损失可写成误分类样本的“距离和”：</p>
+<div class="math block">\[L(w,b)=-\sum_{x_i\in M}y_i(\langle w,x_i\rangle+b)\]</div>
+<p>严格欧氏距离还要除以 <span class="math inline">\(\|w\|\)</span>；课程里常把未归一化的形式约定为距离度量，知道这个 caveat 即可。</p>
+<hr />
+<h2 id="5-mlp-与激活函数">5. MLP 与激活函数</h2>
+<h3 id="5-1-为什么需要非线性">5.1 为什么需要非线性</h3>
+<p>两层线性变换：</p>
+<div class="math block">\[W_2(W_1x+b_1)+b_2=(W_2W_1)x+(W_2b_1+b_2)\]</div>
+<p>仍然是仿射变换，等价于单层线性模型。<strong>没有激活函数，加深层数没有意义。</strong></p>
+<p>加入非线性激活后，MLP 才具有逼近复杂函数的能力，能解决 XOR 等线性不可分问题。</p>
+<h3 id="5-2-常见激活函数">5.2 常见激活函数</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>公式</th>
+<th>输出范围</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sigmoid</td>
+<td><span class="math inline">\(\sigma(x)=\dfrac1{1+e^{-x}}\)</span></td>
+<td><span class="math inline">\((0,1)\)</span></td>
+<td>两端饱和，导数最大 0.25，易梯度消失</td>
+</tr>
+<tr>
+<td>Tanh</td>
+<td><span class="math inline">\(\tanh x\)</span></td>
+<td><span class="math inline">\((-1,1)\)</span></td>
+<td>零中心，但仍会饱和</td>
+</tr>
+<tr>
+<td>ReLU</td>
+<td><span class="math inline">\(\max(x,0)\)</span></td>
+<td><span class="math inline">\([0,+\infty)\)</span></td>
+<td>正区间导数 1，缓解梯度消失；负区间可能“神经元死亡”</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>ReLU 不是“永远不会梯度消失”：负区间梯度为 0，输入长期为负会导致 dying ReLU。课程题按“正区间不饱和、能缓解梯度消失”口径选。</p>
+</blockquote>
+<h3 id="5-3-mlp-的结构">5.3 MLP 的结构</h3>
+<pre><code class="language-text">输入 x → 线性层 W1x+b1 → 激活 → 线性层 W2(...)+b2 → 输出
+</code></pre>
+<ul>
+<li>至少一个隐藏层才叫多层感知机。</li>
+<li>层数/宽度增加会提高容量，但也带来过拟合、梯度消失/爆炸、训练困难；不是“一定越好”。</li>
+<li>隐藏层单元数、层数、激活函数类型都是<strong>超参数</strong>；权重/偏置是训练学出来的<strong>参数</strong>。</li>
+</ul>
+<hr />
+<h2 id="6-分类-softmax-与交叉熵">6. 分类、Softmax 与交叉熵</h2>
+<h3 id="6-1-从-logits-到概率">6.1 从 logits 到概率</h3>
+<p>模型最后一层输出 <strong>logits</strong> <span class="math inline">\(z=(z_1,\dots,z_K)\)</span>，Softmax：</p>
+<div class="math block">\[p_i=\frac{e^{z_i}}{\sum_{j=1}^K e^{z_j}}\]</div>
+<p>性质：</p>
+<ul>
+<li><span class="math inline">\(p_i>0\)</span>；</li>
+<li><span class="math inline">\(\sum_i p_i=1\)</span>；</li>
+<li><span class="math inline">\(z_i\)</span> 越大，<span class="math inline">\(p_i\)</span> 越大（单调）；</li>
+<li>可把任意实数向量变成概率分布。</li>
+</ul>
+<h3 id="6-2-交叉熵">6.2 交叉熵</h3>
+<p>真实标签用 one-hot <span class="math inline">\(y\)</span>：</p>
+<div class="math block">\[H(y,p)=-\sum_{i=1}^K y_i\log p_i\]</div>
+<p>若真实类别是 <span class="math inline">\(c\)</span>，则只剩一项：</p>
+<div class="math block">\[H=-\log p_c\]</div>
+<p>预测越接近真实，交叉熵越<strong>小</strong>；预测越离谱，损失越大。说“损失越大说明越接近”是错的。</p>
+<h3 id="6-3-nn-crossentropyloss-的输入">6.3 <code>nn.CrossEntropyLoss</code> 的输入</h3>
+<p>PyTorch 的 <code>nn.CrossEntropyLoss</code> 内部等价于：</p>
+<pre><code class="language-text">log_softmax + NLLLoss
+</code></pre>
+<p>所以：</p>
+<ol>
+<li>输入必须是<strong>未经过 Softmax 的原始 logits</strong>；</li>
+<li><code>target</code> 必须是<strong>类别索引</strong>（<code>LongTensor</code>），不是 one-hot。</li>
+</ol>
+<pre><code class="language-python">logits = model(x)                 # [N, K]，未 softmax
+loss = nn.CrossEntropyLoss()(logits, y)   # y: [N]，类别索引
+</code></pre>
+<p>如果先做 Softmax 再送入，等于做了两次归一化，损失错误。</p>
+<h3 id="6-4-reduction-与-batch-平均">6.4 reduction 与 batch 平均</h3>
+<p><code>nn.CrossEntropyLoss()</code> 默认 <code>reduction='mean'</code>：对一个 batch 内样本求平均。</p>
+<pre><code class="language-python">loss = criterion(pred, y)         # 当前 batch 的平均损失
+total += loss.item()              # 累加的是 batch 平均
+total / len(dataloader)           # 各 batch 平均的再平均
+</code></pre>
+<ul>
+<li>如果每个 batch 样本数相同，它等于整个数据集的样本平均损失。</li>
+<li>如果最后一个 batch 较小，会有细微偏差。</li>
+<li>要得到“总损失”，用 <code>reduction='sum'</code>，或 <code>mean_loss * batch_size</code>。</li>
+</ul>
+<h3 id="6-5-准确率">6.5 准确率</h3>
+<pre><code class="language-python">correct += (pred.argmax(1) == y).sum().item()
+acc = correct / len(dataset)
+</code></pre>
+<p><code>correct</code> 是样本个数，分母应是样本总数；不是 batch 数。</p>
+<h3 id="6-6-mse-与交叉熵的区别">6.6 MSE 与交叉熵的区别</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>任务</th>
+<th>输出</th>
+<th>损失</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>回归</td>
+<td>连续实值</td>
+<td>MSE/MAE</td>
+</tr>
+<tr>
+<td>二分类</td>
+<td>1 个 logit 或 2 个 logits</td>
+<td>BCE / CE</td>
+</tr>
+<tr>
+<td>多分类</td>
+<td><span class="math inline">\(K\)</span> 个 logits</td>
+<td>CrossEntropyLoss</td>
+</tr>
+</tbody>
+</table></div>
+<p>softmax 回归用于多分类，输出概率分布，配交叉熵；线性回归用于回归，输出连续值，配平方损失。两者都有权重和偏置，这不是区别。</p>
+<hr />
+<h2 id="7-优化器-学习率与权重衰减">7. 优化器、学习率与权重衰减</h2>
+<h3 id="7-1-sgd-与-mini-batch">7.1 SGD 与 mini-batch</h3>
+<p>标准 SGD：</p>
+<div class="math block">\[w_{t+1}=w_t-\eta g_t\]</div>
+<p>mini-batch SGD 的 <span class="math inline">\(g_t\)</span> 是一个 batch 上估计的梯度，不是全量梯度；它噪声大但迭代快。</p>
+<h3 id="7-2-pytorch-训练循环">7.2 PyTorch 训练循环</h3>
+<pre><code class="language-python">model.train()
+for X, y in train_loader:
+    X, y = X.to(device), y.to(device)
+    optimizer.zero_grad()
+    pred = model(X)
+    loss = criterion(pred, y)
+    loss.backward()
+    optimizer.step()
+</code></pre>
+<h3 id="7-3-权重衰减-l2-正则">7.3 权重衰减 = L2 正则</h3>
+<p>带权重衰减的目标：</p>
+<div class="math block">\[L_{\text{total}}=L_{\text{original}}+\frac{\lambda}{2}\|w\|^2\]</div>
+<p>梯度：</p>
+<div class="math block">\[\nabla L_{\text{total}}=\nabla L_{\text{original}}+\lambda w\]</div>
+<p>PyTorch 的 <code>optim.SGD(weight_decay=λ)</code> 在 <code>step()</code> 中先把 <span class="math inline">\(\lambda w\)</span> 加到梯度，再更新：</p>
+<div class="math block">\[w_{t+1}=w_t-\eta(g_t+\lambda w_t)\]</div>
+<p>所以：</p>
+<ul>
+<li><code>weight_decay</code> 是优化器的参数，不是损失函数的一部分；</li>
+<li>打印 <code>loss</code> 看不到正则项；</li>
+<li><span class="math inline">\(\lambda\)</span> 是超参数，不参与梯度更新；</li>
+<li><span class="math inline">\(\lambda\)</span> 太大 → 权重被压向 0 → 欠拟合；<span class="math inline">\(\lambda=0\)</span> → 无正则。</li>
+</ul>
+<h3 id="7-4-学习率">7.4 学习率</h3>
+<ul>
+<li>太大：震荡、发散、loss 变 NaN。</li>
+<li>太小：收敛慢，可能困在鞍点/局部极小。</li>
+<li><code>optim.SGD</code> 是固定学习率，不会自适应；Adam/RMSProp 才会自适应。</li>
+</ul>
+<hr />
+<h2 id="8-泛化-过拟合与正则化">8. 泛化、过拟合与正则化</h2>
+<h3 id="8-1-过拟合与欠拟合">8.1 过拟合与欠拟合</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>训练损失</th>
+<th>测试损失</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>欠拟合</td>
+<td>高</td>
+<td>高</td>
+<td>模型容量不足、训练不充分、学习率太小</td>
+</tr>
+<tr>
+<td>过拟合</td>
+<td>低</td>
+<td>高</td>
+<td>模型容量相对数据过大、记住了噪声</td>
+</tr>
+</tbody>
+</table></div>
+<p>判断时看“训练/测试的 gap”，不要只看某一个损失。</p>
+<h3 id="8-2-缓解过拟合">8.2 缓解过拟合</h3>
+<ul>
+<li>增加训练数据；</li>
+<li>数据增强；</li>
+<li>降低模型复杂度（层数/参数量）；</li>
+<li>L2 正则/权重衰减；</li>
+<li>Dropout；</li>
+<li>早停；</li>
+<li>集成等。</li>
+</ul>
+<p>“增加模型参数”会提高容量，通常<strong>加剧</strong>过拟合，不是缓解手段。</p>
+<h3 id="8-3-dropout">8.3 Dropout</h3>
+<p><code>nn.Dropout(p)</code> 的 <span class="math inline">\(p\)</span> 是<strong>丢弃概率</strong>：</p>
+<ul>
+<li>训练时：每个神经元以 <span class="math inline">\(p\)</span> 的概率置 0，以 <span class="math inline">\(1-p\)</span> 的概率保留；</li>
+<li>测试/推理时：不丢弃，使用全部神经元。</li>
+</ul>
+<p>PyTorch 使用 <strong>inverted dropout</strong>：训练时把保留下来的激活除以 <span class="math inline">\(1-p\)</span>，即乘以 <span class="math inline">\(\frac1{1-p}\)</span>，使输出期望不变；测试时不用再缩放。</p>
+<pre><code class="language-python">model.train()   # Dropout 开启，随机丢弃
+model.eval()    # Dropout 关闭，输出确定
+</code></pre>
+<p>注意：</p>
+<ul>
+<li>Dropout 不改变权重本身；</li>
+<li><span class="math inline">\(p\)</span> 越大，正则化越强，但太大会欠拟合；</li>
+<li><code>model.eval()</code> 不会自动关闭梯度，评估时通常还要 <code>torch.no_grad()</code>。</li>
+</ul>
+<h3 id="8-4-参数与超参数">8.4 参数与超参数</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>例子</th>
+<th>是否被训练</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参数</td>
+<td>权重 <span class="math inline">\(W\)</span>、偏置 <span class="math inline">\(b\)</span></td>
+<td>是，由优化器更新</td>
+</tr>
+<tr>
+<td>超参数</td>
+<td>学习率、batch size、层数、隐藏单元数、Dropout 概率、<span class="math inline">\(\lambda\)</span></td>
+<td>否，人设定/搜索</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="9-卷积神经网络-cnn">9. 卷积神经网络（CNN）</h2>
+<h3 id="9-1-卷积的两个基本原则">9.1 卷积的两个基本原则</h3>
+<ul>
+<li><strong>局部性</strong>：每个输出只依赖输入的一个局部窗口（感受野）。</li>
+<li><strong>平移不变性/参数共享</strong>：同一个卷积核在整张图上滑动，参数共享，因此参数量与图像高宽无关。</li>
+</ul>
+<h3 id="9-2-卷积的输出尺寸">9.2 卷积的输出尺寸</h3>
+<div class="math block">\[H_{\text{out}}=\left\lfloor\frac{H_{\text{in}}+2p-k}{s}\right\rfloor+1\]</div>
+<p>其中 <span class="math inline">\(k\)</span> 是卷积核大小，<span class="math inline">\(p\)</span> 是 padding，<span class="math inline">\(s\)</span> 是 stride。宽度同理。</p>
+<p>例：</p>
+<ul>
+<li><span class="math inline">\(32\times32\)</span>，<span class="math inline">\(k=3,s=1,p=0\)</span>：<span class="math inline">\((32-3)/1+1=30\)</span>。</li>
+<li><span class="math inline">\(32\times32\)</span>，<span class="math inline">\(k=3,s=1,p=1\)</span>：<span class="math inline">\((32+2-3)/1+1=32\)</span>，尺寸不变。</li>
+<li><span class="math inline">\(32\times32\)</span>，<span class="math inline">\(k=3,s=2,p=1\)</span>：<span class="math inline">\((32+2-3)/2+1=16\)</span>（向下取整）。</li>
+<li><span class="math inline">\(6\times6\)</span>，池化 <span class="math inline">\(k=2,s=2\)</span>：<span class="math inline">\((6-2)/2+1=3\)</span>。</li>
+</ul>
+<h3 id="9-3-卷积的参数量">9.3 卷积的参数量</h3>
+<div class="math block">\[\#\text{params}=C_{\text{out}}\times(C_{\text{in}}\times k\times k+1)\]</div>
+<p>最后的 <span class="math inline">\(+1\)</span> 是每个输出通道一个偏置。</p>
+<p>例：<span class="math inline">\(C_{\text{in}}=3,C_{\text{out}}=16,k=3\)</span>：</p>
+<div class="math block">\[16\times(3\times3\times3+1)=16\times28=448.\]</div>
+<p>卷积参数量与输入特征图的高宽无关，只与 <span class="math inline">\(C_{\text{in}},C_{\text{out}},k\)</span> 有关。</p>
+<h3 id="9-4-通道">9.4 通道</h3>
+<ul>
+<li><strong>输入通道数</strong> <span class="math inline">\(C_{\text{in}}\)</span>：每个卷积核的深度。</li>
+<li><strong>输出通道数</strong> <span class="math inline">\(C_{\text{out}}\)</span>：卷积核的个数；每个卷积核产生一个输出通道。</li>
+<li><code>nn.Conv2d(in_channels, out_channels, kernel_size, stride, padding)</code>。</li>
+</ul>
+<h3 id="9-5-池化">9.5 池化</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>操作</th>
+<th>是否有参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最大池化</td>
+<td>取窗口最大值</td>
+<td>无</td>
+</tr>
+<tr>
+<td>平均池化</td>
+<td>取窗口平均值</td>
+<td>无</td>
+</tr>
+<tr>
+<td>全局平均池化</td>
+<td>对每个通道整个特征图求平均</td>
+<td>无</td>
+</tr>
+</tbody>
+</table></div>
+<p>池化的作用：降维、保留主要特征、减少后续计算量和参数量、扩大感受野。池化<strong>不改变通道数</strong>。</p>
+<p>最大池化保留最强响应；平均池化更平滑。池化层没有可学习权重/偏置，反向传播只把梯度传给窗口内被选中的位置（max）或平均分配（avg）。</p>
+<h3 id="9-6-cnn-的典型结构">9.6 CNN 的典型结构</h3>
+<pre><code class="language-text">输入 → [Conv → ReLU → Pool] × N → Flatten → Linear → 输出
+</code></pre>
+<ul>
+<li>卷积层提取局部特征；</li>
+<li>池化层降采样；</li>
+<li>全连接层做分类/回归；</li>
+<li>循环层（RNN/LSTM）不属于 CNN。</li>
+</ul>
+<h3 id="9-7-out_features-与-batch-维">9.7 <code>out_features</code> 与 batch 维</h3>
+<p><code>nn.Linear(in_features, out_features)</code> 只固定<strong>特征维</strong>，不固定 batch 维。</p>
+<p>输入 <span class="math inline">\((B,1,32,32)\)</span> 经卷积/池化/<code>view(B,-1)</code> 后，全连接输出是 <span class="math inline">\((B,5)\)</span>；batch=1 时是 <code>[1,5]</code>，batch=8 时是 <code>[8,5]</code>，不会永远是 <code>[1,5]</code>。</p>
+<hr />
+<h2 id="10-梯度消失与梯度爆炸">10. 梯度消失与梯度爆炸</h2>
+<h3 id="10-1-定义">10.1 定义</h3>
+<ul>
+<li><strong>梯度消失</strong>：反向传播连乘使梯度逐层衰减，趋近 0，靠近输入层的参数几乎不更新。</li>
+<li><strong>梯度爆炸</strong>：梯度逐层放大，范数急剧增大，参数更新过猛，损失变 NaN/Inf。</li>
+</ul>
+<h3 id="10-2-常见原因">10.2 常见原因</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>常见原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>梯度消失</td>
+<td>Sigmoid/Tanh 饱和、深层连乘、初始化过小</td>
+</tr>
+<tr>
+<td>梯度爆炸</td>
+<td>权重矩阵奇异值大于 1、初始化过大、深层连乘、学习率过大</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="10-3-缓解方法">10.3 缓解方法</h3>
+<ul>
+<li>用 ReLU 及其变体；</li>
+<li>合理的初始化（Xavier/He）；</li>
+<li>BatchNorm；</li>
+<li>残差连接；</li>
+<li>梯度裁剪（gradient clipping）；</li>
+<li>调整学习率。</li>
+</ul>
+<h3 id="10-4-与学习率过大的区别">10.4 与学习率过大的区别</h3>
+<p>学习率过大也会导致 loss 震荡/发散，但那是<strong>更新步长</strong>问题，不是“反向传播梯度逐层放大”的定义。题目问“梯度爆炸”时，要选“梯度范数随层数急剧增大”的描述。</p>
+<hr />
+<h2 id="11-pytorch-代码模板">11. PyTorch 代码模板</h2>
+<h3 id="11-1-数据集">11.1 数据集</h3>
+<pre><code class="language-python">class MyDataset(Dataset):
+    def __init__(self, X, y):
+        self.X, self.y = X, y
+    def __getitem__(self, i):
+        return self.X[i], self.y[i]
+    def __len__(self):
+        return len(self.X)
+</code></pre>
+<h3 id="11-2-训练循环">11.2 训练循环</h3>
+<pre><code class="language-python">model.train()
+for X, y in train_loader:
+    X, y = X.to(device), y.to(device)
+    optimizer.zero_grad()
+    pred = model(X)
+    loss = criterion(pred, y)
+    loss.backward()
+    optimizer.step()
+</code></pre>
+<h3 id="11-3-评估循环">11.3 评估循环</h3>
+<pre><code class="language-python">model.eval()
+total_loss, correct = 0.0, 0
+with torch.no_grad():
+    for X, y in test_loader:
+        X, y = X.to(device), y.to(device)
+        pred = model(X)
+        total_loss += criterion(pred, y).item()
+        correct += (pred.argmax(1) == y).sum().item()
+avg_loss = total_loss / len(test_loader)
+acc = correct / len(test_loader.dataset)
+</code></pre>
+<h3 id="11-4-常见代码错误">11.4 常见代码错误</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>错误</th>
+<th>后果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>忘记 <code>optimizer.zero_grad()</code></td>
+<td>梯度跨 batch 累加</td>
+</tr>
+<tr>
+<td>先 Softmax 再 <code>CrossEntropyLoss</code></td>
+<td>双重归一化，损失错误</td>
+</tr>
+<tr>
+<td>用 one-hot 作为 <code>CrossEntropyLoss</code> 的 target</td>
+<td>形状/类型错误</td>
+</tr>
+<tr>
+<td>评估时忘记 <code>model.eval()</code></td>
+<td>Dropout 仍随机，结果不稳定</td>
+</tr>
+<tr>
+<td>评估时忘记 <code>torch.no_grad()</code></td>
+<td>显存占用大、速度慢</td>
+</tr>
+<tr>
+<td>用 <code>batch_idx</code> 当 loss 分母</td>
+<td>分母少 1 或含义错误</td>
+</tr>
+<tr>
+<td>把 <code>weight_decay</code> 当成 loss 的一部分</td>
+<td>打印 loss 看不到正则项</td>
+</tr>
+<tr>
+<td>把 <code>out_features</code> 当成 batch 大小</td>
+<td>误判输出形状</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="12-公式速查">12. 公式速查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>主题</th>
+<th>公式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>线性层</td>
+<td><span class="math inline">\(y=Wx+b\)</span></td>
+</tr>
+<tr>
+<td>MSE</td>
+<td><span class="math inline">\(\frac1n\sum(\hat y_i-y_i)^2\)</span></td>
+</tr>
+<tr>
+<td>正规方程</td>
+<td><span class="math inline">\(w^*=(X^{\mathsf T}X)^{-1}X^{\mathsf T}y\)</span></td>
+</tr>
+<tr>
+<td>梯度下降</td>
+<td><span class="math inline">\(w\leftarrow w-\eta\nabla L\)</span></td>
+</tr>
+<tr>
+<td>Softmax</td>
+<td><span class="math inline">\(p_i=e^{z_i}/\sum_j e^{z_j}\)</span></td>
+</tr>
+<tr>
+<td>交叉熵</td>
+<td><span class="math inline">\(-\sum_i y_i\log p_i\)</span></td>
+</tr>
+<tr>
+<td>CE + logits</td>
+<td><span class="math inline">\(\log\sum_j e^{z_j}-z_c\)</span></td>
+</tr>
+<tr>
+<td>权重衰减</td>
+<td><span class="math inline">\(L+\frac{\lambda}{2}\|w\|^2\)</span>，梯度 <span class="math inline">\(g+\lambda w\)</span></td>
+</tr>
+<tr>
+<td>卷积输出</td>
+<td><span class="math inline">\(\lfloor(H+2p-k)/s\rfloor+1\)</span></td>
+</tr>
+<tr>
+<td>卷积参数量</td>
+<td><span class="math inline">\(C_{\text{out}}(C_{\text{in}}k^2+1)\)</span></td>
+</tr>
+<tr>
+<td>Dropout（inverted）</td>
+<td>训练时保留值除以 <span class="math inline">\(1-p\)</span>，测试时恒等</td>
+</tr>
+<tr>
+<td>Sigmoid 导数</td>
+<td><span class="math inline">\(\sigma(1-\sigma)\)</span></td>
+</tr>
+<tr>
+<td>Tanh 导数</td>
+<td><span class="math inline">\(1-\tanh^2\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="13-题目映射与易错点">13. 题目映射与易错点</h2>
+<h3 id="13-1-按知识点找题">13.1 按知识点找题</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>知识点</th>
+<th>题号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>张量创建/形状/广播</td>
+<td>单选 16、40；多选 1、5、8；判断 10</td>
+</tr>
+<tr>
+<td>自动微分/梯度</td>
+<td>单选 3、6、13、23–26、30；多选 7、26；判断 5</td>
+</tr>
+<tr>
+<td>Dataset/DataLoader</td>
+<td>单选 7；多选 4；判断 7</td>
+</tr>
+<tr>
+<td>训练/验证/测试</td>
+<td>多选 3；判断 9</td>
+</tr>
+<tr>
+<td>线性回归/正规方程</td>
+<td>单选 10；多选 15、18、22；判断 9</td>
+</tr>
+<tr>
+<td>MLP/激活</td>
+<td>单选 4；多选 9、13、16、21</td>
+</tr>
+<tr>
+<td>Softmax/交叉熵</td>
+<td>单选 11、18、31；多选 10、15；判断 3</td>
+</tr>
+<tr>
+<td>学习率/SGD</td>
+<td>单选 17、21、22；多选 29、30</td>
+</tr>
+<tr>
+<td>权重衰减/L2</td>
+<td>单选 32–35；多选 17、18；判断 8</td>
+</tr>
+<tr>
+<td>过拟合/欠拟合</td>
+<td>单选 5、12、15、36、37</td>
+</tr>
+<tr>
+<td>Dropout</td>
+<td>单选 38、39；多选 11、27、28；判断 1</td>
+</tr>
+<tr>
+<td>卷积</td>
+<td>单选 14、19、29；多选 2、6、14、23</td>
+</tr>
+<tr>
+<td>池化</td>
+<td>单选 2、19、28；多选 19、24、25</td>
+</tr>
+<tr>
+<td>梯度消失/爆炸</td>
+<td>单选补充 1、2；多选 21</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="13-2-高频易错点">13.2 高频易错点</h3>
+<ol>
+<li><strong>batch 平均 ≠ 样本平均</strong>：<code>CrossEntropyLoss</code> 默认对 batch 内样本求平均；累加后除以 <code>len(dataloader)</code> 是“各 batch 平均的再平均”。</li>
+<li><strong><code>.grad</code> 会累加</strong>：每次 <code>backward()</code> 前要 <code>zero_grad()</code>。</li>
+<li><strong>CE 的输入是 logits</strong>：不要先 Softmax；target 是类别索引，不是 one-hot。</li>
+<li><strong>池化不改变通道数</strong>，也没有可学习参数。</li>
+<li><strong>卷积输出通道数 = 卷积核个数</strong>；输入通道数只决定核的深度。</li>
+<li><strong><code>out_features</code> 不是 batch 大小</strong>；输出形状的第一维仍是 batch。</li>
+<li><strong>Dropout 的 <span class="math inline">\(p\)</span> 是丢弃概率</strong>；PyTorch 训练时用 inverted dropout，保留值除以 <span class="math inline">\(1-p\)</span>。</li>
+<li><strong><code>model.eval()</code> 不等于 <code>torch.no_grad()</code></strong>：前者切模式，后者关计算图。</li>
+<li><strong>学习率过大是震荡/发散，梯度消失是梯度太小</strong>：两者不要混。</li>
+<li><strong>权重衰减在优化器里</strong>：<code>loss</code> 本身不含正则项。</li>
+<li><strong>广播从最后一维对齐</strong>：不是看元素总数。</li>
+<li><strong>ReLU 不是万能</strong>：负区间梯度为 0，可能神经元死亡。</li>
+</ol>
+<hr />
+<h2 id="14-三天复习计划">14. 三天复习计划</h2>
+<h3 id="day-1-基础与线性模型">Day 1：基础与线性模型</h3>
+<ul>
+<li>张量形状、广播、<code>view/reshape</code>；</li>
+<li>自动微分、计算图、<code>.grad</code> 累加；</li>
+<li>Dataset/DataLoader、train/val/test；</li>
+<li>线性回归、MSE、正规方程、梯度下降；</li>
+<li>对应题目：单选 1、3、6–10、13、16、17、23–26、30、40；多选 1、3–5、7、8、15、18、22。</li>
+</ul>
+<h3 id="day-2-mlp-分类与训练技巧">Day 2：MLP、分类与训练技巧</h3>
+<ul>
+<li>激活函数、MLP、XOR；</li>
+<li>Softmax、交叉熵、<code>CrossEntropyLoss</code>；</li>
+<li>学习率、SGD、权重衰减；</li>
+<li>过拟合/欠拟合、Dropout、inverted dropout；</li>
+<li>对应题目：单选 4、5、11、12、15、18、21、22、27、31–39；多选 9–13、16、17、21、27–30；判断 1、3、8。</li>
+</ul>
+<h3 id="day-3-cnn-代码与整套题">Day 3：CNN、代码与整套题</h3>
+<ul>
+<li>卷积/池化、输出尺寸、参数量；</li>
+<li>训练/评估循环、常见代码错误；</li>
+<li>梯度消失/爆炸；</li>
+<li>做整套 82 题，错题回到对应知识点；</li>
+<li>对应题目：单选 2、14、19、28、29、补充 1–2；多选 2、6、14、19、20、23–25；判断 2、4、10。</li>
+</ul>
+<blockquote>
+<p>如果只有一天：先看第 6、7、9、13 节，再做单选 18、19、20、29、31–35 和多选 23–25；这些是计算/代码题的高频区。</p>
+</blockquote>
+<hr />
+<h2 id="15-怎样算-学懂了">15. 怎样算“学懂了”</h2>
+<ol>
+<li>给你一个 CNN，能算输出尺寸和参数量；</li>
+<li>给你一段训练循环，能指出 <code>zero_grad/backward/step</code> 的顺序错误；</li>
+<li>给你 <code>CrossEntropyLoss</code> 的输入，能判断是否多做了 Softmax；</li>
+<li>给你 <code>weight_decay</code>，能写出目标函数和梯度；</li>
+<li>给你 Dropout 的 <span class="math inline">\(p\)</span>，能说出训练/测试的行为和缩放；</li>
+<li>给你训练/测试损失曲线，能判断过拟合/欠拟合；</li>
+<li>给你一个广播形状，能从最后一维判断能否相加；</li>
+<li>给你一段 <code>.backward()</code> 代码，能算出 <code>.grad</code> 是否累加。</li>
+</ol>
+<p>能做到这 8 条，82 题里的概念题和代码题基本都能应对。</p>
+  </article>
+  <footer class="footer">配套题目：<a href="01_复习题目.html">01_复习题目.html</a> · 配套答案：<a href="02_参考答案与解析.html">02_参考答案与解析.html</a></footer>
+</main>
+<button class="to-top" id="toTop" type="button" title="回到顶部">↑</button>
+<script>
+(function () {
+  var btn = document.getElementById('toTop');
+  function onScroll() {
+    if (window.scrollY > 600) btn.classList.add('show');
+    else btn.classList.remove('show');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  window.addEventListener('load', function () {
+    if (!window.MathJax || !window.MathJax.startup) {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/mathjax@3/es5/tex-svg.js';
+      document.head.appendChild(s);
+    }
+  });
+})();
+</script>
+
+<aside class="toc-rail" id="tocRail" aria-label="本页目录"><div class="toc-title">本页目录</div><nav id="tocRailNav"></nav></aside>
+<button class="toc-fab" type="button" id="tocFab" aria-label="打开目录">☰ 目录</button>
+<div class="toc-sheet" id="tocSheet" role="dialog" aria-modal="true" aria-label="本页目录">
+  <div class="toc-sheet-panel">
+    <div class="toc-sheet-head"><strong>本页目录</strong><button class="toc-sheet-close" type="button" id="tocClose" aria-label="关闭目录">×</button></div>
+    <nav id="tocSheetNav"></nav>
+  </div>
+</div>
+<script>
+(() => {
+  const src = [...document.querySelectorAll('.page-toc a')];
+  if (!src.length) return;
+  const railNav = document.getElementById('tocRailNav');
+  const sheetNav = document.getElementById('tocSheetNav');
+  const links = [];
+  src.forEach((a, i) => {
+    const href = a.getAttribute('href');
+    const label = a.textContent.trim();
+    [railNav, sheetNav].forEach(nav => {
+      const el = document.createElement('a');
+      el.href = href; el.textContent = label;
+      nav.appendChild(el); links.push(el);
+    });
+  });
+  const heads = src.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  const railLinks = [...railNav.querySelectorAll('a')];
+  function setActive(id) {
+    railLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+  }
+  function update() {
+    let current = heads[0];
+    const y = window.scrollY + 130;
+    for (const h of heads) { if (h.getBoundingClientRect().top + window.scrollY <= y) current = h; }
+    if (current) setActive(current.id);
+  }
+  let tick = false;
+  window.addEventListener('scroll', () => {
+    if (tick) return; tick = true;
+    requestAnimationFrame(() => { update(); tick = false; });
+  }, {passive:true});
+  window.addEventListener('load', update);
+  update();
+
+  const sheet = document.getElementById('tocSheet');
+  const fab = document.getElementById('tocFab');
+  const close = document.getElementById('tocClose');
+  const open = () => { sheet.classList.add('open'); document.body.style.overflow='hidden'; };
+  const shut = () => { sheet.classList.remove('open'); document.body.style.overflow=''; };
+  fab.addEventListener('click', open);
+  close.addEventListener('click', shut);
+  sheet.addEventListener('click', e => { if (e.target === sheet) shut(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
+  links.forEach(a => a.addEventListener('click', () => { shut(); }));
+})();
+</script>
+
+
+<script>
+(() => {
+  const jump = a => {
+    const raw = (a.getAttribute('href') || '').replace(/^#/, '');
+    let id = raw;
+    try { id = decodeURIComponent(raw); } catch (_) {}
+    const el = document.getElementById(id);
+    if (!el) return false;
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    try { history.replaceState(null, '', '#' + id); } catch (_) {}
+    return true;
+  };
+  document.querySelectorAll('.page-toc a, .toc-rail a, .toc-sheet a').forEach(a => {
+    a.addEventListener('click', e => { if (jump(a)) e.preventDefault(); });
+  });
+  window.addEventListener('load', () => {
+    if (!location.hash) return;
+    setTimeout(() => {
+      const raw = location.hash.slice(1);
+      let id = raw; try { id = decodeURIComponent(raw); } catch (_) {}
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }, 350);
+  });
+})();
+</script>
+
+<script src="../update.js"></script>
+</body>
+</html>
+

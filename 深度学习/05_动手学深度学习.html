@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html data-version="2026-12-06.1" lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《动手学深度学习》教材精读 · 深度学习</title>
+<style>
+:root {
+  --ink: #1d2433;
+  --muted: #667085;
+  --paper: #fffdf9;
+  --bg: #f3efe7;
+  --accent: #a83a2a;
+  --accent-dark: #7f281c;
+  --blue: #1f5f8b;
+  --line: #e4ddd2;
+  --code-bg: #172033;
+  --code-ink: #e9eef7;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 0%, rgba(168, 58, 42, .08), transparent 32rem),
+    radial-gradient(circle at 88% 8%, rgba(31, 95, 139, .08), transparent 30rem),
+    var(--bg);
+  font-family: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: 17px;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px max(18px, calc((100vw - 1120px) / 2));
+  background: rgba(255, 253, 249, .9);
+  border-bottom: 1px solid rgba(228, 221, 210, .9);
+  backdrop-filter: blur(14px);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: .02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px rgba(168, 58, 42, .12);
+}
+.topbar nav { display: flex; gap: 6px; margin-left: auto; }
+.topbar nav a {
+  padding: 7px 12px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.topbar nav a:hover { background: #f3ece2; color: var(--ink); }
+.topbar nav a.active { background: var(--ink); color: #fff; }
+.print-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.print-btn:hover { border-color: var(--accent); color: var(--accent); }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 26px 24px 90px; }
+.hero {
+  padding: 42px 0 30px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 36px;
+}
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.kicker::before { content: ""; width: 22px; height: 2px; background: var(--accent); }
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.22;
+  letter-spacing: -.02em;
+}
+.lead { max-width: 760px; margin: 0; color: #4b5565; font-size: 17px; }
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255,255,255,.6);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.markdown { max-width: 900px; }
+.markdown h1 { display: none; }
+.markdown h2 {
+  margin: 2.5em 0 .9em;
+  padding-left: 15px;
+  border-left: 5px solid var(--accent);
+  font-size: 25px;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+}
+.markdown h3 {
+  margin: 1.8em 0 .6em;
+  color: var(--accent-dark);
+  font-size: 19.5px;
+}
+.markdown h4 { margin: 1.5em 0 .5em; font-size: 17px; }
+.markdown p { margin: .75em 0; }
+.markdown ul, .markdown ol { margin: .6em 0 1.1em; padding-left: 1.55em; }
+.markdown li { margin: .22em 0; }
+.markdown li::marker { color: var(--accent); }
+.markdown strong { color: #121826; }
+.markdown blockquote {
+  margin: 1.4em 0;
+  padding: 15px 19px;
+  border-left: 4px solid #d99a3d;
+  border-radius: 0 12px 12px 0;
+  background: #fff7e8;
+  color: #5b4a32;
+}
+.markdown blockquote p { margin: .3em 0; white-space: pre-line; }
+.markdown .answer {
+  margin: 1.15em 0;
+  padding: 13px 17px;
+  border: 1px solid #eadfce;
+  border-left: 4px solid #b4482f;
+  border-radius: 0 11px 11px 0;
+  background: #fffdf9;
+}
+.markdown .answer strong { color: #9f3a26; }
+.markdown hr { border: 0; border-top: 1px solid var(--line); margin: 2.4em 0; }
+.markdown table {
+  width: 100%;
+  margin: 1.2em 0 1.6em;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.55;
+  box-shadow: 0 8px 24px rgba(29, 36, 51, .04);
+}
+.markdown th {
+  padding: 9px 10px;
+  background: #263247;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  border: 1px solid #263247;
+}
+.markdown td {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  text-align: center;
+  vertical-align: top;
+}
+.markdown tbody tr:nth-child(even) td { background: #fbf7f0; }
+.markdown code {
+  padding: .14em .38em;
+  border-radius: 5px;
+  background: #f0e9df;
+  color: #8b2f22;
+  font-family: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: .88em;
+}
+.markdown pre {
+  margin: 1.2em 0 1.5em;
+  padding: 17px 19px;
+  overflow: auto;
+  border-radius: 13px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  box-shadow: 0 14px 34px rgba(23, 32, 51, .14);
+  line-height: 1.65;
+}
+.markdown pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 13.5px;
+}
+.markdown img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.3em auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(29, 36, 51, .08);
+}
+.markdown .question {
+  margin-top: 1.65em;
+  padding-top: 1.25em;
+  border-top: 1px dashed #ddd2c3;
+}
+.markdown .qnum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 28px;
+  margin-right: 7px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+}
+mjx-container {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  font-size: 1.03em !important;
+}
+.to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 20;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(29, 36, 51, .14);
+  opacity: 0;
+  pointer-events: none;
+  transition: .2s ease;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.footer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.footer a { color: var(--accent-dark); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 30px 0 18px;
+}
+.card {
+  display: block;
+  padding: 24px 24px 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 12px 30px rgba(29, 36, 51, .06);
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.card:hover { transform: translateY(-3px); border-color: #cbb8a3; box-shadow: 0 18px 44px rgba(29, 36, 51, .11); color: var(--ink); }
+.card .num { color: var(--accent); font-size: 13px; font-weight: 800; letter-spacing: .12em; }
+.card h2 { margin: 8px 0 8px; font-size: 25px; }
+.card p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.7; }
+.card .go { display: inline-block; margin-top: 16px; color: var(--accent); font-weight: 800; font-size: 14px; }
+.note {
+  margin-top: 28px;
+  padding: 18px 20px;
+  border: 1px solid #ecd9bd;
+  border-radius: 14px;
+  background: #fff8ea;
+  color: #5b4a32;
+  font-size: 14.5px;
+}
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .topbar { gap: 8px; padding: 10px 14px; }
+  .brand { font-size: 14px; }
+  .topbar nav a { padding: 6px 8px; font-size: 12.5px; }
+  .print-btn { display: none; }
+  .wrap { padding: 18px 16px 70px; }
+  .hero { padding-top: 28px; }
+  .markdown table { display: block; overflow-x: auto; white-space: nowrap; }
+  .cards { grid-template-columns: 1fr; }
+}
+@media print {
+  body { background: #fff; font-size: 11.5pt; }
+  .topbar, .to-top, .print-btn, .hero-meta { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
+  .hero { padding-top: 0; }
+  .markdown { max-width: none; }
+  .markdown h2, .markdown h3 { break-after: avoid; }
+  .markdown table, .markdown pre, .markdown img { break-inside: avoid; }
+  .markdown pre { white-space: pre-wrap; }
+  a { color: inherit; text-decoration: none; }
+}
+
+/* ---- 固定目录 ---- */
+h2,h3{scroll-margin-top:96px}
+.toc-rail{position:fixed;right:24px;top:96px;width:218px;max-height:calc(100vh - 120px);overflow:auto;padding:16px 14px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(80,40,30,.10);z-index:40}
+.toc-title{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800;margin:0 0 8px;padding:0 8px}
+.toc-rail nav{display:flex;flex-direction:column;gap:1px}
+.toc-rail a{display:block;padding:6px 8px;border-left:2px solid transparent;border-radius:0 7px 7px 0;color:var(--muted);font-size:12.5px;line-height:1.45;text-decoration:none}
+.toc-rail a:hover{background:var(--accent-soft,#f7f0ec);color:var(--accent)}
+.toc-rail a.active{background:var(--accent-soft,#f7f0ec);border-left-color:var(--accent);color:var(--accent);font-weight:700}
+.toc-fab{display:none;position:fixed;right:18px;bottom:22px;z-index:80;align-items:center;gap:7px;padding:11px 15px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--accent);font:inherit;font-size:13px;font-weight:700;box-shadow:0 10px 30px rgba(80,40,30,.16);cursor:pointer}
+.toc-sheet{display:none;position:fixed;inset:0;z-index:90;background:rgba(40,25,20,.38);align-items:flex-end}
+.toc-sheet.open{display:flex}
+.toc-sheet-panel{width:100%;max-height:78vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:18px 20px 28px}
+.toc-sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.toc-sheet-head strong{font-size:13px;letter-spacing:.1em;color:var(--accent)}
+.toc-sheet-close{border:0;background:transparent;font-size:24px;line-height:1;color:var(--muted);cursor:pointer}
+.toc-sheet nav{display:flex;flex-direction:column;gap:2px}
+.toc-sheet nav a{display:block;padding:9px 8px;border-bottom:1px solid #f2ece9;color:var(--ink);font-size:14px;text-decoration:none}
+.toc-sheet nav a:active{color:var(--accent)}
+@media(min-width:1281px){.page-toc{display:none}}
+@media(max-width:1280px){.toc-rail{display:none}.toc-fab{display:flex}}
+@media print{.toc-rail,.toc-fab,.toc-sheet{display:none!important}.page-toc{display:none!important}}
+
+@media print { .toc-rail, .toc-fab, .toc-sheet, .page-toc { display: none !important; } }
+</style>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script defer src="_assets/tex-svg.js"></script>
+<style>
+.page-toc { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 0 0 26px; padding: 18px 20px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.page-toc strong { width: 100%; color: var(--accent); font-size: 13px; letter-spacing: .08em; }
+.page-toc a { color: var(--muted); font-size: 13.5px; text-decoration: none; }
+.page-toc a:hover { color: var(--ink); }
+@media print { .page-toc { break-inside: avoid; } }
+</style>
+<style>/* toc-override */
+@media(min-width:1281px){.page-toc{display:none!important}}
+@media(max-width:1280px){.toc-fab{display:flex!important}}
+</style>
+<style>@media print{@page{size:A4;margin:14mm}html,body{margin:0!important;padding:0!important}}</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">深度学习 · 期末复习</a>
+  <nav>
+    <a href="index.html">入口</a>
+    <a href="00_知识点体系.html">知识点</a>
+    <a href="01_复习题目.html">题目</a>
+    <a href="02_参考答案与解析.html">答案与解析</a>
+    <a href="05_动手学深度学习.html" class="active">教材</a>
+    <a href="04_复习计划.html">计划</a><a href="06_随机抽题.html">抽题</a>
+  </nav>
+  <button class="print-btn" type="button" onclick="window.print()">打印 / 存 PDF</button>
+</header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">教材精读 · 动手学深度学习</div>
+  <h1>《动手学深度学习》教材精读</h1>
+  <p class="lead">按 D2L 第 2 版的章节顺序，把“数据表示 → 模型结构 → 训练 → 应用”串成一条线。它不替代期末知识点页，而是把同一批概念讲深：为什么这样设计、公式从哪来、代码在做什么。</p>
+  <div class="hero-meta"><span class="chip">15 章地图</span><span class="chip">公式 + 代码</span><span class="chip">基础→架构→应用</span><span class="chip">不扩大期末范围</span></div>
+</section>
+<article class="markdown">
+<nav class="page-toc"><strong>本页目录</strong><a href="#0-d2l-在讲什么">0. 先看地图：D2L 在讲什么</a><a href="#1-预备知识">1. 预备知识：张量、线性代数、微积分、概率</a><a href="#2-线性神经网络">2. 线性神经网络：回归与分类</a><a href="#3-多层感知机">3. 多层感知机：非线性与泛化</a><a href="#4-深度学习计算">4. 深度学习计算：层、块、参数与设备</a><a href="#5-卷积神经网络">5. 卷积神经网络：从 LeNet 开始</a><a href="#6-现代卷积神经网络">6. 现代卷积神经网络：AlexNet 到 ResNet</a><a href="#7-循环神经网络">7. 循环神经网络：序列建模</a><a href="#8-现代循环神经网络">8. 现代循环神经网络：GRU、LSTM、seq2seq</a><a href="#9-注意力与Transformer">9. 注意力机制与 Transformer</a><a href="#10-优化算法">10. 优化算法：从 SGD 到 Adam</a><a href="#11-计算性能">11. 计算性能与工程实现</a><a href="#12-计算机视觉与自然语言处理应用">12. 计算机视觉与自然语言处理应用</a><a href="#13-和期末题库怎么对应">13. 和期末题库怎么对应</a><a href="#14-读教材的顺序与实验建议">14. 读教材的顺序与实验建议</a><a href="#15-公式与术语速查">15. 公式与术语速查</a></nav>
+<h2 id="0-d2l-在讲什么">0. 先看地图：D2L 在讲什么</h2>
+<p>《动手学深度学习》（Dive into Deep Learning，简称 D2L）不是一本“公式手册”，而是一条<strong>从张量到模型、从模型到训练、从训练到应用</strong>的工程路线。它的写法是：先给一个能跑的最小例子，再解释数学，最后落到代码。</p>
+
+<table>
+<thead><tr><th>部分</th><th>章节</th><th>解决的问题</th><th>读法</th></tr></thead>
+<tbody>
+<tr><td>基础</td><td>第 2–5 章：预备知识、线性神经网络、多层感知机、深度学习计算</td><td>数据怎么表示、梯度怎么算、模型怎么搭、参数怎么存</td><td>必须按顺序读；这是后面所有模型的地基</td></tr>
+<tr><td>架构</td><td>第 6–10 章：CNN、现代 CNN、RNN、现代 RNN、注意力机制</td><td>图像、序列、长距离依赖分别用什么结构</td><td>先 CNN 再 RNN，最后 Transformer；不要反过来</td></tr>
+<tr><td>训练与应用</td><td>第 11–15 章：优化算法、计算性能、CV、NLP 预训练与应用</td><td>怎么训得动、训得快、落到真实任务</td><td>按需读；期末不考的部分当拓展</td></tr>
+</tbody>
+</table>
+
+<h3 id="0-1-三种读法">0.1 三种读法，不要混着读</h3>
+<ul>
+<li><strong>考试线</strong>：第 2–7 章的基础概念 + 代码模板。对应本站“知识点页”和 178 题库；目标是会做题、会读代码。</li>
+<li><strong>架构线</strong>：第 6–10 章。理解 CNN → RNN → Attention 的演化，重点看“为什么需要这个结构”。</li>
+<li><strong>应用线</strong>：第 13–15 章。适合课程项目或以后做工程，不建议在期末前从头啃。</li>
+</ul>
+<blockquote><p><strong>和期末的关系</strong>：期末 178 题是“基础语法 + 基础模型 + 代码阅读”，不考 RNN/Transformer 的复杂推导；教材页用于把概念讲透，不是把考试范围扩大。先保证知识点页和题库，再回来看教材。</p></blockquote>
+
+<h2 id="1-预备知识">1. 预备知识：张量、线性代数、微积分、概率</h2>
+<p>对应 D2L 第 2 章。这一章看起来零散，其实只回答四个问题：数据长什么样、矩阵怎么算、梯度怎么来、不确定性怎么描述。</p>
+
+<h3 id="1-1-张量">1.1 张量与广播</h3>
+<p>张量 = 多维数组 + 数据类型 + 所在设备。形状（shape）是最重要的属性：很多 bug 不是“算错了”，而是“维度对不上”。</p>
+<pre><code>import torch
+x = torch.arange(12, dtype=torch.float32).reshape(3, 4)
+x.shape, x.numel(), x.dtype, x.device
+</code></pre>
+<p>广播规则从<strong>最后一维</strong>开始对齐：两维相等，或其中一维为 1，或某一维不存在（补 1）。例如：</p>
+\[
+(4,3)\ \text{与}\ (3,)\rightarrow(4,3)\ \text{与}\ (1,3)\rightarrow(4,3)
+\]
+\[
+(2,1,6)\ \text{与}\ (8,6)\rightarrow(2,1,6)\ \text{与}\ (1,8,6)\rightarrow(2,8,6)
+\]
+<p>不要只看“元素总数一样”。\( (5,3) \) 与 \( (5,) \) 不能直接相加，因为最后一维 \(3\) 和 \(5\) 既不相等也不是 1。</p>
+
+<h3 id="1-2-线性代数">1.2 线性代数：把模型写成矩阵</h3>
+<p>矩阵乘法 \(C=AB\) 的元素是 \(c_{ij}=\sum_k a_{ik}b_{kj}\)；它不是“对应元素相乘”（那是 Hadamard 积 \(A\odot B\)）。</p>
+<p>范数衡量向量大小：</p>
+\[
+\|x\|_1=\sum_i|x_i|,\qquad \|x\|_2=\sqrt{\sum_i x_i^2},\qquad \|x\|_\infty=\max_i|x_i|
+\]
+<p>深度学习中常用 \(L_2\) 范数做正则、做距离；\(L_1\) 范数倾向产生稀疏解。矩阵的 Frobenius 范数是把所有元素平方求和再开方。</p>
+
+<h3 id="1-3-微积分与自动微分">1.3 微积分与自动微分</h3>
+<p>链式法则是一切的根：若 \(y=f(u)\)、\(u=g(x)\)，则</p>
+\[
+\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}
+\]
+<p>自动微分不是“符号推导”，也不是“数值差分”，而是把计算过程拆成计算图，反向应用链式法则。每个张量记录 <code>grad_fn</code>，反向传播时把梯度累加到 <code>.grad</code>。</p>
+<pre><code>x = torch.tensor(2.0, requires_grad=True)
+y = 3 * x ** 2
+y.backward()
+print(x.grad)          # 12.0
+</code></pre>
+<p>三个容易混的点：</p>
+<ul>
+<li><code>requires_grad=True</code> 只对浮点张量有效；整数张量不能求导。</li>
+<li><code>.grad</code> 会<strong>累加</strong>，所以训练循环每步先 <code>optimizer.zero_grad()</code>。</li>
+<li><code>torch.no_grad()</code> 只关闭“记录计算图”，不改变前向计算；<code>model.eval()</code> 改的是 Dropout/BatchNorm 的行为，两者不是一回事。</li>
+</ul>
+
+<h3 id="1-4-概率">1.4 概率：从频率到似然</h3>
+<p>条件概率 \(P(A\mid B)=P(A,B)/P(B)\)；贝叶斯公式</p>
+\[
+P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)}
+\]
+<p>期望 \(E[X]=\sum_x xP(x)\)，方差 \(\mathrm{Var}(X)=E[(X-E[X])^2]\)。深度学习里的分类输出常被解释为“概率”，但模型输出的是 logits，经过 softmax 才归一化。</p>
+
+<h2 id="2-线性神经网络">2. 线性神经网络：回归与分类</h2>
+<p>对应 D2L 第 3 章。线性模型是“没有隐藏层”的神经网络，但它的训练流程和深度网络完全一样：模型 → 损失 → 优化器 → 迭代。</p>
+
+<h3 id="2-1-线性回归">2.1 线性回归</h3>
+<p>模型：</p>
+\[
+\hat y=\mathbf w^\top\mathbf x+b
+\]
+<p>平方损失（单样本）：</p>
+\[
+\ell(\mathbf w,b)=\frac12(\hat y-y)^2
+\]
+<p>整个训练集上取平均：\(L=\frac1n\sum_i\ell_i\)。前面的 \(1/2\) 是为了求导时消掉平方的 2，不是“损失定义必须带 1/2”；标准 MSE 可以不带。</p>
+<p>正规方程（最小二乘闭式解）：</p>
+\[
+\mathbf w^*=(X^\top X)^{-1}X^\top\mathbf y
+\]
+<p>它只适合小规模、\(X^\top X\) 可逆的情况；深度学习中更常用小批量随机梯度下降：</p>
+\[
+\mathbf w\leftarrow\mathbf w-\eta\nabla_{\mathbf w}L(\mathbf w)
+\]
+<p>其中 \(\eta\) 是学习率。批量越小，梯度噪声越大、更新越抖；批量越大，越稳定但显存/计算开销越大。</p>
+
+<h3 id="2-2-softmax-回归">2.2 Softmax 回归：多分类</h3>
+<p>有 \(q\) 个类别时，模型输出 \(q\) 个 logits \(o_1,\dots,o_q\)。softmax 把它们变成概率：</p>
+\[
+\hat y_j=\frac{\exp(o_j)}{\sum_{k=1}^q\exp(o_k)}
+\]
+<p>交叉熵损失：</p>
+\[
+L=-\sum_{j=1}^q y_j\log\hat y_j
+\]
+<p>真实类别是 \(c\) 时，\(y_c=1\)，其余为 0，所以 \(L=-\log\hat y_c\)。PyTorch 的 <code>CrossEntropyLoss</code> 直接把 logits 和类别索引作为输入，内部做 <code>log_softmax</code> + NLL，不要再手动 softmax 一次。</p>
+<blockquote><p><strong>易错</strong>：softmax 不改变向量的大小顺序；它只做归一化。准确率看 argmax 是否等于标签，和概率大小不是一回事。</p></blockquote>
+
+<h2 id="3-多层感知机">3. 多层感知机：非线性与泛化</h2>
+<p>对应 D2L 第 4 章。线性模型叠加多少层还是线性模型，所以必须加入非线性激活函数。</p>
+
+<h3 id="3-1-隐藏层与激活">3.1 隐藏层与激活函数</h3>
+<p>单隐藏层：</p>
+\[
+\mathbf h=\sigma(XW_1+\mathbf b_1),\qquad \mathbf o=\mathbf hW_2+\mathbf b_2
+\]
+<p>如果没有 \(\sigma\)，则 \(\mathbf o=X(W_1W_2)+(\mathbf b_1W_2+\mathbf b_2)\)，仍是线性模型。常见激活：</p>
+<table>
+<thead><tr><th>函数</th><th>表达式</th><th>导数/特点</th></tr></thead>
+<tbody>
+<tr><td>ReLU</td><td>\(\max(0,x)\)</td><td>正区间导数 1，负区间 0；计算快，缓解梯度消失，但可能出现“死亡 ReLU”</td></tr>
+<tr><td>Sigmoid</td><td>\(1/(1+e^{-x})\)</td><td>\(\sigma'(x)=\sigma(x)(1-\sigma(x))\)；两端饱和，深层易梯度消失</td></tr>
+<tr><td>Tanh</td><td>\((e^x-e^{-x})/(e^x+e^{-x})\)</td><td>零中心，仍会饱和</td></tr>
+</tbody>
+</table>
+
+<h3 id="3-2-反向传播">3.2 反向传播</h3>
+<p>反向传播 = 链式法则 + 计算图。对第 \(l\) 层：</p>
+\[
+\frac{\partial L}{\partial W_l}=\delta_l\,a_{l-1}^\top,\qquad
+\delta_l=(W_{l+1}^\top\delta_{l+1})\odot\sigma'(z_l)
+\]
+<p>它复用前向的中间结果，因此比“每层单独数值求导”高效得多。理解这一点，就能读懂 PyTorch 的 <code>loss.backward()</code>。</p>
+
+<h3 id="3-3-泛化">3.3 过拟合、权重衰减与 Dropout</h3>
+<p>训练误差低、验证误差高 = 过拟合。常用手段：</p>
+<ul>
+<li><strong>权重衰减</strong>：在损失中加 \(\frac{\lambda}{2}\|\mathbf w\|^2\)，梯度多出 \(\lambda\mathbf w\)；等价于 L2 正则。</li>
+<li><strong>Dropout</strong>：训练时以概率 \(p\) 随机置零，保留的值除以 \(1-p\)（inverted dropout），使测试时不需要额外缩放。</li>
+<li><strong>早停</strong>：验证集误差开始上升就停。</li>
+<li><strong>数据增强</strong>：图像翻转/裁剪/颜色扰动，等价于扩大数据分布。</li>
+</ul>
+<p>注意：Dropout 只在训练时开启；<code>model.eval()</code> 会关闭它。BatchNorm 也是训练/推理行为不同。</p>
+
+<h2 id="4-深度学习计算">4. 深度学习计算：层、块、参数与设备</h2>
+<p>对应 D2L 第 5 章。这一章讲“模型是怎么被组织出来的”，比背 API 更重要。</p>
+
+<h3 id="4-1-层与块">4.1 层、块、参数</h3>
+<p><code>nn.Module</code> 是层/块的基类。一个块可以包含多个层，也可以包含子块。参数通过 <code>nn.Parameter</code> 注册，<code>model.parameters()</code> 才能找到它们并交给优化器。</p>
+<pre><code>class MLP(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.hidden = nn.Linear(784, 256)
+        self.out = nn.Linear(256, 10)
+
+    def forward(self, x):
+        return self.out(torch.relu(self.hidden(x)))
+</code></pre>
+<p>自定义层时，如果参数没有注册，<code>optimizer</code> 不会更新它；这是新手最常见的“训练不动”原因之一。</p>
+
+<h3 id="4-2-保存与设备">4.2 保存、加载与设备</h3>
+<p>推荐保存 <code>state_dict</code>（参数字典），而不是整个模型对象：</p>
+<pre><code>torch.save(model.state_dict(), "model.pt")
+model.load_state_dict(torch.load("model.pt"))
+</code></pre>
+<p>GPU 训练时，模型和数据必须在同一设备：<code>model.to(device)</code>、<code>X.to(device)</code>。保存/加载时注意 <code>map_location</code>。</p>
+
+<h2 id="5-卷积神经网络">5. 卷积神经网络：从 LeNet 开始</h2>
+<p>对应 D2L 第 6 章。CNN 解决两个问题：参数共享（比全连接少很多参数）和局部性/平移不变性。</p>
+
+<h3 id="5-1-互相关与卷积">5.1 互相关、卷积、输出尺寸</h3>
+<p>深度学习框架里的“卷积”通常是互相关：</p>
+\[
+Y_{i,j}=\sum_{a=0}^{k_h-1}\sum_{b=0}^{k_w-1}X_{i+a,j+b}W_{a,b}
+\]
+<p>输出尺寸：</p>
+\[
+H_{\text{out}}=\left\lfloor\frac{H+2p-k_h}{s}\right\rfloor+1,\qquad
+W_{\text{out}}=\left\lfloor\frac{W+2p-k_w}{s}\right\rfloor+1
+\]
+<p>其中 \(k\) 是卷积核大小、\(p\) 是单侧填充、\(s\) 是步幅。多通道时，每个输出通道有自己的卷积核，输入通道数必须匹配：</p>
+\[
+Y_{o,i,j}=\sum_{c}\sum_{a,b}X_{c,i+a,j+b}W_{o,c,a,b}+b_o
+\]
+<p>参数量：\(C_{\text{out}}\times(C_{\text{in}}\times k_h\times k_w+1)\)。</p>
+
+<h3 id="5-2-池化与-LeNet">5.2 池化与 LeNet</h3>
+<p>池化没有可学习参数，只做降采样：最大池化取窗口最大值，平均池化取平均。它扩大感受野、降低计算量，并带来一定平移鲁棒性。</p>
+<p>LeNet-5 的结构是：卷积 → 池化 → 卷积 → 池化 → 全连接 → 全连接。它是现代 CNN 的“最小完整例子”，重点看通道数怎么变、特征图怎么缩小。</p>
+<pre><code># (N, 1, 28, 28) -> conv 6@5x5 -> pool 2x2
+# -> conv 16@5x5 -> pool 2x2 -> flatten -> fc 120 -> fc 84 -> fc 10
+</code></pre>
+
+<h2 id="6-现代卷积神经网络">6. 现代卷积神经网络：AlexNet 到 ResNet</h2>
+<p>对应 D2L 第 7 章。这一章的主线不是“背网络”，而是理解每个设计解决了什么问题。</p>
+<table>
+<thead><tr><th>网络</th><th>关键设计</th><th>解决的问题</th></tr></thead>
+<tbody>
+<tr><td>AlexNet</td><td>ReLU、Dropout、数据增强、GPU</td><td>让深层 CNN 真正可训练</td></tr>
+<tr><td>VGG</td><td>重复的 \(3\times3\) 卷积块 + 池化</td><td>用“深而窄”的卷积堆叠替代大卷积核</td></tr>
+<tr><td>NiN</td><td>\(1\times1\) 卷积 + 全局平均池化</td><td>减少全连接参数，增强通道混合</td></tr>
+<tr><td>GoogLeNet</td><td>Inception 多分支、\(1\times1\) 降维</td><td>多尺度并行，控制计算量</td></tr>
+<tr><td>ResNet</td><td>残差连接 \(f(x)+x\)</td><td>缓解深层网络退化/梯度消失</td></tr>
+<tr><td>DenseNet</td><td>稠密连接，通道拼接</td><td>特征复用，减少参数</td></tr>
+</tbody>
+</table>
+
+<h3 id="6-1-BatchNorm">6.1 批量归一化</h3>
+<p>对每个通道在小批量上标准化，再学习缩放/平移：</p>
+\[
+\hat x=\frac{x-\mu_B}{\sqrt{\sigma_B^2+\epsilon}},\qquad y=\gamma\hat x+\beta
+\]
+<p>训练时用当前 batch 的均值/方差，推理时用移动平均。它让深层网络更容易训练，但<strong>不是</strong>“消除过拟合”的手段。</p>
+
+<h3 id="6-2-残差">6.2 残差连接</h3>
+<p>ResNet 的基本块：</p>
+\[
+\mathbf y=\mathcal F(\mathbf x)+\mathbf x
+\]
+<p>如果维度不一致，用 \(1\times1\) 卷积做投影。恒等映射让梯度可以“直接”回传，极深网络才可训练。</p>
+
+<h2 id="7-循环神经网络">7. 循环神经网络：序列建模</h2>
+<p>对应 D2L 第 8 章。CNN 处理网格（图像），RNN 处理序列（文本、时间序列）。</p>
+
+<h3 id="7-1-序列与语言模型">7.1 序列、词元与语言模型</h3>
+<p>文本先分词/子词化，映射为词元 ID，再做嵌入。语言模型的目标是估计 \(P(x_t\mid x_1,\dots,x_{t-1})\)。困惑度（perplexity）是交叉熵的指数：</p>
+\[
+\mathrm{PPL}=\exp\left(-\frac1n\sum_{t=1}^n\log P(x_t\mid x_{<t})\right)
+\]
+<p>PPL 越小，模型对序列越“不惊讶”。</p>
+
+<h3 id="7-2-RNN-与-BPTT">7.2 RNN 与沿时间反向传播</h3>
+<p>最简 RNN：</p>
+\[
+\mathbf h_t=\phi(W_{hh}\mathbf h_{t-1}+W_{xh}\mathbf x_t+\mathbf b_h)
+\]
+\[
+\mathbf o_t=W_{hq}\mathbf h_t+\mathbf b_q
+\]
+<p>沿时间反向传播（BPTT）会把同一组 \(W_{hh}\) 的梯度在多个时间步累加；序列一长，就容易梯度消失/爆炸，所以需要梯度裁剪、门控结构。</p>
+<pre><code>rnn = nn.RNN(input_size=32, hidden_size=64, num_layers=1, batch_first=True)
+out, h = rnn(x)   # x: (N, T, 32), out: (N, T, 64)
+</code></pre>
+
+<h2 id="8-现代循环神经网络">8. 现代循环神经网络：GRU、LSTM、seq2seq</h2>
+<p>对应 D2L 第 9 章。门控的核心是“让网络自己决定记什么、忘什么”。</p>
+
+<h3 id="8-1-GRU">8.1 GRU</h3>
+<p>重置门 \(r_t\)、更新门 \(z_t\)：</p>
+\[
+r_t=\sigma(W_{xr}x_t+W_{hr}h_{t-1}+b_r),\qquad
+z_t=\sigma(W_{xz}x_t+W_{hz}h_{t-1}+b_z)
+\]
+\[
+\tilde h_t=\tanh(W_{xh}x_t+W_{hh}(r_t\odot h_{t-1})+b_h)
+\]
+\[
+h_t=z_t\odot h_{t-1}+(1-z_t)\odot\tilde h_t
+\]
+<p>更新门接近 1 时保留旧状态，接近 0 时写入新候选。</p>
+
+<h3 id="8-2-LSTM">8.2 LSTM</h3>
+<p>输入门 \(i_t\)、遗忘门 \(f_t\)、输出门 \(o_t\)，以及细胞状态 \(c_t\)：</p>
+\[
+i_t=\sigma(W_{xi}x_t+W_{hi}h_{t-1}+b_i),\quad
+f_t=\sigma(W_{xf}x_t+W_{hf}h_{t-1}+b_f)
+\]
+\[
+o_t=\sigma(W_{xo}x_t+W_{ho}h_{t-1}+b_o),\quad
+\tilde c_t=\tanh(W_{xc}x_t+W_{hc}h_{t-1}+b_c)
+\]
+\[
+c_t=f_t\odot c_{t-1}+i_t\odot\tilde c_t,\qquad
+h_t=o_t\odot\tanh(c_t)
+\]
+<p>遗忘门是 LSTM 相对普通 RNN 的关键：它可以直接“保留”很早的信息。</p>
+
+<h3 id="8-3-seq2seq">8.3 编码器—解码器与束搜索</h3>
+<p>编码器把输入序列压成上下文，解码器逐词生成输出。训练用 teacher forcing，推理用自回归生成。束搜索（beam search）保留得分最高的 \(k\) 个候选，而不是每步只取 argmax。</p>
+
+<h2 id="9-注意力与Transformer">9. 注意力机制与 Transformer</h2>
+<p>对应 D2L 第 10 章。注意力的本质是“按相关性加权求和”，解决 RNN 在长序列上信息压缩的问题。</p>
+
+<h3 id="9-1-注意力">9.1 注意力评分与上下文</h3>
+<p>给定查询 \(q\)、键 \(k_i\)、值 \(v_i\)：</p>
+\[
+\alpha_i=\operatorname{softmax}\left(a(q,k_i)\right),\qquad
+\mathbf c=\sum_i\alpha_i v_i
+\]
+<p>常用评分：加性 \(a(q,k)=v^\top\tanh(W_q q+W_k k)\)，点积 \(a(q,k)=q^\top k\)。缩放点积注意力：</p>
+\[
+\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
+\]
+<p>除以 \(\sqrt{d_k}\) 是为了防止点积随维度变大而数值过大，导致 softmax 饱和。</p>
+
+<h3 id="9-2-多头与-Transformer">9.2 多头注意力与 Transformer</h3>
+<p>多头把表示拆成多个子空间，各自做注意力再拼接：</p>
+\[
+\operatorname{MultiHead}(Q,K,V)=\operatorname{Concat}(\mathrm{head}_1,\dots,\mathrm{head}_h)W_O
+\]
+<p>Transformer 编码器块 = 多头自注意力 + 前馈网络 + 残差 + LayerNorm。解码器还有掩码自注意力和交叉注意力。位置编码补上“顺序”信息，因为自注意力本身对位置不敏感。</p>
+<blockquote><p><strong>考试边界</strong>：期末题库不考 Transformer 推导；但如果你要理解 BERT/GPT，必须先把“缩放点积注意力”和“残差 + LayerNorm”弄懂。</p></blockquote>
+
+<h2 id="10-优化算法">10. 优化算法：从 SGD 到 Adam</h2>
+<p>对应 D2L 第 11 章。优化器不是“越新越好”，而是看任务、批量大小、学习率是否匹配。</p>
+<table>
+<thead><tr><th>算法</th><th>更新思想</th><th>优点/注意</th></tr></thead>
+<tbody>
+<tr><td>SGD</td><td>\(w\leftarrow w-\eta g\)</td><td>简单、泛化常好；对学习率敏感</td></tr>
+<tr><td>Momentum</td><td>累积速度 \(v\leftarrow\beta v+g\)</td><td>抑制震荡、加速沿一致方向</td></tr>
+<tr><td>AdaGrad</td><td>按历史梯度平方缩放学习率</td><td>稀疏特征友好；学习率单调衰减</td></tr>
+<tr><td>RMSProp</td><td>指数移动平均梯度平方</td><td>修正 AdaGrad 衰减过快</td></tr>
+<tr><td>Adam</td><td>一阶矩 + 二阶矩 + 偏差修正</td><td>默认好用；有时泛化略逊于 SGD</td></tr>
+</tbody>
+</table>
+<p>Adam 的更新（简化）：</p>
+\[
+m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,\qquad
+v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2
+\]
+\[
+\hat m_t=\frac{m_t}{1-\beta_1^t},\qquad
+\hat v_t=\frac{v_t}{1-\beta_2^t},\qquad
+w_t=w_{t-1}-\eta\frac{\hat m_t}{\sqrt{\hat v_t}+\epsilon}
+\]
+<p>学习率调度（余弦退火、阶梯衰减、warmup）往往比“换优化器”更有效。</p>
+
+<h2 id="11-计算性能">11. 计算性能与工程实现</h2>
+<p>对应 D2L 第 12 章。重点不是背概念，而是知道瓶颈在哪：计算、显存、通信。</p>
+<ul>
+<li><strong>混合编程</strong>：Python 控制流 + 编译后的算子；尽量把逐元素操作写成张量运算。</li>
+<li><strong>多 GPU</strong>：数据并行（每个 GPU 一份模型副本、梯度 all-reduce）、模型并行（层切分）、流水并行。</li>
+<li><strong>参数服务器</strong>：异步/同步更新；同步更稳定，异步吞吐更高但可能 stale gradient。</li>
+<li><strong>显存</strong>：参数、梯度、优化器状态、激活值；混合精度和梯度检查点可以省显存。</li>
+</ul>
+
+<h2 id="12-计算机视觉与自然语言处理应用">12. 计算机视觉与自然语言处理应用</h2>
+<p>对应 D2L 第 13–15 章。这里只列“知道它在解决什么”的层次，不展开全部实现。</p>
+
+<h3 id="12-1-计算机视觉">12.1 计算机视觉</h3>
+<ul>
+<li><strong>图像增广</strong>：翻转、裁剪、颜色扰动、Mixup/CutMix；本质是引入先验、扩大数据分布。</li>
+<li><strong>微调</strong>：在 ImageNet 预训练模型上换分类头，小学习率微调；数据少时只训最后一层。</li>
+<li><strong>目标检测</strong>：锚框、IoU、非极大值抑制（NMS）；单阶段（YOLO）与两阶段（R-CNN 系列）。</li>
+<li><strong>语义分割</strong>：全卷积网络（FCN）、转置卷积恢复分辨率；评价指标 mIoU。</li>
+</ul>
+
+<h3 id="12-2-自然语言处理">12.2 自然语言处理</h3>
+<ul>
+<li><strong>词向量</strong>：word2vec（CBOW/Skip-gram）、GloVe；分布式假设“上下文相似的词，语义相似”。</li>
+<li><strong>预训练</strong>：ELMo、BERT（掩码语言模型 + 下一句预测）、GPT（自回归）。</li>
+<li><strong>应用</strong>：情感分析、自然语言推断、机器翻译、问答；微调通常只加一个任务头。</li>
+</ul>
+
+<h2 id="13-和期末题库怎么对应">13. 和期末题库怎么对应</h2>
+<table>
+<thead><tr><th>期末模块</th><th>对应教材</th><th>重点</th></tr></thead>
+<tbody>
+<tr><td>张量/广播/自动微分</td><td>第 2 章</td><td>形状对齐、<code>requires_grad</code>、<code>.grad</code> 累加</td></tr>
+<tr><td>线性回归/Softmax/交叉熵</td><td>第 3 章</td><td>模型、损失、梯度、logits 与概率</td></tr>
+<tr><td>MLP/激活/过拟合/Dropout</td><td>第 4 章</td><td>非线性来源、正则化、训练/推理差异</td></tr>
+<tr><td>PyTorch 代码阅读</td><td>第 3–5 章</td><td>训练循环、<code>zero_grad/backward/step</code>、<code>eval()</code></td></tr>
+<tr><td>CNN/池化/输出尺寸</td><td>第 6 章</td><td>输出公式、参数量、通道变化</td></tr>
+<tr><td>现代 CNN 结构</td><td>第 7 章</td><td>残差、BN、\(1\times1\) 卷积的作用</td></tr>
+</tbody>
+</table>
+<p>题库里的 RNN/Transformer 题不是没有，而是很少；如果时间紧，优先保证前四行。教材第 8–15 章是“理解型拓展”，不要用它们挤掉基础题的时间。</p>
+
+<h2 id="14-读教材的顺序与实验建议">14. 读教材的顺序与实验建议</h2>
+<ol>
+<li><strong>先读第 2 章</strong>，把张量、广播、自动微分跑一遍；不要只看不敲。</li>
+<li><strong>第 3 章</strong>手写一次线性回归训练循环，再对照 <code>nn.Linear</code> 的写法。</li>
+<li><strong>第 4 章</strong>改一次 MLP 的隐藏层宽度/激活函数，观察训练/验证曲线。</li>
+<li><strong>第 6 章</strong>用 <code>torch.nn.Conv2d</code> 验证输出尺寸公式，改 padding/stride 看结果。</li>
+<li><strong>第 7 章</strong>只读 ResNet/BN 的思想，不背网络结构表。</li>
+<li><strong>第 8–10 章</strong>按“为什么需要”读：RNN 为什么记不住长序列 → 门控 → 注意力 → Transformer。</li>
+<li><strong>第 11–15 章</strong>按项目需要查，不要求一次读完。</li>
+</ol>
+<blockquote><p><strong>代码建议</strong>：每读一个模型，至少跑一次 shape 检查；每读一个损失，至少手算一个样本。D2L 的价值在“动手”，不在划重点。</p></blockquote>
+
+<h2 id="15-公式与术语速查">15. 公式与术语速查</h2>
+<table>
+<thead><tr><th>主题</th><th>公式/结论</th></tr></thead>
+<tbody>
+<tr><td>线性回归</td><td>\(\hat y=\mathbf w^\top\mathbf x+b\)；\(L=\frac1{2n}\sum(\hat y-y)^2\)</td></tr>
+<tr><td>Softmax</td><td>\(\hat y_j=e^{o_j}/\sum_k e^{o_k}\)</td></tr>
+<tr><td>交叉熵</td><td>\(L=-\sum_j y_j\log\hat y_j\)</td></tr>
+<tr><td>卷积输出</td><td>\(\lfloor(H+2p-k)/s\rfloor+1\)</td></tr>
+<tr><td>卷积参数量</td><td>\(C_{out}(C_{in}k^2+1)\)</td></tr>
+<tr><td>BatchNorm</td><td>\(\hat x=(x-\mu)/\sqrt{\sigma^2+\epsilon}\)；\(y=\gamma\hat x+\beta\)</td></tr>
+<tr><td>残差块</td><td>\(y=\mathcal F(x)+x\)</td></tr>
+<tr><td>RNN</td><td>\(h_t=\phi(W_{hh}h_{t-1}+W_{xh}x_t+b_h)\)</td></tr>
+<tr><td>缩放点积注意力</td><td>\(\operatorname{softmax}(QK^\top/\sqrt{d_k})V\)</td></tr>
+<tr><td>Adam</td><td>一阶矩/二阶矩 + 偏差修正</td></tr>
+</tbody>
+</table>
+<p>术语：logits（未归一化分数）、embedding（离散 ID 的连续向量）、receptive field（感受野）、teacher forcing（用真实前缀训练解码器）、perplexity（困惑度）、IoU（交并比）、NMS（非极大值抑制）。</p>
+
+</article>
+<footer class="footer">配套：<a href="00_知识点体系.html">知识点页</a> · <a href="01_复习题目.html">178 题库</a> · <a href="02_参考答案与解析.html">原 82 题答案</a> · <a href="04_复习计划.html">4 天计划</a></footer>
+</main>
+
+<button class="to-top" id="toTop" type="button" title="回到顶部">↑</button>
+<script>
+(function () {
+  var btn = document.getElementById('toTop');
+  function onScroll() {
+    if (window.scrollY > 600) btn.classList.add('show');
+    else btn.classList.remove('show');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  window.addEventListener('load', function () {
+    if (!window.MathJax || !window.MathJax.startup) {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/mathjax@3/es5/tex-svg.js';
+      document.head.appendChild(s);
+    }
+  });
+})();
+</script>
+
+<aside class="toc-rail" id="tocRail" aria-label="本页目录"><div class="toc-title">本页目录</div><nav id="tocRailNav"></nav></aside>
+<button class="toc-fab" type="button" id="tocFab" aria-label="打开目录">☰ 目录</button>
+<div class="toc-sheet" id="tocSheet" role="dialog" aria-modal="true" aria-label="本页目录">
+  <div class="toc-sheet-panel">
+    <div class="toc-sheet-head"><strong>本页目录</strong><button class="toc-sheet-close" type="button" id="tocClose" aria-label="关闭目录">×</button></div>
+    <nav id="tocSheetNav"></nav>
+  </div>
+</div>
+<script>
+(() => {
+  const src = [...document.querySelectorAll('.page-toc a')];
+  if (!src.length) return;
+  const railNav = document.getElementById('tocRailNav');
+  const sheetNav = document.getElementById('tocSheetNav');
+  const links = [];
+  src.forEach((a, i) => {
+    const href = a.getAttribute('href');
+    const label = a.textContent.trim();
+    [railNav, sheetNav].forEach(nav => {
+      const el = document.createElement('a');
+      el.href = href; el.textContent = label;
+      nav.appendChild(el); links.push(el);
+    });
+  });
+  const heads = src.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  const railLinks = [...railNav.querySelectorAll('a')];
+  function setActive(id) {
+    railLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+  }
+  function update() {
+    let current = heads[0];
+    const y = window.scrollY + 130;
+    for (const h of heads) { if (h.getBoundingClientRect().top + window.scrollY <= y) current = h; }
+    if (current) setActive(current.id);
+  }
+  let tick = false;
+  window.addEventListener('scroll', () => {
+    if (tick) return; tick = true;
+    requestAnimationFrame(() => { update(); tick = false; });
+  }, {passive:true});
+  window.addEventListener('load', update);
+  update();
+
+  const sheet = document.getElementById('tocSheet');
+  const fab = document.getElementById('tocFab');
+  const close = document.getElementById('tocClose');
+  const open = () => { sheet.classList.add('open'); document.body.style.overflow='hidden'; };
+  const shut = () => { sheet.classList.remove('open'); document.body.style.overflow=''; };
+  fab.addEventListener('click', open);
+  close.addEventListener('click', shut);
+  sheet.addEventListener('click', e => { if (e.target === sheet) shut(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
+  links.forEach(a => a.addEventListener('click', () => { shut(); }));
+})();
+</script>
+
+
+<script>
+(() => {
+  const jump = a => {
+    const raw = (a.getAttribute('href') || '').replace(/^#/, '');
+    let id = raw;
+    try { id = decodeURIComponent(raw); } catch (_) {}
+    const el = document.getElementById(id);
+    if (!el) return false;
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    try { history.replaceState(null, '', '#' + id); } catch (_) {}
+    return true;
+  };
+  document.querySelectorAll('.page-toc a, .toc-rail a, .toc-sheet a').forEach(a => {
+    a.addEventListener('click', e => { if (jump(a)) e.preventDefault(); });
+  });
+  window.addEventListener('load', () => {
+    if (!location.hash) return;
+    setTimeout(() => {
+      const raw = location.hash.slice(1);
+      let id = raw; try { id = decodeURIComponent(raw); } catch (_) {}
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }, 350);
+  });
+})();
+</script>
+
+<script src="../update.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,11 @@
+# 部署压缩包不进入 Git 仓库
+期末复习网站.zip
+
+# 临时预览图
+_*.png
+_preview*.html
+
+# 本地工具/缓存
+_tools/
+__pycache__/
+*.pyc

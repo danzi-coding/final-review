@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-version="2026-12-06.1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>期末复习资料 · 自动控制原理 / 深度学习</title>
+<style>
+:root{--ink:#1d252b;--muted:#66727b;--line:#e6e2dc;--bg:#f6f2ec;--card:#fff;--teal:#0f5c63;--rust:#a8492f;--gold:#b78a3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.02em;display:flex;align-items:center;gap:9px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--rust)}
+.top a{color:var(--muted);text-decoration:none;font-size:14px}
+.hero{padding:64px 0 30px}
+.kicker{color:var(--rust);font-size:12px;letter-spacing:.16em;font-weight:800}
+h1{font-size:52px;line-height:1.12;margin:14px 0 16px;letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:720px;font-size:17px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:34px 0 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;text-decoration:none;color:inherit;transition:.18s;display:flex;flex-direction:column;min-height:230px}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(40,30,20,.08)}
+.tag{font-size:12px;letter-spacing:.12em;font-weight:800;color:var(--gold)}
+.card h2{font-size:26px;margin:10px 0 8px}
+.card p{color:var(--muted);font-size:14.5px;margin:0 0 18px;flex:1}
+.card .go{color:var(--rust);font-weight:700;font-size:14px}
+.note{background:#fff8eb;border-left:4px solid var(--gold);border-radius:0 12px 12px 0;padding:16px 20px;color:#5a4a32;font-size:14px;margin:8px 0 38px}
+footer{border-top:1px solid var(--line);padding:22px 0 38px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:760px){h1{font-size:38px}.cards{grid-template-columns:1fr}.hero{padding-top:44px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand"><span class="dot"></span>期末复习资料</div>
+    <nav><a href="自动控制原理/index.html">自动控制原理</a>　<a href="深度学习/index.html">深度学习</a>　<a href="README.md">说明</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">FINAL REVIEW · 2026</div>
+    <h1>两份复习资料<br>一个入口</h1>
+    <p class="lead">自动控制原理按教材第 1～4 章 4.2 的八法则组织；深度学习已合并为 178 题统一题库，可按题型、知识点筛选，也可随机抽题自测。</p>
+    <div class="meta">
+      <span class="chip">自动控制 59 题</span>
+      <span class="chip">深度学习 178 题</span>
+      <span class="chip">公式本地渲染</span>
+      <span class="chip">可打印</span>
+    </div>
+  </section>
+
+  <section class="cards">
+    <a class="card" href="自动控制原理/index.html">
+      <div class="tag">AUTOMATIC CONTROL</div>
+      <h2>自动控制原理</h2>
+      <p>拉氏变换 → 传递函数 → 梅森增益 → 时域指标 → 劳斯 → 稳态误差 → 根轨迹八法则。附学习路线、题目、答案与 7 天计划。</p>
+      <span class="go">打开自动控制原理 →</span>
+    </a>
+    <a class="card" href="深度学习/index.html">
+      <div class="tag">DEEP LEARNING</div>
+      <h2>深度学习</h2>
+      <p>178 题统一题库，按题型/知识点筛选；完整答案页、随机抽题、教材精读与 4 天冲刺计划。</p>
+      <span class="go">打开深度学习 →</span>
+    </a>
+  </section>
+
+  <div class="note">
+    <b>分享方式：</b>把这个文件夹整体放到静态网站空间，分享根目录的链接即可；以后只更新文件，不用再反复发文件夹。更新后页面底部会出现“资料已更新，刷新”的提示。
+  </div>
+  <footer>
+    <span>最后更新：2026-12-06 · 版本 2026-12-06.1</span>
+    <span>本地打开时更新提示自动关闭；部署到 http(s) 后生效。</span>
+  </footer>
+</main>
+<script src="update.js"></script>
+</body>
+</html>
