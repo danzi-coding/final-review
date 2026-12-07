@@ -149,10 +149,18 @@
 
   function start() {
     check();
+    setTimeout(check, 1500);
     setInterval(check, 30000);
     document.addEventListener("visibilitychange", function () {
-      if (!document.hidden) check();
+      if (!document.hidden) setTimeout(check, 250);
     });
+    window.addEventListener("pageshow", function (e) {
+      setTimeout(check, 250);
+    });
+    window.addEventListener("focus", function () {
+      setTimeout(check, 500);
+    });
+    window.addEventListener("online", check);
   }
 
   if (document.readyState === "loading") {
