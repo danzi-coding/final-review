@@ -404,3 +404,25 @@ html[data-theme="dark"] .markdown b { color: var(--ink) !important; }
     margin-right: auto;
   }
 }
+@media (max-width: 720px) {
+  #qtext { min-width: 0 !important; max-width: 100% !important; overflow-wrap: anywhere !important; }
+  #qtext pre,
+  #qtext pre code,
+  #qtext .code,
+  #qtext .code code,
+  .markdown pre,
+  .markdown pre code,
+  .question pre,
+  .question pre code,
+  .qbody pre,
+  .qbody pre code {
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #qtext pre code { display: block !important; width: 100% !important; }
+}
