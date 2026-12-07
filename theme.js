@@ -26,19 +26,9 @@
     btn.title = title();
     btn.textContent = label();
 
-    var header = document.querySelector("header");
-    var host = header ? (header.querySelector(".wrap, .topbar-inner") || header) : null;
-    if (host) {
-      var print = host.querySelector(".print-btn");
-      if (print) host.insertBefore(btn, print);
-      else host.appendChild(btn);
-    } else {
-      btn.style.position = "fixed";
-      btn.style.right = "16px";
-      btn.style.bottom = "16px";
-      btn.style.zIndex = "9998";
-      document.body.appendChild(btn);
-    }
+    // 全站固定按钮：不依赖各页面的 header 结构
+    btn.classList.add("theme-fab");
+    document.body.appendChild(btn);
 
     btn.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
