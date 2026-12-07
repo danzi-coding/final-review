@@ -426,3 +426,8 @@ html[data-theme="dark"] .markdown b { color: var(--ink) !important; }
   }
   #qtext pre code { display: block !important; width: 100% !important; }
 }
+html[data-theme="dark"] .answer-line,
+html[data-theme="dark"] .answer-line *,
+html[data-theme="dark"] .answer-line b { background: var(--soft) !important; color: var(--ink) !important; border-color: var(--line) !important; }
+html[data-theme="dark"] .fb-title.no { color: #ff8f8f !important; }
+html[data-theme="dark"] .fb-title.ok { color: #7fd4a8 !important; }

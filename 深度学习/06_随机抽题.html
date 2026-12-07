@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-version="2026-12-07.8" lang="zh-CN">
+<html data-version="2026-12-07.9" lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -514,7 +514,7 @@ function setMode(m){state.mode=m;$$('.type-btn').forEach(b=>b.classList.toggle('
 function typeset(el){if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetPromise([el]).catch(()=>{})}}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function start(){const max=maxFor(state.mode);const raw=$('#countSelect').value;const n=raw==='all'?max:Math.min(Number(raw)||10,max);state.pool=shuffle(poolFor(state.mode).slice());state.items=state.pool.slice(0,n);state.idx=0;state.score=0;state.records=[];$('#setup').hidden=true;$('#summary').hidden=true;$('#quiz').hidden=false;render()}
-function render(){const item=state.items[state.idx];state.current=item;state.answered=false;state.expect='';$('#qbadge').textContent=LABEL[item.type];$('#qbadge').className='qbadge '+item.type;$('#qtopic').textContent=item.topic;$('#qprogress').textContent=`第 ${state.idx+1} / ${state.items.length} 题`;const pct=state.items.length?((state.idx)/state.items.length*100):0;$('#progressBar').style.width=pct+'%';$('#qtext').innerHTML=item.question;$('#feedback').hidden=true;$('#feedback').innerHTML='';$('#answerArea').innerHTML='';$('#actions').innerHTML='';buildAnswer(item);typeset($('#quiz'))}
+function render(){const item=state.items[state.idx];state.current=item;state.answered=false;state.expect='';$('#qbadge').textContent=LABEL[item.type];$('#qbadge').className='qbadge '+item.type;$('#qtopic').textContent=item.topic;$('#qprogress').textContent=`第 ${state.idx+1} / ${state.items.length} 题`;const pct=state.items.length?((state.idx)/state.items.length*100):0;$('#progressBar').style.width=pct+'%';$('#qtext').innerHTML=item.question;$('#feedback').hidden=true;$('#feedback').innerHTML='';$('#answerArea').innerHTML='';$('#actions').innerHTML='';buildAnswer(item);typeset($('#quiz'));const rec=state.records[state.idx];if(rec)reviewQuestion(item,rec)}
 function buildAnswer(item){
   const area=$('#answerArea'), acts=$('#actions');
   if(item.type==='single'||item.type==='multi'){
@@ -531,48 +531,86 @@ function buildAnswer(item){
     acts.innerHTML='<button class="btn primary" id="submitBtn">提交并看答案</button><span class="muted" style="font-size:12.5px">填空题按空自评，不自动判分</span>';
     $('#submitBtn').onclick=()=>submitFill(item);
   }
+  if(state.idx>0){
+    acts.insertAdjacentHTML('afterbegin','<button class="btn" id="prevBtn">← 上一题</button>');
+    $('#prevBtn').onclick=()=>{state.idx--;render();};
+  }
 }
-function markCorrect(item){item.options.forEach(o=>{const el=document.querySelector(`.option[data-key="${o.key}"]`);if(el&&item.answer.includes(o.key))el.classList.add('correct')})}
+
+function cleanAnswer(raw){return String(raw==null?'':raw).replace(/[。．.、\s]/g,'').toUpperCase();}
+function displayAnswer(raw){return String(raw==null?'':raw).replace(/[。．.\s]+$/,'');}
+function markCorrect(item){
+  const keys=cleanAnswer(item.answer);
+  item.options.forEach(o=>{const el=document.querySelector(`.option[data-key="${o.key}"]`);if(el&&keys.includes(o.key))el.classList.add('correct')});
+}
+function markWrong(item,userAns){
+  const chosen=cleanAnswer(userAns), keys=cleanAnswer(item.answer);
+  item.options.forEach(o=>{const el=document.querySelector(`.option[data-key="${o.key}"]`);if(el&&chosen.includes(o.key)&&!keys.includes(o.key))el.classList.add('wrong')});
+}
 function showFeedback(ok,item,userAns){
   const fb=$('#feedback');fb.hidden=false;
-  fb.innerHTML=`<div class="fb-title ${ok?'ok':'no'}">${ok?'✓ 答对了':'✗ 答错了'}</div><div class="answer-line"><b>正确答案：</b>${esc(item.answer)}</div><div class="explain"><b>解析：</b>${item.exp||'（暂无解析）'}</div>`;
+  const label=item.type==='fill'?'参考答案':'正确答案';
+  fb.innerHTML=`<div class="fb-title ${ok?'ok':'no'}">${ok?'✓ 答对了':'✗ 答错了'}</div><div class="answer-line"><b>你的答案：</b>${esc((userAns&&String(userAns).trim())||'（空）')}</div><div class="answer-line"><b>${label}：</b>${esc(displayAnswer(item.answer))}</div><div class="explain"><b>解析：</b>${item.exp||'（暂无解析）'}</div>`;
   typeset(fb);
   state.answered=true;
 }
+function navHtml(){
+  const prev=state.idx>0?'<button class="btn" id="prevBtn">← 上一题</button>':'';
+  const next=state.idx<state.items.length-1?'<button class="btn primary" id="nextBtn">下一题 →</button>':'<button class="btn primary" id="finishBtn">查看结果 →</button>';
+  return prev+next;
+}
+function bindNav(){
+  const pv=$('#prevBtn'), nx=$('#nextBtn'), fn=$('#finishBtn');
+  if(pv) pv.onclick=()=>{state.idx--;render()};
+  if(nx) nx.onclick=()=>{state.idx++;render()};
+  if(fn) fn.onclick=finish;
+}
 function afterAnswer(item,ok,userAns){
-  state.score+=ok?1:0;state.records.push({qno:item.qno,topic:item.topic,type:item.type,userAns,answer:item.answer,ok});
+  state.score+=ok?1:0;
+  state.records[state.idx]={qno:item.qno,topic:item.topic,type:item.type,userAns,answer:item.answer,ok};
   showFeedback(ok,item,userAns);
-  $('#actions').innerHTML=state.idx<state.items.length-1?'<button class="btn primary" id="nextBtn">下一题 →</button>':'<button class="btn primary" id="finishBtn">查看结果 →</button>';
-  const b=$('#nextBtn')||$('#finishBtn');b.onclick=()=>{if(state.idx<state.items.length-1){state.idx++;render()}else finish()};
+  $('#actions').innerHTML=navHtml();bindNav();
+}
+function reviewQuestion(item,rec){
+  if(item.type==='fill'){
+    const fi=$('#fillInput'); if(fi){fi.value=rec.userAns||'';fi.disabled=true}
+  }else{
+    $$('input[name="choice"]').forEach(x=>{x.disabled=true;if(cleanAnswer(rec.userAns).includes(x.value))x.checked=true});
+  }
+  const sb=$('#submitBtn'); if(sb)sb.disabled=true;
+  markCorrect(item);markWrong(item,rec.userAns);
+  showFeedback(rec.ok,item,rec.userAns);
+  $('#actions').innerHTML=navHtml();bindNav();
 }
 function submitChoice(item,multi){
   if(state.answered)return;
   const chosen=$$('input[name="choice"]:checked').map(x=>x.value).sort();
   if(!chosen.length){alert('先选一个答案');return}
-  const ok=chosen.join('')===item.answer.split('').sort().join('');
+  const target=cleanAnswer(item.answer).split('').sort().join('');
+  const ok=chosen.join('')===target;
   $$('input[name="choice"]').forEach(x=>x.disabled=true);
-  markCorrect(item);
+  markCorrect(item);markWrong(item,chosen.join(''));
   afterAnswer(item,ok,chosen.join(''));
 }
 function submitJudge(item){
   if(state.answered)return;
   const c=document.querySelector('input[name="choice"]:checked');
   if(!c){alert('先选正确或错误');return}
-  const ok=c.value===item.answer;
+  const ok=cleanAnswer(c.value)===cleanAnswer(item.answer);
   $$('input[name="choice"]').forEach(x=>x.disabled=true);
-  $$('.option').forEach(el=>{const t=el.querySelector('input').value;if(t===item.answer)el.classList.add('correct');else if(t===c.value)el.classList.add('wrong')});
+  $$('.option').forEach(el=>{const t=el.querySelector('input').value;if(cleanAnswer(t)===cleanAnswer(item.answer))el.classList.add('correct');else if(t===c.value)el.classList.add('wrong')});
   afterAnswer(item,ok,c.value);
 }
 function submitFill(item){
   if(state.answered)return;
   const user=$('#fillInput').value.trim();
   const fb=$('#feedback');fb.hidden=false;
-  fb.innerHTML=`<div class="answer-line"><b>参考答案：</b>${esc(item.answer)}</div><div class="explain"><b>解析：</b>${item.exp||'（暂无解析）'}</div><div class="selfgrade"><button class="btn" id="selfOk">我答对了</button><button class="btn" id="selfNo">我答错了</button></div>`;
+  fb.innerHTML=`<div class="answer-line"><b>你的答案：</b>${esc(user||'（空）')}</div><div class="answer-line"><b>参考答案：</b>${esc(displayAnswer(item.answer))}</div><div class="explain"><b>解析：</b>${item.exp||'（暂无解析）'}</div><div class="selfgrade"><button class="btn" id="selfOk">我答对了</button><button class="btn" id="selfNo">我答错了</button></div>`;
   typeset(fb);$('#fillInput').disabled=true;$('#submitBtn').disabled=true;
   $('#selfOk').onclick=()=>{fb.querySelector('.selfgrade').remove();afterAnswer(item,true,user)};
   $('#selfNo').onclick=()=>{fb.querySelector('.selfgrade').remove();afterAnswer(item,false,user)};
 }
-function finish(){$('#quiz').hidden=true;$('#summary').hidden=false;const total=state.items.length,ok=state.score;$('#scoreBig').textContent=`${ok} / ${total}`;$('#scoreSub').textContent=`正确率 ${total?Math.round(ok/total*100):0}% · 共 ${total} 题`;const wrong=state.records.filter(r=>!r.ok);$('#wrongList').innerHTML=wrong.length?'<h3 style="margin:0 0 6px;font-size:15px">需要回看的题</h3>'+wrong.map(r=>`<div class="wrong-item"><b>${esc(r.qno)}</b> · ${esc(r.topic)} · ${LABEL[r.type]}<br>你的答案：${esc(r.userAns||'（空）')}　正确答案：${esc(r.answer)}</div>`).join(''):'<div class="muted">这一组全对。</div>';typeset($('#summary'))}
+function finish(){$('#quiz').hidden=true;$('#summary').hidden=false;const total=state.items.length,ok=state.score;$('#scoreBig').textContent=`${ok} / ${total}`;$('#scoreSub').textContent=`正确率 ${total?Math.round(ok/total*100):0}% · 共 ${total} 题`;const wrong=state.records.filter(r=>r&&!r.ok);$('#wrongList').innerHTML=wrong.length?'<h3 style="margin:0 0 6px;font-size:15px">需要回看的题</h3>'+wrong.map(r=>`<div class="wrong-item"><b>${esc(r.qno)}</b> · ${esc(r.topic)} · ${LABEL[r.type]}<br>你的答案：${esc(r.userAns||'（空）')}　正确答案：${esc(displayAnswer(r.answer))}</div>`).join(''):'<div class="muted">这一组全对。</div>';typeset($('#summary'))}
 function reset(){state={mode:state.mode,count:state.count,pool:[],items:[],idx:0,score:0,records:[],answered:false,current:null,expect:''};$('#setup').hidden=false;$('#quiz').hidden=true;$('#summary').hidden=true;window.scrollTo({top:0,behavior:'smooth'})}
 $$('.type-btn').forEach(b=>b.onclick=()=>setMode(b.dataset.type));
 $('#countSelect').onchange=()=>{};

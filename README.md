@@ -161,6 +161,6 @@ Markdown 里的公式是标准 LaTeX；Typora、Obsidian（启用 LaTeX）、VS 
 - GitHub 网页版完整步骤：[GitHub部署步骤.md](GitHub部署步骤.md)；
 - Cloudflare Workers 部署：[Cloudflare部署步骤.md](Cloudflare部署步骤.md)；
 - 版本检查：`version.json` + `update.js`；
-- 发布新版本：运行 `.\发布更新.ps1 -Version 2026-12-07.8`；
+- 发布新版本：运行 `.\发布更新.ps1 -Version 2026-12-07.9`；
 - 深色/浅色主题：右上角 `☾/☀` 按钮，选择会记在浏览器里；
 - 本地 `file://` 打开时，浏览器禁止读取 `version.json`，更新提示会自动关闭；部署到 http(s) 后才生效。
