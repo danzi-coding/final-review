@@ -373,3 +373,34 @@ html[data-theme="dark"] .markdown b { color: var(--ink) !important; }
     overflow-wrap: anywhere !important;
   }
 }
+@media (max-width: 720px) {
+  .qbody, .qcard, .qbody .question, .question, .qbody .qtext { min-width: 0 !important; max-width: 100% !important; }
+  .qbody pre,
+  .qbody .code,
+  .markdown pre,
+  pre.code,
+  .code-block,
+  .question pre {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+    font-size: 11px !important;
+    line-height: 1.55 !important;
+  }
+  .qbody pre code, pre.code code { white-space: inherit !important; word-break: inherit !important; }
+}
+@media (max-width: 720px) {
+  .qbody img,
+  .question img,
+  .qcard img,
+  .markdown img,
+  figure img {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
