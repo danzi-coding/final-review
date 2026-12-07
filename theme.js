@@ -40,6 +40,16 @@
       document.body.appendChild(btn);
     }
 
+    if (window.matchMedia && window.matchMedia("(max-width: 720px)").matches) {
+      btn.style.position = "fixed";
+      btn.style.right = "12px";
+      btn.style.top = "10px";
+      btn.style.left = "auto";
+      btn.style.bottom = "auto";
+      btn.style.zIndex = "9998";
+      document.body.appendChild(btn);
+    }
+
     btn.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
