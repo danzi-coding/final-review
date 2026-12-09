@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-version="2026-12-09.13" lang="zh-CN">
+<html data-version="2026-12-09.14" lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -488,13 +488,13 @@ body.qrail-page{padding-right:0}
 </style>
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
 <script defer src="_assets/tex-svg.js"></script>
-<link rel="stylesheet" href="../theme.css?v=2026-12-09.13">
-<script src="../theme.js?v=2026-12-09.13"></script>
+<link rel="stylesheet" href="../theme.css?v=2026-12-09.14">
+<script src="../theme.js?v=2026-12-09.14"></script>
 </head>
 <body class="quiz-page">
 <header class="topbar"><div class="topbar-inner"><a class="brand" href="../index.html"><span class="brand-dot"></span><span>深度学习 <em>· 期末复习</em></span></a><nav class="nav"><a href="index.html">入口</a><a href="00_知识点体系.html">知识点</a><a href="01_复习题目.html">题库</a><a href="02_参考答案与解析.html">答案</a><a href="05_动手学深度学习.html">教材</a><a href="04_复习计划.html">计划</a><a href="06_随机抽题.html" class="active">抽题</a></nav><button class="print-btn" type="button" onclick="window.print()">打印 / 存 PDF</button></div></header>
 <main class="wrap quiz-main">
-<section class="quiz-hero"><div class="kicker">RANDOM PRACTICE · 随机抽题</div><h1>随机抽题</h1><p>从 178 题中随机抽一组，先自己作答，再对答案。可勾选一种或几种题型混合抽；每次抽多少题由你定。</p></section>
+<section class="quiz-hero"><div class="kicker">RANDOM PRACTICE · 随机抽题</div><h1>随机抽题</h1><p>从 178 题中随机抽一组，先自己作答，再对答案。可勾选一种或几种题型混合抽；每种题型各抽多少题由你定。</p></section>
 <div class="quiz-shell">
 <div class="profile-bar" id="profileBar">
   <span class="profile-label">当前用户</span>
@@ -516,7 +516,15 @@ body.qrail-page{padding-right:0}
     <button class="type-btn active" data-type="fill">填空 <small>15</small></button>
     <button class="type-btn active" data-type="judge">判断 <small>34</small></button>
   </div><div class="setup-note" id="typeNote">当前抽：全部题型，共 178 题；可多选。</div></div></div>
-  <div class="setup-row"><div class="setup-label">题量</div><div class="setup-body"><div class="count-line"><input class="count-input" id="countInput" type="number" min="1" step="1" value="10" inputmode="numeric" aria-label="抽题数量"><button class="count-all" type="button" id="countAllBtn">全部（<span id="countMax">178</span>）</button></div><div class="setup-note" id="countNote">可输入 1–178 题；超过当前题池会自动按可用题量抽。</div></div></div>
+  <div class="setup-row"><div class="setup-label">题量</div><div class="setup-body">
+    <div class="count-grid" id="countGrid">
+      <label class="count-item" data-type="single"><span>单选</span><input class="count-input" id="countSingle" type="number" min="0" step="1" value="3" inputmode="numeric" aria-label="单选题数量"></label>
+      <label class="count-item" data-type="multi"><span>多选</span><input class="count-input" id="countMulti" type="number" min="0" step="1" value="3" inputmode="numeric" aria-label="多选题数量"></label>
+      <label class="count-item" data-type="fill"><span>填空</span><input class="count-input" id="countFill" type="number" min="0" step="1" value="2" inputmode="numeric" aria-label="填空题数量"></label>
+      <label class="count-item" data-type="judge"><span>判断</span><input class="count-input" id="countJudge" type="number" min="0" step="1" value="2" inputmode="numeric" aria-label="判断题数量"></label>
+    </div>
+    <div class="setup-note" id="countNote">已选：单选 3 + 多选 3 + 填空 2 + 判断 2 = 10 题。</div>
+  </div></div>
   <button class="start-btn" id="startBtn">开始抽题 →</button>
 </section>
 
@@ -554,7 +562,7 @@ const BANK = [{"qno":"填1","type":"fill","topic":"basic","question":"<p>深度�
 const LABEL={single:'单选',multi:'多选',fill:'填空',judge:'判断'};
 const QORDER={single:1,multi:2,fill:3,judge:4};
 const ALL_TYPES=['single','multi','fill','judge'];
-let state={types:ALL_TYPES.slice(),count:10,pool:[],items:[],idx:0,score:0,records:[],answered:false,current:null,expect:'',reviewing:false,reviewReturn:null};
+let state={types:ALL_TYPES.slice(),count:10,counts:{single:3,multi:3,fill:2,judge:2},pool:[],items:[],idx:0,score:0,records:[],answered:false,current:null,expect:'',reviewing:false,reviewReturn:null};
 const QMAP={};BANK.forEach(q=>QMAP[q.qno]=q);
 const PROFILE_KEY='dsh_quiz_profile_v1', DB_KEY='dsh_quiz_db_v1', WRONG_PREFIX='dsh_quiz_wrong_v1_';
 function loadDB(){try{const x=JSON.parse(localStorage.getItem(DB_KEY)||'{}');return (x&&x.profiles)?x:{profiles:{}}}catch(e){return{profiles:{}}}}
@@ -674,28 +682,64 @@ const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a}
 function poolForTypes(types){return BANK.filter(x=>types.includes(x.type))}
-function maxForTypes(types){return poolForTypes(types).length}
+const COUNT_INPUT={single:'#countSingle',multi:'#countMulti',fill:'#countFill',judge:'#countJudge'};
+function typeMax(t){return BANK.filter(q=>q.type===t).length}
+function maxForTypes(types){return types.reduce((s,t)=>s+typeMax(t),0)}
 function typeNames(types){return types.length===ALL_TYPES.length?'全部题型':types.map(t=>LABEL[t]).join(' + ')}
+function countSummary(){
+  const parts=[]; let total=0;
+  state.types.forEach(t=>{
+    const el=$(COUNT_INPUT[t]);
+    let v=Math.floor(Number(el?el.value:state.counts[t]));
+    if(!Number.isFinite(v)||v<0)v=0;
+    const m=typeMax(t); if(v>m)v=m;
+    if(v>0){parts.push(`${LABEL[t]} ${v}`);total+=v;}
+  });
+  return {text:parts.length?`已选：${parts.join(' + ')} = ${total} 题。`:'已选：0 题；请至少给一种已选题型设置数量。',total};
+}
+function updateCountNote(){
+  const s=countSummary();
+  $('#countNote').textContent=s.text;
+  const totalEl=$('#countTotal'); if(totalEl)totalEl.textContent=String(s.total);
+}
+function fillCountValues(){
+  ALL_TYPES.forEach(t=>{const el=$(COUNT_INPUT[t]);if(el)el.value=String(state.counts[t]??0)});
+  updateCountNote();
+}
+function readCounts(){
+  ALL_TYPES.forEach(t=>{
+    const el=$(COUNT_INPUT[t]);
+    if(!el)return;
+    let v=Math.floor(Number(el.value));
+    if(!Number.isFinite(v)||v<0)v=0;
+    const m=typeMax(t); if(v>m)v=m;
+    el.value=String(v);
+    state.counts[t]=v;
+  });
+  updateCountNote();
+  return state.counts;
+}
 function syncTypes(){
   const all=state.types.length===ALL_TYPES.length;
   $$('.type-btn').forEach(b=>{
     const isAll=b.dataset.type==='all';
     b.classList.toggle('active',isAll?all:state.types.includes(b.dataset.type));
   });
-  const n=Math.max(1,maxForTypes(state.types));
-  $('#typeNote').textContent=`当前抽：${typeNames(state.types)}，共 ${n} 题；可多选。`;
-  const inp=$('#countInput');
-  inp.max=String(n);
-  $('#countMax').textContent=String(n);
-  let v=Math.floor(Number(inp.value));
-  if(!Number.isFinite(v)||v<1)v=1;
-  if(v>n)v=n;
-  inp.value=String(v);
-  $('#countNote').textContent=`可输入 1–${n} 题；超过当前题池会自动按 ${n} 题抽。`;
+  ALL_TYPES.forEach(t=>{
+    const el=$(COUNT_INPUT[t]); if(!el)return;
+    const on=state.types.includes(t);
+    el.disabled=!on; el.max=String(typeMax(t));
+    const box=el.closest('.count-item'); if(box)box.classList.toggle('disabled',!on);
+  });
+  const n=maxForTypes(state.types);
+  $('#typeNote').textContent=`当前抽：${typeNames(state.types)}，题池 ${n} 题；可多选。`;
+  updateCountNote();
 }
-function applyTypes(list){
+function applyTypes(list, counts){
   const valid=[...new Set(list.filter(t=>ALL_TYPES.includes(t)))];
   state.types=(valid.length?valid:ALL_TYPES.slice()).sort((a,b)=>ALL_TYPES.indexOf(a)-ALL_TYPES.indexOf(b));
+  if(counts)ALL_TYPES.forEach(t=>{if(Number.isFinite(Number(counts[t])))state.counts[t]=Math.max(0,Math.min(typeMax(t),Math.floor(Number(counts[t]))))});
+  fillCountValues();
   syncTypes();
 }
 function toggleType(t){
@@ -706,13 +750,32 @@ function toggleType(t){
     state.types.splice(i,1);
   }else{
     state.types.push(t);
+    if(!state.counts[t])state.counts[t]=1;
+    const el=$(COUNT_INPUT[t]); if(el)el.value=String(state.counts[t]);
   }
   state.types.sort((a,b)=>ALL_TYPES.indexOf(a)-ALL_TYPES.indexOf(b));
   syncTypes();
 }
+
 function typeset(el){if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetPromise([el]).catch(()=>{})}}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function start(){state.reviewing=false;state.reviewReturn=null;const max=Math.max(1,maxForTypes(state.types));const inp=$('#countInput');let raw=Math.floor(Number(inp.value));if(!Number.isFinite(raw)||raw<1)raw=10;const n=Math.max(1,Math.min(raw,max));inp.value=String(n);state.count=n;state.pool=shuffle(poolForTypes(state.types).slice());state.items=state.pool.slice(0,n);state.idx=0;state.score=0;state.records=[];$('#setup').hidden=true;$('#profileBar').hidden=true;$('#summary').hidden=true;$('#quiz').hidden=false;render()}
+function start(){
+  state.reviewing=false;state.reviewReturn=null;
+  readCounts();
+  const picked=[];
+  state.types.forEach(t=>{
+    const n=Math.min(state.counts[t]||0,typeMax(t));
+    if(n<=0)return;
+    picked.push(...shuffle(BANK.filter(q=>q.type===t)).slice(0,n));
+  });
+  if(!picked.length){alert('请至少给一个已选题型设置大于 0 的数量。');return}
+  state.items=shuffle(picked);
+  state.count=state.items.length;
+  state.idx=0;state.score=0;state.records=[];
+  $('#setup').hidden=true;$('#profileBar').hidden=true;
+  $('#summary').hidden=true;$('#quiz').hidden=false;
+  render();
+}
 function render(){const item=state.items[state.idx];state.current=item;state.answered=false;state.expect='';$('#qbadge').textContent=LABEL[item.type];$('#qbadge').className='qbadge '+item.type;$('#qtopic').textContent=item.topic;$('#qprogress').textContent=`第 ${state.idx+1} / ${state.items.length} 题`;const pct=state.items.length?((state.idx)/state.items.length*100):0;$('#progressBar').style.width=pct+'%';$('#qtext').innerHTML=item.question;$('#feedback').hidden=true;$('#feedback').innerHTML='';$('#answerArea').innerHTML='';$('#actions').innerHTML='';buildAnswer(item);typeset($('#quiz'));const rec=state.records[state.idx];if(rec)reviewQuestion(item,rec)}
 function buildAnswer(item){
   const area=$('#answerArea'), acts=$('#actions');
@@ -823,10 +886,9 @@ function finish(){
   $('#wrongBookSummary').innerHTML=wrongBook.length?`当前错题单共 <b>${wrongBook.length}</b> 题；每题连续答对 3 次后自动移出。`:'当前错题单已清空。';
   renderBook();typeset($('#summary'));
 }
-function reset(){state={types:state.types.slice(),count:state.count,pool:[],items:[],idx:0,score:0,records:[],answered:false,current:null,expect:'',reviewing:false,reviewReturn:null};$('#setup').hidden=false;$('#profileBar').hidden=false;$('#bookPanel').hidden=false;$('#quiz').hidden=true;$('#summary').hidden=true;window.scrollTo({top:0,behavior:'smooth'})}
+function reset(){state={types:state.types.slice(),count:state.count,counts:{...state.counts},pool:[],items:[],idx:0,score:0,records:[],answered:false,current:null,expect:'',reviewing:false,reviewReturn:null};$('#setup').hidden=false;$('#profileBar').hidden=false;$('#bookPanel').hidden=false;$('#quiz').hidden=true;$('#summary').hidden=true;window.scrollTo({top:0,behavior:'smooth'})}
 $$('.type-btn').forEach(b=>b.onclick=()=>toggleType(b.dataset.type));
-$('#countAllBtn').onclick=()=>{$('#countInput').value=$('#countMax').textContent;syncTypes()};
-$('#countInput').onchange=()=>{const n=Math.max(1,maxForTypes(state.types));let v=Math.floor(Number($('#countInput').value));if(!Number.isFinite(v)||v<1)v=10;if(v>n)v=n;$('#countInput').value=String(v)};
+ALL_TYPES.forEach(t=>{const el=$(COUNT_INPUT[t]);if(!el)return;el.addEventListener('input',updateCountNote);el.addEventListener('change',()=>{readCounts();syncTypes()})});
 $('#startBtn').onclick=start;$('#againBtn').onclick=start;$('#backBtn').onclick=reset;
 $('#profileApply').onclick=()=>switchProfile($('#profileInput').value);
 $('#autoFav').onchange=()=>{pdata().auto=$('#autoFav').checked;saveDB()};
@@ -837,14 +899,46 @@ $('#favList').onclick=e=>{const b=e.target.closest('[data-remove-fav]');if(b){e.
 $('#wrongBookList').onclick=e=>{const r=e.target.closest('[data-open-q]');if(r)openSaved(r.dataset.openQ)};
 ensureProfile(profile);wrongBook=loadWrong();
 $('#profileInput').value=profile;$('#autoFav').checked=!!pdata().auto;renderBook();
+function parseCountsParam(s){
+  const out={};
+  String(s||'').split(',').forEach(pair=>{
+    const m=pair.split(':'); if(m.length!==2)return;
+    const t=m[0].trim(),v=Number(m[1]);
+    if(ALL_TYPES.includes(t)&&Number.isFinite(v))out[t]=Math.max(0,Math.floor(v));
+  });
+  return out;
+}
 const params=new URLSearchParams(location.search);
 const qtypes=(params.get('types')||'').split(',').filter(Boolean);
-if(qtypes.length)applyTypes(qtypes);
-else if(params.get('type'))applyTypes(params.get('type')==='all'?ALL_TYPES:[params.get('type')]);
-else syncTypes();
-if(params.get('count')){const c=params.get('count');$('#countInput').value=c==='all'?$('#countMax').textContent:c;syncTypes();}
+const qtype=params.get('type');
+let activeTypes=ALL_TYPES.slice();
+if(qtypes.length)activeTypes=qtypes.filter(t=>ALL_TYPES.includes(t));
+else if(qtype)activeTypes=(qtype==='all'?ALL_TYPES.slice():[qtype].filter(t=>ALL_TYPES.includes(t)));
+if(!activeTypes.length)activeTypes=ALL_TYPES.slice();
+activeTypes.sort((a,b)=>ALL_TYPES.indexOf(a)-ALL_TYPES.indexOf(b));
+applyTypes(activeTypes);
+const cps=params.get('counts');
+if(cps){
+  applyTypes(activeTypes,parseCountsParam(cps));
+}else{
+  const c=params.get('count');
+  if(c){
+    if(c==='all'){ALL_TYPES.forEach(t=>state.counts[t]=activeTypes.includes(t)?typeMax(t):0)}
+    else{
+      const total=Math.max(0,Math.floor(Number(c)));
+      if(Number.isFinite(total)){
+        const base=Math.floor(total/activeTypes.length), rem=total%activeTypes.length;
+        ALL_TYPES.forEach(t=>state.counts[t]=0);
+        activeTypes.forEach((t,i)=>state.counts[t]=Math.min(typeMax(t),base+(i<rem?1:0)));
+      }
+    }
+    fillCountValues();syncTypes();
+  }else{
+    fillCountValues();syncTypes();
+  }
+}
 if(params.get('autostart')==='1')start();
 </script>
-<script src="../update.js?v=2026-12-09.13"></script>
+<script src="../update.js?v=2026-12-09.14"></script>
 </body>
 </html>

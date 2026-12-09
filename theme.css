@@ -673,3 +673,39 @@ html[data-theme="dark"] .count-all { color: var(--accent) !important; }
 }
 .qcard .fav-btn:hover { border-color: var(--accent); color: var(--accent); }
 .qcard .fav-btn.on { border-color: var(--accent); color: var(--accent); background: var(--soft); }
+/* per-type counts */
+.count-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  max-width: 560px;
+}
+.count-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  color: var(--muted);
+  font-size: 13px;
+  transition: opacity .15s, border-color .15s;
+}
+.count-item span { flex: 0 0 auto; }
+.count-item input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 700 15px/1.2 inherit;
+  text-align: right;
+  outline: none;
+  padding: 2px 0;
+}
+.count-item:focus-within { border-color: var(--accent); }
+.count-item.disabled { opacity: .32; }
+@media (max-width: 720px) {
+  .count-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
