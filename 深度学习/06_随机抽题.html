@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-version="2026-12-09.11" lang="zh-CN">
+<html data-version="2026-12-09.12" lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -488,8 +488,8 @@ body.qrail-page{padding-right:0}
 </style>
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
 <script defer src="_assets/tex-svg.js"></script>
-<link rel="stylesheet" href="../theme.css?v=2026-12-09.11">
-<script src="../theme.js?v=2026-12-09.11"></script>
+<link rel="stylesheet" href="../theme.css?v=2026-12-09.12">
+<script src="../theme.js?v=2026-12-09.12"></script>
 </head>
 <body class="quiz-page">
 <header class="topbar"><div class="topbar-inner"><a class="brand" href="../index.html"><span class="brand-dot"></span><span>深度学习 <em>· 期末复习</em></span></a><nav class="nav"><a href="index.html">入口</a><a href="00_知识点体系.html">知识点</a><a href="01_复习题目.html">题库</a><a href="02_参考答案与解析.html">答案</a><a href="05_动手学深度学习.html">教材</a><a href="04_复习计划.html">计划</a><a href="06_随机抽题.html" class="active">抽题</a></nav><button class="print-btn" type="button" onclick="window.print()">打印 / 存 PDF</button></div></header>
@@ -630,15 +630,12 @@ function openSaved(qno){
   document.getElementById('quiz').hidden=false;
   render();
   document.getElementById('qprogress').textContent='复习模式';
-  document.querySelectorAll('#answerArea input, #answerArea textarea').forEach(x=>x.disabled=true);
-  markCorrect(item);
-  state.answered=true;
-  const fb=document.getElementById('feedback');
-  fb.hidden=false;
-  fb.innerHTML=`<details class="review-answer"><summary>查看答案与解析 ▾</summary><div class="answer-line"><b>正确答案：</b>${esc(displayAnswer(item.answer))}</div><div class="explain"><b>解析：</b>${item.exp||'（暂无解析）'}</div></details>`;
-  document.getElementById('actions').innerHTML='<button class="btn" id="backToQuiz">← 返回抽题</button>';
-  document.getElementById('backToQuiz').onclick=backFromReview;
-  renderTools(item);typeset(fb);
+  // 从收藏/错题进入时是“重做”，不预先标出正确答案，也不预先显示答案。
+  const back=document.createElement('button');
+  back.className='btn';back.id='backToQuiz';back.textContent='← 返回抽题';
+  back.onclick=backFromReview;
+  document.getElementById('actions').appendChild(back);
+  renderTools(item);
 }
 function backFromReview(){
   state.reviewing=false;
@@ -848,6 +845,6 @@ else syncTypes();
 if(params.get('count')){const c=params.get('count');$('#countInput').value=c==='all'?$('#countMax').textContent:c;syncTypes();}
 if(params.get('autostart')==='1')start();
 </script>
-<script src="../update.js?v=2026-12-09.11"></script>
+<script src="../update.js?v=2026-12-09.12"></script>
 </body>
 </html>
