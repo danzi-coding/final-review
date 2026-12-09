@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-version="2026-12-09.5" lang="zh-CN">
+<html data-version="2026-12-09.6" lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -519,21 +519,13 @@ body.qrail-page{padding-right:0}
   <div class="setup-row"><div class="setup-label">题量</div><div class="setup-body"><div class="count-line"><input class="count-input" id="countInput" type="number" min="1" step="1" value="10" inputmode="numeric" aria-label="抽题数量"><button class="count-all" type="button" id="countAllBtn">全部（<span id="countMax">178</span>）</button></div><div class="setup-note" id="countNote">可输入 1–178 题；超过当前题池会自动按可用题量抽。</div></div></div>
   <button class="start-btn" id="startBtn">开始抽题 →</button>
 </section>
-<details id="bookPanel" class="setup-card book-card">
-  <summary>我的收藏夹 <b id="favCount">0</b> · 错题单 <b id="wrongCount">0</b></summary>
-  <div id="bookBody" class="book-body">
-    <p class="book-hint">收藏夹长期保存；错题单只在当前浏览器标签页内保存，关闭标签页后清空。每题连续答对 3 次，自动移出错题单。</p>
-    <h3>收藏夹</h3>
-    <div id="favList" class="book-list"></div>
-    <h3>错题单</h3>
-    <div id="wrongBookList" class="book-list"></div>
-  </div>
-</details>
+
 <section id="quiz" class="quiz-card" hidden>
   <div class="quiz-top"><div class="quiz-meta"><span class="qbadge" id="qbadge">单选</span><span class="qtopic" id="qtopic"></span></div><div class="qprogress" id="qprogress"></div></div>
   <div class="progress"><i id="progressBar"></i></div>
   <div id="qtext" class="qtext"></div>
   <div id="answerArea"></div>
+  <div class="qa-tools" id="qaTools"></div>
   <div class="actions" id="actions"></div>
   <div id="feedback" class="feedback" hidden></div>
 </section>
@@ -545,6 +537,16 @@ body.qrail-page{padding-right:0}
   <div id="wrongBookSummary" class="wrong-book-summary"></div>
   <div class="actions"><button class="btn primary" id="againBtn">再抽一组</button><button class="btn" id="backBtn">返回设置</button></div>
 </section>
+  <details id="bookPanel" class="setup-card book-card" open>
+  <summary>我的收藏夹 <b id="favCount">0</b> · 错题单 <b id="wrongCount">0</b></summary>
+  <div id="bookBody" class="book-body">
+    <p class="book-hint">收藏夹长期保存；错题单只在当前浏览器标签页内保存，关闭标签页后清空。每题连续答对 3 次，自动移出错题单。</p>
+    <h3>收藏夹</h3>
+    <div id="favList" class="book-list"></div>
+    <h3>错题单</h3>
+    <div id="wrongBookList" class="book-list"></div>
+  </div>
+</details>
 </div>
 </main>
 <script>
@@ -583,6 +585,24 @@ function updateWrong(item,ok){
     if(rec.streak>=3)wrongBook=wrongBook.filter(x=>x.qno!==qno);
   }
   saveWrong();renderBook();
+}
+function renderTools(item){
+  const box=document.getElementById('qaTools');
+  if(!box)return;
+  if(!item){box.innerHTML='';return;}
+  const favOn=isFav(item.qno);
+  const inWrong=wrongBook.some(x=>x.qno===item.qno);
+  const wrongLabel=state.answered?(inWrong?'移出错题':'＋ 加入错题'):'＋ 加入错题';
+  box.innerHTML=`<button type="button" class="btn fav-btn ${favOn?'on':''}" id="favBtn">${favOn?'★ 已收藏':'☆ 收藏'}</button><button type="button" class="btn" id="wrongBtn" ${state.answered?'':'disabled title="答完本题后可加入错题"'}>${wrongLabel}</button>`;
+  document.getElementById('favBtn').onclick=()=>toggleFav(item.qno);
+  document.getElementById('wrongBtn').onclick=()=>toggleWrongManual(item);
+  updateFavBtn();
+}
+function toggleWrongManual(item){
+  const i=wrongBook.findIndex(x=>x.qno===item.qno);
+  if(i>=0) wrongBook.splice(i,1);
+  else wrongBook.push({qno:item.qno,streak:0});
+  saveWrong();renderBook();renderTools(item);
 }
 function renderBook(){
   const fav=pdata().favorites.filter(q=>QMAP[q]);
@@ -656,7 +676,7 @@ function toggleType(t){
 }
 function typeset(el){if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetPromise([el]).catch(()=>{})}}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function start(){const max=Math.max(1,maxForTypes(state.types));const inp=$('#countInput');let raw=Math.floor(Number(inp.value));if(!Number.isFinite(raw)||raw<1)raw=10;const n=Math.max(1,Math.min(raw,max));inp.value=String(n);state.count=n;state.pool=shuffle(poolForTypes(state.types).slice());state.items=state.pool.slice(0,n);state.idx=0;state.score=0;state.records=[];$('#setup').hidden=true;$('#profileBar').hidden=true;$('#bookPanel').hidden=true;$('#summary').hidden=true;$('#quiz').hidden=false;render()}
+function start(){const max=Math.max(1,maxForTypes(state.types));const inp=$('#countInput');let raw=Math.floor(Number(inp.value));if(!Number.isFinite(raw)||raw<1)raw=10;const n=Math.max(1,Math.min(raw,max));inp.value=String(n);state.count=n;state.pool=shuffle(poolForTypes(state.types).slice());state.items=state.pool.slice(0,n);state.idx=0;state.score=0;state.records=[];$('#setup').hidden=true;$('#profileBar').hidden=true;$('#summary').hidden=true;$('#quiz').hidden=false;render()}
 function render(){const item=state.items[state.idx];state.current=item;state.answered=false;state.expect='';$('#qbadge').textContent=LABEL[item.type];$('#qbadge').className='qbadge '+item.type;$('#qtopic').textContent=item.topic;$('#qprogress').textContent=`第 ${state.idx+1} / ${state.items.length} 题`;const pct=state.items.length?((state.idx)/state.items.length*100):0;$('#progressBar').style.width=pct+'%';$('#qtext').innerHTML=item.question;$('#feedback').hidden=true;$('#feedback').innerHTML='';$('#answerArea').innerHTML='';$('#actions').innerHTML='';buildAnswer(item);typeset($('#quiz'));const rec=state.records[state.idx];if(rec)reviewQuestion(item,rec)}
 function buildAnswer(item){
   const area=$('#answerArea'), acts=$('#actions');
@@ -674,9 +694,7 @@ function buildAnswer(item){
     acts.innerHTML='<button class="btn primary" id="submitBtn">提交并看答案</button><span class="muted" style="font-size:12.5px">填空题按空自评，不自动判分</span>';
     $('#submitBtn').onclick=()=>submitFill(item);
   }
-  const favOn=isFav(item.qno);
-  acts.insertAdjacentHTML('afterbegin',`<button class="btn fav-btn ${favOn?'on':''}" id="favBtn">${favOn?'★ 已收藏':'☆ 收藏'}</button>`);
-  $('#favBtn').onclick=()=>toggleFav(item.qno);
+  renderTools(item);
   if(state.idx>0){
     acts.insertAdjacentHTML('afterbegin','<button class="btn" id="prevBtn">← 上一题</button>');
     $('#prevBtn').onclick=()=>{state.idx--;render();};
@@ -717,6 +735,7 @@ function afterAnswer(item,ok,userAns){
   updateWrong(item,ok);
   showFeedback(ok,item,userAns);
   $('#actions').innerHTML=navHtml();bindNav();
+  renderTools(item);
 }
 function reviewQuestion(item,rec){
   if(item.type==='fill'){
@@ -728,6 +747,7 @@ function reviewQuestion(item,rec){
   markCorrect(item);markWrong(item,rec.userAns);
   showFeedback(rec.ok,item,rec.userAns);
   $('#actions').innerHTML=navHtml();bindNav();
+  renderTools(item);
 }
 function submitChoice(item,multi){
   if(state.answered)return;
