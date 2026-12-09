@@ -602,12 +602,14 @@ html[data-theme="dark"] .count-all { color: var(--accent) !important; }
 .review-answer .answer-line { margin-top: 8px; }
 
 /* Wide screens: put the saved-question rail in the right margin, not inside content */
-@media (min-width: 1360px) {
+@media (min-width: 1200px) {
   .quiz-shell {
+    width: min(980px, calc(100vw - 400px)) !important;
     max-width: 980px !important;
     margin-left: auto !important;
     margin-right: 340px !important;
     display: block !important;
+    box-sizing: border-box !important;
   }
   .quiz-shell > #bookPanel {
     position: fixed !important;
