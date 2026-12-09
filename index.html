@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-version="2026-12-08.1">
+<html lang="zh-CN" data-version="2026-12-09.1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -73,10 +73,19 @@ footer{border-top:1px solid var(--line);padding:22px 0 38px;color:var(--muted);f
     <b>分享方式：</b>把这个文件夹整体放到静态网站空间，分享根目录的链接即可；以后只更新文件，不用再反复发文件夹。更新后页面底部会出现“资料已更新，刷新”的提示。
   </div>
   <footer>
-    <span>最后更新：2026-12-06 · 版本 2026-12-06.1</span>
+    <span id="site-footer-version">最后更新：2026-12-09 · 版本 2026-12-09.1</span>
     <span>本地打开时更新提示自动关闭；部署到 http(s) 后生效。</span>
   </footer>
 </main>
+<script>
+  (function () {
+    var el = document.getElementById('site-footer-version');
+    if (!el) return;
+    var v = document.documentElement.dataset.version || '';
+    if (!v) return;
+    el.textContent = '最后更新：' + v.slice(0, 10) + ' · 版本 ' + v;
+  })();
+</script>
 <script src="update.js"></script>
 </body>
 </html>

@@ -475,3 +475,26 @@ html[data-theme="dark"] .explain a,
 html[data-theme="dark"] .explanation a { color: #ffb7a4 !important; }
 html[data-theme="dark"] .fb-title.ok { color: #7fd4a8 !important; }
 html[data-theme="dark"] .fb-title.no { color: #ff8f8f !important; }
+html[data-theme="dark"] .plan-lead,
+html[data-theme="dark"] .plan-box,
+html[data-theme="dark"] .day {
+  background: var(--soft) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+html[data-theme="dark"] .plan-lead strong,
+html[data-theme="dark"] .plan-box h4,
+html[data-theme="dark"] .day h4 { color: #ffd7c9 !important; }
+html[data-theme="dark"] .schedule th {
+  background: #263337 !important; color: var(--ink) !important;
+}
+html[data-theme="dark"] .schedule th,
+html[data-theme="dark"] .schedule td { border-color: var(--line) !important; }
+html[data-theme="dark"] .schedule td { color: var(--ink) !important; }
+html[data-theme="dark"] .schedule td:first-child { color: #ffb7a4 !important; }
+html[data-theme="dark"] .plan-links a { color: #ffb7a4 !important; }
+
+.plan-hero{max-width:960px;margin:0 auto;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero-meta .chip{display:inline-flex;align-items:center;padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink);font-size:12.5px;font-weight:600;line-height:1}
+html[data-theme="dark"] .hero-meta .chip{background:#1b272b;border-color:#34454a;color:#e8efee}
