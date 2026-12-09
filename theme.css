@@ -557,3 +557,38 @@ html[data-theme="dark"] .count-all { color: var(--accent) !important; }
   .quiz-shell { display: block !important; }
   .quiz-shell > #bookPanel { width: auto; }
 }
+
+/* Expandable saved questions */
+.book-item { display: block !important; padding: 0 !important; overflow: hidden; }
+.book-item > summary { display: flex; align-items: center; gap: 8px; padding: 8px 10px; cursor: pointer; list-style: none; }
+.book-item > summary::-webkit-details-marker { display: none; }
+.book-item > summary::before { content: '▸'; color: var(--accent); font-size: 11px; }
+.book-item[open] > summary::before { content: '▾'; }
+.book-qno { color: var(--accent); font-weight: 700; min-width: 38px; }
+.book-meta { flex: 1; color: var(--muted); font-size: 12px; }
+.book-remove { border: 0 !important; background: transparent !important; color: var(--accent) !important; font: inherit !important; font-weight: 700 !important; padding: 2px 4px !important; }
+.book-detail { padding: 10px 12px 12px; border-top: 1px dashed var(--line); background: var(--paper); }
+.book-question { font-size: 13px; line-height: 1.65; }
+.book-opts { margin: 8px 0 0; display: grid; gap: 4px; }
+.book-opt { display: flex; gap: 7px; font-size: 12.5px; line-height: 1.55; color: var(--ink); }
+.book-answer, .book-exp { margin-top: 8px; padding: 7px 9px; border-radius: 7px; background: var(--soft); font-size: 12.5px; line-height: 1.65; }
+.book-exp { color: var(--muted); }
+.book-detail pre, .book-detail code { white-space: pre-wrap !important; overflow-wrap: anywhere !important; word-break: break-word !important; }
+
+/* Random quiz: force code blocks to wrap inside the card (do not hide behind sidebar) */
+#qtext pre,
+.qtext pre,
+.quiz-card pre {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+#qtext pre code,
+.qtext pre code,
+.quiz-card pre code {
+  white-space: inherit !important;
+  word-break: inherit !important;
+  overflow-wrap: inherit !important;
+}
