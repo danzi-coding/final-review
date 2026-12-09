@@ -498,3 +498,6 @@ html[data-theme="dark"] .plan-links a { color: #ffb7a4 !important; }
 .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .hero-meta .chip{display:inline-flex;align-items:center;padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink);font-size:12.5px;font-weight:600;line-height:1}
 html[data-theme="dark"] .hero-meta .chip{background:#1b272b;border-color:#34454a;color:#e8efee}
+html[data-theme="dark"] .count-input,
+html[data-theme="dark"] .count-all { background: var(--soft) !important; color: var(--ink) !important; border-color: var(--line) !important; }
+html[data-theme="dark"] .count-all { color: var(--accent) !important; }

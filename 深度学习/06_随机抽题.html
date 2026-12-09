@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-version="2026-12-09.3" lang="zh-CN">
+<html data-version="2026-12-09.4" lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -415,6 +415,10 @@ body.qrail-page{padding-right:0}
 .type-btn.active{background:var(--ink);border-color:var(--ink);color:#fff}
 .type-btn small{opacity:.65;margin-left:3px}
 .count-select{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;background:#fff;color:var(--ink);min-width:120px}
+.count-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.count-input{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;background:#fff;color:var(--ink);width:132px}
+.count-all{border:1px solid var(--line);border-radius:10px;padding:9px 13px;font:inherit;font-size:13px;background:#fff;color:var(--accent);cursor:pointer;font-weight:700}
+.count-all:hover{background:var(--accent-soft)}
 .setup-note{color:var(--muted);font-size:12.5px;line-height:1.7;margin-top:8px}
 .start-btn{border:0;border-radius:12px;background:var(--ink);color:#fff;font:inherit;font-size:15px;font-weight:800;padding:12px 24px;cursor:pointer;margin-top:18px}
 .start-btn:hover{background:var(--accent)}
@@ -479,7 +483,7 @@ body.qrail-page{padding-right:0}
     <button class="type-btn active" data-type="fill">填空 <small>15</small></button>
     <button class="type-btn active" data-type="judge">判断 <small>34</small></button>
   </div><div class="setup-note" id="typeNote">当前抽：全部题型，共 178 题；可多选。</div></div></div>
-  <div class="setup-row"><div class="setup-label">题量</div><div class="setup-body"><select class="count-select" id="countSelect"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option><option>50</option><option value="all">全部</option></select><div class="setup-note">题量超过该题型题量时，自动按可用题量抽。</div></div></div>
+  <div class="setup-row"><div class="setup-label">题量</div><div class="setup-body"><div class="count-line"><input class="count-input" id="countInput" type="number" min="1" step="1" value="10" inputmode="numeric" aria-label="抽题数量"><button class="count-all" type="button" id="countAllBtn">全部（<span id="countMax">178</span>）</button></div><div class="setup-note" id="countNote">可输入 1–178 题；超过当前题池会自动按可用题量抽。</div></div></div>
   <button class="start-btn" id="startBtn">开始抽题 →</button>
 </section>
 <section id="quiz" class="quiz-card" hidden>
@@ -517,11 +521,16 @@ function syncTypes(){
     const isAll=b.dataset.type==='all';
     b.classList.toggle('active',isAll?all:state.types.includes(b.dataset.type));
   });
-  const n=maxForTypes(state.types);
+  const n=Math.max(1,maxForTypes(state.types));
   $('#typeNote').textContent=`当前抽：${typeNames(state.types)}，共 ${n} 题；可多选。`;
-  const sel=$('#countSelect');
-  Array.from(sel.options).forEach(o=>{o.disabled=o.value!=='all'&&Number(o.value)>n});
-  if(sel.value!=='all'&&Number(sel.value)>n)sel.value=String(Math.min(n,10)||5);
+  const inp=$('#countInput');
+  inp.max=String(n);
+  $('#countMax').textContent=String(n);
+  let v=Math.floor(Number(inp.value));
+  if(!Number.isFinite(v)||v<1)v=1;
+  if(v>n)v=n;
+  inp.value=String(v);
+  $('#countNote').textContent=`可输入 1–${n} 题；超过当前题池会自动按 ${n} 题抽。`;
 }
 function applyTypes(list){
   const valid=[...new Set(list.filter(t=>ALL_TYPES.includes(t)))];
@@ -542,7 +551,7 @@ function toggleType(t){
 }
 function typeset(el){if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetPromise([el]).catch(()=>{})}}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function start(){const max=maxForTypes(state.types);const raw=$('#countSelect').value;const n=raw==='all'?max:Math.min(Number(raw)||10,max);state.pool=shuffle(poolForTypes(state.types).slice());state.items=state.pool.slice(0,n);state.idx=0;state.score=0;state.records=[];$('#setup').hidden=true;$('#summary').hidden=true;$('#quiz').hidden=false;render()}
+function start(){const max=Math.max(1,maxForTypes(state.types));const inp=$('#countInput');let raw=Math.floor(Number(inp.value));if(!Number.isFinite(raw)||raw<1)raw=10;const n=Math.max(1,Math.min(raw,max));inp.value=String(n);state.count=n;state.pool=shuffle(poolForTypes(state.types).slice());state.items=state.pool.slice(0,n);state.idx=0;state.score=0;state.records=[];$('#setup').hidden=true;$('#summary').hidden=true;$('#quiz').hidden=false;render()}
 function render(){const item=state.items[state.idx];state.current=item;state.answered=false;state.expect='';$('#qbadge').textContent=LABEL[item.type];$('#qbadge').className='qbadge '+item.type;$('#qtopic').textContent=item.topic;$('#qprogress').textContent=`第 ${state.idx+1} / ${state.items.length} 题`;const pct=state.items.length?((state.idx)/state.items.length*100):0;$('#progressBar').style.width=pct+'%';$('#qtext').innerHTML=item.question;$('#feedback').hidden=true;$('#feedback').innerHTML='';$('#answerArea').innerHTML='';$('#actions').innerHTML='';buildAnswer(item);typeset($('#quiz'));const rec=state.records[state.idx];if(rec)reviewQuestion(item,rec)}
 function buildAnswer(item){
   const area=$('#answerArea'), acts=$('#actions');
@@ -642,14 +651,15 @@ function submitFill(item){
 function finish(){$('#quiz').hidden=true;$('#summary').hidden=false;const total=state.items.length,ok=state.score;$('#scoreBig').textContent=`${ok} / ${total}`;$('#scoreSub').textContent=`正确率 ${total?Math.round(ok/total*100):0}% · 共 ${total} 题`;const wrong=state.records.filter(r=>r&&!r.ok);$('#wrongList').innerHTML=wrong.length?'<h3 style="margin:0 0 6px;font-size:15px">需要回看的题</h3>'+wrong.map(r=>`<div class="wrong-item"><b>${esc(r.qno)}</b> · ${esc(r.topic)} · ${LABEL[r.type]}<br>你的答案：${esc(r.userAns||'（空）')}　正确答案：${esc(displayAnswer(r.answer))}</div>`).join(''):'<div class="muted">这一组全对。</div>';typeset($('#summary'))}
 function reset(){state={types:state.types.slice(),count:state.count,pool:[],items:[],idx:0,score:0,records:[],answered:false,current:null,expect:''};$('#setup').hidden=false;$('#quiz').hidden=true;$('#summary').hidden=true;window.scrollTo({top:0,behavior:'smooth'})}
 $$('.type-btn').forEach(b=>b.onclick=()=>toggleType(b.dataset.type));
-$('#countSelect').onchange=()=>{};
+$('#countAllBtn').onclick=()=>{$('#countInput').value=$('#countMax').textContent;syncTypes()};
+$('#countInput').onchange=()=>{const n=Math.max(1,maxForTypes(state.types));let v=Math.floor(Number($('#countInput').value));if(!Number.isFinite(v)||v<1)v=10;if(v>n)v=n;$('#countInput').value=String(v)};
 $('#startBtn').onclick=start;$('#againBtn').onclick=start;$('#backBtn').onclick=reset;
 const params=new URLSearchParams(location.search);
 const qtypes=(params.get('types')||'').split(',').filter(Boolean);
 if(qtypes.length)applyTypes(qtypes);
 else if(params.get('type'))applyTypes(params.get('type')==='all'?ALL_TYPES:[params.get('type')]);
 else syncTypes();
-if(params.get('count'))$('#countSelect').value=params.get('count');
+if(params.get('count')){const c=params.get('count');$('#countInput').value=c==='all'?$('#countMax').textContent:c;syncTypes();}
 if(params.get('autostart')==='1')start();
 </script>
 <script src="../update.js"></script>
