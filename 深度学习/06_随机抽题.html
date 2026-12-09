@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-version="2026-12-09.4" lang="zh-CN">
+<html data-version="2026-12-09.5" lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -419,6 +419,28 @@ body.qrail-page{padding-right:0}
 .count-input{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;background:#fff;color:var(--ink);width:132px}
 .count-all{border:1px solid var(--line);border-radius:10px;padding:9px 13px;font:inherit;font-size:13px;background:#fff;color:var(--accent);cursor:pointer;font-weight:700}
 .count-all:hover{background:var(--accent-soft)}
+.profile-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:13px;color:var(--muted)}
+.profile-label{font-weight:700;color:var(--ink)}
+.profile-input{border:1px solid var(--line);border-radius:8px;padding:6px 9px;font:inherit;font-size:13px;background:var(--paper);color:var(--ink);width:130px}
+.profile-actions{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}
+.auto-fav{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-size:12.5px;cursor:pointer}
+.btn.small{padding:6px 10px;font-size:12.5px}
+.book-card{margin-top:14px}
+.book-card summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:15px}
+.book-card summary b{color:var(--accent)}
+.book-body{margin-top:14px}
+.book-hint{color:var(--muted);font-size:12.5px;line-height:1.65;margin:0 0 12px}
+.book-body h3{font-size:14px;margin:14px 0 6px;color:var(--accent)}
+.book-list{display:flex;flex-direction:column;gap:6px}
+.book-item{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--soft);font-size:12.5px;color:var(--ink)}
+.book-item b{color:var(--accent);min-width:38px}
+.book-item span{flex:1;color:var(--muted)}
+.book-item button{border:0;background:transparent;color:var(--accent);cursor:pointer;font:inherit;font-weight:700}
+.book-empty{color:var(--muted);font-size:12.5px;padding:4px 0}
+.fav-btn{background:var(--soft)!important;color:var(--accent)!important;border-color:var(--line)!important}
+.fav-btn.on{background:var(--accent-soft)!important;border-color:var(--accent)!important}
+.wrong-book-summary{margin-top:10px;font-size:12.5px;color:var(--muted)}
+@media(max-width:720px){.profile-actions{margin-left:0;width:100%}.profile-bar{gap:8px}.profile-input{flex:1;min-width:100px}}
 .setup-note{color:var(--muted);font-size:12.5px;line-height:1.7;margin-top:8px}
 .start-btn{border:0;border-radius:12px;background:var(--ink);color:#fff;font:inherit;font-size:15px;font-weight:800;padding:12px 24px;cursor:pointer;margin-top:18px}
 .start-btn:hover{background:var(--accent)}
@@ -474,6 +496,17 @@ body.qrail-page{padding-right:0}
 <main class="wrap">
 <section class="quiz-hero"><div class="kicker">RANDOM PRACTICE · 随机抽题</div><h1>随机抽题</h1><p>从 178 题中随机抽一组，先自己作答，再对答案。可勾选一种或几种题型混合抽；每次抽多少题由你定。</p></section>
 <div class="quiz-shell">
+<div class="profile-bar" id="profileBar">
+  <span class="profile-label">当前用户</span>
+  <input class="profile-input" id="profileInput" maxlength="20" aria-label="用户名" placeholder="例如：小明">
+  <button class="btn small" type="button" id="profileApply">切换/新建</button>
+  <label class="auto-fav"><input type="checkbox" id="autoFav"> 错题自动加入收藏</label>
+  <span class="profile-actions">
+    <button class="btn small" type="button" id="exportBtn">导出 JSON</button>
+    <button class="btn small" type="button" id="importBtn">导入 JSON</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+  </span>
+</div>
 <section id="setup" class="setup-card">
   <h2>设置这一组</h2><p class="sub">题库共 <b>178</b> 题：单选 77 / 多选 52 / 填空 15 / 判断 34。</p>
   <div class="setup-row"><div class="setup-label">题型</div><div class="setup-body"><div class="type-grid" id="typeGrid">
@@ -486,6 +519,16 @@ body.qrail-page{padding-right:0}
   <div class="setup-row"><div class="setup-label">题量</div><div class="setup-body"><div class="count-line"><input class="count-input" id="countInput" type="number" min="1" step="1" value="10" inputmode="numeric" aria-label="抽题数量"><button class="count-all" type="button" id="countAllBtn">全部（<span id="countMax">178</span>）</button></div><div class="setup-note" id="countNote">可输入 1–178 题；超过当前题池会自动按可用题量抽。</div></div></div>
   <button class="start-btn" id="startBtn">开始抽题 →</button>
 </section>
+<details id="bookPanel" class="setup-card book-card">
+  <summary>我的收藏夹 <b id="favCount">0</b> · 错题单 <b id="wrongCount">0</b></summary>
+  <div id="bookBody" class="book-body">
+    <p class="book-hint">收藏夹长期保存；错题单只在当前浏览器标签页内保存，关闭标签页后清空。每题连续答对 3 次，自动移出错题单。</p>
+    <h3>收藏夹</h3>
+    <div id="favList" class="book-list"></div>
+    <h3>错题单</h3>
+    <div id="wrongBookList" class="book-list"></div>
+  </div>
+</details>
 <section id="quiz" class="quiz-card" hidden>
   <div class="quiz-top"><div class="quiz-meta"><span class="qbadge" id="qbadge">单选</span><span class="qtopic" id="qtopic"></span></div><div class="qprogress" id="qprogress"></div></div>
   <div class="progress"><i id="progressBar"></i></div>
@@ -499,6 +542,7 @@ body.qrail-page{padding-right:0}
   <div class="summary-big" id="scoreBig">0 / 0</div>
   <p class="summary-sub" id="scoreSub"></p>
   <div class="wrong-list" id="wrongList"></div>
+  <div id="wrongBookSummary" class="wrong-book-summary"></div>
   <div class="actions"><button class="btn primary" id="againBtn">再抽一组</button><button class="btn" id="backBtn">返回设置</button></div>
 </section>
 </div>
@@ -509,6 +553,67 @@ const LABEL={single:'单选',multi:'多选',fill:'填空',judge:'判断'};
 const QORDER={single:1,multi:2,fill:3,judge:4};
 const ALL_TYPES=['single','multi','fill','judge'];
 let state={types:ALL_TYPES.slice(),count:10,pool:[],items:[],idx:0,score:0,records:[],answered:false,current:null,expect:''};
+const QMAP={};BANK.forEach(q=>QMAP[q.qno]=q);
+const PROFILE_KEY='dsh_quiz_profile_v1', DB_KEY='dsh_quiz_db_v1', WRONG_PREFIX='dsh_quiz_wrong_v1_';
+function loadDB(){try{const x=JSON.parse(localStorage.getItem(DB_KEY)||'{}');return (x&&x.profiles)?x:{profiles:{}}}catch(e){return{profiles:{}}}}
+let db=loadDB();
+let profile=localStorage.getItem(PROFILE_KEY)||'本机';
+function ensureProfile(name){if(!db.profiles[name])db.profiles[name]={favorites:[],auto:false};return db.profiles[name]}
+function pdata(){return ensureProfile(profile)}
+function saveDB(){localStorage.setItem(DB_KEY,JSON.stringify(db))}
+let wrongBook=[];
+function wrongKey(){return WRONG_PREFIX+profile}
+function loadWrong(){try{const a=JSON.parse(sessionStorage.getItem(wrongKey())||'[]');return Array.isArray(a)?a.filter(x=>x&&QMAP[x.qno]).map(x=>({qno:x.qno,streak:Number(x.streak)||0})):[]}catch(e){return[]}}
+function saveWrong(){sessionStorage.setItem(wrongKey(),JSON.stringify(wrongBook))}
+function isFav(qno){return pdata().favorites.includes(qno)}
+function toggleFav(qno,force){
+  const arr=pdata().favorites, i=arr.indexOf(qno), turn=force===undefined?!isFav(qno):!!force;
+  if(turn&&i<0)arr.push(qno);
+  if(!turn&&i>=0)arr.splice(i,1);
+  saveDB();renderBook();updateFavBtn();
+}
+function updateFavBtn(){const b=document.getElementById('favBtn');if(!b||!state.current)return;const on=isFav(state.current.qno);b.classList.toggle('on',on);b.textContent=on?'★ 已收藏':'☆ 收藏';}
+function updateWrong(item,ok){
+  const qno=item.qno, rec=wrongBook.find(x=>x.qno===qno);
+  if(!ok){
+    if(rec)rec.streak=0;else wrongBook.push({qno,streak:0});
+    if(document.getElementById('autoFav').checked)toggleFav(qno,true);
+  }else if(rec){
+    rec.streak=(rec.streak||0)+1;
+    if(rec.streak>=3)wrongBook=wrongBook.filter(x=>x.qno!==qno);
+  }
+  saveWrong();renderBook();
+}
+function renderBook(){
+  const fav=pdata().favorites.filter(q=>QMAP[q]);
+  const wb=wrongBook.filter(x=>QMAP[x.qno]);
+  const fc=document.getElementById('favCount'), wc=document.getElementById('wrongCount');
+  if(fc)fc.textContent=fav.length;if(wc)wc.textContent=wb.length;
+  const fl=document.getElementById('favList'), wl=document.getElementById('wrongBookList');
+  if(fl)fl.innerHTML=fav.length?fav.map(q=>`<div class="book-item"><b>${esc(q)}</b><span>${esc(QMAP[q].topic)} · ${LABEL[QMAP[q].type]}</span><button type="button" data-remove-fav="${esc(q)}">移除</button></div>`).join(''):'<div class="book-empty">暂无收藏。</div>';
+  if(wl)wl.innerHTML=wb.length?wb.map(x=>`<div class="book-item"><b>${esc(x.qno)}</b><span>${esc(QMAP[x.qno].topic)} · ${LABEL[QMAP[x.qno].type]} · 已连对 ${x.streak}/3</span></div>`).join(''):'<div class="book-empty">错题单为空。</div>';
+}
+function switchProfile(name){
+  const n=String(name||'').trim()||'本机';
+  if(!document.getElementById('quiz').hidden){alert('请先结束本组或返回设置，再切换用户。');return}
+  profile=n;localStorage.setItem(PROFILE_KEY,profile);ensureProfile(profile);wrongBook=loadWrong();
+  document.getElementById('profileInput').value=profile;document.getElementById('autoFav').checked=!!pdata().auto;renderBook();
+}
+function exportJSON(){
+  const payload={app:'final-review-quiz',version:1,exportedAt:new Date().toISOString(),profile,favorites:pdata().favorites,auto:!!pdata().auto,wrongBook};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`收藏与错题-${profile}-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function importJSON(file){
+  file.text().then(t=>{
+    let obj;try{obj=JSON.parse(t)}catch(e){alert('JSON 格式错误');return}
+    const favs=Array.isArray(obj.favorites)?obj.favorites.filter(q=>QMAP[q]):[];
+    const wb=Array.isArray(obj.wrongBook)?obj.wrongBook.filter(x=>x&&QMAP[x.qno]).map(x=>({qno:x.qno,streak:Number(x.streak)||0})):[];
+    if(!confirm(`导入到当前用户「${profile}」？\n收藏 ${favs.length} 题，错题 ${wb.length} 题。`))return;
+    pdata().favorites=[...new Set(favs)];pdata().auto=!!obj.auto;wrongBook=wb;saveDB();saveWrong();
+    document.getElementById('autoFav').checked=!!pdata().auto;renderBook();alert('导入完成。');
+  });
+}
 const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a}
@@ -551,7 +656,7 @@ function toggleType(t){
 }
 function typeset(el){if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetPromise([el]).catch(()=>{})}}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function start(){const max=Math.max(1,maxForTypes(state.types));const inp=$('#countInput');let raw=Math.floor(Number(inp.value));if(!Number.isFinite(raw)||raw<1)raw=10;const n=Math.max(1,Math.min(raw,max));inp.value=String(n);state.count=n;state.pool=shuffle(poolForTypes(state.types).slice());state.items=state.pool.slice(0,n);state.idx=0;state.score=0;state.records=[];$('#setup').hidden=true;$('#summary').hidden=true;$('#quiz').hidden=false;render()}
+function start(){const max=Math.max(1,maxForTypes(state.types));const inp=$('#countInput');let raw=Math.floor(Number(inp.value));if(!Number.isFinite(raw)||raw<1)raw=10;const n=Math.max(1,Math.min(raw,max));inp.value=String(n);state.count=n;state.pool=shuffle(poolForTypes(state.types).slice());state.items=state.pool.slice(0,n);state.idx=0;state.score=0;state.records=[];$('#setup').hidden=true;$('#profileBar').hidden=true;$('#bookPanel').hidden=true;$('#summary').hidden=true;$('#quiz').hidden=false;render()}
 function render(){const item=state.items[state.idx];state.current=item;state.answered=false;state.expect='';$('#qbadge').textContent=LABEL[item.type];$('#qbadge').className='qbadge '+item.type;$('#qtopic').textContent=item.topic;$('#qprogress').textContent=`第 ${state.idx+1} / ${state.items.length} 题`;const pct=state.items.length?((state.idx)/state.items.length*100):0;$('#progressBar').style.width=pct+'%';$('#qtext').innerHTML=item.question;$('#feedback').hidden=true;$('#feedback').innerHTML='';$('#answerArea').innerHTML='';$('#actions').innerHTML='';buildAnswer(item);typeset($('#quiz'));const rec=state.records[state.idx];if(rec)reviewQuestion(item,rec)}
 function buildAnswer(item){
   const area=$('#answerArea'), acts=$('#actions');
@@ -569,6 +674,9 @@ function buildAnswer(item){
     acts.innerHTML='<button class="btn primary" id="submitBtn">提交并看答案</button><span class="muted" style="font-size:12.5px">填空题按空自评，不自动判分</span>';
     $('#submitBtn').onclick=()=>submitFill(item);
   }
+  const favOn=isFav(item.qno);
+  acts.insertAdjacentHTML('afterbegin',`<button class="btn fav-btn ${favOn?'on':''}" id="favBtn">${favOn?'★ 已收藏':'☆ 收藏'}</button>`);
+  $('#favBtn').onclick=()=>toggleFav(item.qno);
   if(state.idx>0){
     acts.insertAdjacentHTML('afterbegin','<button class="btn" id="prevBtn">← 上一题</button>');
     $('#prevBtn').onclick=()=>{state.idx--;render();};
@@ -606,6 +714,7 @@ function bindNav(){
 function afterAnswer(item,ok,userAns){
   state.score+=ok?1:0;
   state.records[state.idx]={qno:item.qno,topic:item.topic,type:item.type,userAns,answer:item.answer,ok};
+  updateWrong(item,ok);
   showFeedback(ok,item,userAns);
   $('#actions').innerHTML=navHtml();bindNav();
 }
@@ -648,12 +757,29 @@ function submitFill(item){
   $('#selfOk').onclick=()=>{fb.querySelector('.selfgrade').remove();afterAnswer(item,true,user)};
   $('#selfNo').onclick=()=>{fb.querySelector('.selfgrade').remove();afterAnswer(item,false,user)};
 }
-function finish(){$('#quiz').hidden=true;$('#summary').hidden=false;const total=state.items.length,ok=state.score;$('#scoreBig').textContent=`${ok} / ${total}`;$('#scoreSub').textContent=`正确率 ${total?Math.round(ok/total*100):0}% · 共 ${total} 题`;const wrong=state.records.filter(r=>r&&!r.ok);$('#wrongList').innerHTML=wrong.length?'<h3 style="margin:0 0 6px;font-size:15px">需要回看的题</h3>'+wrong.map(r=>`<div class="wrong-item"><b>${esc(r.qno)}</b> · ${esc(r.topic)} · ${LABEL[r.type]}<br>你的答案：${esc(r.userAns||'（空）')}　正确答案：${esc(displayAnswer(r.answer))}</div>`).join(''):'<div class="muted">这一组全对。</div>';typeset($('#summary'))}
-function reset(){state={types:state.types.slice(),count:state.count,pool:[],items:[],idx:0,score:0,records:[],answered:false,current:null,expect:''};$('#setup').hidden=false;$('#quiz').hidden=true;$('#summary').hidden=true;window.scrollTo({top:0,behavior:'smooth'})}
+function finish(){
+  $('#quiz').hidden=true;$('#summary').hidden=false;$('#bookPanel').hidden=false;$('#profileBar').hidden=false;
+  const total=state.items.length,ok=state.score;
+  $('#scoreBig').textContent=`${ok} / ${total}`;
+  $('#scoreSub').textContent=`正确率 ${total?Math.round(ok/total*100):0}% · 共 ${total} 题`;
+  const wrong=state.records.filter(r=>r&&!r.ok);
+  $('#wrongList').innerHTML=wrong.length?'<h3 style="margin:0 0 6px;font-size:15px">本组错题（需要回看）</h3>'+wrong.map(r=>`<div class="wrong-item"><b>${esc(r.qno)}</b> · ${esc(r.topic)} · ${LABEL[r.type]}<br>你的答案：${esc(r.userAns||'（空）')}　正确答案：${esc(displayAnswer(r.answer))}</div>`).join(''):'<div class="muted">这一组全对。</div>';
+  $('#wrongBookSummary').innerHTML=wrongBook.length?`当前错题单共 <b>${wrongBook.length}</b> 题；每题连续答对 3 次后自动移出。`:'当前错题单已清空。';
+  renderBook();typeset($('#summary'));
+}
+function reset(){state={types:state.types.slice(),count:state.count,pool:[],items:[],idx:0,score:0,records:[],answered:false,current:null,expect:''};$('#setup').hidden=false;$('#profileBar').hidden=false;$('#bookPanel').hidden=false;$('#quiz').hidden=true;$('#summary').hidden=true;window.scrollTo({top:0,behavior:'smooth'})}
 $$('.type-btn').forEach(b=>b.onclick=()=>toggleType(b.dataset.type));
 $('#countAllBtn').onclick=()=>{$('#countInput').value=$('#countMax').textContent;syncTypes()};
 $('#countInput').onchange=()=>{const n=Math.max(1,maxForTypes(state.types));let v=Math.floor(Number($('#countInput').value));if(!Number.isFinite(v)||v<1)v=10;if(v>n)v=n;$('#countInput').value=String(v)};
 $('#startBtn').onclick=start;$('#againBtn').onclick=start;$('#backBtn').onclick=reset;
+$('#profileApply').onclick=()=>switchProfile($('#profileInput').value);
+$('#autoFav').onchange=()=>{pdata().auto=$('#autoFav').checked;saveDB()};
+$('#exportBtn').onclick=exportJSON;
+$('#importBtn').onclick=()=>$('#importFile').click();
+$('#importFile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)importJSON(f);e.target.value=''};
+$('#favList').onclick=e=>{const b=e.target.closest('[data-remove-fav]');if(b)toggleFav(b.dataset.removeFav,false)};
+ensureProfile(profile);wrongBook=loadWrong();
+$('#profileInput').value=profile;$('#autoFav').checked=!!pdata().auto;renderBook();
 const params=new URLSearchParams(location.search);
 const qtypes=(params.get('types')||'').split(',').filter(Boolean);
 if(qtypes.length)applyTypes(qtypes);
