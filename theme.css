@@ -626,3 +626,32 @@ html[data-theme="dark"] .count-all { color: var(--accent) !important; }
   .quiz-shell > #quiz,
   .quiz-shell > #summary { width: 100%; }
 }
+
+/* Final wide layout for random quiz: full-width main + airy right rail */
+@media (min-width: 1200px) {
+  main.quiz-main {
+    max-width: none !important;
+    width: 100% !important;
+    padding-left: 20px !important;
+    padding-right: 0 !important;
+    margin: 0 !important;
+  }
+  main.quiz-main .quiz-hero {
+    width: min(980px, calc(100vw - 400px)) !important;
+    max-width: 980px !important;
+    margin-left: auto !important;
+    margin-right: 340px !important;
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+    box-sizing: border-box !important;
+  }
+  main.quiz-main .quiz-shell {
+    width: min(980px, calc(100vw - 400px)) !important;
+    max-width: 980px !important;
+    margin-left: auto !important;
+    margin-right: 340px !important;
+    padding: 0 18px 70px !important;
+    display: block !important;
+    box-sizing: border-box !important;
+  }
+}
