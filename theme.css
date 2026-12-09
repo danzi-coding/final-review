@@ -600,3 +600,27 @@ html[data-theme="dark"] .count-all { color: var(--accent) !important; }
 .book-item .book-meta { flex: 1; color: var(--muted); font-size: 12px; }
 .review-answer summary { cursor: pointer; color: var(--accent); font-weight: 700; padding: 4px 0; }
 .review-answer .answer-line { margin-top: 8px; }
+
+/* Wide screens: put the saved-question rail in the right margin, not inside content */
+@media (min-width: 1360px) {
+  .quiz-shell {
+    max-width: 980px !important;
+    margin-left: auto !important;
+    margin-right: 340px !important;
+    display: block !important;
+  }
+  .quiz-shell > #bookPanel {
+    position: fixed !important;
+    top: 78px !important;
+    right: 20px !important;
+    width: 300px !important;
+    max-height: calc(100vh - 96px) !important;
+    overflow: auto !important;
+    z-index: 20;
+    margin: 0 !important;
+  }
+  .quiz-shell > .profile-bar { width: 100%; }
+  .quiz-shell > #setup,
+  .quiz-shell > #quiz,
+  .quiz-shell > #summary { width: 100%; }
+}
