@@ -592,3 +592,11 @@ html[data-theme="dark"] .count-all { color: var(--accent) !important; }
   word-break: inherit !important;
   overflow-wrap: inherit !important;
 }
+
+/* saved row (main-area review, no cramped expansion) */
+.book-item { display: flex !important; align-items: center; gap: 8px; padding: 8px 10px !important; cursor: pointer; }
+.book-item:hover { border-color: var(--accent) !important; }
+.book-item .book-qno { color: var(--accent); font-weight: 700; min-width: 38px; }
+.book-item .book-meta { flex: 1; color: var(--muted); font-size: 12px; }
+.review-answer summary { cursor: pointer; color: var(--accent); font-weight: 700; padding: 4px 0; }
+.review-answer .answer-line { margin-top: 8px; }
