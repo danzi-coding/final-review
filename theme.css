@@ -655,3 +655,21 @@ html[data-theme="dark"] .count-all { color: var(--accent) !important; }
     box-sizing: border-box !important;
   }
 }
+
+/* 题库页每题收藏按钮 */
+.qcard .qhead { display: flex; align-items: center; flex-wrap: wrap; }
+.qcard .fav-btn {
+  margin-left: auto;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.qcard .fav-btn:hover { border-color: var(--accent); color: var(--accent); }
+.qcard .fav-btn.on { border-color: var(--accent); color: var(--accent); background: var(--soft); }

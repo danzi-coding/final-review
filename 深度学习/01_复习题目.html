@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-version="2026-12-09.12" lang="zh-CN">
+<html data-version="2026-12-09.13" lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -408,8 +408,8 @@ window.MathJax = {
 };
 </script>
 <script defer src="_assets/tex-svg.js"></script>
-<link rel="stylesheet" href="../theme.css?v=2026-12-09.12">
-<script src="../theme.js?v=2026-12-09.12"></script>
+<link rel="stylesheet" href="../theme.css?v=2026-12-09.13">
+<script src="../theme.js?v=2026-12-09.13"></script>
 </head>
 <body>
 <header class="topbar">
@@ -2061,6 +2061,57 @@ print(f&quot;Final Output Shape: {output.shape}&quot;)
 }
 </style>
 
-<script src="../update.js?v=2026-12-09.12"></script>
+<script src="../update.js?v=2026-12-09.13"></script>
+
+<script>
+/* 题库页：每道题都可以收藏，和随机抽题页共用同一份 localStorage 数据 */
+(function(){
+  var PROFILE_KEY='dsh_quiz_profile_v1', DB_KEY='dsh_quiz_db_v1';
+  function loadDB(){
+    try{
+      var x=JSON.parse(localStorage.getItem(DB_KEY)||'{}');
+      if(!x || !x.profiles) x={profiles:{}};
+      return x;
+    }catch(e){ return {profiles:{}}; }
+  }
+  var db=loadDB();
+  var profile=localStorage.getItem(PROFILE_KEY)||'本机';
+  function pd(){
+    if(!db.profiles[profile]) db.profiles[profile]={favorites:[],auto:false};
+    if(!Array.isArray(db.profiles[profile].favorites)) db.profiles[profile].favorites=[];
+    return db.profiles[profile];
+  }
+  function save(){ try{ localStorage.setItem(DB_KEY,JSON.stringify(db)); }catch(e){} }
+  function isFav(q){ return pd().favorites.indexOf(q)>=0; }
+  function toggle(q){
+    var p=pd(), i=p.favorites.indexOf(q);
+    if(i>=0) p.favorites.splice(i,1); else p.favorites.push(q);
+    save(); refresh();
+  }
+  function refresh(){
+    document.querySelectorAll('.qcard .fav-btn').forEach(function(b){
+      var on=isFav(b.dataset.qno);
+      b.classList.toggle('on',on);
+      b.textContent=on?'★ 已收藏':'☆ 收藏';
+      b.title=on?'点击取消收藏':'点击收藏';
+    });
+  }
+  document.querySelectorAll('.qcard').forEach(function(card){
+    var q=card.querySelector('.qno');
+    var head=card.querySelector('.qhead');
+    if(!q || !head) return;
+    var qno=q.textContent.trim();
+    if(!qno) return;
+    var b=document.createElement('button');
+    b.type='button'; b.className='fav-btn'; b.dataset.qno=qno;
+    b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); toggle(qno); });
+    head.appendChild(b);
+  });
+  refresh();
+  window.addEventListener('storage',function(e){
+    if(e.key===DB_KEY){ db=loadDB(); refresh(); }
+  });
+})();
+</script>
 </body>
 </html>
