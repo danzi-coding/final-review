@@ -13,6 +13,9 @@ $changed = 0
 foreach ($file in $htmlFiles) {
     $text = Get-Content -LiteralPath $file.FullName -Raw -Encoding UTF8
     $new = [regex]::Replace($text, 'data-version="[^"]*"', "data-version=`"$Version`"", 1)
+    $new = [regex]::Replace($new, '((?:\.\./)?theme\.css)(?:\?v=[^"]+)?', '$1?v=' + $Version)
+    $new = [regex]::Replace($new, '((?:\.\./)?theme\.js)(?:\?v=[^"]+)?', '$1?v=' + $Version)
+    $new = [regex]::Replace($new, '((?:\.\./)?update\.js)(?:\?v=[^"]+)?', '$1?v=' + $Version)
     if ($new -ne $text) {
         Set-Content -LiteralPath $file.FullName -Value $new -Encoding UTF8 -NoNewline
         $changed++
