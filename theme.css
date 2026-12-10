@@ -709,3 +709,20 @@ html[data-theme="dark"] .count-all { color: var(--accent) !important; }
 @media (max-width: 720px) {
   .count-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.wrong-start {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--paper));
+  color: var(--accent);
+  font: 700 13px/1.2 inherit;
+  cursor: pointer;
+}
+.wrong-start:hover { background: color-mix(in srgb, var(--accent) 20%, var(--paper)); }
+.wrong-start:disabled { opacity: .4; cursor: not-allowed; }
+.book-quiz-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.book-quiz-count { width: 58px; flex: 0 0 58px; padding: 8px 7px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); color: var(--ink); font: 700 13px/1.2 inherit; text-align: center; }
+.book-quiz-row .wrong-start { flex: 1; margin-top: 0; }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-version="2026-12-09.14" lang="zh-CN">
+<html data-version="2026-12-09.16" lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -488,8 +488,8 @@ body.qrail-page{padding-right:0}
 </style>
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
 <script defer src="_assets/tex-svg.js"></script>
-<link rel="stylesheet" href="../theme.css?v=2026-12-09.14">
-<script src="../theme.js?v=2026-12-09.14"></script>
+<link rel="stylesheet" href="../theme.css?v=2026-12-09.16">
+<script src="../theme.js?v=2026-12-09.16"></script>
 </head>
 <body class="quiz-page">
 <header class="topbar"><div class="topbar-inner"><a class="brand" href="../index.html"><span class="brand-dot"></span><span>深度学习 <em>· 期末复习</em></span></a><nav class="nav"><a href="index.html">入口</a><a href="00_知识点体系.html">知识点</a><a href="01_复习题目.html">题库</a><a href="02_参考答案与解析.html">答案</a><a href="05_动手学深度学习.html">教材</a><a href="04_复习计划.html">计划</a><a href="06_随机抽题.html" class="active">抽题</a></nav><button class="print-btn" type="button" onclick="window.print()">打印 / 存 PDF</button></div></header>
@@ -548,11 +548,13 @@ body.qrail-page{padding-right:0}
   <details id="bookPanel" class="setup-card book-card" open>
   <summary>我的收藏夹 <b id="favCount">0</b> · 错题单 <b id="wrongCount">0</b></summary>
   <div id="bookBody" class="book-body">
-    <p class="book-hint">收藏夹长期保存；错题单只在当前浏览器标签页内保存，关闭标签页后清空。每题连续答对 3 次，自动移出错题单。</p>
+    <p class="book-hint">收藏夹与错题单都保存在当前浏览器（同一用户档案）。错题可手动移除，或连续答对 3 次自动移出；清除浏览器网站数据才会丢失。</p>
     <h3>收藏夹</h3>
     <div id="favList" class="book-list"></div>
+    <div class="book-quiz-row"><input class="book-quiz-count" id="favPickCount" type="number" min="1" value="5" inputmode="numeric" aria-label="收藏抽题数量"><button class="wrong-start" id="favQuizBtn" type="button" disabled>收藏抽题</button></div>
     <h3>错题单</h3>
     <div id="wrongBookList" class="book-list"></div>
+    <div class="book-quiz-row"><input class="book-quiz-count" id="wrongPickCount" type="number" min="1" value="5" inputmode="numeric" aria-label="错题抽题数量"><button class="wrong-start" id="wrongStartBtn" type="button" disabled>错题抽题</button></div>
   </div>
 </details>
 </div>
@@ -573,8 +575,15 @@ function pdata(){return ensureProfile(profile)}
 function saveDB(){localStorage.setItem(DB_KEY,JSON.stringify(db))}
 let wrongBook=[];
 function wrongKey(){return WRONG_PREFIX+profile}
-function loadWrong(){try{const a=JSON.parse(sessionStorage.getItem(wrongKey())||'[]');return Array.isArray(a)?a.filter(x=>x&&QMAP[x.qno]).map(x=>({qno:x.qno,streak:Number(x.streak)||0})):[]}catch(e){return[]}}
-function saveWrong(){sessionStorage.setItem(wrongKey(),JSON.stringify(wrongBook))}
+function loadWrong(){
+  try{
+    let raw=localStorage.getItem(wrongKey());
+    if(raw===null){raw=sessionStorage.getItem(wrongKey());if(raw)localStorage.setItem(wrongKey(),raw);}
+    const a=JSON.parse(raw||'[]');
+    return Array.isArray(a)?a.filter(x=>x&&QMAP[x.qno]).map(x=>({qno:x.qno,streak:Number(x.streak)||0})):[];
+  }catch(e){return[]}
+}
+function saveWrong(){try{localStorage.setItem(wrongKey(),JSON.stringify(wrongBook))}catch(e){}}
 function isFav(qno){return pdata().favorites.includes(qno)}
 function toggleFav(qno,force){
   const arr=pdata().favorites, i=arr.indexOf(qno), turn=force===undefined?!isFav(qno):!!force;
@@ -613,7 +622,7 @@ function toggleWrongManual(item){
   saveWrong();renderBook();renderTools(item);
 }
 function bookItemHtml(item, meta, removable){
-  const rm=removable?`<button type="button" class="book-remove" data-remove-fav="${esc(item.qno)}">移除</button>`:'';
+  const rm=removable==='fav'?`<button type="button" class="book-remove" data-remove-fav="${esc(item.qno)}">移除</button>`:removable==='wrong'?`<button type="button" class="book-remove" data-remove-wrong="${esc(item.qno)}">移除</button>`:'';
   return `<div class="book-item" data-open-q="${esc(item.qno)}" role="button" tabindex="0"><span class="book-qno">${esc(item.qno)}</span><span class="book-meta">${esc(item.topic)} · ${LABEL[item.type]}${meta?' · '+esc(meta):''}</span>${rm}</div>`;
 }
 function renderBook(){
@@ -622,8 +631,14 @@ function renderBook(){
   const fc=document.getElementById('favCount'), wc=document.getElementById('wrongCount');
   if(fc)fc.textContent=fav.length;if(wc)wc.textContent=wb.length;
   const fl=document.getElementById('favList'), wl=document.getElementById('wrongBookList');
-  if(fl)fl.innerHTML=fav.length?fav.map(q=>bookItemHtml(QMAP[q],'',true)).join(''):'<div class="book-empty">暂无收藏。</div>';
-  if(wl)wl.innerHTML=wb.length?wb.map(x=>bookItemHtml(QMAP[x.qno],'已连对 '+x.streak+'/3',false)).join(''):'<div class="book-empty">错题单为空。</div>';
+  if(fl)fl.innerHTML=fav.length?fav.map(q=>bookItemHtml(QMAP[q],'', 'fav')).join(''):'<div class="book-empty">暂无收藏。</div>';
+  if(wl)wl.innerHTML=wb.length?wb.map(x=>bookItemHtml(QMAP[x.qno],'已连对 '+x.streak+'/3', 'wrong')).join(''):'<div class="book-empty">错题单为空。</div>';
+  const fp=document.getElementById('favPickCount'),fq=document.getElementById('favQuizBtn');
+  if(fp){fp.max=String(Math.max(1,fav.length));if(!fp.value||Number(fp.value)>fav.length)fp.value=String(Math.min(5,fav.length)||1);fp.disabled=!fav.length;}
+  if(fq){fq.disabled=!fav.length;fq.textContent='收藏抽题';}
+  const wp=document.getElementById('wrongPickCount'),ws=document.getElementById('wrongStartBtn');
+  if(wp){wp.max=String(Math.max(1,wb.length));if(!wp.value||Number(wp.value)>wb.length)wp.value=String(Math.min(5,wb.length)||1);wp.disabled=!wb.length;}
+  if(ws){ws.disabled=!wb.length;ws.textContent='错题抽题';}
 }
 function openSaved(qno){
   const item=QMAP[qno]; if(!item)return;
@@ -776,6 +791,23 @@ function start(){
   $('#summary').hidden=true;$('#quiz').hidden=false;
   render();
 }
+function startBookQuiz(kind){
+  const isFav=kind==='fav';
+  const src=(isFav?pdata().favorites.map(q=>QMAP[q]):wrongBook.map(x=>QMAP[x.qno])).filter(Boolean);
+  if(!src.length){alert(isFav?'收藏夹为空，先收藏几道题。':'错题单为空，先做几道题。');return}
+  const inp=isFav?$('#favPickCount'):$('#wrongPickCount');
+  let n=Math.floor(Number(inp.value));
+  if(!Number.isFinite(n)||n<1)n=Math.min(5,src.length);
+  n=Math.max(1,Math.min(n,src.length));
+  inp.value=String(n);
+  state.reviewing=false;state.reviewReturn=null;
+  state.items=shuffle(src).slice(0,n);
+  state.count=state.items.length;state.idx=0;state.score=0;state.records=[];
+  state.answered=false;state.current=null;state.expect='';
+  $('#setup').hidden=true;$('#profileBar').hidden=true;
+  $('#summary').hidden=true;$('#quiz').hidden=false;$('#bookPanel').hidden=false;
+  render();
+}
 function render(){const item=state.items[state.idx];state.current=item;state.answered=false;state.expect='';$('#qbadge').textContent=LABEL[item.type];$('#qbadge').className='qbadge '+item.type;$('#qtopic').textContent=item.topic;$('#qprogress').textContent=`第 ${state.idx+1} / ${state.items.length} 题`;const pct=state.items.length?((state.idx)/state.items.length*100):0;$('#progressBar').style.width=pct+'%';$('#qtext').innerHTML=item.question;$('#feedback').hidden=true;$('#feedback').innerHTML='';$('#answerArea').innerHTML='';$('#actions').innerHTML='';buildAnswer(item);typeset($('#quiz'));const rec=state.records[state.idx];if(rec)reviewQuestion(item,rec)}
 function buildAnswer(item){
   const area=$('#answerArea'), acts=$('#actions');
@@ -889,14 +921,14 @@ function finish(){
 function reset(){state={types:state.types.slice(),count:state.count,counts:{...state.counts},pool:[],items:[],idx:0,score:0,records:[],answered:false,current:null,expect:'',reviewing:false,reviewReturn:null};$('#setup').hidden=false;$('#profileBar').hidden=false;$('#bookPanel').hidden=false;$('#quiz').hidden=true;$('#summary').hidden=true;window.scrollTo({top:0,behavior:'smooth'})}
 $$('.type-btn').forEach(b=>b.onclick=()=>toggleType(b.dataset.type));
 ALL_TYPES.forEach(t=>{const el=$(COUNT_INPUT[t]);if(!el)return;el.addEventListener('input',updateCountNote);el.addEventListener('change',()=>{readCounts();syncTypes()})});
-$('#startBtn').onclick=start;$('#againBtn').onclick=start;$('#backBtn').onclick=reset;
+$('#startBtn').onclick=start;$('#favQuizBtn').onclick=()=>startBookQuiz('fav');$('#wrongStartBtn').onclick=()=>startBookQuiz('wrong');$('#againBtn').onclick=start;$('#backBtn').onclick=reset;
 $('#profileApply').onclick=()=>switchProfile($('#profileInput').value);
 $('#autoFav').onchange=()=>{pdata().auto=$('#autoFav').checked;saveDB()};
 $('#exportBtn').onclick=exportJSON;
 $('#importBtn').onclick=()=>$('#importFile').click();
 $('#importFile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)importJSON(f);e.target.value=''};
 $('#favList').onclick=e=>{const b=e.target.closest('[data-remove-fav]');if(b){e.stopPropagation();toggleFav(b.dataset.removeFav,false);return;}const r=e.target.closest('[data-open-q]');if(r)openSaved(r.dataset.openQ);};
-$('#wrongBookList').onclick=e=>{const r=e.target.closest('[data-open-q]');if(r)openSaved(r.dataset.openQ)};
+$('#wrongBookList').onclick=e=>{const b=e.target.closest('[data-remove-wrong]');if(b){e.stopPropagation();wrongBook=wrongBook.filter(x=>x.qno!==b.dataset.removeWrong);saveWrong();renderBook();return;}const r=e.target.closest('[data-open-q]');if(r)openSaved(r.dataset.openQ)};
 ensureProfile(profile);wrongBook=loadWrong();
 $('#profileInput').value=profile;$('#autoFav').checked=!!pdata().auto;renderBook();
 function parseCountsParam(s){
@@ -939,6 +971,6 @@ if(cps){
 }
 if(params.get('autostart')==='1')start();
 </script>
-<script src="../update.js?v=2026-12-09.14"></script>
+<script src="../update.js?v=2026-12-09.16"></script>
 </body>
 </html>
