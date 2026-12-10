@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html data-version="2026-12-09.16" lang="zh-CN">
+﻿<!DOCTYPE html>
+<html data-version="2026-12-10.17" lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -152,8 +152,8 @@ figcaption{margin-top:8px;color:var(--muted);font-size:13px;line-height:1.6}
 
 </style>
 <style>@media print{@page{size:A4;margin:14mm}html,body{margin:0!important;padding:0!important}}</style>
-<link rel="stylesheet" href="../theme.css?v=2026-12-09.16">
-<script src="../theme.js?v=2026-12-09.16"></script>
+<link rel="stylesheet" href="../theme.css?v=2026-12-10.17">
+<script src="../theme.js?v=2026-12-10.17"></script>
 </head>
 <body>
 <div id="progress"></div>
@@ -492,11 +492,16 @@ B. <span class="math inline">\(2\)</span><br />
 C. <span class="math inline">\(1/2\)</span><br />
 D. <span class="math inline">\(1\)</span></p>
 <p class="answer"><strong>答案：D。</strong></p>
-<p>闭环特征方程：
-<div class="math block">\[
-s^2+2s+K^*=0.
-\]</div>
-分离点是重根点，判别式 <span class="math inline">\(4-4K^*=0\Rightarrow K^*=1\)</span>，重根 <span class="math inline">\(s=-1\)</span>。</p>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>列闭环特征方程</strong>：单位负反馈下 <span class="math inline">\(1+G(s)=0\)</span>，即
+<div class="math block">\[1+\frac{K^*}{s(s+2)}=0 \Longrightarrow s^2+2s+K^*=0.\]</div></li>
+<li><span class="step-badge">第 2 步</span><strong>求分离点</strong>：分离点对应特征方程的实轴重根，可由判别式 <span class="math inline">\(\Delta=0\)</span> 或 <span class="math inline">\(\dfrac{dK^*}{ds}=0\)</span> 求解：
+<div class="math block">\[K^*=-(s^2+2s) \Longrightarrow \frac{dK^*}{ds}=-(2s+2)=0 \Longrightarrow s_d=-1.\]</div>
+检验：<span class="math inline">\(s_d=-1\)</span> 落在实轴根轨迹段 <span class="math inline">\((-2,0)\)</span> 上，有效。</li>
+<li><span class="step-badge">第 3 步</span><strong>代回求增益</strong>：
+<div class="math block">\[K^* = -s_d(s_d+2) = -(-1)(-1+2) = 1.\]</div>
+（也可由判别式 <span class="math inline">\(2^2-4K^*=0 \Rightarrow K^*=1\)</span> 直接得出。）</li>
+</ul>
 <hr />
 <p><strong>C09.</strong> 单位负反馈系统的开环传递函数为 <span class="math inline">\(G(s)=\dfrac{K^*}{s(s+4)}\)</span>，则分离点处的 <span class="math inline">\(K^*\)</span> 为？</p>
 <p>A. <span class="math inline">\(0\)</span><br />
@@ -504,10 +509,11 @@ B. <span class="math inline">\(4\)</span><br />
 C. <span class="math inline">\(2\)</span><br />
 D. <span class="math inline">\(1\)</span></p>
 <p class="answer"><strong>答案：B。</strong></p>
-<p><div class="math block">\[
-s^2+4s+K^*=0,\qquad 16-4K^*=0\Rightarrow K^*=4,
-\]</div>
-重根 <span class="math inline">\(s=-2\)</span>。</p>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>列闭环特征方程</strong>：<span class="math inline">\(1+\dfrac{K^*}{s(s+4)}=0 \Longrightarrow s^2+4s+K^*=0\)</span>。</li>
+<li><span class="step-badge">第 2 步</span><strong>求分离点</strong>：由 <span class="math inline">\(K^*=-(s^2+4s)\)</span>，令 <span class="math inline">\(\dfrac{dK^*}{ds}=-(2s+4)=0 \Rightarrow s_d=-2\)</span>（落在实轴根轨迹段 <span class="math inline">\((-4,0)\)</span> 上，有效）。</li>
+<li><span class="step-badge">第 3 步</span><strong>代回求增益</strong>：<span class="math inline">\(K^*=-s_d(s_d+4)=-(-2)(-2+4)=4\)</span>（或由判别式 <span class="math inline">\(\Delta=4^2-4K^*=0\Rightarrow K^*=4\)</span>）。</li>
+</ul>
 <hr />
 <p><strong>C10.</strong> 下列哪个二阶特征方程对应的系统是稳定的？</p>
 <p>A. <span class="math inline">\(4s^2+1=0\)</span><br />
@@ -549,9 +555,8 @@ B. <span class="math inline">\(\dfrac{1}{(s+2)^2}\)</span><br />
 C. <span class="math inline">\(\dfrac{1}{s^2}\)</span><br />
 D. <span class="math inline">\(\dfrac{s}{(s+2)^2}\)</span></p>
 <p class="answer"><strong>答案：B。</strong></p>
-<div class="math block">\[
-\mathcal L\{te^{-2t}\}=\frac{1}{(s+2)^2}.
-\]</div>
+<p>由基础变换对 <span class="math inline">\(\mathcal L\{t\}=\dfrac{1}{s^2}\)</span>，再套用<strong>频移性质</strong>（时域乘 <span class="math inline">\(e^{-at}\)</span> 等价于复域 <span class="math inline">\(s\to s+a\)</span>），这里 <span class="math inline">\(a=2\)</span>：</p>
+<div class="math block">\[\mathcal L\{te^{-2t}\}=\left.\frac{1}{s^2}\right|_{s\to s+2}=\frac{1}{(s+2)^2}.\]</div>
 <hr />
 <p><strong>C14.</strong> 一阶系统 <span class="math inline">\(\Phi(s)=\dfrac{1}{2s+1}\)</span>，按 5% 误差带，调节时间约为？</p>
 <p>A. 2 秒<br />
@@ -643,84 +648,142 @@ D. <span class="math inline">\(\dfrac{(2k+1)\pi}{n}\)</span></p>
 </li>
 </ol>
 <h4>解答</h4>
-<p><strong>1.</strong> 部分分式：
-<div class="math block">\[
-\frac{1}{(s+2)(s+3)}=\frac{1}{s+2}-\frac{1}{s+3}.
-\]</div>
-所以
-<div class="math block">\[
-\boxed{x(t)=\left(e^{-2t}-e^{-3t}\right)u(t)}.
-\]</div></p>
-<p><strong>2.</strong> 拆成余弦、正弦的标准变换对：
-<div class="math block">\[
-\frac{s+1}{s^2+25}
-=\frac{s}{s^2+25}+\frac15\cdot\frac{5}{s^2+25}.
-\]</div>
-所以
-<div class="math block">\[
-\boxed{x(t)=\left(\cos 5t+\frac15\sin 5t\right)u(t)}.
-\]</div></p>
-<p><strong>3.</strong> 部分分式：
-<div class="math block">\[
-\frac{s+1}{s(s^2+2s+2)}
-=\frac{1}{2s}-\frac12\cdot\frac{s}{(s+1)^2+1}.
-\]</div>
-又
-<div class="math block">\[
-\frac{s}{(s+1)^2+1}
-=\frac{s+1}{(s+1)^2+1}-\frac{1}{(s+1)^2+1},
-\]</div>
-因此
-<div class="math block">\[
-\boxed{x(t)=\frac12\left[1-e^{-t}\cos t+e^{-t}\sin t\right]u(t)}.
-\]</div></p>
-<p><strong>4.</strong> 先做多项式除法：
-<div class="math block">\[
-\frac{s^2+1}{s^2+3s-4}
-=1+\frac{-3s+5}{(s-1)(s+4)}.
-\]</div>
-再部分分式：
-<div class="math block">\[
-\frac{-3s+5}{(s-1)(s+4)}
-=\frac{2/5}{s-1}-\frac{17/5}{s+4}.
-\]</div>
-所以
-<div class="math block">\[
-\boxed{f(t)=\delta(t)+\left(\frac25 e^{t}-\frac{17}{5}e^{-4t}\right)u(t)}.
-\]</div></p>
 <blockquote>
-<p>常数项 1 的拉氏反变换是 <span class="math inline">\(\delta(t)\)</span>，不能漏掉，也不能当成常数 <span class="math inline">\(1\)</span>。</p>
+<p><strong>学习提示</strong>：拉普拉斯反变换固定四步法——① <strong>看真假</strong>（分子次数 <span class="math inline">\(\ge\)</span> 分母次数时先做多项式除法）；② <strong>分因式</strong>（分母拆成一次实因子与不可约二次因子）；③ <strong>求系数</strong>（单实极点用遮盖法/留数法最快，含二次因子用通分对比系数）；④ <strong>查表还原</strong>（配方凑 <span class="math inline">\(s+a\)</span> 与 <span class="math inline">\(\omega\)</span>，带 <span class="math inline">\(e^{-\tau s}\)</span> 时最后整体做时移）。</p>
 </blockquote>
-<p><strong>5.</strong> 时移定理：
-<div class="math block">\[
-\mathcal L^{-1}\left\{e^{-3s}\cdot\frac{1}{s-1}\right\}
-=e^{t-3}u(t-3).
-\]</div>
-所以
-<div class="math block">\[
-\boxed{x(t)=e^{t-3}u(t-3)}.
-\]</div></p>
-<p><strong>6.</strong><br />
-<div class="math block">\[
--\frac{1}{s(s+1)}=-\frac1s+\frac{1}{s+1}.
-\]</div>
-所以
-<div class="math block">\[
-\boxed{f(t)=\left(e^{-t}-1\right)u(t)}.
-\]</div></p>
-<p><strong>7.</strong> 先因式分解：
-<div class="math block">\[
-s^2+3s-4=(s-1)(s+4).
-\]</div>
-部分分式：
-<div class="math block">\[
-\frac{s+1}{(s+2)(s-1)(s+4)}
-=\frac{1/6}{s+2}+\frac{2/15}{s-1}-\frac{3/10}{s+4}.
-\]</div>
-所以
-<div class="math block">\[
-\boxed{x(t)=\left(\frac16 e^{-2t}-\frac{3}{10}e^{-4t}+\frac{2}{15}e^{t}\right)u(t)}.
-\]</div></p>
+
+<div class="subq-block">
+<p class="subq-title"><strong>1.</strong> <span class="math inline">\(X(s)=\dfrac{1}{(s+2)(s+3)}\)</span></p>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>判断类型并设部分分式</strong>：分子 0 次、分母 2 次，为真分式；分母有两个互异单实极点 <span class="math inline">\(s_1=-2,\ s_2=-3\)</span>，设：
+<div class="math block">\[\frac{1}{(s+2)(s+3)}=\frac{A}{s+2}+\frac{B}{s+3}.\]</div></li>
+<li><span class="step-badge">第 2 步</span><strong>遮盖法/留数法求待定系数 <span class="math inline">\(A, B\)</span></strong>：
+<ul>
+<li>求 <span class="math inline">\(A\)</span>：捂住 <span class="math inline">\((s+2)\)</span>，令 <span class="math inline">\(s+2=0\Rightarrow s=-2\)</span> 代入剩余部分：
+<div class="math block">\[A=\left.(s+2)X(s)\right|_{s=-2}=\left.\frac{1}{s+3}\right|_{s=-2}=\frac{1}{-2+3}=1;\]</div></li>
+<li>求 <span class="math inline">\(B\)</span>：捂住 <span class="math inline">\((s+3)\)</span>，令 <span class="math inline">\(s+3=0\Rightarrow s=-3\)</span> 代入剩余部分：
+<div class="math block">\[B=\left.(s+3)X(s)\right|_{s=-3}=\left.\frac{1}{s+2}\right|_{s=-3}=\frac{1}{-3+2}=-1.\]</div></li>
+</ul>
+（通分验算：<span class="math inline">\(\dfrac{1}{s+2}-\dfrac{1}{s+3}=\dfrac{(s+3)-(s+2)}{(s+2)(s+3)}=\dfrac{1}{(s+2)(s+3)}\)</span>，正确。）</li>
+<li><span class="step-badge">第 3 步</span><strong>查表逐项反变换</strong>：利用 <span class="math inline">\(\mathcal L^{-1}\left\{\dfrac{1}{s+a}\right\}=e^{-at}u(t)\)</span>，分别取 <span class="math inline">\(a=2\)</span> 和 <span class="math inline">\(a=3\)</span>：
+<div class="math block">\[\mathcal L^{-1}\left\{\frac{1}{s+2}\right\}=e^{-2t}u(t),\qquad \mathcal L^{-1}\left\{\frac{1}{s+3}\right\}=e^{-3t}u(t).\]</div>
+合并得：
+<div class="math block">\[\boxed{x(t)=\left(e^{-2t}-e^{-3t}\right)u(t)}.\]</div></li>
+</ul>
+</div>
+
+<div class="subq-block">
+<p class="subq-title"><strong>2.</strong> <span class="math inline">\(X(s)=\dfrac{s+1}{s^2+25}\)</span></p>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>识别分母结构与对应公式</strong>：分母 <span class="math inline">\(s^2+25=s^2+5^2\)</span> 对应共轭纯虚极点（<span class="math inline">\(\omega=5\)</span>），在实数域不可再分解，直接对应正弦/余弦变换对：
+<div class="math block">\[\mathcal L^{-1}\left\{\frac{s}{s^2+\omega^2}\right\}=\cos\omega t\cdot u(t),\qquad \mathcal L^{-1}\left\{\frac{\omega}{s^2+\omega^2}\right\}=\sin\omega t\cdot u(t).\]</div></li>
+<li><span class="step-badge">第 2 步</span><strong>拆分子并凑标准系数</strong>：把分子 <span class="math inline">\(s+1\)</span> 拆成含 <span class="math inline">\(s\)</span> 项与常数项；常数项为凑出标准分子 <span class="math inline">\(\omega=5\)</span>，在前面配系数 <span class="math inline">\(\dfrac15\)</span>：
+<div class="math block">\[\frac{s+1}{s^2+25}=\frac{s}{s^2+5^2}+\frac{1}{s^2+5^2}=\frac{s}{s^2+5^2}+\frac15\cdot\frac{5}{s^2+5^2}.\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>逐项反变换</strong>：代入 <span class="math inline">\(\omega=5\)</span> 得：
+<div class="math block">\[\boxed{x(t)=\left(\cos 5t+\frac15\sin 5t\right)u(t)}.\]</div></li>
+</ul>
+</div>
+
+<div class="subq-block">
+<p class="subq-title"><strong>3.</strong> <span class="math inline">\(X(s)=\dfrac{s+1}{s(s^2+2s+2)}\)</span></p>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>分析极点并设部分分式</strong>：分母含一个单实极点 <span class="math inline">\(s=0\)</span>，以及二次因子 <span class="math inline">\(s^2+2s+2\)</span>。检验判别式：
+<div class="math block">\[\Delta=2^2-4\times1\times2=-4&lt;0,\]</div>
+说明它对应一对共轭复极点，实数域不可因式分解，因此对应项的分子设为一次式 <span class="math inline">\(Bs+C\)</span>：
+<div class="math block">\[\frac{s+1}{s(s^2+2s+2)}=\frac{A}{s}+\frac{Bs+C}{s^2+2s+2}.\]</div></li>
+<li><span class="step-badge">第 2 步</span><strong>求待定系数 <span class="math inline">\(A, B, C\)</span></strong>：
+<ul>
+<li>先用遮盖法快速求实极点系数 <span class="math inline">\(A\)</span>：
+<div class="math block">\[A=\left.sX(s)\right|_{s=0}=\left.\frac{s+1}{s^2+2s+2}\right|_{s=0}=\frac{0+1}{0+0+2}=\frac12.\]</div></li>
+<li>把等式右边通分，令分子恒等于左式分子 <span class="math inline">\(s+1\)</span>：
+<div class="math block">\[A(s^2+2s+2)+(Bs+C)s=(A+B)s^2+(2A+C)s+2A \equiv 0\cdot s^2+1\cdot s+1.\]</div></li>
+<li>比较等式两端 <span class="math inline">\(s^2,s^1,s^0\)</span> 的同次幂系数：
+<div class="math block">\[\begin{cases}
+2A=1 \;\Rightarrow\; A=\dfrac12 &amp; \text{（与遮盖法一致）},\\[6pt]
+A+B=0 \;\Rightarrow\; B=-A=-\dfrac12,\\[6pt]
+2A+C=1 \;\Rightarrow\; 1+C=1 \;\Rightarrow\; C=0.
+\end{cases}\]</div></li>
+<li>代回展开式：
+<div class="math block">\[X(s)=\frac{1}{2s}-\frac12\cdot\frac{s}{s^2+2s+2}.\]</div></li>
+</ul></li>
+<li><span class="step-badge">第 3 步</span><strong>二次分母配方 + 分子凑 <span class="math inline">\(s+a\)</span></strong>：
+<ul>
+<li>分母配方：<span class="math inline">\(s^2+2s+2=(s+1)^2+1^2\)</span>，由此读出衰减系数 <span class="math inline">\(a=1\)</span>、角频率 <span class="math inline">\(\omega=1\)</span>；</li>
+<li>对照衰减振荡标准型 <span class="math inline">\(\dfrac{s+a}{(s+a)^2+\omega^2}\)</span> 与 <span class="math inline">\(\dfrac{\omega}{(s+a)^2+\omega^2}\)</span>，把分子 <span class="math inline">\(s\)</span> 写成 <span class="math inline">\((s+1)-1\)</span>：
+<div class="math block">\[\frac{s}{(s+1)^2+1^2}=\frac{(s+1)-1}{(s+1)^2+1^2}=\frac{s+1}{(s+1)^2+1^2}-\frac{1}{(s+1)^2+1^2}.\]</div></li>
+<li>代回 <span class="math inline">\(X(s)\)</span> 并展开括号（<strong>注意负负得正</strong>）：
+<div class="math block">\[X(s)=\frac12\cdot\frac1s-\frac12\left[\frac{s+1}{(s+1)^2+1^2}-\frac{1}{(s+1)^2+1^2}\right]=\frac12\cdot\frac1s-\frac12\cdot\frac{s+1}{(s+1)^2+1^2}+\frac12\cdot\frac{1}{(s+1)^2+1^2}.\]</div></li>
+</ul></li>
+<li><span class="step-badge">第 4 步</span><strong>逐项反变换</strong>：
+<div class="math block">\[\mathcal L^{-1}\left\{\frac1s\right\}=u(t),\qquad \mathcal L^{-1}\left\{\frac{s+1}{(s+1)^2+1^2}\right\}=e^{-t}\cos t\cdot u(t),\qquad \mathcal L^{-1}\left\{\frac{1}{(s+1)^2+1^2}\right\}=e^{-t}\sin t\cdot u(t).\]</div>
+合并提取 <span class="math inline">\(\dfrac12\)</span> 得：
+<div class="math block">\[\boxed{x(t)=\frac12\left[1-e^{-t}\cos t+e^{-t}\sin t\right]u(t)}.\]</div></li>
+</ul>
+</div>
+
+<div class="subq-block">
+<p class="subq-title"><strong>4.</strong> <span class="math inline">\(F(s)=\dfrac{s^2+1}{s^2+3s-4}\)</span></p>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>判断假分式并作多项式除法</strong>：分子最高次（2）等于分母最高次（2），属于<strong>假分式</strong>，必须先化为“多项式 + 真分式”。将分子配出分母项 <span class="math inline">\((s^2+3s-4)\)</span>：
+<div class="math block">\[s^2+1=(s^2+3s-4)+(-3s+5) \Longrightarrow F(s)=\frac{(s^2+3s-4)+(-3s+5)}{s^2+3s-4}=1+\frac{-3s+5}{s^2+3s-4}.\]</div></li>
+<li><span class="step-badge">第 2 步</span><strong>对分母因式分解</strong>：由十字相乘法（<span class="math inline">\((-1)\times 4=-4,\ -1+4=3\)</span>）：
+<div class="math block">\[s^2+3s-4=(s-1)(s+4).\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>对余下的真分式作部分分式展开</strong>：设 <span class="math inline">\(\dfrac{-3s+5}{(s-1)(s+4)}=\dfrac{A}{s-1}+\dfrac{B}{s+4}\)</span>，用遮盖法求 <span class="math inline">\(A, B\)</span>：
+<div class="math block">\[A=\left.\frac{-3s+5}{s+4}\right|_{s=1}=\frac{-3\times1+5}{1+4}=\frac25,\qquad B=\left.\frac{-3s+5}{s-1}\right|_{s=-4}=\frac{-3\times(-4)+5}{-4-1}=\frac{17}{-5}=-\frac{17}{5}.\]</div>
+（验算分子：<span class="math inline">\(\frac25(s+4)-\frac{17}{5}(s-1)=\frac{2s+8-17s+17}{5}=-3s+5\)</span>，无误。）故：
+<div class="math block">\[F(s)=1+\frac{2/5}{s-1}-\frac{17/5}{s+4}.\]</div></li>
+<li><span class="step-badge">第 4 步</span><strong>逐项反变换</strong>：常数项 <span class="math inline">\(1 \longleftrightarrow \delta(t)\)</span>，<span class="math inline">\(\dfrac{1}{s-1}\longleftrightarrow e^{t}u(t)\)</span>（<span class="math inline">\(a=-1\)</span>），<span class="math inline">\(\dfrac{1}{s+4}\longleftrightarrow e^{-4t}u(t)\)</span>（<span class="math inline">\(a=4\)</span>），汇总得：
+<div class="math block">\[\boxed{f(t)=\delta(t)+\left(\frac25 e^{t}-\frac{17}{5}e^{-4t}\right)u(t)}.\]</div></li>
+</ul>
+<blockquote>
+<p><strong>易错提醒</strong>：常数项 <span class="math inline">\(1\)</span> 的拉氏反变换是单位冲激 <span class="math inline">\(\delta(t)\)</span>，不能漏掉，也不能错写成常数 <span class="math inline">\(1\)</span> 或 <span class="math inline">\(u(t)\)</span>。</p>
+</blockquote>
+</div>
+
+<div class="subq-block">
+<p class="subq-title"><strong>5.</strong> <span class="math inline">\(X(s)=\dfrac{e^{-3s}}{s-1}\)</span></p>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>分离延迟因子与基函数</strong>：改写成 <span class="math inline">\(X(s)=e^{-\tau s}F_0(s)=e^{-3s}\cdot\dfrac{1}{s-1}\)</span>，其中延迟时间 <span class="math inline">\(\tau=3\)</span>，不含延迟的基函数 <span class="math inline">\(F_0(s)=\dfrac{1}{s-1}\)</span>。</li>
+<li><span class="step-badge">第 2 步</span><strong>先求基函数的拉氏反变换</strong>：由 <span class="math inline">\(\mathcal L^{-1}\left\{\dfrac{1}{s+a}\right\}=e^{-at}u(t)\)</span>，令 <span class="math inline">\(a=-1\)</span> 得：
+<div class="math block">\[f_0(t)=\mathcal L^{-1}\left\{\frac{1}{s-1}\right\}=e^{t}u(t).\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>套用时移定理</strong>：由 <span class="math inline">\(\mathcal L^{-1}\{e^{-\tau s}F_0(s)\}=f_0(t-\tau)u(t-\tau)\)</span>，把 <span class="math inline">\(f_0(t)\)</span> 中<strong>所有出现 <span class="math inline">\(t\)</span> 的位置</strong>（指数和阶跃函数）全部整体替换为 <span class="math inline">\(t-3\)</span>：
+<div class="math block">\[\boxed{x(t)=e^{t-3}u(t-3)}.\]</div></li>
+</ul>
+<blockquote>
+<p><strong>易错提醒</strong>：指数与阶跃函数必须同时写成 <span class="math inline">\(t-3\)</span>，不能只改一半（如错写成 <span class="math inline">\(e^{t-3}u(t)\)</span> 或 <span class="math inline">\(e^{t}u(t-3)\)</span>）。</p>
+</blockquote>
+</div>
+
+<div class="subq-block">
+<p class="subq-title"><strong>6.</strong> <span class="math inline">\(F(s)=-\dfrac{1}{s(s+1)}\)</span></p>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>设部分分式</strong>：分母有两个单实极点 <span class="math inline">\(s_1=0,\ s_2=-1\)</span>，设 <span class="math inline">\(-\dfrac{1}{s(s+1)}=\dfrac{A}{s}+\dfrac{B}{s+1}\)</span>。</li>
+<li><span class="step-badge">第 2 步</span><strong>遮盖法求 <span class="math inline">\(A, B\)</span></strong>：
+<div class="math block">\[A=\left.sF(s)\right|_{s=0}=\left.\frac{-1}{s+1}\right|_{s=0}=-1,\qquad B=\left.(s+1)F(s)\right|_{s=-1}=\left.\frac{-1}{s}\right|_{s=-1}=\frac{-1}{-1}=1.\]</div>
+（也可直接裂项：<span class="math inline">\(-\dfrac{1}{s(s+1)}=-\left(\dfrac1s-\dfrac{1}{s+1}\right)=-\dfrac1s+\dfrac{1}{s+1}\)</span>。）</li>
+<li><span class="step-badge">第 3 步</span><strong>逐项反变换</strong>：由 <span class="math inline">\(\mathcal L^{-1}\{1/s\}=u(t)\)</span> 与 <span class="math inline">\(\mathcal L^{-1}\{1/(s+1)\}=e^{-t}u(t)\)</span> 得：
+<div class="math block">\[f(t)=-u(t)+e^{-t}u(t)=\boxed{\left(e^{-t}-1\right)u(t)}.\]</div></li>
+</ul>
+</div>
+
+<div class="subq-block">
+<p class="subq-title"><strong>7.</strong> <span class="math inline">\(X(s)=\dfrac{s+1}{(s+2)(s^2+3s-4)}\)</span></p>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>将分母彻底因式分解</strong>：先对二次因子十字相乘分解 <span class="math inline">\(s^2+3s-4=(s-1)(s+4)\)</span>，于是：
+<div class="math block">\[X(s)=\frac{s+1}{(s+2)(s-1)(s+4)},\]</div>
+分母为三个互异单实极点 <span class="math inline">\(s_1=-2,\ s_2=1,\ s_3=-4\)</span>。</li>
+<li><span class="step-badge">第 2 步</span><strong>设部分分式</strong>：
+<div class="math block">\[\frac{s+1}{(s+2)(s-1)(s+4)}=\frac{A}{s+2}+\frac{B}{s-1}+\frac{C}{s+4}.\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>遮盖法逐个求 <span class="math inline">\(A, B, C\)</span></strong>：
+<div class="math block">\[A=\left.\frac{s+1}{(s-1)(s+4)}\right|_{s=-2}=\frac{-2+1}{(-2-1)(-2+4)}=\frac{-1}{(-3)\times 2}=\frac16,\]</div>
+<div class="math block">\[B=\left.\frac{s+1}{(s+2)(s+4)}\right|_{s=1}=\frac{1+1}{(1+2)(1+4)}=\frac{2}{3\times 5}=\frac{2}{15},\]</div>
+<div class="math block">\[C=\left.\frac{s+1}{(s+2)(s-1)}\right|_{s=-4}=\frac{-4+1}{(-4+2)(-4-1)}=\frac{-3}{(-2)\times (-5)}=-\frac{3}{10}.\]</div>
+<strong>考场快速验算技巧</strong>：分子次数（1）比分母次数（3）小 2，通分后 <span class="math inline">\(s^2\)</span> 项系数 <span class="math inline">\(A+B+C\)</span> 必为 <span class="math inline">\(0\)</span>：
+<div class="math block">\[A+B+C=\frac16+\frac{2}{15}-\frac{3}{10}=\frac{5+4-9}{30}=0\quad\text{（计算无误！）}\]</div></li>
+<li><span class="step-badge">第 4 步</span><strong>写回分式并逐项反变换</strong>：
+<div class="math block">\[X(s)=\frac{1/6}{s+2}+\frac{2/15}{s-1}-\frac{3/10}{s+4} \Longrightarrow \boxed{x(t)=\left(\frac16 e^{-2t}-\frac{3}{10}e^{-4t}+\frac{2}{15}e^{t}\right)u(t)}.\]</div></li>
+</ul>
+</div>
 <hr />
 <h3>M2 尾一标准型、微分方程与零极点</h3>
 <h4>题目</h4>
@@ -737,84 +800,90 @@ s^2+3s-4=(s-1)(s+4).
 </li>
 </ol>
 <h4>解答</h4>
-<h4>系统 A</h4>
-<p><strong>（1）尾一标准型与增益。</strong></p>
-<p><div class="math block">\[
-s+3=3\left(\frac{s}{3}+1\right),
-\]</div>
-因此
-<div class="math block">\[
-\Phi_A(s)=\frac{9(s+1)}{s\cdot 3\left(\frac{s}{3}+1\right)(s^2+s+1)}
-=\frac{3(s+1)}{s\left(\frac{s}{3}+1\right)(s^2+s+1)}.
-\]</div>
-尾一标准型中，分子、分母各因子的常数项均为 1，故
-<div class="math block">\[
-\boxed{K_A=3}.
-\]</div></p>
-<p><strong>（2）微分方程。</strong></p>
-<p>分母展开：
-<div class="math block">\[
-s(s+3)(s^2+s+1)=s^4+4s^3+4s^2+3s.
-\]</div>
-分子：
-<div class="math block">\[
-9(s+1)=9s+9.
-\]</div>
-由 <span class="math inline">\(D(s)Y(s)=N(s)R(s)\)</span>，在零初始条件下反变换：
-<div class="math block">\[
-\boxed{y^{(4)}+4y&#x27;&#x27;&#x27;+4y&#x27;&#x27;+3y&#x27;=9r&#x27;+9r}.
-\]</div></p>
-<p><strong>（3）零极点。</strong></p>
+<h4>系统 A：<span class="math inline">\(\Phi_A(s)=\dfrac{9(s+1)}{s(s+3)(s^2+s+1)}\)</span></h4>
+<p><strong>（1）尾一标准型与增益 <span class="math inline">\(K_A\)</span>。</strong></p>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>逐个因子检查常数项是否为 1</strong>：尾一标准型要求分子、分母中每个一次/二次因子的<strong>常数项都化为 1</strong>（单独的纯积分因子 <span class="math inline">\(s\)</span> 保持不变）：
 <ul>
-<li>零点：<span class="math inline">\(s=-1\)</span>；</li>
-<li>极点：<span class="math inline">\(s=0,\ -3\)</span>，以及 <span class="math inline">\(s^2+s+1=0\)</span> 的根
-<div class="math block">\[
-s=-\frac12\pm j\frac{\sqrt3}{2}.
-\]</div></li>
+<li>分子 <span class="math inline">\((s+1)\)</span>：常数项已是 <span class="math inline">\(1\)</span>，不动；</li>
+<li>分母 <span class="math inline">\(s\)</span>：纯积分因子，不动；</li>
+<li>分母 <span class="math inline">\((s+3)\)</span>：常数项是 <span class="math inline">\(3\)</span>，提取 <span class="math inline">\(3\)</span> 得 <span class="math inline">\(s+3=3\left(\dfrac{s}{3}+1\right)\)</span>；</li>
+<li>分母 <span class="math inline">\((s^2+s+1)\)</span>：常数项已是 <span class="math inline">\(1\)</span>，不动。</li>
+</ul></li>
+<li><span class="step-badge">第 2 步</span><strong>代入并化简外层系数</strong>：
+<div class="math block">\[\Phi_A(s)=\frac{9(s+1)}{s\cdot 3\left(\frac{s}{3}+1\right)(s^2+s+1)}=\frac{3(s+1)}{s\left(\frac{s}{3}+1\right)(s^2+s+1)}.\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>读出尾一标准型增益</strong>：所有因子常数项均为 <span class="math inline">\(1\)</span> 后，前面剩下的系数即为增益：
+<div class="math block">\[\boxed{K_A=3}.\]</div></li>
+</ul>
+<p><strong>（2）输入输出微分方程。</strong></p>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>逐步展开分母多项式 <span class="math inline">\(D(s)\)</span></strong>：先展开 <span class="math inline">\((s+3)(s^2+s+1)\)</span>，再乘以 <span class="math inline">\(s\)</span>：
+<div class="math block">\[\begin{aligned}
+(s+3)(s^2+s+1)&amp;=s(s^2+s+1)+3(s^2+s+1)\\
+&amp;=(s^3+s^2+s)+(3s^2+3s+3)=s^3+4s^2+4s+3,
+\end{aligned}\]</div>
+<div class="math block">\[D(s)=s(s^3+4s^2+4s+3)=s^4+4s^3+4s^2+3s.\]</div></li>
+<li><span class="step-badge">第 2 步</span><strong>展开分子多项式 <span class="math inline">\(N(s)\)</span></strong>：<span class="math inline">\(N(s)=9(s+1)=9s+9\)</span>。</li>
+<li><span class="step-badge">第 3 步</span><strong>交叉相乘并按零初始条件反变换</strong>：由 <span class="math inline">\(\Phi_A(s)=\dfrac{Y(s)}{R(s)}=\dfrac{N(s)}{D(s)}\)</span> 得 <span class="math inline">\(D(s)Y(s)=N(s)R(s)\)</span>：
+<div class="math block">\[(s^4+4s^3+4s^2+3s)Y(s)=(9s+9)R(s).\]</div>
+在零初始条件下，将 <span class="math inline">\(s^k Y(s)\to y^{(k)}(t)\)</span>、<span class="math inline">\(s^k R(s)\to r^{(k)}(t)\)</span> 逐项反变换得：
+<div class="math block">\[\boxed{y^{(4)}+4y&#x27;&#x27;&#x27;+4y&#x27;&#x27;+3y&#x27;=9r&#x27;+9r}.\]</div></li>
+</ul>
+<p><strong>（3）零极点与分布图。</strong></p>
+<ul>
+<li><strong>有限零点</strong>（令分子为 0）：<span class="math inline">\(9(s+1)=0 \Longrightarrow s=-1\)</span>（共 1 个有限零点）；</li>
+<li><strong>极点</strong>（令分母为 0）：<span class="math inline">\(s(s+3)(s^2+s+1)=0\)</span>，逐个因子求根：
+<ul>
+<li><span class="math inline">\(s=0\)</span>；</li>
+<li><span class="math inline">\(s+3=0 \Longrightarrow s=-3\)</span>；</li>
+<li><span class="math inline">\(s^2+s+1=0\)</span>：判别式 <span class="math inline">\(\Delta=1^2-4\times1\times1=-3&lt;0\)</span>，由一元二次求根公式得：
+<div class="math block">\[s=\frac{-1\pm\sqrt{-3}}{2}=-\frac12\pm j\frac{\sqrt3}{2}.\]</div></li>
+</ul>
+共 4 个极点：<span class="math inline">\(0,\ -3,\ -\dfrac12+j\dfrac{\sqrt3}{2},\ -\dfrac12-j\dfrac{\sqrt3}{2}\)</span>。</li>
 </ul>
 <p>零极点分布见下图：</p>
 <p><img src="%E5%9B%BE/M2_%E9%9B%B6%E6%9E%81%E7%82%B9%E5%88%86%E5%B8%83.png" alt="系统 A、B 的零极点分布" /></p>
 <blockquote>
-<p>两个系统都有 <span class="math inline">\(s=0\)</span> 的极点，因此都不能判定为渐近稳定；不能只看其余极点是否在左半平面。</p>
+<p><strong>关键提醒</strong>：两个系统都在虚轴原点处有极点 <span class="math inline">\(s=0\)</span>，因此都属于临界稳定而非渐近稳定；不能只看其余极点在左半平面就误判为渐近稳定。</p>
 </blockquote>
-<h4>系统 B</h4>
-<p><strong>（1）尾一标准型与增益。</strong></p>
-<p><div class="math block">\[
-s+2=2\left(\frac{s}{2}+1\right),\quad
-s+3=3\left(\frac{s}{3}+1\right),\quad
-s^2+2s+3=3\left(\frac{s^2}{3}+\frac{2s}{3}+1\right).
-\]</div>
-分母三个因子的常数项乘积为 <span class="math inline">\(3\times3=9\)</span>，分子常数项乘积为 <span class="math inline">\(2\times2=4\)</span>，所以
-<div class="math block">\[
-\Phi_B(s)=\frac{4\left(\frac{s}{2}+1\right)}
-{9s\left(\frac{s}{3}+1\right)\left(\frac{s^2}{3}+\frac{2s}{3}+1\right)}
-=\frac{4/9\left(\frac{s}{2}+1\right)}
-{s\left(\frac{s}{3}+1\right)\left(\frac{s^2}{3}+\frac{2s}{3}+1\right)}.
-\]</div>
-故
-<div class="math block">\[
-\boxed{K_B=\frac49}.
-\]</div></p>
-<p><strong>（2）微分方程。</strong></p>
-<p>分母展开：
-<div class="math block">\[
-s(s+3)(s^2+2s+3)=s^4+5s^3+9s^2+9s.
-\]</div>
-分子：
-<div class="math block">\[
-2(s+2)=2s+4.
-\]</div>
-所以
-<div class="math block">\[
-\boxed{y^{(4)}+5y&#x27;&#x27;&#x27;+9y&#x27;&#x27;+9y&#x27;=2r&#x27;+4r}.
-\]</div></p>
+
+<h4>系统 B：<span class="math inline">\(\Phi_B(s)=\dfrac{2(s+2)}{s(s+3)(s^2+2s+3)}\)</span></h4>
+<p><strong>（1）尾一标准型与增益 <span class="math inline">\(K_B\)</span>。</strong></p>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>将分子、分母中常数项不为 1 的所有因子逐个提常数</strong>：
+<ul>
+<li>分子 <span class="math inline">\((s+2)=2\left(\dfrac{s}{2}+1\right)\)</span>（不要漏掉分子也要尾一化！）；</li>
+<li>分母 <span class="math inline">\((s+3)=3\left(\dfrac{s}{3}+1\right)\)</span>；</li>
+<li>分母二次项 <span class="math inline">\((s^2+2s+3)=3\left(\dfrac{s^2}{3}+\dfrac{2s}{3}+1\right)\)</span>。</li>
+</ul></li>
+<li><span class="step-badge">第 2 步</span><strong>合并外层系数</strong>：分子外层系数为 <span class="math inline">\(2\times2=4\)</span>，分母外层系数为 <span class="math inline">\(3\times3=9\)</span>：
+<div class="math block">\[\Phi_B(s)=\frac{2\cdot2\left(\frac{s}{2}+1\right)}{s\cdot3\left(\frac{s}{3}+1\right)\cdot3\left(\frac{s^2}{3}+\frac{2s}{3}+1\right)}=\frac{\frac49\left(\frac{s}{2}+1\right)}{s\left(\frac{s}{3}+1\right)\left(\frac{s^2}{3}+\frac{2s}{3}+1\right)}.\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>读出增益</strong>：
+<div class="math block">\[\boxed{K_B=\frac49}.\]</div></li>
+</ul>
+<p><strong>（2）输入输出微分方程。</strong></p>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>逐步展开分母 <span class="math inline">\(D(s)\)</span></strong>：
+<div class="math block">\[\begin{aligned}
+(s+3)(s^2+2s+3)&amp;=s(s^2+2s+3)+3(s^2+2s+3)\\
+&amp;=(s^3+2s^2+3s)+(3s^2+6s+9)=s^3+5s^2+9s+9,
+\end{aligned}\]</div>
+<div class="math block">\[D(s)=s(s^3+5s^2+9s+9)=s^4+5s^3+9s^2+9s.\]</div></li>
+<li><span class="step-badge">第 2 步</span><strong>展开分子 <span class="math inline">\(N(s)\)</span></strong>：<span class="math inline">\(N(s)=2(s+2)=2s+4\)</span>。</li>
+<li><span class="step-badge">第 3 步</span><strong>交叉相乘并零初始反变换</strong>：由 <span class="math inline">\((s^4+5s^3+9s^2+9s)Y(s)=(2s+4)R(s)\)</span> 得：
+<div class="math block">\[\boxed{y^{(4)}+5y&#x27;&#x27;&#x27;+9y&#x27;&#x27;+9y&#x27;=2r&#x27;+4r}.\]</div></li>
+</ul>
 <p><strong>（3）零极点。</strong></p>
 <ul>
-<li>零点：<span class="math inline">\(s=-2\)</span>；</li>
-<li>极点：<span class="math inline">\(s=0,\ -3\)</span>，以及 <span class="math inline">\(s^2+2s+3=0\)</span> 的根
-<div class="math block">\[
-s=-1\pm j\sqrt2.
-\]</div></li>
+<li><strong>有限零点</strong>（令分子为 0）：<span class="math inline">\(2(s+2)=0 \Longrightarrow s=-2\)</span>（1 个）；</li>
+<li><strong>极点</strong>（令分母为 0）：<span class="math inline">\(s(s+3)(s^2+2s+3)=0\)</span>，逐个求根：
+<ul>
+<li><span class="math inline">\(s=0\)</span>；</li>
+<li><span class="math inline">\(s+3=0 \Longrightarrow s=-3\)</span>；</li>
+<li><span class="math inline">\(s^2+2s+3=0\)</span>：判别式 <span class="math inline">\(\Delta=2^2-4\times1\times3=-8&lt;0\)</span>，由求根公式得：
+<div class="math block">\[s=\frac{-2\pm\sqrt{-8}}{2}=\frac{-2\pm2\sqrt2\,j}{2}=-1\pm j\sqrt2.\]</div></li>
+</ul>
+共 4 个极点：<span class="math inline">\(0,\ -3,\ -1+j\sqrt2,\ -1-j\sqrt2\)</span>。</li>
 </ul>
 <hr />
 <h3>M3 一阶与二阶系统的时域性能</h3>
@@ -833,76 +902,58 @@ G(s)=\frac{K}{s\left(0.1s+\sqrt{2}\right)}.
 <p>（1）当 <span class="math inline">\(K=10\)</span> 时，求 <span class="math inline">\(\omega_n,\ \xi,\ \omega_d\)</span>、峰值时间 <span class="math inline">\(t_p\)</span>、超调量 <span class="math inline">\(\sigma\%\)</span> 和调节时间 <span class="math inline">\(t_s\)</span>。二阶调节时间按 <span class="math inline">\(t_s\approx \dfrac{3.5}{\xi\omega_n}\)</span> 计算。<br />
 （2）若要求 <span class="math inline">\(\xi=\sqrt{2}\)</span>，<span class="math inline">\(K\)</span> 应取多少？</p>
 <h4>解答</h4>
-<h4>1. 一阶系统</h4>
-<p>标准形式：
-<div class="math block">\[
-\Phi(s)=\frac{1}{2s+1}=\frac{1}{Ts+1},\qquad T=2\text{ s}.
-\]</div>
-单位阶跃响应：
-<div class="math block">\[
-\boxed{y(t)=\left(1-e^{-t/2}\right)u(t)}.
-\]</div>
-相对误差：
-<div class="math block">\[
-\left|1-y(t)\right|=e^{-t/2}.
-\]</div>
-按 5% 误差带，令 <span class="math inline">\(e^{-t_s/2}=0.05\)</span>：
-<div class="math block">\[
-t_s=-2\ln 0.05\approx 5.991\text{ s}\approx 3T=6\text{ s}.
-\]</div>
-所以
-<div class="math block">\[
-\boxed{t_s\approx 6\text{ s}}.
-\]</div></p>
-<h4>2. 二阶系统</h4>
-<p><strong>（1）闭环传递函数与参数。</strong></p>
-<p><div class="math block">\[
-\Phi(s)=\frac{G}{1+G}
-=\frac{\dfrac{K}{s(0.1s+\sqrt2)}}
-{1+\dfrac{K}{s(0.1s+\sqrt2)}}
-=\frac{K}{0.1s^2+\sqrt2 s+K}
-=\frac{10K}{s^2+10\sqrt2 s+10K}.
-\]</div>
-与标准式 <span class="math inline">\(s^2+2\xi\omega_n s+\omega_n^2\)</span> 比较：
-<div class="math block">\[
-\omega_n^2=10K\Rightarrow \omega_n=\sqrt{10K},
-\]</div>
-<div class="math block">\[
-2\xi\omega_n=10\sqrt2
-\Rightarrow \xi=\frac{10\sqrt2}{2\sqrt{10K}}
-=\sqrt{\frac{5}{K}}.
-\]</div>
-当 <span class="math inline">\(K=10\)</span>：
-<div class="math block">\[
-\omega_n=10\text{ rad/s},\qquad
-\xi=\frac{1}{\sqrt2},\qquad
-\omega_d=\omega_n\sqrt{1-\xi^2}=10\cdot\frac{1}{\sqrt2}=5\sqrt2\text{ rad/s}.
-\]</div>
-峰值时间：
-<div class="math block">\[
-t_p=\frac{\pi}{\omega_d}=\frac{\pi}{5\sqrt2}\approx 0.444\text{ s}.
-\]</div>
-超调量：
-<div class="math block">\[
-\sigma\%=e^{-\pi\xi/\sqrt{1-\xi^2}}\times100\%
-=e^{-\pi}\times100\%\approx 4.32\%.
-\]</div>
-调节时间（5% 误差带）：
-<div class="math block">\[
-t_s\approx\frac{3.5}{\xi\omega_n}
-=\frac{3.5}{5\sqrt2}\approx 0.495\text{ s}.
-\]</div>
-因此
-<div class="math block">\[
-\boxed{\omega_n=10,\ \xi=\frac1{\sqrt2},\ \omega_d=5\sqrt2,\ t_p\approx0.444\text{ s},\ \sigma\%\approx4.32\%,\ t_s\approx0.495\text{ s}}.
-\]</div></p>
-<p><strong>（2）要求 <span class="math inline">\(\xi=\sqrt2\)</span>。</strong></p>
-<p><div class="math block">\[
-\sqrt{\frac{5}{K}}=\sqrt2
-\Rightarrow \frac{5}{K}=2
-\Rightarrow \boxed{K=2.5}.
-\]</div>
-此时 <span class="math inline">\(\xi&gt;1\)</span>，系统为过阻尼，<strong>没有超调</strong>，峰值时间与超调量公式不再适用。</p>
+<h4>1. 一阶系统：<span class="math inline">\(\Phi(s)=\dfrac{1}{2s+1}\)</span></h4>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>对照一阶标准型读参数</strong>：与标准型 <span class="math inline">\(\Phi(s)=\dfrac{K_g}{Ts+1}\)</span> 比较，得增益 <span class="math inline">\(K_g=1\)</span>、时间常数 <span class="math inline">\(T=2\text{ s}\)</span>。</li>
+<li><span class="step-badge">第 2 步</span><strong>拉氏反变换推导单位阶跃响应</strong>：单位阶跃输入 <span class="math inline">\(R(s)=\dfrac1s\)</span>，故输出拉氏变换为：
+<div class="math block">\[Y(s)=\Phi(s)R(s)=\frac{1}{s(2s+1)}=\frac{1/2}{s\left(s+\frac12\right)}.\]</div>
+部分分式展开（设 <span class="math inline">\(\dfrac{A}{s}+\dfrac{B}{s+1/2}\)</span>，遮盖法得 <span class="math inline">\(A=\left.\dfrac{1}{2s+1}\right|_{s=0}=1,\ B=\left.\dfrac{1/2}{s}\right|_{s=-1/2}=-1\)</span>）：
+<div class="math block">\[Y(s)=\frac1s-\frac{1}{s+\frac12}.\]</div>
+逐项取拉氏反变换，得单位阶跃响应：
+<div class="math block">\[\boxed{y(t)=\left(1-e^{-t/2}\right)u(t)}.\]</div>
+（也可直接套用一阶标准公式 <span class="math inline">\(y(t)=(1-e^{-t/T})u(t)\)</span>，将 <span class="math inline">\(T=2\)</span> 代入验证，结果一致。）</li>
+<li><span class="step-badge">第 3 步</span><strong>按 5% 误差带求调节时间 <span class="math inline">\(t_s\)</span></strong>：一阶系统单调上升无超调，稳态终值 <span class="math inline">\(y(\infty)=1\)</span>，相对误差为 <span class="math inline">\(\left|\frac{y(\infty)-y(t)}{y(\infty)}\right|=|1-y(t)|=e^{-t/2}\)</span>。令相对误差降到 <span class="math inline">\(5\%=0.05\)</span>，即 <span class="math inline">\(e^{-t_s/2}=0.05\)</span>，两边取自然对数：
+<div class="math block">\[-\frac{t_s}{2}=\ln 0.05\approx -2.9957 \Longrightarrow t_s=-2\ln 0.05\approx 5.991\text{ s}.\]</div>
+按课程 5% 误差带工程近似公式 <span class="math inline">\(t_s\approx 3T=3\times2=6\text{ s}\)</span>，故：
+<div class="math block">\[\boxed{t_s\approx 6\text{ s}}.\]</div></li>
+</ul>
+
+<h4>2. 二阶系统：<span class="math inline">\(G(s)=\dfrac{K}{s(0.1s+\sqrt2)}\)</span>（单位负反馈）</h4>
+<p><strong>（1）当 <span class="math inline">\(K=10\)</span> 时求系统参数与动态性能指标。</strong></p>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>求闭环传递函数并化为首 1 标准型</strong>：单位负反馈下 <span class="math inline">\(H(s)=1\)</span>，由 <span class="math inline">\(\Phi(s)=\dfrac{G(s)}{1+G(s)}\)</span>：
+<div class="math block">\[\Phi(s)=\frac{\dfrac{K}{s(0.1s+\sqrt2)}}{1+\dfrac{K}{s(0.1s+\sqrt2)}}=\frac{K}{s(0.1s+\sqrt2)+K}=\frac{K}{0.1s^2+\sqrt2\,s+K}.\]</div>
+为对照二阶首 1 标准型 <span class="math inline">\(\Phi(s)=\dfrac{\omega_n^2}{s^2+2\xi\omega_n s+\omega_n^2}\)</span>，先把分母最高次项 <span class="math inline">\(s^2\)</span> 的系数化为 <span class="math inline">\(1\)</span>，分子分母同乘 <span class="math inline">\(10\)</span>：
+<div class="math block">\[\Phi(s)=\frac{10K}{s^2+10\sqrt2\,s+10K}.\]</div></li>
+<li><span class="step-badge">第 2 步</span><strong>逐项比较系数，写出 <span class="math inline">\(\omega_n,\ \xi\)</span> 关于 <span class="math inline">\(K\)</span> 的通式</strong>：
+<ul>
+<li>对比常数项：<span class="math inline">\(\omega_n^2=10K \Longrightarrow \omega_n=\sqrt{10K}\)</span>；</li>
+<li>对比 <span class="math inline">\(s\)</span> 一次项：<span class="math inline">\(2\xi\omega_n=10\sqrt2\)</span>，将 <span class="math inline">\(\omega_n=\sqrt{10K}\)</span> 代入解出 <span class="math inline">\(\xi\)</span>：
+<div class="math block">\[\xi=\frac{10\sqrt2}{2\sqrt{10K}}=\frac{5\sqrt2}{\sqrt{10K}}=\sqrt{\frac{50}{10K}}=\sqrt{\frac{5}{K}}.\]</div></li>
+</ul></li>
+<li><span class="step-badge">第 3 步</span><strong>代入 <span class="math inline">\(K=10\)</span> 算特征参数，并判定阻尼类型</strong>：
+<div class="math block">\[\omega_n=\sqrt{10\times10}=10\text{ rad/s},\qquad \xi=\sqrt{\frac{5}{10}}=\sqrt{\frac12}=\frac{1}{\sqrt2}\approx0.707.\]</div>
+因为 <span class="math inline">\(0&lt;\xi=\dfrac{1}{\sqrt2}&lt;1\)</span>，系统为<strong>欠阻尼</strong>，适用欠阻尼动态指标公式。先算出阻尼自然频率 <span class="math inline">\(\omega_d\)</span> 与衰减系数 <span class="math inline">\(\xi\omega_n\)</span>：
+<div class="math block">\[\omega_d=\omega_n\sqrt{1-\xi^2}=10\sqrt{1-\frac12}=10\cdot\frac{1}{\sqrt2}=5\sqrt2\approx7.071\text{ rad/s},\]</div>
+<div class="math block">\[\xi\omega_n=\frac{1}{\sqrt2}\times10=5\sqrt2\approx7.071\text{ s}^{-1}.\]</div></li>
+<li><span class="step-badge">第 4 步</span><strong>逐一计算峰值时间、超调量、调节时间</strong>：
+<ul>
+<li><strong>峰值时间 <span class="math inline">\(t_p\)</span></strong>：
+<div class="math block">\[t_p=\frac{\pi}{\omega_d}=\frac{\pi}{5\sqrt2}\approx\frac{3.1416}{7.0711}\approx 0.444\text{ s};\]</div></li>
+<li><strong>超调量 <span class="math inline">\(\sigma\%\)</span></strong>：先算指数里的比值 <span class="math inline">\(\dfrac{\xi}{\sqrt{1-\xi^2}}=\dfrac{1/\sqrt2}{1/\sqrt2}=1\)</span>，再代入公式：
+<div class="math block">\[\sigma\%=e^{-\pi\xi/\sqrt{1-\xi^2}}\times100\%=e^{-\pi}\times100\%\approx0.04321\times100\%\approx 4.32\%;\]</div></li>
+<li><strong>调节时间 <span class="math inline">\(t_s\)</span></strong>（按题目要求用 5% 误差带公式）：
+<div class="math block">\[t_s\approx\frac{3.5}{\xi\omega_n}=\frac{3.5}{5\sqrt2}\approx\frac{3.5}{7.0711}\approx 0.495\text{ s}.\]</div></li>
+</ul>
+汇总结果：
+<div class="math block">\[\boxed{\omega_n=10\text{ rad/s},\ \xi=\frac1{\sqrt2},\ \omega_d=5\sqrt2\text{ rad/s},\ t_p\approx0.444\text{ s},\ \sigma\%\approx4.32\%,\ t_s\approx0.495\text{ s}}.\]</div></li>
+</ul>
+<p><strong>（2）若要求 <span class="math inline">\(\xi=\sqrt2\)</span>，求 <span class="math inline">\(K\)</span>。</strong></p>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>代入 <span class="math inline">\(\xi(K)\)</span> 通式解方程</strong>：由第（1）问已推得的 <span class="math inline">\(\xi=\sqrt{\dfrac{5}{K}}\)</span>，令其等于 <span class="math inline">\(\sqrt2\)</span>，两边平方：
+<div class="math block">\[\sqrt{\frac{5}{K}}=\sqrt2 \Longrightarrow \frac{5}{K}=2 \Longrightarrow \boxed{K=2.5}.\]</div></li>
+<li><span class="step-badge">第 2 步</span><strong>补充说明</strong>：此时 <span class="math inline">\(\xi=\sqrt2&gt;1\)</span>，系统处于<strong>过阻尼状态</strong>（闭环极点为两个不等负实根），阶跃响应单调上升、<strong>没有超调</strong>，因此欠阻尼的峰值时间 <span class="math inline">\(t_p\)</span> 与超调量 <span class="math inline">\(\sigma\%\)</span> 公式不再适用。</li>
+</ul>
 <hr />
 <h3>M4 劳斯判据与右半平面根数</h3>
 <h4>题目</h4>
@@ -919,59 +970,21 @@ t_s\approx\frac{3.5}{\xi\omega_n}
 </li>
 </ol>
 <h4>解答</h4>
-<h4>1. <span class="math inline">\(D_A(s)=s^4+2s^3+2s^2+3s+1\)</span></h4>
-<p>劳斯表：</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>行</th>
-<th>第 1 列</th>
-<th>第 2 列</th>
-<th>第 3 列</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><span class="math inline">\(s^4\)</span></td>
-<td>1</td>
-<td>2</td>
-<td>1</td>
-</tr>
-<tr>
-<td><span class="math inline">\(s^3\)</span></td>
-<td>2</td>
-<td>3</td>
-<td>0</td>
-</tr>
-<tr>
-<td><span class="math inline">\(s^2\)</span></td>
-<td><span class="math inline">\(\frac{2\cdot2-1\cdot3}{2}=\frac12\)</span></td>
-<td><span class="math inline">\(\frac{2\cdot1-1\cdot0}{2}=1\)</span></td>
-<td>0</td>
-</tr>
-<tr>
-<td><span class="math inline">\(s^1\)</span></td>
-<td><span class="math inline">\(\frac{\frac12\cdot3-2\cdot1}{\frac12}=-1\)</span></td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr>
-<td><span class="math inline">\(s^0\)</span></td>
-<td>1</td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table></div>
-<p>首列：
-<div class="math block">\[
-1,\ 2,\ \frac12,\ -1,\ 1.
-\]</div>
-符号为 <span class="math inline">\(+,\ +,\ +,\ -,\ +\)</span>，<strong>变号 2 次</strong>，故右半平面有 <strong>2 个根</strong>，系统不稳定。</p>
 <blockquote>
-<p>这个例子说明：四阶多项式系数全为正，也不一定稳定。</p>
+<p><strong>劳斯表固定口诀</strong>：前两行从最高次幂起<strong>隔项取系数</strong>（末尾不足补 <span class="math inline">\(0\)</span>）；从第三行起，每个元素按“<strong>左下 <span class="math inline">\(\times\)</span> 右上 <span class="math inline">\(-\)</span> 左上 <span class="math inline">\(\times\)</span> 右下，再除以左下</strong>”计算。最后只看<strong>第 1 列</strong>：全正才稳定，变号次数 = 右半平面根数。</p>
 </blockquote>
-<h4>2. <span class="math inline">\(D_B(s)=s^4+s^3+2s^2+3s+1\)</span></h4>
+
+<h4>1. <span class="math inline">\(D_A(s)=s^4+2s^3+2s^2+3s+1=0\)</span></h4>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>先查稳定必要条件</strong>：系数依次为 <span class="math inline">\(1,\ 2,\ 2,\ 3,\ 1\)</span>，全大于 0 且不缺项，满足必要条件（四阶系统仅必要不充分，必须继续列劳斯表）。</li>
+<li><span class="step-badge">第 2 步</span><strong>写前两行</strong>：<span class="math inline">\(s^4\)</span> 行（偶次幂系数）：<span class="math inline">\(1,\ 2,\ 1\)</span>；<span class="math inline">\(s^3\)</span> 行（奇次幂系数，末位补 0）：<span class="math inline">\(2,\ 3,\ 0\)</span>。</li>
+<li><span class="step-badge">第 3 步</span><strong>逐行交叉计算后续各行</strong>：
+<ul>
+<li><span class="math inline">\(s^2\)</span> 行：<span class="math inline">\(b_1=\dfrac{2\times2-1\times3}{2}=\dfrac{4-3}{2}=\dfrac12\)</span>，<span class="math inline">\(b_2=\dfrac{2\times1-1\times0}{2}=1\)</span>，<span class="math inline">\(b_3=0\)</span>；</li>
+<li><span class="math inline">\(s^1\)</span> 行：<span class="math inline">\(c_1=\dfrac{\frac12\times3-2\times1}{\frac12}=\dfrac{\frac32-2}{\frac12}=\dfrac{-\frac12}{\frac12}=-1\)</span>，<span class="math inline">\(c_2=0\)</span>；</li>
+<li><span class="math inline">\(s^0\)</span> 行：<span class="math inline">\(d_1=\dfrac{(-1)\times1-\frac12\times0}{-1}=1\)</span>。</li>
+</ul></li>
+</ul>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -984,42 +997,106 @@ t_s\approx\frac{3.5}{\xi\omega_n}
 <tbody>
 <tr>
 <td><span class="math inline">\(s^4\)</span></td>
-<td>1</td>
-<td>2</td>
-<td>1</td>
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\(2\)</span></td>
+<td><span class="math inline">\(1\)</span></td>
 </tr>
 <tr>
 <td><span class="math inline">\(s^3\)</span></td>
-<td>1</td>
-<td>3</td>
-<td>0</td>
+<td><span class="math inline">\(2\)</span></td>
+<td><span class="math inline">\(3\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
 </tr>
 <tr>
 <td><span class="math inline">\(s^2\)</span></td>
-<td><span class="math inline">\(\frac{1\cdot2-1\cdot3}{1}=-1\)</span></td>
-<td><span class="math inline">\(\frac{1\cdot1-1\cdot0}{1}=1\)</span></td>
-<td>0</td>
+<td><span class="math inline">\(\dfrac{2\cdot2-1\cdot3}{2}=\dfrac12\)</span></td>
+<td><span class="math inline">\(\dfrac{2\cdot1-1\cdot0}{2}=1\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
 </tr>
 <tr>
 <td><span class="math inline">\(s^1\)</span></td>
-<td><span class="math inline">\(\frac{(-1)\cdot3-1\cdot1}{-1}=4\)</span></td>
-<td>0</td>
-<td>0</td>
+<td><span class="math inline">\(\dfrac{\frac12\cdot3-2\cdot1}{\frac12}=-1\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
 </tr>
 <tr>
 <td><span class="math inline">\(s^0\)</span></td>
-<td>1</td>
+<td><span class="math inline">\(1\)</span></td>
 <td></td>
 <td></td>
 </tr>
 </tbody>
 </table></div>
-<p>首列：
-<div class="math block">\[
-1,\ 1,\ -1,\ 4,\ 1.
-\]</div>
-符号为 <span class="math inline">\(+,\ +,\ -,\ +,\ +\)</span>，<strong>变号 2 次</strong>，右半平面有 <strong>2 个根</strong>，系统不稳定。</p>
-<h4>3. <span class="math inline">\(D_C(s)=s^3+4s^2+5s+22\)</span></h4>
+<ul class="step-list">
+<li><span class="step-badge">第 4 步</span><strong>数第 1 列变号次数并下结论</strong>：第 1 列为 <span class="math inline">\(1,\ 2,\ \frac12,\ -1,\ 1\)</span>，符号序列为 <span class="math inline">\(+\to+\to+\to-\to+\)</span>（在 <span class="math inline">\(\frac12\to-1\)</span> 与 <span class="math inline">\(-1\to1\)</span> 处<strong>共变号 2 次</strong>）<span class="math inline">\(\Longrightarrow\)</span> 系统<strong>不稳定</strong>，右半平面有 <strong>2 个根</strong>（其余 2 个根在左半平面）。</li>
+</ul>
+<blockquote>
+<p>这个例子专门说明：高阶多项式“系数全正且不缺项”只是必要条件，不保证稳定。</p>
+</blockquote>
+
+<h4>2. <span class="math inline">\(D_B(s)=s^4+s^3+2s^2+3s+1=0\)</span></h4>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>查必要条件</strong>：系数 <span class="math inline">\(1,\ 1,\ 2,\ 3,\ 1\)</span> 全正、不缺项，继续列劳斯表。</li>
+<li><span class="step-badge">第 2 步</span><strong>写前两行</strong>：<span class="math inline">\(s^4\)</span> 行：<span class="math inline">\(1,\ 2,\ 1\)</span>；<span class="math inline">\(s^3\)</span> 行：<span class="math inline">\(1,\ 3,\ 0\)</span>。</li>
+<li><span class="step-badge">第 3 步</span><strong>逐行计算</strong>：
+<ul>
+<li><span class="math inline">\(s^2\)</span> 行：<span class="math inline">\(b_1=\dfrac{1\times2-1\times3}{1}=-1\)</span>，<span class="math inline">\(b_2=\dfrac{1\times1-1\times0}{1}=1\)</span>，<span class="math inline">\(b_3=0\)</span>；</li>
+<li><span class="math inline">\(s^1\)</span> 行：<span class="math inline">\(c_1=\dfrac{(-1)\times3-1\times1}{-1}=\dfrac{-4}{-1}=4\)</span>，<span class="math inline">\(c_2=0\)</span>；</li>
+<li><span class="math inline">\(s^0\)</span> 行：<span class="math inline">\(d_1=\dfrac{4\times1-(-1)\times0}{4}=1\)</span>。</li>
+</ul></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>行</th>
+<th>第 1 列</th>
+<th>第 2 列</th>
+<th>第 3 列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(s^4\)</span></td>
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\(2\)</span></td>
+<td><span class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(s^3\)</span></td>
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\(3\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(s^2\)</span></td>
+<td><span class="math inline">\(\dfrac{1\cdot2-1\cdot3}{1}=-1\)</span></td>
+<td><span class="math inline">\(\dfrac{1\cdot1-1\cdot0}{1}=1\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(s^1\)</span></td>
+<td><span class="math inline">\(\dfrac{(-1)\cdot3-1\cdot1}{-1}=4\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(s^0\)</span></td>
+<td><span class="math inline">\(1\)</span></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul class="step-list">
+<li><span class="step-badge">第 4 步</span><strong>数变号并下结论</strong>：第 1 列为 <span class="math inline">\(1,\ 1,\ -1,\ 4,\ 1\)</span>，符号序列 <span class="math inline">\(+\to+\to-\to+\to+\)</span>，在 <span class="math inline">\(1\to-1\)</span> 与 <span class="math inline">\(-1\to4\)</span> 处<strong>共变号 2 次</strong> <span class="math inline">\(\Longrightarrow\)</span> 系统<strong>不稳定</strong>，右半平面有 <strong>2 个根</strong>。</li>
+</ul>
+
+<h4>3. <span class="math inline">\(D_C(s)=s^3+4s^2+5s+22=0\)</span></h4>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>查必要条件</strong>：系数 <span class="math inline">\(1,\ 4,\ 5,\ 22\)</span> 全正、不缺项。（三阶系统快速心算判据：<span class="math inline">\(a_2a_1&gt;a_3a_0\)</span>；此处 <span class="math inline">\(4\times5=20&lt;1\times22=22\)</span>，立即可预判不稳定。）</li>
+<li><span class="step-badge">第 2 步</span><strong>写前两行</strong>：<span class="math inline">\(s^3\)</span> 行：<span class="math inline">\(1,\ 5\)</span>；<span class="math inline">\(s^2\)</span> 行：<span class="math inline">\(4,\ 22\)</span>。</li>
+<li><span class="step-badge">第 3 步</span><strong>逐行计算</strong>：<span class="math inline">\(s^1\)</span> 行 <span class="math inline">\(b_1=\dfrac{4\times5-1\times22}{4}=\dfrac{20-22}{4}=-\dfrac12\)</span>，<span class="math inline">\(b_2=0\)</span>；<span class="math inline">\(s^0\)</span> 行 <span class="math inline">\(c_1=\dfrac{(-\frac12)\times22-4\times0}{-\frac12}=22\)</span>。</li>
+</ul>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -1031,31 +1108,29 @@ t_s\approx\frac{3.5}{\xi\omega_n}
 <tbody>
 <tr>
 <td><span class="math inline">\(s^3\)</span></td>
-<td>1</td>
-<td>5</td>
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\(5\)</span></td>
 </tr>
 <tr>
 <td><span class="math inline">\(s^2\)</span></td>
-<td>4</td>
-<td>22</td>
+<td><span class="math inline">\(4\)</span></td>
+<td><span class="math inline">\(22\)</span></td>
 </tr>
 <tr>
 <td><span class="math inline">\(s^1\)</span></td>
-<td><span class="math inline">\(\frac{4\cdot5-22}{4}=-\frac12\)</span></td>
-<td>0</td>
+<td><span class="math inline">\(\dfrac{4\cdot5-22}{4}=-\dfrac12\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
 </tr>
 <tr>
 <td><span class="math inline">\(s^0\)</span></td>
-<td>22</td>
+<td><span class="math inline">\(22\)</span></td>
 <td></td>
 </tr>
 </tbody>
 </table></div>
-<p>首列：
-<div class="math block">\[
-1,\ 4,\ -\frac12,\ 22.
-\]</div>
-符号为 <span class="math inline">\(+,\ +,\ -,\ +\)</span>，<strong>变号 2 次</strong>，右半平面有 <strong>2 个根</strong>，系统不稳定。</p>
+<ul class="step-list">
+<li><span class="step-badge">第 4 步</span><strong>数变号并下结论</strong>：第 1 列为 <span class="math inline">\(1,\ 4,\ -\frac12,\ 22\)</span>，符号序列 <span class="math inline">\(+\to+\to-\to+\)</span>，在 <span class="math inline">\(4\to-\frac12\)</span> 与 <span class="math inline">\(-\frac12\to22\)</span> 处<strong>共变号 2 次</strong> <span class="math inline">\(\Longrightarrow\)</span> 系统<strong>不稳定</strong>，右半平面有 <strong>2 个根</strong>。</li>
+</ul>
 <hr />
 <h3>S1 混合输入稳态误差</h3>
 <h4>题目</h4>
@@ -1066,46 +1141,33 @@ G(s)=\frac{8}{s(0.25s+1)}.
 <p>（1）判断系统型别并验证闭环稳定性；<br />
 （2）输入为 <span class="math inline">\(r(t)=(2+3t)u(t)\)</span>，求稳态误差 <span class="math inline">\(e_{ss}\)</span>。</p>
 <h4>解答</h4>
-<p><strong>（1）型别与稳定性。</strong></p>
-<p><div class="math block">\[
-G(s)=\frac{8}{s(0.25s+1)}
-\]</div>
-分母中含一个 <span class="math inline">\(s\)</span>，故为 <strong>I 型系统</strong>。</p>
-<p>闭环特征方程：
-<div class="math block">\[
-1+G(s)=0
-\Rightarrow 1+\frac{8}{s(0.25s+1)}=0
-\Rightarrow 0.25s^2+s+8=0.
-\]</div>
-两边乘 4：
-<div class="math block">\[
-s^2+4s+32=0.
-\]</div>
-系数全为正，且判别式 <span class="math inline">\(16-128&lt;0\)</span>，一对左半共轭复根，故闭环<strong>渐近稳定</strong>，可以计算稳态误差。</p>
-<p><strong>（2）稳态误差。</strong></p>
-<p>速度误差系数：
-<div class="math block">\[
-K_v=\lim_{s\to0}sG(s)
-=\lim_{s\to0}\frac{8}{0.25s+1}=8.
-\]</div>
-输入：
-<div class="math block">\[
-r(t)=(2+3t)u(t).
-\]</div>
-I 型系统对阶跃分量 <span class="math inline">\(2u(t)\)</span> 的稳态误差为 0；对斜坡分量 <span class="math inline">\(3t\)</span> 的稳态误差为
-<div class="math block">\[
-e_{ss,\text{ramp}}=\frac{3}{K_v}=\frac38=0.375.
-\]</div>
-由线性系统叠加：
-<div class="math block">\[
-\boxed{e_{ss}=0+0.375=0.375}.
-\]</div></p>
-<p>也可用：
-<div class="math block">\[
-E(s)=\frac{R(s)}{1+G(s)},\qquad
-e_{ss}=\lim_{s\to0}sE(s),
-\]</div>
-代入 <span class="math inline">\(R(s)=2/s+3/s^2\)</span>，结果相同。</p>
+<p><strong>（1）判断系统型别并验证闭环稳定性。</strong></p>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>由开环传递函数判系统型别</strong>：观察 <span class="math inline">\(G(s)=\dfrac{8}{s^{1}(0.25s+1)}\)</span>，它已是尾一标准型，分母中纯积分环节 <span class="math inline">\(1/s\)</span> 的个数为 <span class="math inline">\(\nu=1\)</span>，故为 <strong>I 型系统</strong>（开环增益 <span class="math inline">\(K=8\)</span>）。</li>
+<li><span class="step-badge">第 2 步</span><strong>列写闭环特征方程</strong>：单位负反馈（<span class="math inline">\(H(s)=1\)</span>）的特征方程为 <span class="math inline">\(1+G(s)=0\)</span>：
+<div class="math block">\[1+\frac{8}{s(0.25s+1)}=0 \Longrightarrow s(0.25s+1)+8=0 \Longrightarrow 0.25s^2+s+8=0.\]</div>
+两边同乘 <span class="math inline">\(4\)</span> 消去小数得：
+<div class="math block">\[s^2+4s+32=0.\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>判定闭环渐近稳定性</strong>：二阶特征方程系数 <span class="math inline">\(1,\ 4,\ 32\)</span> 全部大于 <span class="math inline">\(0\)</span>（对二阶系统，系数全正即是稳定的充要条件）。进一步求根确认：<span class="math inline">\(\Delta=4^2-4\times1\times32=-112&lt;0\)</span>，闭环极点 <span class="math inline">\(s_{1,2}=-2\pm j2\sqrt7\)</span>，实部均为 <span class="math inline">\(-2&lt;0\)</span>，全部严格位于左半平面，故系统<strong>闭环渐近稳定</strong>，终值定理适用，可以求稳态误差。</li>
+</ul>
+<p><strong>（2）求混合输入 <span class="math inline">\(r(t)=(2+3t)u(t)\)</span> 下的稳态误差 <span class="math inline">\(e_{ss}\)</span>。</strong></p>
+<p><strong>方法一：静态误差系数法 + 叠加原理（考场推荐）</strong></p>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>拆分混合输入</strong>：把输入拆成两个典型输入之和 <span class="math inline">\(r(t)=r_1(t)+r_2(t)=2u(t)+3t\,u(t)\)</span>，其中 <span class="math inline">\(r_1(t)=2u(t)\)</span> 是幅值 <span class="math inline">\(A=2\)</span> 的阶跃输入，<span class="math inline">\(r_2(t)=3t\,u(t)\)</span> 是斜率 <span class="math inline">\(B=3\)</span> 的斜坡输入。</li>
+<li><span class="step-badge">第 2 步</span><strong>计算静态误差系数 <span class="math inline">\(K_p, K_v\)</span></strong>：
+<div class="math block">\[K_p=\lim_{s\to0}G(s)=\lim_{s\to0}\frac{8}{s(0.25s+1)}=\infty,\qquad K_v=\lim_{s\to0}sG(s)=\lim_{s\to0}\frac{8}{0.25s+1}=8.\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>分别计算各分量的稳态误差</strong>：
+<ul>
+<li>阶跃分量 <span class="math inline">\(2u(t)\)</span>：<span class="math inline">\(e_{ss1}=\dfrac{2}{1+K_p}=\dfrac{2}{\infty}=0\)</span>（I 型系统跟踪阶跃无静差）；</li>
+<li>斜坡分量 <span class="math inline">\(3t\,u(t)\)</span>：<span class="math inline">\(e_{ss2}=\dfrac{3}{K_v}=\dfrac38=0.375\)</span>。</li>
+</ul></li>
+<li><span class="step-badge">第 4 步</span><strong>线性系统叠加求和</strong>：
+<div class="math block">\[\boxed{e_{ss}=e_{ss1}+e_{ss2}=0+0.375=0.375}.\]</div></li>
+</ul>
+<p><strong>方法二：终值定理直接计算（完整过程验证）</strong></p>
+<p>输入拉氏变换 <span class="math inline">\(R(s)=\dfrac{2}{s}+\dfrac{3}{s^2}\)</span>，误差 <span class="math inline">\(E(s)=\dfrac{R(s)}{1+G(s)}\)</span>，因闭环渐近稳定，分子分母同乘 <span class="math inline">\(s\)</span> 后取极限：</p>
+<div class="math block">\[e_{ss}=\lim_{s\to0}sE(s)=\lim_{s\to0}\frac{s\left(\dfrac{2}{s}+\dfrac{3}{s^2}\right)}{1+\dfrac{8}{s(0.25s+1)}}=\lim_{s\to0}\frac{2+\dfrac{3}{s}}{1+\dfrac{8}{s(0.25s+1)}}=\lim_{s\to0}\frac{2s+3}{s+\dfrac{8}{0.25s+1}}=\frac{0+3}{0+8}=\frac38=0.375.\]</div>
+<p>两种方法结果完全一致。</p>
 <hr />
 <h3>R1 根轨迹与稳定范围</h3>
 <h4>题目</h4>
@@ -1122,86 +1184,68 @@ G(s)=\frac{K^*}{s(s+2)(s+4)},\qquad K^*&gt;0.
 <p>做完后再打开 <a href="02_%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88%E4%B8%8E%E8%A7%A3%E6%9E%90.md">参考答案与解析</a>。建议把错题按“概念不清 / 公式记错 / 计算失误 / 审题失误”四类记录，第二天只重做错题。</p>
 </blockquote>
 <h4>解答</h4>
-<h4>（1）闭环特征方程、分支与实轴段</h4>
-<p><div class="math block">\[
-1+G(s)=0
-\Rightarrow 1+\frac{K^*}{s(s+2)(s+4)}=0.
-\]</div>
-所以
-<div class="math block">\[
-\boxed{D_{cl}(s)=s(s+2)(s+4)+K^*=s^3+6s^2+8s+K^*=0}.
-\]</div></p>
+<h4>（1）闭环特征方程、分支、起终点与实轴段</h4>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>列写并展开闭环特征方程</strong>：单位负反馈下 <span class="math inline">\(H(s)=1\)</span>，特征方程为 <span class="math inline">\(1+G(s)=0\)</span>：
+<div class="math block">\[1+\frac{K^*}{s(s+2)(s+4)}=0 \Longrightarrow s(s+2)(s+4)+K^*=0.\]</div>
+逐步展开乘积项：<span class="math inline">\(s(s+2)(s+4)=s(s^2+6s+8)=s^3+6s^2+8s\)</span>，故：
+<div class="math block">\[\boxed{D_{cl}(s)=s(s+2)(s+4)+K^*=s^3+6s^2+8s+K^*=0}.\]</div></li>
+<li><span class="step-badge">第 2 步</span><strong>法则 1、2（开环零极点、分支数、起点与终点）</strong>：
 <ul>
-<li>开环极点：<span class="math inline">\(0,-2,-4\)</span>，共 <span class="math inline">\(n=3\)</span> 个；</li>
-<li>开环有限零点：无，<span class="math inline">\(m=0\)</span>；</li>
-<li>分支数：<span class="math inline">\(n=3\)</span>，分别从 <span class="math inline">\(0,-2,-4\)</span> 出发；</li>
-<li>终点：三条分支都趋于无穷远（无有限零点）；</li>
-<li>实轴段：右侧极点数为奇数的线段，即
-<div class="math block">\[
-\boxed{(-\infty,-4)\cup(-2,0)}.
-\]</div></li>
+<li>开环极点（令分母为 0）：<span class="math inline">\(p_1=0,\ p_2=-2,\ p_3=-4\)</span>，共 <span class="math inline">\(n=3\)</span> 个；</li>
+<li>开环有限零点（分子为常数 <span class="math inline">\(K^*\)</span>）：无，<span class="math inline">\(m=0\)</span>；</li>
+<li><strong>分支数</strong>：<span class="math inline">\(\max(n,m)=3\)</span> 条，且连续并关于实轴对称；</li>
+<li><strong>起点</strong>（<span class="math inline">\(K^*=0\)</span>）：分别从 <span class="math inline">\(0,\ -2,\ -4\)</span> 出发；</li>
+<li><strong>终点</strong>（<span class="math inline">\(K^*\to\infty\)</span>）：无有限零点，<span class="math inline">\(n-m=3\)</span> 条分支全部沿渐近线趋于无穷远。</li>
+</ul></li>
+<li><span class="step-badge">第 3 步</span><strong>法则 3（逐段判断实轴根轨迹）</strong>：本题是 <span class="math inline">\(K^*&gt;0\)</span> 的单位负反馈系统，属<strong>常规 180° 根轨迹</strong>，实轴上“右侧开环实零极点总数为奇数”的区间属于根轨迹。从右向左逐段数：
+<ul>
+<li><span class="math inline">\((0,+\infty)\)</span>：右侧 0 个（偶）<span class="math inline">\(\rightarrow\)</span> 不属于；</li>
+<li><span class="math inline">\((-2,0)\)</span>：右侧有极点 <span class="math inline">\(0\)</span>，共 1 个（奇）<span class="math inline">\(\rightarrow\)</span> <strong>属于</strong>；</li>
+<li><span class="math inline">\((-4,-2)\)</span>：右侧有极点 <span class="math inline">\(0,-2\)</span>，共 2 个（偶）<span class="math inline">\(\rightarrow\)</span> 不属于；</li>
+<li><span class="math inline">\((-\infty,-4)\)</span>：右侧有极点 <span class="math inline">\(0,-2,-4\)</span>，共 3 个（奇）<span class="math inline">\(\rightarrow\)</span> <strong>属于</strong>。</li>
 </ul>
-<h4>（2）渐近线、分离点与根轨迹</h4>
-<p>渐近线与实轴交点：
-<div class="math block">\[
-\sigma_a=\frac{\sum p_i-\sum z_j}{n-m}
-=\frac{0-2-4}{3}=-2.
-\]</div>
-渐近线夹角：
-<div class="math block">\[
-\theta_k=\frac{(2k+1)\pi}{n-m}
-=\frac{(2k+1)\pi}{3},\qquad k=0,1,2.
-\]</div>
-即
-<div class="math block">\[
-\boxed{60^\circ,\ 180^\circ,\ 300^\circ}.
-\]</div></p>
-<p>求分离点。由特征方程解出 <span class="math inline">\(K^*\)</span>：
-<div class="math block">\[
-K^*=-s(s+2)(s+4).
-\]</div>
-分离点满足
-<div class="math block">\[
-\frac{dK^*}{ds}=0
-\Rightarrow -\left(3s^2+12s+8\right)=0.
-\]</div>
-解得
-<div class="math block">\[
-s=\frac{-12\pm\sqrt{144-96}}{6}
-=-2\pm\frac{2\sqrt3}{3}.
-\]</div>
-其中
-<div class="math block">\[
--2-\frac{2\sqrt3}{3}\approx-3.155
-\]</div>
-不在实轴根轨迹段 <span class="math inline">\((-2,0)\)</span> 上，舍去；有效分离点为
-<div class="math block">\[
-\boxed{s_d=-2+\frac{2\sqrt3}{3}\approx-0.845}.
-\]</div>
-相应增益：
-<div class="math block">\[
-K_d^*=-s_d(s_d+2)(s_d+4)
-=\frac{16\sqrt3}{9}\approx3.079.
-\]</div>
-所以
-<div class="math block">\[
-\boxed{K_d^*=\frac{16\sqrt3}{9}\approx3.079}.
-\]</div></p>
-<p>根轨迹如下图（蓝色为 <span class="math inline">\(0&lt;K^*&lt;48\)</span>，红色为 <span class="math inline">\(K^*&gt;48\)</span>）：</p>
+故实轴根轨迹段为：
+<div class="math block">\[\boxed{(-\infty,-4)\cup(-2,0)}.\]</div></li>
+</ul>
+
+<h4>（2）渐近线、有效分离点、对应增益与根轨迹草图</h4>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>法则 4（求渐近线交点与夹角）</strong>：共有 <span class="math inline">\(n-m=3\)</span> 条渐近线：
+<div class="math block">\[\sigma_a=\frac{\sum_{j=1}^n p_j-\sum_{i=1}^m z_i}{n-m}=\frac{[0+(-2)+(-4)]-0}{3-0}=\frac{-6}{3}=-2,\]</div>
+<div class="math block">\[\theta_k=\frac{(2k+1)\pi}{n-m}=\frac{(2k+1)\times180^\circ}{3},\qquad k=0,1,2.\]</div>
+依次代入 <span class="math inline">\(k=0,1,2\)</span> 得 <span class="math inline">\(\theta_0=60^\circ,\ \theta_1=180^\circ,\ \theta_2=300^\circ\)</span>（即 <span class="math inline">\(-60^\circ\)</span>）：
+<div class="math block">\[\boxed{60^\circ,\ 180^\circ,\ 300^\circ}.\]</div></li>
+<li><span class="step-badge">第 2 步</span><strong>法则 5（求有效分离点 <span class="math inline">\(s_d\)</span>）</strong>：由特征方程反解 <span class="math inline">\(K^*=-s(s+2)(s+4)=-(s^3+6s^2+8s)\)</span>，令 <span class="math inline">\(\dfrac{dK^*}{ds}=0\)</span>：
+<div class="math block">\[\frac{dK^*}{ds}=-\left(3s^2+12s+8\right)=0 \Longrightarrow 3s^2+12s+8=0.\]</div>
+用求根公式求解（<span class="math inline">\(a=3,\ b=12,\ c=8\)</span>）：
+<div class="math block">\[\Delta=12^2-4\times3\times8=144-96=48,\qquad \sqrt{\Delta}=4\sqrt3,\]</div>
+<div class="math block">\[s=\frac{-12\pm4\sqrt3}{2\times3}=\frac{-12\pm4\sqrt3}{6}=-2\pm\frac{2\sqrt3}{3}.\]</div>
+计算近似值（<span class="math inline">\(\frac{2\sqrt3}{3}\approx1.155\)</span>）并检验落点：
+<ul>
+<li><span class="math inline">\(s_1=-2-\dfrac{2\sqrt3}{3}\approx-3.155\in(-4,-2)\)</span>，<strong>不在</strong>实轴根轨迹段上（且代回 <span class="math inline">\(K^*&lt;0\)</span>），舍去；</li>
+<li><span class="math inline">\(s_2=-2+\dfrac{2\sqrt3}{3}\approx-0.845\in(-2,0)\)</span>，落在实轴根轨迹段上，有效：
+<div class="math block">\[\boxed{s_d=-2+\frac{2\sqrt3}{3}\approx-0.845}.\]</div></li>
+</ul></li>
+<li><span class="step-badge">第 3 步</span><strong>求分离点对应的增益 <span class="math inline">\(K_d^*\)</span></strong>：把 <span class="math inline">\(s_d=-2+\dfrac{2\sqrt3}{3}\)</span> 代入 <span class="math inline">\(K^*=-s(s+2)(s+4)\)</span>。先写出三个因子：<span class="math inline">\(s_d=\frac{2\sqrt3}{3}-2\)</span>，<span class="math inline">\(s_d+2=\frac{2\sqrt3}{3}\)</span>，<span class="math inline">\(s_d+4=\frac{2\sqrt3}{3}+2\)</span>。利用平方差公式先算首尾之积：
+<div class="math block">\[s_d(s_d+4)=\left(\frac{2\sqrt3}{3}-2\right)\left(\frac{2\sqrt3}{3}+2\right)=\left(\frac{2\sqrt3}{3}\right)^2-2^2=\frac43-4=-\frac83,\]</div>
+再乘以 <span class="math inline">\(-(s_d+2)\)</span>：
+<div class="math block">\[\boxed{K_d^*=-\left(-\frac83\right)\cdot\frac{2\sqrt3}{3}=\frac{16\sqrt3}{9}\approx3.079}.\]</div></li>
+<li><span class="step-badge">第 4 步</span><strong>概略绘制根轨迹</strong>（蓝色为 <span class="math inline">\(0&lt;K^*&lt;48\)</span> 稳定段，红色为 <span class="math inline">\(K^*&gt;48\)</span> 不稳定段）：</li>
+</ul>
 <p><img src="%E5%9B%BE/R1_%E6%A0%B9%E8%BD%A8%E8%BF%B9.png" alt="R1 根轨迹" /></p>
 <p>绘制要点：</p>
 <ul>
-<li>从 <span class="math inline">\(0,-2\)</span> 出发的两支在 <span class="math inline">\(s_d\approx-0.845\)</span> 相遇，随后变为共轭复根；</li>
-<li>共轭分支向上、下穿过虚轴，分别沿 <span class="math inline">\(60^\circ,300^\circ\)</span> 渐近线趋于无穷；</li>
-<li>从 <span class="math inline">\(-4\)</span> 出发的一支沿负实轴趋于 <span class="math inline">\(-\infty\)</span>；</li>
-<li>图中空心圆为临界极点 <span class="math inline">\(\pm j2\sqrt2\)</span>。</li>
+<li>从 <span class="math inline">\(0,-2\)</span> 出发的两支在实轴段 <span class="math inline">\((-2,0)\)</span> 相向而行，在 <span class="math inline">\(s_d\approx-0.845\)</span> 相遇并垂直（<span class="math inline">\(\pm90^\circ\)</span>）分离，变为一对共轭复根；</li>
+<li>共轭分支向上、下穿过虚轴（<span class="math inline">\(\pm j2\sqrt2\)</span>）进入右半平面，最终沿 <span class="math inline">\(60^\circ,300^\circ\)</span> 渐近线趋于无穷；</li>
+<li>从 <span class="math inline">\(-4\)</span> 出发的一支沿负实轴（<span class="math inline">\(180^\circ\)</span> 渐近线）向左趋于 <span class="math inline">\(-\infty\)</span>；</li>
+<li>图中空心圆标出临界极点 <span class="math inline">\(\pm j2\sqrt2\)</span>。</li>
 </ul>
-<h4>（3）稳定范围与临界极点</h4>
-<p>对
-<div class="math block">\[
-s^3+6s^2+8s+K^*=0
-\]</div>
-列劳斯表：</p>
+
+<h4>（3）渐近稳定范围、临界增益与临界闭环极点</h4>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>法则 6（对闭环特征方程 <span class="math inline">\(s^3+6s^2+8s+K^*=0\)</span> 列劳斯表）</strong>：<span class="math inline">\(s^3\)</span> 行 <span class="math inline">\(1,\ 8\)</span>；<span class="math inline">\(s^2\)</span> 行 <span class="math inline">\(6,\ K^*\)</span>；<span class="math inline">\(s^1\)</span> 行 <span class="math inline">\(b_1=\dfrac{6\times8-1\times K^*}{6}=\dfrac{48-K^*}{6},\ b_2=0\)</span>；<span class="math inline">\(s^0\)</span> 行 <span class="math inline">\(c_1=K^*\)</span>：</li>
+</ul>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -1213,18 +1257,18 @@ s^3+6s^2+8s+K^*=0
 <tbody>
 <tr>
 <td><span class="math inline">\(s^3\)</span></td>
-<td>1</td>
-<td>8</td>
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\(8\)</span></td>
 </tr>
 <tr>
 <td><span class="math inline">\(s^2\)</span></td>
-<td>6</td>
+<td><span class="math inline">\(6\)</span></td>
 <td><span class="math inline">\(K^*\)</span></td>
 </tr>
 <tr>
 <td><span class="math inline">\(s^1\)</span></td>
-<td><span class="math inline">\(\frac{48-K^*}{6}\)</span></td>
-<td>0</td>
+<td><span class="math inline">\(\dfrac{48-K^*}{6}\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
 </tr>
 <tr>
 <td><span class="math inline">\(s^0\)</span></td>
@@ -1233,27 +1277,28 @@ s^3+6s^2+8s+K^*=0
 </tr>
 </tbody>
 </table></div>
-<p>渐近稳定要求首列全为正：
-<div class="math block">\[
-6&gt;0,\qquad \frac{48-K^*}{6}&gt;0,\qquad K^*&gt;0.
-\]</div>
-所以
-<div class="math block">\[
-\boxed{0&lt;K^*&lt;48}.
-\]</div></p>
-<p>临界增益：
-<div class="math block">\[
-\boxed{K_c^*=48}.
-\]</div>
-此时
-<div class="math block">\[
-s^3+6s^2+8s+48=(s+6)(s^2+8),
-\]</div>
-三个闭环极点为
-<div class="math block">\[
-\boxed{s_1=-6,\qquad s_{2,3}=\pm j2\sqrt2}.
-\]</div>
-临界值对应虚轴极点，属于临界稳定，不属于渐近稳定；<span class="math inline">\(K^*=0\)</span> 时原点有极点，也不能计入稳定区间。</p>
+<ul class="step-list">
+<li><span class="step-badge">第 2 步</span><strong>令劳斯表第 1 列全部严格大于 0，求稳定范围</strong>：
+<div class="math block">\[\begin{cases}
+1&gt;0,\quad 6&gt;0,\\
+\dfrac{48-K^*}{6}&gt;0 \;\Longrightarrow\; K^*&lt;48,\\
+K^*&gt;0
+\end{cases}
+\Longrightarrow \boxed{0&lt;K^*&lt;48}.\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>求临界增益与临界时的三个闭环极点</strong>：
+<ul>
+<li>令 <span class="math inline">\(s^1\)</span> 行首项 <span class="math inline">\(\dfrac{48-K^*}{6}=0\)</span> 得<strong>临界增益</strong> <span class="math inline">\(\boxed{K_c^*=48}\)</span>；</li>
+<li>此时 <span class="math inline">\(s^1\)</span> 行全为 <span class="math inline">\(0\)</span>，用上一行（<span class="math inline">\(s^2\)</span> 行）列<strong>辅助方程</strong> <span class="math inline">\(A(s)=0\)</span>：
+<div class="math block">\[6s^2+K_c^*=0 \Longrightarrow 6s^2+48=0 \Longrightarrow s^2=-8 \Longrightarrow s_{2,3}=\pm j2\sqrt2.\]</div></li>
+<li>求第三个极点 <span class="math inline">\(s_1\)</span>（两种方法互相验算）：
+<ul>
+<li><strong>方法 A（法则 8 根之和，最快）</strong>：因 <span class="math inline">\(n-m=3\ge2\)</span>，闭环极点之和恒等于开环极点之和 <span class="math inline">\(s_1+s_2+s_3=0+(-2)+(-4)=-6\)</span>，代入 <span class="math inline">\(s_2+s_3=0\)</span> 立即得 <span class="math inline">\(s_1=-6\)</span>；</li>
+<li><strong>方法 B（直接因式分解验证）</strong>：<span class="math inline">\(s^3+6s^2+8s+48=s^2(s+6)+8(s+6)=(s+6)(s^2+8)=0\)</span>，同样得 <span class="math inline">\(s_1=-6,\ s_{2,3}=\pm j2\sqrt2\)</span>。</li>
+</ul></li>
+</ul>
+<div class="math block">\[\boxed{s_1=-6,\qquad s_{2,3}=\pm j2\sqrt2}.\]</div>
+<strong>端点提醒</strong>：<span class="math inline">\(K^*=48\)</span> 时存在虚轴极点，属于临界稳定而非渐近稳定；<span class="math inline">\(K^*=0\)</span> 时原点处有极点，也不属于渐近稳定，因此稳定范围是开区间 <span class="math inline">\(0&lt;K^*&lt;48\)</span>，两端均不能取等号。</li>
+</ul>
 <hr />
 <h2 id="check">四、做完后自查清单</h2>
 <ul>
@@ -1336,6 +1381,6 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
-<script src="../update.js?v=2026-12-09.16"></script>
+<script src="../update.js?v=2026-12-10.17"></script>
 </body>
 </html>

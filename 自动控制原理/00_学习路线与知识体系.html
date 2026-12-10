@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html data-version="2026-12-09.16" lang="zh-CN">
+﻿<!DOCTYPE html>
+<html data-version="2026-12-10.17" lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -144,8 +144,8 @@ figcaption{margin-top:8px;color:var(--muted);font-size:13px;line-height:1.6}
 }
 </style>
 <style>@media print{@page{size:A4;margin:14mm}html,body{margin:0!important;padding:0!important}}</style>
-<link rel="stylesheet" href="../theme.css?v=2026-12-09.16">
-<script src="../theme.js?v=2026-12-09.16"></script>
+<link rel="stylesheet" href="../theme.css?v=2026-12-10.17">
+<script src="../theme.js?v=2026-12-10.17"></script>
 </head>
 <body>
 <div id="progress"></div>
@@ -530,138 +530,164 @@ figcaption{margin-top:8px;color:var(--muted);font-size:13px;line-height:1.6}
 <div class="math block">\[\text{微分方程} \quad\longrightarrow\quad \text{代数方程}.\]</div>
 
 <p>对自动控制而言，更重要的是：<strong>在零初始条件下，输出与输入的拉氏变换之比就是传递函数</strong>。没有这一步，后面的模型、结构图、根轨迹都无从谈起。</p>
-<h3 id="12-定义与基本变换对">1.2 定义与基本变换对（按课件表重排）</h3>
+<h3 id="12-定义与基本变换对">1.2 定义与基本变换对（按相似公式族分组）</h3>
 <p>单边拉氏变换（<strong>课件写法</strong>）：</p>
 <div class="math block">\[F(s)=\int_{0}^{\infty} f(t)\cdot e^{-ts}\,dt.\]</div>
 <blockquote>
-<p><strong>课件与旧版的差别</strong>：课件下限写 \(0\)；旧版（以及不少教材）写 \(0^{-}\)，差别只在 \(t=0\) 处冲激的处理，本课按课件从 \(0\) 写。</p>
-<p><strong>符号约定</strong>：课件把单位阶跃写成 \(1(t)\)，本资料题目和答案沿用 \(u(t)\)，二者同义；下表优先用课件的 \(1(t)\)。</p>
+<p><strong>课件与旧版的差别</strong>：课件下限写 <span class="math inline">\(0\)</span>；旧版（以及不少教材）写 <span class="math inline">\(0^{-}\)</span>，差别只在 <span class="math inline">\(t=0\)</span> 处冲激的处理，本课按课件从 <span class="math inline">\(0\)</span> 写。</p>
+<p><strong>符号约定</strong>：课件把单位阶跃写成 <span class="math inline">\(1(t)\)</span>，本资料题目和答案沿用 <span class="math inline">\(u(t)\)</span>，二者同义；下表优先用课件的 <span class="math inline">\(1(t)\)</span>。</p>
 </blockquote>
-<p>课件列出的基本变换对，以及做题要补的几条，合并成一张表（“来源”列区分课件原表与补充）：</p>
-<div class="table-wrap"><table>
+<p>将老师课件原表（7 条）与做题常用补充（5 条）合并，并按<strong>相似公式族</strong>重新分组排布，把结构相近、由频移/求导衍生的公式摆在一起方便对比记忆（“来源”列保留区分课件与补充）：</p>
+<div class="table-wrap"><table class="formula-table">
 <thead>
 <tr>
 <th><span class="math inline">\(f(t)\)</span>（<span class="math inline">\(t\ge0\)</span>）</th>
 <th><span class="math inline">\(F(s)\)</span></th>
-<th>备注</th>
+<th>记忆要点 / 备注</th>
 <th>来源</th>
 </tr>
 </thead>
 <tbody>
+<tr class="tbl-group"><td colspan="4">一、脉冲与幂函数族（积分阶梯：时域每积分一次，复域多乘一个 <span class="math inline">\(\frac{1}{s}\)</span>）</td></tr>
 <tr>
 <td><span class="math inline">\(\delta(t)\)</span></td>
 <td><span class="math inline">\(1\)</span></td>
-<td>单位脉冲</td>
-<td>课件</td>
+<td>单位脉冲（最高阶的导数）</td>
+<td><span class="src-badge src-ppt">课件</span></td>
 </tr>
 <tr>
 <td><span class="math inline">\(1(t)\)</span></td>
 <td><span class="math inline">\(\dfrac1s\)</span></td>
-<td>单位阶跃（旧版写 \(u(t)\)）</td>
-<td>课件</td>
+<td>单位阶跃（旧版写 <span class="math inline">\(u(t)\)</span>）</td>
+<td><span class="src-badge src-ppt">课件</span></td>
 </tr>
 <tr>
 <td><span class="math inline">\(t\)</span></td>
 <td><span class="math inline">\(\dfrac1{s^2}\)</span></td>
-<td>单位斜坡</td>
-<td>课件</td>
+<td>单位斜坡（<span class="math inline">\(n=1\)</span>）</td>
+<td><span class="src-badge src-ppt">课件</span></td>
 </tr>
 <tr>
 <td><span class="math inline">\(\dfrac{t^2}{2}\)</span></td>
 <td><span class="math inline">\(\dfrac1{s^3}\)</span></td>
-<td>单位加速度</td>
-<td>课件</td>
-</tr>
-<tr>
-<td><span class="math inline">\(e^{-at}\)</span></td>
-<td><span class="math inline">\(\dfrac1{s+a}\)</span></td>
-<td>指数函数</td>
-<td>课件</td>
-</tr>
-<tr>
-<td><span class="math inline">\(\sin\omega t\)</span></td>
-<td><span class="math inline">\(\dfrac{\omega}{s^2+\omega^2}\)</span></td>
-<td>正弦函数</td>
-<td>课件</td>
-</tr>
-<tr>
-<td><span class="math inline">\(\cos\omega t\)</span></td>
-<td><span class="math inline">\(\dfrac{s}{s^2+\omega^2}\)</span></td>
-<td>余弦函数</td>
-<td>课件</td>
+<td>单位加速度（<span class="math inline">\(n=2\)</span>）</td>
+<td><span class="src-badge src-ppt">课件</span></td>
 </tr>
 <tr>
 <td><span class="math inline">\(\dfrac{t^n}{n!}\)</span></td>
 <td><span class="math inline">\(\dfrac1{s^{n+1}}\)</span></td>
-<td>\(n=1,2,\dots\)，重极点/高阶斜坡</td>
-<td>补充</td>
+<td>通式（<span class="math inline">\(n=1,2,\dots\)</span>，高阶斜坡 / 原点重极点）</td>
+<td><span class="src-badge src-ext">补充</span></td>
+</tr>
+<tr class="tbl-group"><td colspan="4">二、指数衰减族（实极点：把上一组的 <span class="math inline">\(s\)</span> 换成 <span class="math inline">\(s+a\)</span>）</td></tr>
+<tr>
+<td><span class="math inline">\(e^{-at}\)</span></td>
+<td><span class="math inline">\(\dfrac1{s+a}\)</span></td>
+<td>单实极点：由 <span class="math inline">\(1(t)\)</span> 经 <span class="math inline">\(s\to s+a\)</span> 得出</td>
+<td><span class="src-badge src-ppt">课件</span></td>
 </tr>
 <tr>
 <td><span class="math inline">\(te^{-at}\)</span></td>
 <td><span class="math inline">\(\dfrac1{(s+a)^2}\)</span></td>
-<td>重极点</td>
-<td>补充</td>
+<td>二重实极点：由 <span class="math inline">\(t\)</span> 经 <span class="math inline">\(s\to s+a\)</span> 得出</td>
+<td><span class="src-badge src-ext">补充</span></td>
+</tr>
+<tr class="tbl-group"><td colspan="4">三、正弦/余弦与衰减振荡族（复极点 · 频移对照：乘 <span class="math inline">\(e^{-at}\)</span> 等价于所有 <span class="math inline">\(s\to s+a\)</span>）</td></tr>
+<tr>
+<td><span class="math inline">\(\sin\omega t\)</span></td>
+<td><span class="math inline">\(\dfrac{\omega}{s^2+\omega^2}\)</span></td>
+<td>纯正弦函数（分子为常数 <span class="math inline">\(\omega\)</span>）</td>
+<td><span class="src-badge src-ppt">课件</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\cos\omega t\)</span></td>
+<td><span class="math inline">\(\dfrac{s}{s^2+\omega^2}\)</span></td>
+<td>纯余弦函数（分子为 <span class="math inline">\(s\)</span>）</td>
+<td><span class="src-badge src-ppt">课件</span></td>
 </tr>
 <tr>
 <td><span class="math inline">\(e^{-at}\sin\omega t\)</span></td>
 <td><span class="math inline">\(\dfrac{\omega}{(s+a)^2+\omega^2}\)</span></td>
-<td>衰减振荡</td>
-<td>补充</td>
+<td>衰减正弦：把 <span class="math inline">\(\sin\omega t\)</span> 中的 <span class="math inline">\(s\to s+a\)</span></td>
+<td><span class="src-badge src-ext">补充</span></td>
 </tr>
 <tr>
 <td><span class="math inline">\(e^{-at}\cos\omega t\)</span></td>
 <td><span class="math inline">\(\dfrac{s+a}{(s+a)^2+\omega^2}\)</span></td>
-<td>衰减振荡</td>
-<td>补充</td>
+<td>衰减余弦：把 <span class="math inline">\(\cos\omega t\)</span> 中的 <span class="math inline">\(s\to s+a\)</span></td>
+<td><span class="src-badge src-ext">补充</span></td>
 </tr>
+<tr class="tbl-group"><td colspan="4">四、时移性质（纯延迟）</td></tr>
 <tr>
 <td><span class="math inline">\(f(t-\tau)1(t-\tau)\)</span></td>
 <td><span class="math inline">\(e^{-\tau s}F(s)\)</span></td>
-<td>时移（旧版写 \(u(t-\tau)\)）</td>
-<td>补充</td>
+<td>时域右移 <span class="math inline">\(\tau\)</span>（旧版写 <span class="math inline">\(u(t-\tau)\)</span>）</td>
+<td><span class="src-badge src-ext">补充</span></td>
 </tr>
 </tbody>
 </table></div>
-<blockquote><p>前 7 行是老师课件原表，顺序和记号都不动；后 5 行是 M1 会用到的补充，<strong>不在课件表里</strong>，但并进同一张表方便一起背。考试写原函数时，按题库习惯写 <span class="math inline">\(u(t)\)</span> 也可以，和 <span class="math inline">\(1(t)\)</span> 同义。</p></blockquote>
-<h3 id="13-五个常用性质">1.3 五个常用性质</h3>
+<blockquote>
+<p><strong>横向对照记忆规律（记住两条就能推出整张表）</strong>：</p>
+<p>1. <strong>时域乘以 <span class="math inline">\(e^{-at}\)</span></strong> <span class="math inline">\(\Longleftrightarrow\)</span> <strong>复域所有 <span class="math inline">\(s\)</span> 换成 <span class="math inline">\(s+a\)</span></strong>（频移/衰减）：<span class="math inline">\(1(t)\to e^{-at}\)</span>、<span class="math inline">\(t\to te^{-at}\)</span>、<span class="math inline">\(\sin\omega t\to e^{-at}\sin\omega t\)</span>、<span class="math inline">\(\cos\omega t\to e^{-at}\cos\omega t\)</span> 全都遵循同一规则！</p>
+<p>2. <strong>正弦与余弦区分</strong>：分母都是 <span class="math inline">\(s^2+\omega^2\)</span>（衰减后为 <span class="math inline">\((s+a)^2+\omega^2\)</span>），<strong>正弦分子是 <span class="math inline">\(\omega\)</span>，余弦分子是 <span class="math inline">\(s\)</span>（或 <span class="math inline">\(s+a\)</span>）</strong>。</p>
+<p>3. <strong>来源说明</strong>：标“课件”的 7 行为老师课件原表，标“补充”的 5 行为 M1 计算常用项；考试写原函数时写 <span class="math inline">\(u(t)\)</span> 与 <span class="math inline">\(1(t)\)</span> 同义。</p>
+</blockquote>
+<h3 id="13-五个常用性质">1.3 常用性质（对偶成组记）</h3>
 <ol>
 <li><strong>线性</strong>：
 <span class="math block" style="display:block">\[   \mathcal L\{af_1+bf_2\}=aF_1+bF_2.\]</span></li>
+<li><strong>微分与积分（互逆对照）</strong>：
+<ul>
 <li><strong>微分</strong>（零初始条件）：
 <span class="math block" style="display:block">\[   \mathcal L\{\dot f\}=sF(s),\qquad
    \mathcal L\{\ddot f\}=s^2F(s).\]</span>
 若初始条件不为零，还要减去 <span class="math inline">\(f(0^-)\)</span>、<span class="math inline">\(s f(0^-)+\dot f(0^-)\)</span> 等项。<strong>传递函数只对零初始条件定义</strong>，所以做题时先声明“零初始”。</li>
 <li><strong>积分</strong>：
 <span class="math block" style="display:block">\[   \mathcal L\left\{\int_0^t f(\tau)d\tau\right\}=\frac{F(s)}{s}.\]</span></li>
-<li><strong>时移</strong>：
+</ul>
+</li>
+<li><strong>时移与频移（衰减）（对偶对照）</strong>：
+<ul>
+<li><strong>时移</strong>（时域延迟 <span class="math inline">\(\tau\)</span> <span class="math inline">\(\leftrightarrow\)</span> 复域乘 <span class="math inline">\(e^{-\tau s}\)</span>）：
 <span class="math block" style="display:block">\[   \mathcal L\{f(t-\tau)u(t-\tau)\}=e^{-\tau s}F(s).\]</span>
-注意：延迟因子 <span class="math inline">\(e^{-\tau s}\)</span> 只“搬时间”，不改变幅值；反变换时自变量也要整体换成 <span class="math inline">\(t-\tau\)</span>。</li>
+注意：延迟因子 <span class="math inline">\(e^{-\tau s}\)</span> 只“搬时间”，不改变幅值；反变换时自变量与阶跃函数都要整体换成 <span class="math inline">\(t-\tau\)</span>。</li>
+<li><strong>频移 / 指数衰减</strong>（时域乘 <span class="math inline">\(e^{-at}\)</span> <span class="math inline">\(\leftrightarrow\)</span> 复域 <span class="math inline">\(s\)</span> 换 <span class="math inline">\(s+a\)</span>）：
+<span class="math block" style="display:block">\[   \mathcal L\{e^{-at}f(t)\}=F(s+a).\]</span>
+这正是上表中 <span class="math inline">\(e^{-at}\sin\omega t\)</span>、<span class="math inline">\(e^{-at}\cos\omega t\)</span>、<span class="math inline">\(te^{-at}\)</span> 的统一由来。</li>
+</ul>
+</li>
 <li><strong>终值定理</strong>：
 <span class="math block" style="display:block">\[   \lim_{t\to\infty}f(t)=\lim_{s\to0}sF(s),\]</span>
 前提是 <span class="math inline">\(sF(s)\)</span> 的极点全部在左半平面（或至多在原点有一个单极点）。稳态误差就靠它，但<strong>系统必须先稳定</strong>。</li>
 </ol>
 <h3 id="14-反变换的四种基本套路">1.4 反变换的四种基本套路</h3>
-<p><strong>套路 1：单实极点——部分分式。</strong></p>
-
+<p><strong>套路 1：单实极点——部分分式 + 遮盖法（留数法）。</strong></p>
+<p>设 <span class="math inline">\(\dfrac{1}{(s+2)(s+3)}=\dfrac{A}{s+2}+\dfrac{B}{s+3}\)</span>，用遮盖法（捂住待求项分母，令其为零代入其余部分）：</p>
+<div class="math block">\[A=\left.\frac{1}{s+3}\right|_{s=-2}=1,\qquad
+B=\left.\frac{1}{s+2}\right|_{s=-3}=-1,\]</div>
+<p>故</p>
 <div class="math block">\[\frac{1}{(s+2)(s+3)}=\frac{1}{s+2}-\frac{1}{s+3}
 \Longrightarrow
 x(t)=\left(e^{-2t}-e^{-3t}\right)u(t).\]</div>
 
-<p><strong>套路 2：共轭复极点——配方。</strong></p>
-
+<p><strong>套路 2：共轭复极点——分母配方 + 分子拆出 <span class="math inline">\(s+a\)</span> 与 <span class="math inline">\(\omega\)</span>。</strong></p>
+<ul>
+<li>纯虚极点（<span class="math inline">\(a=0\)</span>）：
 <div class="math block">\[\frac{s+1}{s^2+25}
-=\frac{s}{s^2+25}+\frac15\cdot\frac{5}{s^2+25}
+=\frac{s}{s^2+5^2}+\frac15\cdot\frac{5}{s^2+5^2}
 \Longrightarrow
-x(t)=\left(\cos5t+\frac15\sin5t\right)u(t).\]</div>
+x(t)=\left(\cos5t+\frac15\sin5t\right)u(t).\]</div></li>
+<li>一般共轭复极点（<span class="math inline">\(a\ne0\)</span>）：先将分母配方成 <span class="math inline">\((s+a)^2+\omega^2\)</span>，再把分子凑成 <span class="math inline">\(C_1(s+a)+C_2\omega\)</span>，直接对照衰减余弦/正弦表反变换（详见 M1 第 3 题完整过程）。</li>
+</ul>
 
-<p><strong>套路 3：假分式——先做多项式除法。</strong></p>
-
+<p><strong>套路 3：假分式（分子次数 <span class="math inline">\(\ge\)</span> 分母次数）——先做多项式除法。</strong></p>
+<p>把分子配出分母的倍数：<span class="math inline">\(s^2+1=(s^2+3s-4)+(-3s+5)\)</span>，得</p>
 <div class="math block">\[\frac{s^2+1}{s^2+3s-4}
 =1+\frac{-3s+5}{(s-1)(s+4)}.\]</div>
 
-<p>常数项 1 的反变换是 <span class="math inline">\(\delta(t)\)</span>，不能漏。</p>
-<p><strong>套路 4：带延迟——先反变换，再时移。</strong></p>
-
+<p>常数项 1 的反变换是冲激项 <span class="math inline">\(\delta(t)\)</span>，不能漏，也不能写成常数 <span class="math inline">\(1\)</span>；余下真分式再按套路 1 展开。</p>
+<p><strong>套路 4：带延迟因子 <span class="math inline">\(e^{-\tau s}\)</span>——先遮掉延迟做反变换，再整体换 <span class="math inline">\(t\to t-\tau\)</span>。</strong></p>
+<p>先求基函数 <span class="math inline">\(\mathcal L^{-1}\left\{\dfrac{1}{s-1}\right\}=e^t u(t)\)</span>，再把所有 <span class="math inline">\(t\)</span> 换成 <span class="math inline">\(t-3\)</span>：</p>
 <div class="math block">\[\frac{e^{-3s}}{s-1}
 \Longrightarrow
 x(t)=e^{t-3}u(t-3).\]</div>
@@ -735,6 +761,38 @@ A. <span class="math inline">\(\dfrac1{s+2}\)</span>　B. <span class="math inli
 {\prod(T_js+1)\prod\left(\dfrac{s^2}{\omega_{nl}^2}+\dfrac{2\xi_l s}{\omega_{nl}}+1\right)}.\]</div>
 
 <p>这里的 <span class="math inline">\(K\)</span> 是<strong>尾一增益</strong>（直流增益）。一阶环节 <span class="math inline">\(K/(Ts+1)\)</span> 的时间常数 <span class="math inline">\(T\)</span> 就是从这个形式读出来的。</p>
+<p><strong>首1标准型 vs 尾1标准型（并排对照，避免混淆）</strong>：</p>
+<div class="table-wrap"><table class="formula-table">
+<thead>
+<tr>
+<th>对比维度</th>
+<th>首1标准型（零极点形式）</th>
+<th>尾1标准型（时间常数形式）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每个因子特征</td>
+<td>最高次项 <span class="math inline">\(s\)</span> 系数为 <strong>1</strong>，如 <span class="math inline">\((s+3)\)</span></td>
+<td>常数项为 <strong>1</strong>，如 <span class="math inline">\(\left(\dfrac{s}{3}+1\right)\)</span></td>
+</tr>
+<tr>
+<td>外层增益符号</td>
+<td>根轨迹增益 <span class="math inline">\(K^*\)</span></td>
+<td>尾一增益（开环/直流增益）<span class="math inline">\(K\)</span></td>
+</tr>
+<tr>
+<td>两者换算关系</td>
+<td><span class="math inline">\(K^* = K \cdot \dfrac{\prod \text{分母各因子常数项}}{\prod \text{分子各因子常数项}}\)</span></td>
+<td><span class="math inline">\(K = K^* \cdot \dfrac{\prod \text{分子各因子常数项}}{\prod \text{分母各因子常数项}}\)</span></td>
+</tr>
+<tr>
+<td>典型用途</td>
+<td>画根轨迹、读零极点位置</td>
+<td>读时间常数 <span class="math inline">\(T\)</span>、求静态误差系数 <span class="math inline">\(K_p/K_v/K_a\)</span></td>
+</tr>
+</tbody>
+</table></div>
 <p><strong>怎么求尾1增益？</strong></p>
 <blockquote>
 <p>把分子、分母都因式分解，把每个因子的常数项都凑成 1，剩下的系数比就是 <span class="math inline">\(K\)</span>。</p>
@@ -1657,58 +1715,58 @@ K^*\frac{\prod(s-z_i)}{\prod(s-p_j)}=-1.\]</div>
 <h3 id="48-r1-的完整示范八法则综合a-必考">4.8 R1 的完整示范（八法则综合，A 必考）</h3>
 <p>题目：</p>
 
-<div class="math block">\[G(s)=\frac{K^*}{s(s+2)(s+4)},\qquad K^*&gt;0.\]</div>
+<div class="math block">\[G(s)=\frac{K^*}{s(s+2)(s+4)},\qquad K^*&gt;0\quad\text{（单位负反馈）}.\]</div>
 
-<p><strong>第 (1) 问：特征方程、分支、实轴段。</strong></p>
-
-<div class="math block">\[D_{cl}(s)=s(s+2)(s+4)+K^*=s^3+6s^2+8s+K^*=0.\]</div>
-
+<p><strong>第 (1) 问：闭环特征方程、分支与实轴段。</strong></p>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>列闭环特征方程</strong>：由 <span class="math inline">\(1+G(s)=0\)</span> 得 <span class="math inline">\(s(s+2)(s+4)+K^*=0\)</span>，逐步展开：
+<div class="math block">\[s(s+2)(s+4)=s(s^2+6s+8)=s^3+6s^2+8s
+\Longrightarrow
+D_{cl}(s)=s^3+6s^2+8s+K^*=0.\]</div></li>
+<li><span class="step-badge">第 2 步</span><strong>法则 1、2（起点、终点与分支数）</strong>：开环极点 <span class="math inline">\(p_1=0,\ p_2=-2,\ p_3=-4\)</span>（<span class="math inline">\(n=3\)</span>），无有限零点（<span class="math inline">\(m=0\)</span>）；因此共有 <strong>3 条分支</strong>（关于实轴对称、连续），起点为 <span class="math inline">\(0,-2,-4\)</span>，终点全部趋于无穷远（<span class="math inline">\(n-m=3\)</span> 条）。</li>
+<li><span class="step-badge">第 3 步</span><strong>法则 3（实轴根轨迹）</strong>：常规 180° 根轨迹找“右侧开环实零极点总数为奇数”的实轴区间，从右向左逐段检验：
 <ul>
-<li><span class="math inline">\(n=3\)</span>，<span class="math inline">\(m=0\)</span>，3 条分支；</li>
-<li>起点：<span class="math inline">\(0,-2,-4\)</span>；</li>
-<li>终点：无有限零点，3 条都趋于无穷；</li>
-<li>实轴段：<span class="math inline">\((-\infty,-4)\cup(-2,0)\)</span>。</li>
+<li><span class="math inline">\((0,+\infty)\)</span>：右侧 0 个（偶）→ 否；</li>
+<li><span class="math inline">\((-2,0)\)</span>：右侧 1 个（<span class="math inline">\(0\)</span>，奇）→ <strong>是</strong>；</li>
+<li><span class="math inline">\((-4,-2)\)</span>：右侧 2 个（<span class="math inline">\(0,-2\)</span>，偶）→ 否；</li>
+<li><span class="math inline">\((-\infty,-4)\)</span>：右侧 3 个（<span class="math inline">\(0,-2,-4\)</span>，奇）→ <strong>是</strong>。</li>
 </ul>
-<p><strong>第 (2) 问：渐近线、分离点。</strong></p>
+故实轴段为 <span class="math inline">\((-\infty,-4)\cup(-2,0)\)</span>。</li>
+</ul>
 
-<div class="math block">\[\sigma_a=\frac{0-2-4}{3}=-2,\]</div>
-
-
-<div class="math block">\[\theta_k=\frac{(2k+1)\pi}{3}=60^\circ,180^\circ,300^\circ.\]</div>
-
-
-<div class="math block">\[K^*=-s(s+2)(s+4),\]</div>
-
-
+<p><strong>第 (2) 问：渐近线、分离点与增益。</strong></p>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>法则 4（渐近线）</strong>：共有 <span class="math inline">\(n-m=3\)</span> 条渐近线，交点与倾角为：
+<div class="math block">\[\sigma_a=\frac{\sum p_j-\sum z_i}{n-m}=\frac{(0-2-4)-0}{3-0}=-2,\]</div>
+<div class="math block">\[\theta_k=\frac{(2k+1)\pi}{3}\quad(k=0,1,2)
+\Longrightarrow 60^\circ,\ 180^\circ,\ 300^\circ.\]</div></li>
+<li><span class="step-badge">第 2 步</span><strong>法则 5（分离点）</strong>：由特征方程解出 <span class="math inline">\(K^*=-s(s+2)(s+4)=-(s^3+6s^2+8s)\)</span>，令导数为 0：
 <div class="math block">\[\frac{dK^*}{ds}=-(3s^2+12s+8)=0
-\Rightarrow s=-2\pm\frac{2\sqrt3}{3}.\]</div>
+\Longrightarrow 3s^2+12s+8=0.\]</div>
+判别式 <span class="math inline">\(\Delta=12^2-4\cdot3\cdot8=48\)</span>（<span class="math inline">\(\sqrt{48}=4\sqrt3\)</span>），解得：
+<div class="math block">\[s=\frac{-12\pm4\sqrt3}{6}=-2\pm\frac{2\sqrt3}{3}.\]</div>
+检验落点（<span class="math inline">\(\frac{2\sqrt3}{3}\approx1.155\)</span>）：<span class="math inline">\(-2-\frac{2\sqrt3}{3}\approx-3.155\in(-4,-2)\)</span> 不在实轴根轨迹段上，舍去；只有
+<div class="math block">\[s_d=-2+\frac{2\sqrt3}{3}\approx-0.845\in(-2,0)\]</div>
+为有效分离点。</li>
+<li><span class="step-badge">第 3 步</span><strong>求分离点增益 <span class="math inline">\(K_d^*\)</span></strong>：代入 <span class="math inline">\(s_d=-2+\frac{2\sqrt3}{3}\)</span>，利用 <span class="math inline">\(s_d+2=\frac{2\sqrt3}{3}\)</span> 与平方差公式：
+<div class="math block">\[s_d(s_d+4)=\left(\frac{2\sqrt3}{3}-2\right)\left(\frac{2\sqrt3}{3}+2\right)=\frac43-4=-\frac83,\]</div>
+<div class="math block">\[K_d^*=-s_d(s_d+2)(s_d+4)=-\left(-\frac83\right)\cdot\frac{2\sqrt3}{3}=\frac{16\sqrt3}{9}\approx3.079.\]</div></li>
+</ul>
 
-<p>只有</p>
-
-<div class="math block">\[s_d=-2+\frac{2\sqrt3}{3}\approx-0.845\]</div>
-
-<p>落在 <span class="math inline">\((-2,0)\)</span> 上，故为有效分离点：</p>
-
-<div class="math block">\[K_d^*=\frac{16\sqrt3}{9}\approx3.079.\]</div>
-
-<p><strong>第 (3) 问：稳定范围。</strong></p>
-<p>劳斯表：</p>
-
+<p><strong>第 (3) 问：稳定范围与临界极点。</strong></p>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>法则 6（列劳斯表）</strong>：对 <span class="math inline">\(s^3+6s^2+8s+K^*=0\)</span>：
 <div class="math block">\[\begin{array}{c|cc}
 s^3 &amp; 1 &amp; 8\\
 s^2 &amp; 6 &amp; K^*\\
-s^1 &amp; \dfrac{48-K^*}{6} &amp; 0\\
+s^1 &amp; \dfrac{6\cdot8-1\cdot K^*}{6}=\dfrac{48-K^*}{6} &amp; 0\\
 s^0 &amp; K^* &amp;
-\end{array}\]</div>
-
-<p>首列全正：</p>
-
-<div class="math block">\[K^*&gt;0,\qquad 48-K^*&gt;0
-\Rightarrow 0&lt;K^*&lt;48.\]</div>
-
-<p>临界：</p>
-
-<div class="math block">\[K_c^*=48,\qquad s=-6,\ \pm j2\sqrt2.\]</div>
+\end{array}\]</div></li>
+<li><span class="step-badge">第 2 步</span><strong>由首列全正求稳定区间</strong>：要求 <span class="math inline">\(6&gt;0,\ \dfrac{48-K^*}{6}&gt;0,\ K^*&gt;0\)</span>，解得渐近稳定范围 <span class="math inline">\(0&lt;K^*&lt;48\)</span>。</li>
+<li><span class="step-badge">第 3 步</span><strong>求临界增益与三个闭环极点</strong>：令 <span class="math inline">\(s^1\)</span> 行首项为 0 得临界增益 <span class="math inline">\(K_c^*=48\)</span>；用上一行（<span class="math inline">\(s^2\)</span> 行）列辅助方程：
+<div class="math block">\[6s^2+48=0\Longrightarrow s^2=-8\Longrightarrow s_{2,3}=\pm j2\sqrt2.\]</div>
+再用<strong>法则 8（根之和）</strong>校验第三个极点：<span class="math inline">\(s_1+s_2+s_3=0+(-2)+(-4)=-6\)</span>，因为 <span class="math inline">\(s_2+s_3=0\)</span>，故 <span class="math inline">\(s_1=-6\)</span>（与直接分解 <span class="math inline">\(s^3+6s^2+8s+48=(s+6)(s^2+8)\)</span> 完全一致）。</li>
+</ul>
 
 <p>完整根轨迹图见 <a href="02_%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88%E4%B8%8E%E8%A7%A3%E6%9E%90.html#r1-%E6%A0%B9%E8%BD%A8%E8%BF%B9%E4%B8%8E%E7%A8%B3%E5%AE%9A%E8%8C%83%E5%9B%B4">参考答案 R1</a>：</p>
 <figure><img src="%E5%9B%BE/R1_%E6%A0%B9%E8%BD%A8%E8%BF%B9.png" alt="R1 根轨迹" /><figcaption>R1 根轨迹</figcaption></figure>
@@ -1875,18 +1933,19 @@ K_g\ge6\text{ dB}.\]</div>
 <li><strong>一句话总结</strong>：这题考的是哪个知识点，错在哪。</li>
 </ol>
 <hr />
-<h2 id="7-公式速查表">7. 公式速查表</h2>
-<h3 id="71-拉氏变换">7.1 拉氏变换</h3>
-<div class="table-wrap"><table>
+<h2 id="7-公式速查表">7. 公式速查表（按相似公式成组对照）</h2>
+<h3 id="71-拉氏变换">7.1 拉氏变换（性质 + 变换对分组）</h3>
+<div class="table-wrap"><table class="formula-table">
 <thead>
 <tr>
 <th>项目</th>
-<th>公式</th>
+<th>公式 / 变换对</th>
 </tr>
 </thead>
 <tbody>
+<tr class="tbl-group"><td colspan="2">一、基本定义与对偶性质</td></tr>
 <tr>
-<td>定义</td>
+<td>单边定义</td>
 <td><span class="math inline">\(F(s)=\int_0^\infty f(t)\cdot e^{-ts}dt\)</span>（课件从 <span class="math inline">\(0\)</span> 起）</td>
 </tr>
 <tr>
@@ -1895,28 +1954,43 @@ K_g\ge6\text{ dB}.\]</div>
 </tr>
 <tr>
 <td>积分</td>
-<td><span class="math inline">\(\mathcal L\{\int_0^t f d\tau\}=F(s)/s\)</span></td>
+<td><span class="math inline">\(\mathcal L\{\int_0^t f\,d\tau\}=\dfrac{F(s)}{s}\)</span></td>
 </tr>
 <tr>
-<td>时移</td>
+<td>时移（延迟 <span class="math inline">\(\tau\)</span>）</td>
 <td><span class="math inline">\(\mathcal L\{f(t-\tau)1(t-\tau)\}=e^{-\tau s}F(s)\)</span>（旧版写 <span class="math inline">\(u(t-\tau)\)</span>）</td>
 </tr>
 <tr>
-<td>终值</td>
-<td><span class="math inline">\(\lim_{t\to\infty}f(t)=\lim_{s\to0}sF(s)\)</span>（需稳定）</td>
+<td>频移（乘 <span class="math inline">\(e^{-at}\)</span>）</td>
+<td><span class="math inline">\(\mathcal L\{e^{-at}f(t)\}=F(s+a)\)</span>（所有 <span class="math inline">\(s\to s+a\)</span>）</td>
 </tr>
 <tr>
-<td>常用对</td>
-<td><span class="math inline">\(\delta(t)\to1,\ 1(t)\to1/s,\ t\to1/s^2,\ t^2/2\to1/s^3,\ e^{-at}\to1/(s+a)\)</span></td>
+<td>终值定理</td>
+<td><span class="math inline">\(\lim_{t\to\infty}f(t)=\lim_{s\to0}sF(s)\)</span>（须系统稳定）</td>
+</tr>
+<tr class="tbl-group"><td colspan="2">二、脉冲与幂函数族（积分阶梯）</td></tr>
+<tr>
+<td>阶梯序列</td>
+<td><span class="math inline">\(\delta(t)\to1,\quad 1(t)\to\dfrac1s,\quad t\to\dfrac1{s^2},\quad \dfrac{t^2}{2}\to\dfrac1{s^3},\quad \dfrac{t^n}{n!}\to\dfrac1{s^{n+1}}\)</span></td>
+</tr>
+<tr class="tbl-group"><td colspan="2">三、指数衰减族（实极点）</td></tr>
+<tr>
+<td>单/重实极点</td>
+<td><span class="math inline">\(e^{-at}\to\dfrac1{s+a},\qquad te^{-at}\to\dfrac1{(s+a)^2}\)</span></td>
+</tr>
+<tr class="tbl-group"><td colspan="2">四、振荡与衰减振荡族（复极点 · 频移上下对照）</td></tr>
+<tr>
+<td>纯正弦 / 纯余弦</td>
+<td><span class="math inline">\(\sin\omega t\to\dfrac{\omega}{s^2+\omega^2},\qquad \cos\omega t\to\dfrac{s}{s^2+\omega^2}\)</span></td>
 </tr>
 <tr>
-<td>振荡对</td>
-<td><span class="math inline">\(\sin\omega t\to\omega/(s^2+\omega^2)\)</span>，<span class="math inline">\(\cos\omega t\to s/(s^2+\omega^2)\)</span></td>
+<td>衰减正弦 / 衰减余弦</td>
+<td><span class="math inline">\(e^{-at}\sin\omega t\to\dfrac{\omega}{(s+a)^2+\omega^2},\qquad e^{-at}\cos\omega t\to\dfrac{s+a}{(s+a)^2+\omega^2}\)</span></td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="72-一阶与二阶">7.2 一阶与二阶</h3>
-<div class="table-wrap"><table>
+<h3 id="72-一阶与二阶">7.2 一阶与二阶系统（成组对照）</h3>
+<div class="table-wrap"><table class="formula-table">
 <thead>
 <tr>
 <th>项目</th>
@@ -1924,123 +1998,131 @@ K_g\ge6\text{ dB}.\]</div>
 </tr>
 </thead>
 <tbody>
+<tr class="tbl-group"><td colspan="2">一阶系统（尾1型）</td></tr>
 <tr>
 <td>一阶标准型</td>
-<td><span class="math inline">\(\Phi(s)=K/(Ts+1)\)</span></td>
+<td><span class="math inline">\(\Phi(s)=\dfrac{K_g}{Ts+1}\)</span>（课件无增益写 <span class="math inline">\(\dfrac{1}{Ts+1}\)</span>）</td>
 </tr>
 <tr>
-<td>一阶阶跃</td>
-<td><span class="math inline">\(y=K(1-e^{-t/T})\)</span></td>
+<td>一阶单位阶跃响应</td>
+<td><span class="math inline">\(y(t)=K_g\left(1-e^{-t/T}\right)u(t)\)</span></td>
 </tr>
 <tr>
 <td>一阶调节时间</td>
-<td><span class="math inline">\(t_s\approx3T\)</span>（5%），<span class="math inline">\(4T\)</span>（2%）</td>
+<td><span class="math inline">\(t_s\approx 3T\)</span>（5% 误差带），<span class="math inline">\(t_s\approx 4T\)</span>（2% 误差带）</td>
 </tr>
+<tr class="tbl-group"><td colspan="2">二阶系统（首1型 · 欠阻尼 <span class="math inline">\(0&lt;\xi&lt;1\)</span>）</td></tr>
 <tr>
 <td>二阶标准型</td>
-<td><span class="math inline">\(\Phi(s)=\omega_n^2/(s^2+2\xi\omega_n s+\omega_n^2)\)</span></td>
+<td><span class="math inline">\(\Phi(s)=\dfrac{\omega_n^2}{s^2+2\xi\omega_n s+\omega_n^2}\)</span></td>
 </tr>
 <tr>
-<td>阻尼频率</td>
+<td>阻尼自然频率</td>
 <td><span class="math inline">\(\omega_d=\omega_n\sqrt{1-\xi^2}\)</span></td>
 </tr>
 <tr>
 <td>峰值时间</td>
-<td><span class="math inline">\(t_p=\pi/\omega_d\)</span></td>
+<td><span class="math inline">\(t_p=\dfrac{\pi}{\omega_d}=\dfrac{\pi}{\omega_n\sqrt{1-\xi^2}}\)</span></td>
 </tr>
 <tr>
 <td>超调量</td>
-<td><span class="math inline">\(\sigma\%=e^{-\pi\xi/\sqrt{1-\xi^2}}\times100\%\)</span></td>
+<td><span class="math inline">\(\sigma\%=e^{-\pi\xi/\sqrt{1-\xi^2}}\times100\%\)</span>（只与 <span class="math inline">\(\xi\)</span> 有关）</td>
 </tr>
 <tr>
-<td>调节时间</td>
-<td><span class="math inline">\(t_s\approx3.5/(\xi\omega_n)\)</span>（5%），<span class="math inline">\(4.4/(\xi\omega_n)\)</span>（2%）</td>
+<td>二阶调节时间</td>
+<td><span class="math inline">\(t_s\approx\dfrac{3.5}{\xi\omega_n}\)</span>（5% 误差带），<span class="math inline">\(t_s\approx\dfrac{4.4}{\xi\omega_n}\)</span>（2% 误差带）</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="73-稳定性与稳态误差">7.3 稳定性与稳态误差</h3>
-<div class="table-wrap"><table>
+<h3 id="73-稳定性与稳态误差">7.3 稳定性与稳态误差（型别与误差系数一一对应）</h3>
+<div class="table-wrap"><table class="formula-table">
 <thead>
 <tr>
 <th>项目</th>
-<th>公式/规则</th>
+<th>公式 / 规则</th>
 </tr>
 </thead>
 <tbody>
+<tr class="tbl-group"><td colspan="2">一、稳定性判据</td></tr>
 <tr>
 <td>稳定必要条件</td>
-<td>特征方程系数全正、不缺项</td>
+<td>特征方程各项系数全正、不缺项（高阶仅必要不充分）</td>
 </tr>
 <tr>
-<td>劳斯判据</td>
-<td>第一列变号次数 = 右半根数</td>
+<td>劳斯判据（充要）</td>
+<td>首列全正 <span class="math inline">\(\Leftrightarrow\)</span> 稳定；首列变号次数 = 右半平面根数</td>
+</tr>
+<tr class="tbl-group"><td colspan="2">二、稳态误差与静态误差系数（必须先判稳，再算误差）</td></tr>
+<tr>
+<td>0 型（位置误差）</td>
+<td><span class="math inline">\(K_p=\lim_{s\to0}G(s)\)</span>；单位阶跃 <span class="math inline">\(e_{ss}=\dfrac{1}{1+K_p}\)</span>，斜坡/加速度 <span class="math inline">\(\infty\)</span></td>
 </tr>
 <tr>
-<td>0 型</td>
-<td><span class="math inline">\(e_{ss}=1/(1+K_p)\)</span>（阶跃）</td>
+<td>I 型（速度误差）</td>
+<td><span class="math inline">\(K_v=\lim_{s\to0}sG(s)\)</span>；阶跃 <span class="math inline">\(0\)</span>，单位斜坡 <span class="math inline">\(e_{ss}=\dfrac{1}{K_v}\)</span>，加速度 <span class="math inline">\(\infty\)</span></td>
 </tr>
 <tr>
-<td>I 型</td>
-<td><span class="math inline">\(e_{ss}=1/K_v\)</span>（斜坡）</td>
-</tr>
-<tr>
-<td>II 型</td>
-<td><span class="math inline">\(e_{ss}=1/K_a\)</span>（加速度 <span class="math inline">\(t^2/2\)</span>）</td>
-</tr>
-<tr>
-<td>误差系数</td>
-<td><span class="math inline">\(K_p=\lim G,\ K_v=\lim sG,\ K_a=\lim s^2G\)</span></td>
+<td>II 型（加速度误差）</td>
+<td><span class="math inline">\(K_a=\lim_{s\to0}s^2G(s)\)</span>；阶跃/斜坡 <span class="math inline">\(0\)</span>，单位加速度（<span class="math inline">\(t^2/2\)</span>）<span class="math inline">\(e_{ss}=\dfrac{1}{K_a}\)</span></td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="74-根轨迹">7.4 根轨迹</h3>
-<div class="table-wrap"><table>
+<h3 id="74-根轨迹">7.4 根轨迹（180° 与 0° 成对比较）</h3>
+<div class="table-wrap"><table class="formula-table">
 <thead>
 <tr>
 <th>项目</th>
-<th>180°</th>
-<th>0°</th>
+<th>180°（常规负反馈）</th>
+<th>0°（正反馈/负增益）</th>
 </tr>
 </thead>
 <tbody>
+<tr class="tbl-group"><td colspan="3">一、核心条件</td></tr>
 <tr>
 <td>相角条件</td>
 <td><span class="math inline">\((2k+1)\pi\)</span></td>
 <td><span class="math inline">\(2k\pi\)</span></td>
 </tr>
 <tr>
-<td>实轴段</td>
-<td>右侧极点+零点数为奇</td>
-<td>右侧为偶</td>
+<td>幅值条件</td>
+<td><span class="math inline">\(K^*=\dfrac{\prod|s-p_j|}{\prod|s-z_i|}\)</span></td>
+<td>同左</td>
 </tr>
+<tr class="tbl-group"><td colspan="3">二、骨架与渐近线</td></tr>
 <tr>
-<td>渐近线角</td>
-<td><span class="math inline">\((2k+1)\pi/(n-m)\)</span></td>
-<td><span class="math inline">\(2k\pi/(n-m)\)</span></td>
+<td>实轴段</td>
+<td>右侧开环实极点+零点数为<strong>奇</strong></td>
+<td>右侧为<strong>偶</strong></td>
 </tr>
 <tr>
 <td>渐近线交点</td>
-<td><span class="math inline">\(\sigma_a=(\sum p-\sum z)/(n-m)\)</span></td>
+<td><span class="math inline">\(\sigma_a=\dfrac{\sum p-\sum z}{n-m}\)</span></td>
 <td>同左</td>
 </tr>
 <tr>
-<td>分离点</td>
-<td><span class="math inline">\(dK^*/ds=0\)</span></td>
+<td>渐近线角</td>
+<td><span class="math inline">\(\dfrac{(2k+1)\pi}{n-m}\)</span></td>
+<td><span class="math inline">\(\dfrac{2k\pi}{n-m}\)</span></td>
+</tr>
+<tr class="tbl-group"><td colspan="3">三、特征点与校验</td></tr>
+<tr>
+<td>分离点 / 会合点</td>
+<td><span class="math inline">\(\dfrac{dK^*}{ds}=0\)</span>（须落在实轴段）</td>
 <td>同左</td>
 </tr>
 <tr>
-<td>根之和</td>
-<td><span class="math inline">\(n-m\ge2\)</span> 时 <span class="math inline">\(\sum s_j=\sum p_j\)</span></td>
+<td>虚轴交点</td>
+<td>令 <span class="math inline">\(s=j\omega\)</span> 或劳斯表首列出现 0</td>
 <td>同左</td>
 </tr>
 <tr>
-<td>起始角/终止角（旧称出射/入射）</td>
+<td>起始角 / 终止角（旧称出射/入射）</td>
 <td><span class="math inline">\(180^\circ+\sum_i\angle(p_d-z_i)-\sum_{j\ne d}\angle(p_d-p_j)\)</span></td>
 <td>把 <span class="math inline">\(180^\circ\)</span> 换 <span class="math inline">\(0^\circ\)</span></td>
 </tr>
 <tr>
-<td>虚轴交点</td>
-<td>令 <span class="math inline">\(s=j\omega\)</span> 或劳斯</td>
+<td>根之和</td>
+<td><span class="math inline">\(n-m\ge2\)</span> 时 <span class="math inline">\(\sum s_j=\sum p_j\)</span></td>
 <td>同左</td>
 </tr>
 </tbody>
@@ -2360,7 +2442,7 @@ K_g\ge6\text{ dB}.\]</div>
 <td>拉氏变换定义/表</td>
 <td>定义 <span class="math inline">\(F(s)=\int_0^\infty f(t)\cdot e^{-ts}dt\)</span>；表用 <span class="math inline">\(1(t)\)</span>、<span class="math inline">\(t^2/2\to1/s^3\)</span></td>
 <td>定义下限 <span class="math inline">\(0^{-}\)</span>；表用 <span class="math inline">\(u(t)\)</span>、<span class="math inline">\(t^n/n!\)</span>、并多列几行</td>
-<td>下限差别只在冲激；<span class="math inline">\(1(t)\)</span> 与 <span class="math inline">\(u(t)\)</span> 同义；主表 7 行与 5 行补充合并为一张表</td>
+<td>下限差别只在冲激；<span class="math inline">\(1(t)\)</span> 与 <span class="math inline">\(u(t)\)</span> 同义；主表 7 行与 5 行补充合并，按相似公式族分组排布便于对比记忆</td>
 </tr>
 <tr>
 <td>标准型</td>
@@ -2519,6 +2601,6 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
-<script src="../update.js?v=2026-12-09.16"></script>
+<script src="../update.js?v=2026-12-10.17"></script>
 </body>
 </html>

@@ -726,3 +726,634 @@ html[data-theme="dark"] .count-all { color: var(--accent) !important; }
 .book-quiz-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
 .book-quiz-count { width: 58px; flex: 0 0 58px; padding: 8px 7px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); color: var(--ink); font: 700 13px/1.2 inherit; text-align: center; }
 .book-quiz-row .wrong-start { flex: 1; margin-top: 0; }
+
+/* ==========================================================================
+   Editorial Visual Polish & Formula/Calculation Typography (2026-12-10)
+   Pure visual elevation — preserves all existing markup, scripts & print CSS
+   ========================================================================== */
+
+html {
+  text-rendering: optimizeLegibility;
+}
+
+/* 自动控制原理页面：柔和矿物青 + 暖金双层环境光底色 */
+html:not([data-theme="dark"]) body:has(#progress) {
+  background:
+    radial-gradient(circle at 10% 0%, rgba(11, 101, 115, .075), transparent 34rem),
+    radial-gradient(circle at 90% 4%, rgba(183, 121, 31, .065), transparent 30rem),
+    #f3f7f6;
+}
+
+/* 顶部阅读进度条柔光 */
+#progress {
+  height: 3px;
+  box-shadow: 0 1px 10px rgba(11, 101, 115, .28);
+}
+
+/* 精致玻璃态粘性顶栏 */
+.topbar {
+  backdrop-filter: blur(18px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
+  box-shadow: 0 1px 0 rgba(15, 28, 36, .04), 0 8px 28px -16px rgba(15, 28, 36, .12);
+}
+.topbar .nav a,
+.topbar nav a {
+  font-weight: 600;
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease, transform .16s ease;
+}
+.topbar .nav a.active,
+.topbar nav a.active {
+  box-shadow: 0 4px 14px -4px rgba(15, 28, 36, .35);
+}
+.print-btn {
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15, 28, 36, .04);
+  transition: border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .16s ease;
+}
+.print-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -6px rgba(15, 28, 36, .16);
+}
+
+/* Hero 标题与元信息胶囊质感 */
+.hero h1,
+.markdown h2 {
+  text-wrap: balance;
+}
+.pills .pill,
+.hero-meta .chip {
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px -2px rgba(15, 28, 36, .05);
+  font-weight: 600;
+}
+
+/* 主正文容器与大卡片：多层柔影 + 细腻描边 */
+html:not([data-theme="dark"]) body:has(#progress) .markdown {
+  border-radius: 20px;
+  border-color: rgba(208, 224, 219, .92);
+  box-shadow:
+    0 1px 2px rgba(18, 38, 45, .035),
+    0 16px 40px -18px rgba(18, 38, 45, .10);
+}
+.step-card,
+.cards .card,
+.setup-card,
+.quiz-card,
+.summary-card,
+.checkin,
+.filterbar,
+.toc,
+.qnav {
+  border-radius: 18px;
+  box-shadow:
+    0 1px 2px rgba(18, 30, 42, .04),
+    0 14px 34px -16px rgba(18, 30, 42, .10);
+}
+
+/* 入口步骤卡微动效与顶部色带 */
+.step-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform .24s cubic-bezier(.22, 1, .36, 1), box-shadow .24s cubic-bezier(.22, 1, .36, 1), border-color .22s ease;
+}
+.step-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent, #0b6573), var(--gold, #b7791f));
+  opacity: .55;
+  transition: opacity .22s ease;
+}
+.step-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 4px 12px rgba(18, 38, 45, .05),
+    0 24px 46px -16px rgba(11, 101, 115, .16);
+}
+.step-card:hover::before {
+  opacity: 1;
+}
+.step-card .step-arrow,
+.cards .card .go {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: transform .2s cubic-bezier(.22, 1, .36, 1);
+}
+.step-card:hover .step-arrow,
+.cards .card:hover .go {
+  transform: translateX(4px);
+}
+
+/* 深度学习卡片也增加精致悬停质感（不覆盖根入口页双色条） */
+.cards .card:not(.card--control):not(.card--dl) {
+  position: relative;
+  overflow: hidden;
+  transition: transform .24s cubic-bezier(.22, 1, .36, 1), box-shadow .24s cubic-bezier(.22, 1, .36, 1), border-color .22s ease;
+}
+.cards .card:not(.card--control):not(.card--dl)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent, #a83a2a), #d48b3c);
+  opacity: .55;
+  transition: opacity .22s ease;
+}
+.cards .card:not(.card--control):not(.card--dl):hover::after {
+  opacity: 1;
+}
+
+/* 题卡（.qcard）质感与筛选栏胶囊修复（自适应两门课主题色） */
+.markdown article.qcard {
+  border-radius: 14px;
+  border-color: color-mix(in srgb, var(--line, #dbe6e2) 92%, transparent);
+  box-shadow: 0 2px 10px -4px rgba(18, 38, 45, .06);
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.markdown article.qcard:hover {
+  border-color: color-mix(in srgb, var(--accent, #0b6573) 34%, var(--line, #dbe6e2));
+  box-shadow: 0 8px 24px -10px rgba(18, 38, 45, .10);
+}
+html:not([data-theme="dark"]) body:has(#progress) .markdown article.qcard .qhead {
+  background: linear-gradient(180deg, #fafcfb 0%, #f3f7f6 100%);
+  border-bottom-color: rgba(214, 226, 222, .9);
+  padding: 11px 16px;
+}
+html:not([data-theme="dark"]) body:not(:has(#progress)) .markdown article.qcard .qhead {
+  background: linear-gradient(180deg, #fffdf9 0%, #f9f3ea 100%);
+  border-bottom-color: rgba(228, 217, 202, .9);
+  padding: 11px 16px;
+}
+.markdown article.qcard .qbody {
+  padding: 14px 18px 16px;
+}
+.markdown .qno {
+  border-radius: 6px;
+  padding: 2px 8px;
+  letter-spacing: .01em;
+}
+.markdown .badge {
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-weight: 600;
+}
+.filterbar .chip {
+  color: var(--ink);
+  font-weight: 600;
+  transition: background .16s ease, border-color .16s ease, color .16s ease, transform .14s ease;
+}
+.filterbar .chip:hover {
+  border-color: var(--accent, #0b6573);
+  color: var(--accent, #0b6573);
+  background: color-mix(in srgb, var(--accent, #0b6573) 8%, transparent);
+}
+.filterbar .chip.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+  box-shadow: 0 4px 12px -4px rgba(18, 38, 45, .35);
+}
+.filterbar .filter-reset {
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-weight: 600;
+  transition: border-color .16s ease, color .16s ease;
+}
+.filterbar .filter-reset:hover {
+  border-color: var(--accent, #0b6573);
+  color: var(--accent, #0b6573);
+}
+
+/* 题目折叠解析按钮（<details.reveal>）升级为精致胶囊开关（两门课自适应主色） */
+.markdown details.reveal {
+  margin-top: 12px;
+  border-top: 1px dashed color-mix(in srgb, var(--line, #c4d1cd) 95%, transparent);
+  padding-top: 11px;
+}
+.markdown details.reveal > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent, #0b6573) 28%, transparent);
+  background: color-mix(in srgb, var(--accent, #0b6573) 7%, transparent);
+  color: var(--accent, #0b6573);
+  font-weight: 700;
+  font-size: 13.5px;
+  line-height: 1.4;
+  user-select: none;
+  transition: background .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease;
+}
+.markdown details.reveal > summary:hover {
+  background: color-mix(in srgb, var(--accent, #0b6573) 14%, transparent);
+  border-color: var(--accent, #0b6573);
+}
+.markdown details.reveal[open] > summary {
+  background: var(--accent, #0b6573);
+  border-color: var(--accent, #0b6573);
+  color: #fff;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--accent, #0b6573) 45%, transparent);
+}
+.markdown details.reveal > summary::before {
+  content: "▸";
+  font-size: 11px;
+  transition: transform .16s ease;
+}
+.markdown details.reveal[open] > summary::before {
+  content: "▾";
+}
+
+/* 公式块（.math.block）：学术出版级排版卡片 */
+.math.block {
+  position: relative;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 16px 0;
+  background: linear-gradient(180deg, #fafdfd 0%, #f4f9f8 100%);
+  border: 1px solid #dce9e6;
+  border-left: 3px solid var(--accent, #0b6573);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85);
+}
+
+/* 表格与相似公式分组表（.formula-table / .tbl-group / .src-badge） */
+.table-wrap {
+  border-radius: 14px;
+  border-color: #d6e3df;
+  box-shadow: 0 4px 18px -10px rgba(18, 38, 45, .10);
+}
+html:not([data-theme="dark"]) body:has(#progress) .markdown table thead th {
+  background: linear-gradient(180deg, #eff6f5 0%, #e6f1ef 100%);
+  color: #163b43;
+  font-size: 13px;
+  letter-spacing: .02em;
+  padding: 11px 14px;
+}
+body:not(:has(#progress)) .markdown table {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px -10px rgba(29, 36, 51, .10);
+}
+html:not([data-theme="dark"]) body:has(#progress) .markdown table tbody td {
+  padding: 10px 14px;
+  transition: background .14s ease;
+}
+html:not([data-theme="dark"]) body:has(#progress) .markdown table tbody tr:hover td {
+  background: rgba(11, 101, 115, .035);
+}
+.markdown table.formula-table td {
+  vertical-align: middle;
+  padding: 12px 15px;
+}
+.markdown table.formula-table tr.tbl-group td {
+  background: linear-gradient(90deg, #e4f1ef 0%, #f1f7f6 70%, #f8fbfa 100%) !important;
+  color: #094f5a;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: .03em;
+  padding: 8px 14px;
+  border-top: 1px solid #cfe2de;
+  border-bottom: 1px solid #cfe2de;
+  border-left: 3px solid var(--accent, #0b6573);
+}
+.markdown table.formula-table tr.tbl-group:first-child td {
+  border-top: 0;
+}
+.markdown table.formula-table tr.tbl-group:hover td {
+  background: linear-gradient(90deg, #e4f1ef 0%, #f1f7f6 70%, #f8fbfa 100%) !important;
+}
+.src-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.src-badge.src-ppt {
+  background: #e3f2f0;
+  color: #0a5864;
+  border: 1px solid #c2e0dc;
+}
+.src-badge.src-ext {
+  background: #fbf2e1;
+  color: #8f5c14;
+  border: 1px solid #ebd4ab;
+}
+
+/* 计算题分步详解排版（.step-list / .step-badge / .subq-block） */
+.subq-block {
+  margin: 18px 0;
+  padding: 16px 18px 12px;
+  border: 1px solid #dfeae7;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffffff 0%, #fafcfc 100%);
+  box-shadow: 0 2px 10px -6px rgba(18, 38, 45, .07);
+}
+.subq-block .subq-title {
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #d8e5e2;
+  font-size: 15.5px;
+  color: #0b3c45;
+}
+.markdown ul.step-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 12px 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.markdown ul.step-list > li {
+  position: relative;
+  margin: 0;
+  padding: 10px 14px 10px 14px;
+  border-radius: 11px;
+  background: rgba(242, 247, 246, .58);
+  border: 1px solid rgba(214, 228, 224, .75);
+  line-height: 1.8;
+}
+.markdown ul.step-list > li ul {
+  margin: 6px 0 4px;
+  padding-left: 1.35em;
+  list-style: disc;
+}
+.markdown ul.step-list > li .math.block {
+  margin: 10px 0 8px;
+  background: #ffffff;
+}
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--accent, #0b6573);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 750;
+  letter-spacing: .04em;
+  vertical-align: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 浮动按钮与目录优雅质感 */
+.toc,
+.qnav {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.toc a {
+  display: inline-block;
+  padding: 2px 0;
+  transition: color .15s ease, transform .15s ease;
+}
+.toc a:hover {
+  transform: translateX(2px);
+}
+.to-top,
+.theme-toggle.theme-fab {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform .18s cubic-bezier(.22, 1, .36, 1), box-shadow .18s ease, border-color .18s ease, opacity .2s ease;
+}
+.to-top:hover,
+.theme-toggle.theme-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -6px rgba(15, 28, 36, .22);
+}
+
+/* ==========================================================================
+   Refined Dark Mode Polish (Deep Obsidian Slate + Luminous Hairlines)
+   ========================================================================== */
+:root[data-theme="dark"] {
+  --bg: #0c1216;
+  --paper: #131c21;
+  --panel: #131c21;
+  --card: #131c21;
+  --ink: #eae6de;
+  --muted: #98a8ad;
+  --line: #233138;
+  --soft: #182328;
+  --soft2: #1e2c32;
+}
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(circle at 12% 0%, rgba(89, 195, 197, .08), transparent 34rem),
+    radial-gradient(circle at 88% 6%, rgba(224, 138, 114, .07), transparent 32rem),
+    #0c1216 !important;
+}
+html[data-theme="dark"] header,
+html[data-theme="dark"] .topbar {
+  background: rgba(12, 18, 22, .84) !important;
+  border-color: rgba(42, 58, 66, .85) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .04), 0 10px 30px -14px rgba(0, 0, 0, .55);
+}
+html[data-theme="dark"] .markdown,
+html[data-theme="dark"] .step-card,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .qcard,
+html[data-theme="dark"] .filterbar,
+html[data-theme="dark"] .checkin,
+html[data-theme="dark"] .toc,
+html[data-theme="dark"] .qnav,
+html[data-theme="dark"] .setup-card,
+html[data-theme="dark"] .quiz-card,
+html[data-theme="dark"] .summary-card {
+  background: #131c21 !important;
+  border-color: #24333a !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .04),
+    0 16px 38px -18px rgba(0, 0, 0, .65) !important;
+}
+html[data-theme="dark"] .card.card--control .tag {
+  background: rgba(89, 195, 197, .14) !important;
+  color: #6cd3d5 !important;
+  border-color: rgba(89, 195, 197, .28) !important;
+}
+html[data-theme="dark"] .card.card--control .go {
+  color: #6cd3d5 !important;
+}
+html[data-theme="dark"] .card.card--dl .tag {
+  background: rgba(224, 138, 114, .14) !important;
+  color: #ec9a83 !important;
+  border-color: rgba(224, 138, 114, .28) !important;
+}
+html[data-theme="dark"] .card.card--dl .go {
+  color: #ec9a83 !important;
+}
+html[data-theme="dark"] .notice {
+  background: #1b2119 !important;
+  border-color: #3e3a26 !important;
+  color: #d8ccb3 !important;
+}
+html[data-theme="dark"] .notice strong,
+html[data-theme="dark"] .notice a {
+  color: #e6c27a !important;
+}
+html[data-theme="dark"] .math.block {
+  background: #0f171b !important;
+  border-color: #23333b !important;
+  border-left-color: var(--teal, #59c3c5) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .03) !important;
+}
+html[data-theme="dark"] .markdown table thead th {
+  background: #1b2930 !important;
+  color: #edf2f2 !important;
+}
+html[data-theme="dark"] .markdown table tbody tr:hover td {
+  background: #1a272d !important;
+}
+html[data-theme="dark"] .markdown table.formula-table tr.tbl-group td {
+  background: linear-gradient(90deg, #1b2f35 0%, #16242a 100%) !important;
+  color: #82d7d9 !important;
+  border-color: #2a4249 !important;
+  border-left-color: #59c3c5 !important;
+}
+html[data-theme="dark"] .src-badge.src-ppt {
+  background: rgba(89, 195, 197, .14) !important;
+  color: #7ad7d9 !important;
+  border-color: rgba(89, 195, 197, .30) !important;
+}
+html[data-theme="dark"] .src-badge.src-ext {
+  background: rgba(215, 175, 107, .14) !important;
+  color: #e2be7b !important;
+  border-color: rgba(215, 175, 107, .30) !important;
+}
+html[data-theme="dark"] .subq-block {
+  background: #111a1e !important;
+  border-color: #23333b !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] .subq-block .subq-title {
+  color: #d6eaeb !important;
+  border-bottom-color: #25363e !important;
+}
+html[data-theme="dark"] .markdown ul.step-list > li {
+  background: #162126 !important;
+  border-color: #24353d !important;
+  color: var(--ink) !important;
+}
+html[data-theme="dark"] .markdown ul.step-list > li .math.block {
+  background: #0d1418 !important;
+}
+html[data-theme="dark"] .step-badge {
+  background: #2b6f78 !important;
+  color: #effafa !important;
+}
+html[data-theme="dark"] .markdown details.reveal {
+  border-top-color: #283840 !important;
+}
+html[data-theme="dark"] .markdown details.reveal > summary {
+  background: rgba(89, 195, 197, .10) !important;
+  border-color: rgba(89, 195, 197, .30) !important;
+  color: #77d4d6 !important;
+}
+html[data-theme="dark"] .markdown details.reveal > summary:hover {
+  background: rgba(89, 195, 197, .18) !important;
+}
+html[data-theme="dark"] .markdown details.reveal[open] > summary {
+  background: #59c3c5 !important;
+  border-color: #59c3c5 !important;
+  color: #0c1417 !important;
+}
+html[data-theme="dark"] .markdown article.qcard .qhead {
+  background: #182328 !important;
+  border-bottom-color: #24343c !important;
+}
+html[data-theme="dark"] .filterbar .chip:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  background: #1d2b30 !important;
+}
+html[data-theme="dark"] .filterbar .filter-reset {
+  background: #182328 !important;
+  border-color: #2a3a42 !important;
+  color: var(--muted) !important;
+}
+html[data-theme="dark"] .filterbar .filter-reset:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+html[data-theme="dark"] .to-top {
+  background: #182328 !important;
+  border-color: #2d3e46 !important;
+  color: #79d4d6 !important;
+}
+html[data-theme="dark"] .day.done {
+  background: #152326 !important;
+}
+html[data-theme="dark"] .day.today {
+  border-color: #59c3c5 !important;
+  box-shadow: 0 0 0 3px rgba(89, 195, 197, .14) !important;
+}
+html[data-theme="dark"] .checkin-bar {
+  background: #1f2e34 !important;
+}
+html[data-theme="dark"] .checkin-foot button,
+html[data-theme="dark"] .day-all,
+html[data-theme="dark"] .plan-links a {
+  background: #182328 !important;
+  border-color: #2b3c44 !important;
+}
+
+/* ==========================================================================
+   Print Guard (Keep A4 Output Crisp, Flat, and Ink-Efficient)
+   ========================================================================== */
+@media print {
+  body,
+  body:has(#progress) {
+    background: #fff !important;
+  }
+  .markdown,
+  .step-card,
+  .card,
+  .table-wrap,
+  .subq-block,
+  .math.block,
+  .markdown ul.step-list > li {
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+  .math.block {
+    border: 0 !important;
+    padding: 4px 0 !important;
+  }
+  .subq-block {
+    border: 0 !important;
+    padding: 6px 0 !important;
+    margin: 8px 0 !important;
+  }
+  .markdown ul.step-list > li {
+    border: 0 !important;
+    padding: 3px 0 !important;
+  }
+  .step-badge,
+  .src-badge {
+    border: 1px solid #999 !important;
+    background: transparent !important;
+    color: #222 !important;
+  }
+  .markdown table.formula-table tr.tbl-group td {
+    background: #f2f2f2 !important;
+    color: #111 !important;
+    border-left: 3px solid #333 !important;
+  }
+  .step-card::before,
+  .cards .card::before,
+  .cards .card::after {
+    display: none !important;
+  }
+}
