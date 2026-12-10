@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html data-version="2026-12-10.17" lang="zh-CN">
+<html data-version="2026-12-10.18" lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -152,8 +152,8 @@ figcaption{margin-top:8px;color:var(--muted);font-size:13px;line-height:1.6}
 
 </style>
 <style>@media print{@page{size:A4;margin:14mm}html,body{margin:0!important;padding:0!important}}</style>
-<link rel="stylesheet" href="../theme.css?v=2026-12-10.17">
-<script src="../theme.js?v=2026-12-10.17"></script>
+<link rel="stylesheet" href="../theme.css?v=2026-12-10.18">
+<script src="../theme.js?v=2026-12-10.18"></script>
 </head>
 <body>
 <div id="progress"></div>
@@ -184,38 +184,172 @@ figcaption{margin-top:8px;color:var(--muted);font-size:13px;line-height:1.6}
 <strong>考纲边界</strong>：第 1 章～第 4 章 4.2；第 4 章只考根轨迹八条法则，4.3 及以后不考。F18、F19、F22、C18 是 4.3 边界题，解析保留供选看。</p>
 </blockquote>
 <hr />
-<h2 id="fill">一、填空题（题目 + 答案）</h2>
+<h2 id="fill">一、填空题（题目 + 答案 + 完整思路链）</h2>
 <p><strong>F1.</strong> 传递函数是在__________初始条件下，线性定常系统__________的拉氏变换与__________的拉氏变换之比。</p>
 <p class="answer"><strong>答案：</strong> 零；输出量；输入量</p>
-<p><strong>关键点：</strong> 传递函数定义的前提是<strong>零初始条件</strong>、<strong>线性定常</strong>系统</p>
+<ul class="chain-list">
+<li><strong>思路链与原理溯源</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>为什么必须“线性定常”</strong>：设系统由常系数线性微分方程 <span class="math inline">\(a_n y^{(n)}+\cdots+a_1\dot y+a_0 y = b_m r^{(m)}+\cdots+b_0 r\)</span> 描述，正因为系数 <span class="math inline">\(a_i,b_j\)</span> 是常数且满足线性叠加，取拉氏变换后才能把输出 <span class="math inline">\(Y(s)\)</span> 与输入 <span class="math inline">\(R(s)\)</span> 彻底分离成代数多项式之比，且该比值<strong>只取决于系统自身结构参数，与输入信号形式无关</strong>。</li>
+<li><span class="step-badge">第 2 步</span><strong>为什么必须“零初始条件”</strong>：按拉氏变换的微分性质，<span class="math inline">\(\mathcal L\{\dot y\}=sY(s)-y(0^-)\)</span>、<span class="math inline">\(\mathcal L\{\ddot y\}=s^2Y(s)-sy(0^-)-\dot y(0^-)\)</span>。只有当所有初始值及其各阶导数在 <span class="math inline">\(t=0^-\)</span> 均为 0 时，附加初始项才全部消失，方程才能化为 <span class="math inline">\((a_ns^n+\cdots+a_0)Y(s)=(b_ms^m+\cdots+b_0)R(s)\)</span>，从而定义出纯比值：
+<div class="math block">\[
+G(s)=\left.\frac{Y(s)}{R(s)}\right|_{\text{零初始}}.
+\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>为什么是“输出 / 输入”</strong>：分子对应输入侧微分算子，分母对应输出侧微分算子（即决定系统自由运动与稳定性的特征多项式）；写反就会把极点和零点彻底颠倒。</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>F2.</strong> 控制系统的三种基本控制方式为__________、__________和__________。</p>
 <p class="answer"><strong>答案：</strong> 开环控制；闭环控制；复合控制</p>
-<p><strong>关键点：</strong> 按“是否用反馈”“是否兼有开环与闭环”区分</p>
+<ul class="chain-list">
+<li><strong>思路链与结构对比</strong>：判断控制方式的唯一底层标准是<strong>“控制作用是否受输出量影响（是否存在反馈闭环）”</strong>与<strong>“是否附加前馈开环补偿”</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>开环控制</strong>：信号单向流动（输入 <span class="math inline">\(\to\)</span> 控制器 <span class="math inline">\(\to\)</span> 被控对象 <span class="math inline">\(\to\)</span> 输出），控制作用<strong>不受输出量影响</strong>。结构简单、不会因反馈引起不稳定，但无法感知扰动并自动纠偏。</li>
+<li><span class="step-badge">第 2 步</span><strong>闭环控制（反馈控制）</strong>：通过测量元件把输出量引回比较元件，与给定值相减产生偏差 <span class="math inline">\(e=r-b\)</span>，控制作用<strong>受输出量影响</strong>。能有效抑制扰动和参数漂移、提高精度，但反馈回路可能引发振荡甚至不稳定。</li>
+<li><span class="step-badge">第 3 步</span><strong>复合控制</strong>：将<strong>闭环反馈</strong>与<strong>开环前馈</strong>（按输入补偿或按可测扰动补偿）结合起来，用前馈快速抵消主要误差/扰动，用反馈消除残余误差，兼顾高精度与快速性。</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>F3.</strong> 响应过程可分为__________过程和__________过程；对控制品质的基本要求为__________、__________、__________。</p>
 <p class="answer"><strong>答案：</strong> 暂态（动态/瞬态）；稳态；稳、快、准</p>
-<p><strong>关键点：</strong> 稳：能回到平衡；快：调节时间短；准：稳态误差小</p>
+<ul class="chain-list">
+<li><strong>思路链与全响应分解</strong>：线性定常系统在典型输入下的全响应可分解为
+<div class="math block">\[
+y(t)=\underbrace{y_t(t)}_{\text{暂态（动态）过程}}+\underbrace{y_{ss}(t)}_{\text{稳态过程}}.
+\]</div>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>暂态过程 <span class="math inline">\(y_t(t)\)</span></strong>：由系统<strong>闭环极点</strong>决定的自由运动模态（如 <span class="math inline">\(e^{-t/T}\)</span>、<span class="math inline">\(e^{-\xi\omega_n t}\sin(\omega_d t+\varphi)\)</span>），描述输出从初态向目标过渡的快慢与振荡程度；对稳定系统，<span class="math inline">\(t\to\infty\)</span> 时 <span class="math inline">\(y_t(t)\to0\)</span>。</li>
+<li><span class="step-badge">第 2 步</span><strong>稳态过程 <span class="math inline">\(y_{ss}(t)\)</span></strong>：由输入信号与系统结构共同决定，描述过渡结束后（<span class="math inline">\(t\to\infty\)</span>）系统跟踪给定输入的最终精度。</li>
+<li><span class="step-badge">第 3 步</span><strong>映射到“稳、快、准”三大基本要求</strong>：
+<ul>
+<li><strong>稳（稳定性）</strong>：扰动消失后能恢复平衡（闭环极点全在严格左半平面），这是系统正常工作的前提——<strong>不稳就谈不上快和准</strong>；</li>
+<li><strong>快（快速性）</strong>：暂态过程持续时间短、振荡不过剧（由 <span class="math inline">\(t_r, t_p, t_s, \sigma\%\)</span> 等动态指标定量刻画）；</li>
+<li><strong>准（准确性）</strong>：稳态误差 <span class="math inline">\(e_{ss}\)</span> 足够小（由系统型别、静态误差系数 <span class="math inline">\(K_p,K_v,K_a\)</span> 定量刻画）。</li>
+</ul></li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>F4.</strong> 设 <span class="math inline">\(\Phi(s)=\dfrac{1}{20s+1}\)</span>，其单位脉冲响应为__________。</p>
 <p class="answer"><strong>答案：</strong> <span class="math inline">\(\displaystyle g(t)=\frac{1}{20}e^{-t/20}u(t)\)</span></p>
-<p><strong>关键点：</strong> <span class="math inline">\(\frac{1}{20s+1}=\frac{1/20}{s+1/20}\)</span></p>
+<ul class="chain-list">
+<li><strong>完整思路链</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>原理联系（脉冲响应 <span class="math inline">\(\leftrightarrow\)</span> 传递函数）</strong>：系统输入为单位脉冲 <span class="math inline">\(r(t)=\delta(t)\)</span> 时，其拉氏变换 <span class="math inline">\(R(s)=\mathcal L\{\delta(t)\}=1\)</span>。于是输出拉氏变换为
+<div class="math block">\[
+Y(s)=\Phi(s)R(s)=\Phi(s)\cdot1=\Phi(s),
+\]</div>
+<p>所以<strong>单位脉冲响应 <span class="math inline">\(g(t)\)</span> 就是传递函数 <span class="math inline">\(\Phi(s)\)</span> 的拉氏反变换</strong>（同时也是单位阶跃响应 <span class="math inline">\(h(t)\)</span> 对时间 <span class="math inline">\(t\)</span> 的<strong>一阶导数</strong>）。</p></li>
+<li><span class="step-badge">第 2 步</span><strong>化为首 1 形式以匹配变换表</strong>：基本变换对为 <span class="math inline">\(\mathcal L^{-1}\left\{\dfrac{1}{s+a}\right\}=e^{-at}u(t)\)</span>，要求分母中 <span class="math inline">\(s\)</span> 的系数为 <strong>1</strong>。对 <span class="math inline">\(\Phi(s)=\dfrac{1}{20s+1}\)</span> 分子分母同除以 <span class="math inline">\(20\)</span>：
+<div class="math block">\[
+\Phi(s)=\frac{1}{20s+1}=\frac{1/20}{s+1/20}=\frac{1}{20}\cdot\frac{1}{s+\frac{1}{20}}.
+\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>查表反变换</strong>：代入 <span class="math inline">\(a=\dfrac{1}{20}\)</span> 得
+<div class="math block">\[
+g(t)=\mathcal L^{-1}\{\Phi(s)\}=\frac{1}{20}e^{-t/20}u(t).
+\]</div></li>
+<li><span class="step-badge">第 4 步</span><strong>微积分关系互验</strong>：对该一阶系统（时间常数 <span class="math inline">\(T=20\)</span>），单位阶跃响应为 <span class="math inline">\(h(t)=(1-e^{-t/20})u(t)\)</span>。对 <span class="math inline">\(h(t)\)</span> 求导：<span class="math inline">\(\dfrac{d}{dt}(1-e^{-t/20})=\dfrac{1}{20}e^{-t/20}\)</span>，与上式完全一致！<strong>常见坑</strong>：切勿漏提系数 <span class="math inline">\(\frac{1}{20}\)</span> 错写成 <span class="math inline">\(e^{-t/20}u(t)\)</span>。</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>F5.</strong> 系统的单位脉冲响应为 <span class="math inline">\(e^{-5t}u(t)\)</span>，其传递函数为__________。</p>
 <p class="answer"><strong>答案：</strong> <span class="math inline">\(\displaystyle G(s)=\frac{1}{s+5}\)</span></p>
-<p><strong>关键点：</strong> 脉冲响应的拉氏变换就是传递函数</p>
+<ul class="chain-list">
+<li><strong>完整思路链</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>原理联系（为何直接取拉氏变换即可，无需乘除 <span class="math inline">\(s\)</span>）</strong>：在零初始条件下，<span class="math inline">\(Y(s)=G(s)R(s)\)</span>。当输入为单位脉冲 <span class="math inline">\(r(t)=\delta(t)\)</span> 时，<span class="math inline">\(R(s)=1\)</span>，因此 <span class="math inline">\(G(s)=\mathcal L\{g(t)\}\)</span>——<strong>单位脉冲响应与传递函数是一对直接的拉氏正/反变换</strong>。</li>
+<li><span class="step-badge">第 2 步</span><strong>套用基本变换对</strong>：利用指数函数变换对 <span class="math inline">\(\mathcal L\{e^{-at}u(t)\}=\dfrac{1}{s+a}\)</span>，对照题目取 <span class="math inline">\(a=5\)</span>，立即得到：
+<div class="math block">\[
+G(s)=\mathcal L\left\{e^{-5t}u(t)\right\}=\frac{1}{s+5}.
+\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>微积分关系延展对比</strong>：
+<ul>
+<li>如果题目给的是<strong>脉冲响应 <span class="math inline">\(g(t)\)</span></strong> <span class="math inline">\(\longrightarrow\)</span> 直接取拉氏变换得 <span class="math inline">\(G(s)\)</span>；</li>
+<li>如果题目改给<strong>阶跃响应 <span class="math inline">\(h(t)\)</span></strong>（即 <span class="math inline">\(g(t)\)</span> 的积分）<span class="math inline">\(\longrightarrow\)</span> 取拉氏变换得到的是 <span class="math inline">\(H(s)=\dfrac{G(s)}{s}\)</span>，还必须再<strong>乘以 <span class="math inline">\(s\)</span></strong> 才能得到 <span class="math inline">\(G(s)\)</span>（见下一题 F6）。</li>
+</ul></li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>F6.</strong> 系统的单位阶跃响应为 <span class="math inline">\((1-e^{-2t})u(t)\)</span>，其单位脉冲响应为__________，传递函数为__________。</p>
 <p class="answer"><strong>答案：</strong> <span class="math inline">\(\displaystyle g(t)=2e^{-2t}u(t)\)</span>；<span class="math inline">\(\displaystyle G(s)=\frac{2}{s+2}\)</span></p>
-<p><strong>关键点：</strong> 先由阶跃响应求 <span class="math inline">\(G(s)/s\)</span>，再求 <span class="math inline">\(G(s)\)</span></p>
+<ul class="chain-list">
+<li><strong>核心底层关系（输入与响应的求导 / 积分链）</strong>：
+<p>因为单位脉冲是单位阶跃的<strong>导数</strong>（<span class="math inline">\(\delta(t)=\dfrac{d}{dt}u(t)\)</span>），而单位阶跃是单位脉冲的<strong>积分</strong>（<span class="math inline">\(u(t)=\int_0^t\delta(\tau)\,d\tau\)</span>），对零初始的线性定常系统，<strong>输出响应完全继承这一求导/积分关系</strong>：</p>
+<div class="math block">\[
+\text{单位脉冲响应 } g(t)=\frac{d}{dt}\big[\text{单位阶跃响应 } h(t)\big]
+\quad\Longleftrightarrow\quad
+G(s)=s\cdot H(s),
+\]</div>
+<div class="math block">\[
+\text{单位阶跃响应 } h(t)=\int_0^t g(\tau)\,d\tau
+\quad\Longleftrightarrow\quad
+H(s)=\frac{G(s)}{s}.
+\]</div></li>
+<li><strong>路径一：时域直接求导法（考场最快）</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>先验初值跳变</strong>：令 <span class="math inline">\(t\to0^+\)</span>，<span class="math inline">\(h(0^+)=1-e^0=0\)</span>，说明在 <span class="math inline">\(t=0\)</span> 处没有阶跃跳变，求导不会产生额外冲激项 <span class="math inline">\(h(0^+)\delta(t)\)</span>；</li>
+<li><span class="step-badge">第 2 步</span><strong>对阶跃响应求导得脉冲响应</strong>：
+<div class="math block">\[
+g(t)=\frac{d}{dt}\left[\left(1-e^{-2t}\right)u(t)\right]=\left[0-(-2)e^{-2t}\right]u(t)=2e^{-2t}u(t);
+\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>对脉冲响应取拉氏变换得传递函数</strong>：
+<div class="math block">\[
+G(s)=\mathcal L\left\{2e^{-2t}u(t)\right\}=\frac{2}{s+2}.
+\]</div></li>
+</ul></li>
+<li><strong>路径二：复域先变换再乘 <span class="math inline">\(s\)</span> 法（通法验证）</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span>对阶跃响应逐项取拉氏变换（注意 <span class="math inline">\(1\cdot u(t)\leftrightarrow\frac1s\)</span>、<span class="math inline">\(e^{-2t}u(t)\leftrightarrow\frac{1}{s+2}\)</span>）：
+<div class="math block">\[
+H(s)=\mathcal L\left\{(1-e^{-2t})u(t)\right\}=\frac{1}{s}-\frac{1}{s+2}=\frac{(s+2)-s}{s(s+2)}=\frac{2}{s(s+2)};
+\]</div></li>
+<li><span class="step-badge">第 2 步</span>由单位阶跃输入 <span class="math inline">\(R(s)=\dfrac1s\)</span> 及 <span class="math inline">\(H(s)=G(s)R(s)=\dfrac{G(s)}{s}\)</span>，两边同乘 <span class="math inline">\(s\)</span>（即复域“求导”）得：
+<div class="math block">\[
+G(s)=sH(s)=s\cdot\frac{2}{s(s+2)}=\frac{2}{s+2};
+\]</div></li>
+<li><span class="step-badge">第 3 步</span>再对 <span class="math inline">\(G(s)\)</span> 取拉氏反变换得脉冲响应：<span class="math inline">\(g(t)=\mathcal L^{-1}\left\{\dfrac{2}{s+2}\right\}=2e^{-2t}u(t)\)</span>。两条路径完全一致！</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>F7.</strong> 设 <span class="math inline">\(G(s)=\dfrac{1}{s+2}\)</span>，其时间常数为__________，尾一标准型增益为__________。</p>
 <p class="answer"><strong>答案：</strong> <span class="math inline">\(\displaystyle T=\frac12\)</span>；<span class="math inline">\(\displaystyle K=\frac12\)</span></p>
-<p><strong>关键点：</strong> <span class="math inline">\(G=\frac{1}{s+2}=\frac{1/2}{(1/2)s+1}\)</span></p>
+<ul class="chain-list">
+<li><strong>完整思路链</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>明确定义区分首 1 型与尾 1 型</strong>：题目给的 <span class="math inline">\(G(s)=\dfrac{1}{s+2}\)</span> 是<strong>首 1 标准型</strong>（<span class="math inline">\(s\)</span> 的系数为 1，根轨迹增益 <span class="math inline">\(K^*=1\)</span>）；而时间常数 <span class="math inline">\(T\)</span> 与尾一增益 <span class="math inline">\(K\)</span> 必须从<strong>尾 1 标准型（时间常数形式）</strong> <span class="math inline">\(\dfrac{K}{Ts+1}\)</span> 中读取，即<strong>每个因子的常数项必须化为 1</strong>。</li>
+<li><span class="step-badge">第 2 步</span><strong>提取分母常数项 2</strong>：
+<div class="math block">\[
+G(s)=\frac{1}{s+2}=\frac{1}{2\left(\dfrac{1}{2}s+1\right)}=\frac{1/2}{\frac{1}{2}s+1}.
+\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>逐项对照读数</strong>：对照 <span class="math inline">\(\dfrac{K}{Ts+1}\)</span>，立得时间常数 <span class="math inline">\(T=\dfrac12\)</span>、尾一标准型增益 <span class="math inline">\(K=\dfrac12\)</span>。</li>
+<li><span class="step-badge">第 4 步</span><strong>易错提醒</strong>：切忌把首 1 型里的分子 <span class="math inline">\(1\)</span> 错当成尾一增益 <span class="math inline">\(K\)</span>，也切忌把分母常数 <span class="math inline">\(2\)</span> 错当成时间常数 <span class="math inline">\(T\)</span>（实际极点 <span class="math inline">\(p=-2=-1/T\)</span>，故 <span class="math inline">\(T=1/|p|=1/2\)</span>）。</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>F8.</strong> 惯性环节的传递函数为__________；按 5% 误差带，其调节时间约为__________。</p>
 <p class="answer"><strong>答案：</strong> <span class="math inline">\(\displaystyle \frac{K}{Ts+1}\ (T&gt;0)\)</span>；<span class="math inline">\(\displaystyle t_s\approx 3T\)</span></p>
-<p><strong>关键点：</strong> 5% 误差带；2% 误差带约为 <span class="math inline">\(4T\)</span></p>
+<ul class="chain-list">
+<li><strong>完整思路链</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>由微分方程导出传递函数</strong>：典型惯性环节（如 RC 电路、热电偶温度计）满足一阶微分方程 <span class="math inline">\(T\dot y+y=Kr\)</span>（其中 <span class="math inline">\(T&gt;0\)</span> 为时间常数，反映惯性大小）。零初始条件下取拉氏变换（<span class="math inline">\(\dot y\leftrightarrow sY(s)\)</span>）得 <span class="math inline">\((Ts+1)Y(s)=KR(s)\)</span>，故
+<div class="math block">\[
+G(s)=\frac{Y(s)}{R(s)}=\frac{K}{Ts+1}\quad(T&gt;0).
+\]</div></li>
+<li><span class="step-badge">第 2 步</span><strong>推导单位阶跃响应</strong>：输入 <span class="math inline">\(R(s)=\dfrac1s\)</span>，输出 <span class="math inline">\(Y(s)=\dfrac{K}{s(Ts+1)}=K\left(\dfrac1s-\dfrac{1}{s+1/T}\right)\)</span>，反变换得：
+<div class="math block">\[
+y(t)=K\left(1-e^{-t/T}\right)u(t).
+\]</div>
+<p>可见一阶惯性环节单调上升、<strong>无超调</strong>，稳态终值 <span class="math inline">\(y(\infty)=K\)</span>。</p></li>
+<li><span class="step-badge">第 3 步</span><strong>由 5% 误差带解出调节时间 <span class="math inline">\(t_s\)</span></strong>：输出与稳态值的相对误差为
+<div class="math block">\[
+\left|\frac{y(\infty)-y(t)}{y(\infty)}\right|=e^{-t/T}.
+\]</div>
+<p>令相对误差降到 <span class="math inline">\(5\%=0.05\)</span>，即 <span class="math inline">\(e^{-t_s/T}=0.05\)</span>，两边取自然对数：</p>
+<div class="math block">\[
+-\frac{t_s}{T}=\ln 0.05\approx -2.9957 \Longrightarrow t_s\approx 2.996T \approx 3T.
+\]</div></li>
+<li><span class="step-badge">第 4 步</span><strong>横向对比记忆</strong>：<span class="math inline">\(t=T\)</span> 时到达终值的 <span class="math inline">\(63.2\%\)</span>；<strong>5% 误差带 <span class="math inline">\(t_s\approx 3T\)</span></strong>（到达 95%，本课程采用）；<strong>2% 误差带 <span class="math inline">\(t_s\approx 4T\)</span></strong>（<span class="math inline">\(-\ln 0.02\approx3.912\)</span>，到达 98%）。</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>F9.</strong> 分别写出下列传递函数的有限零点与极点，并给出零点、极点的个数（按重数计）：</p>
 <div class="math block">\[
@@ -228,215 +362,420 @@ figcaption{margin-top:8px;color:var(--muted);font-size:13px;line-height:1.6}
 \end{aligned}
 \]</div>
 <p class="answer"><strong>答案：</strong> 见下表</p>
-<p><strong>关键点：</strong> 零点使分子为零，极点使分母为零；重数要计</p>
+<ul class="chain-list">
+<li><strong>完整思路链与逐项求解</strong>：
+<ul>
+<li><strong>原理规则</strong>：将有理传递函数写作首 1 形式 <span class="math inline">\(G(s)=K^*\dfrac{\prod_{i=1}^m(s-z_i)}{\prod_{j=1}^n(s-p_j)}\)</span>（先确认分子分母无公因子可约）：
+<ul>
+<li><strong>有限零点 <span class="math inline">\(z_i\)</span></strong>：令<strong>分子多项式 <span class="math inline">\(=0\)</span></strong> 的全部根（共 <span class="math inline">\(m\)</span> 个，重根按重数计）；</li>
+<li><strong>极点 <span class="math inline">\(p_j\)</span></strong>：令<strong>分母多项式 <span class="math inline">\(=0\)</span></strong> 的全部根（共 <span class="math inline">\(n\)</span> 个，重根按重数计）；</li>
+<li><strong>常数增益 <span class="math inline">\(K^*\)</span></strong>：只放大/缩小响应幅值，<strong>既不改变零极点位置，也不改变零极点个数</strong>。</li>
+</ul></li>
+<li><strong>逐题求根过程</strong>：
+<ul>
+<li><strong>(1)</strong> 分子 <span class="math inline">\(s+1=0\Rightarrow z=-1\)</span>（1 个）；分母 <span class="math inline">\(s(s+2)=0\Rightarrow p=0,-2\)</span>（2 个）；</li>
+<li><strong>(2)</strong> 分子 <span class="math inline">\(s+1=0\Rightarrow z=-1\)</span>（1 个）；分母 <span class="math inline">\(s(s^2+2s+2)=0\)</span>：得 <span class="math inline">\(s=0\)</span>，以及 <span class="math inline">\(s^2+2s+2=(s+1)^2+1=0\Rightarrow (s+1)^2=-1\Rightarrow s=-1\pm j\)</span>（共 3 个极点：1 实 + 2 共轭复）；</li>
+<li><strong>(3)</strong> 分子 <span class="math inline">\(s+3=0\Rightarrow z=-3\)</span>（1 个）；分母 <span class="math inline">\((s+1)(s+2)=0\Rightarrow p=-1,-2\)</span>（2 个）；</li>
+<li><strong>(4)</strong> 分子 <span class="math inline">\(2(s+3)=0\Rightarrow z=-3\)</span>（常数 2 不影响方程的根，仍是 1 个）；分母与 (3) 相同，<span class="math inline">\(p=-1,-2\)</span>（2 个）；</li>
+<li><strong>(5)</strong> 分子 <span class="math inline">\(s+7=0\Rightarrow z=-7\)</span>（1 个）；分母 <span class="math inline">\((s+2)(s+3)=0\Rightarrow p=-2,-3\)</span>（2 个）。</li>
+</ul></li>
+</ul></li>
+</ul>
 <h3>F9 的零极点表</h3>
 <div class="table-wrap"><table>
-<thead>
-<tr>
+<thead><tr>
 <th>序号</th>
 <th>传递函数</th>
 <th>有限零点</th>
 <th>极点</th>
 <th>零点数/极点数</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>(1)</td>
-<td><span class="math inline">\(\dfrac{s+1}{s(s+2)}\)</span></td>
-<td><span class="math inline">\(-1\)</span></td>
-<td><span class="math inline">\(0,-2\)</span></td>
-<td><span class="math inline">\(1/2\)</span></td>
-</tr>
-<tr>
-<td>(2)</td>
-<td><span class="math inline">\(\dfrac{s+1}{s(s^2+2s+2)}\)</span></td>
-<td><span class="math inline">\(-1\)</span></td>
-<td><span class="math inline">\(0,-1\pm j\)</span></td>
-<td><span class="math inline">\(1/3\)</span></td>
-</tr>
-<tr>
-<td>(3)</td>
-<td><span class="math inline">\(\dfrac{s+3}{(s+1)(s+2)}\)</span></td>
-<td><span class="math inline">\(-3\)</span></td>
-<td><span class="math inline">\(-1,-2\)</span></td>
-<td><span class="math inline">\(1/2\)</span></td>
-</tr>
-<tr>
-<td>(4)</td>
-<td><span class="math inline">\(\dfrac{2(s+3)}{(s+1)(s+2)}\)</span></td>
-<td><span class="math inline">\(-3\)</span></td>
-<td><span class="math inline">\(-1,-2\)</span></td>
-<td><span class="math inline">\(1/2\)</span></td>
-</tr>
-<tr>
-<td>(5)</td>
-<td><span class="math inline">\(\dfrac{s+7}{(s+2)(s+3)}\)</span></td>
-<td><span class="math inline">\(-7\)</span></td>
-<td><span class="math inline">\(-2,-3\)</span></td>
-<td><span class="math inline">\(1/2\)</span></td>
-</tr>
-</tbody>
-</table></div>
+</tr></thead><tbody>
+<tr><td>(1)</td><td><span class="math inline">\(\dfrac{s+1}{s(s+2)}\)</span></td><td><span class="math inline">\(-1\)</span></td><td><span class="math inline">\(0,-2\)</span></td><td><span class="math inline">\(1/2\)</span></td></tr>
+<tr><td>(2)</td><td><span class="math inline">\(\dfrac{s+1}{s(s^2+2s+2)}\)</span></td><td><span class="math inline">\(-1\)</span></td><td><span class="math inline">\(0,-1\pm j\)</span></td><td><span class="math inline">\(1/3\)</span></td></tr>
+<tr><td>(3)</td><td><span class="math inline">\(\dfrac{s+3}{(s+1)(s+2)}\)</span></td><td><span class="math inline">\(-3\)</span></td><td><span class="math inline">\(-1,-2\)</span></td><td><span class="math inline">\(1/2\)</span></td></tr>
+<tr><td>(4)</td><td><span class="math inline">\(\dfrac{2(s+3)}{(s+1)(s+2)}\)</span></td><td><span class="math inline">\(-3\)</span></td><td><span class="math inline">\(-1,-2\)</span></td><td><span class="math inline">\(1/2\)</span></td></tr>
+<tr><td>(5)</td><td><span class="math inline">\(\dfrac{s+7}{(s+2)(s+3)}\)</span></td><td><span class="math inline">\(-7\)</span></td><td><span class="math inline">\(-2,-3\)</span></td><td><span class="math inline">\(1/2\)</span></td></tr>
+</tbody></table></div>
 <blockquote>
-<p>第 (4) 题的增益 2 不改变零极点位置，也不改变零点、极点的个数。</p>
+<p>对比 (3) 与 (4)：增益系数 2 不改变零极点位置，也不改变零点、极点的个数。</p>
 </blockquote>
 <hr />
 <p><strong>F10.</strong> 单位负反馈系统的开环传递函数为 <span class="math inline">\(G(s)=\dfrac{3}{s(s+4)}\)</span>，其闭环特征方程为__________，特征根为__________。</p>
 <p class="answer"><strong>答案：</strong> <span class="math inline">\(\displaystyle s^2+4s+3=0\)</span>；<span class="math inline">\(\displaystyle s=-1,-3\)</span></p>
-<p><strong>关键点：</strong> <span class="math inline">\(1+G=0\Rightarrow s(s+4)+3=0\)</span></p>
+<ul class="chain-list">
+<li><strong>完整思路链</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>原理连接（由开环求闭环特征方程）</strong>：单位负反馈（<span class="math inline">\(H(s)=1\)</span>）的闭环传递函数为 <span class="math inline">\(\Phi(s)=\dfrac{G(s)}{1+G(s)}\)</span>。闭环极点即闭环分母等于 0 的根，因此闭环特征方程就是 <span class="math inline">\(1+G(s)=0\)</span>（若写成 <span class="math inline">\(G(s)=\frac{N(s)}{D(s)}\)</span>，通分消分母后就是 <strong><span class="math inline">\(D(s)+N(s)=0\)</span></strong>）。</li>
+<li><span class="step-badge">第 2 步</span><strong>代入并整理特征方程</strong>：
+<div class="math block">\[
+1+\frac{3}{s(s+4)}=0
+\Longrightarrow s(s+4)+3=0
+\Longrightarrow s^2+4s+3=0.
+\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>因式分解求特征根</strong>：用十字相乘法（<span class="math inline">\(1\times3=3,\ 1+3=4\)</span>）：
+<div class="math block">\[
+(s+1)(s+3)=0 \Longrightarrow s_1=-1,\quad s_2=-3.
+\]</div></li>
+<li><span class="step-badge">第 4 步</span><strong>顺带判断物理意义</strong>：两个特征根都是不等负实根（位于左半平面），说明该闭环系统<strong>渐近稳定</strong>且处于<strong>过阻尼</strong>状态（阶跃响应单调无超调）。</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>F11.</strong> 单位负反馈系统中，前向通路的传递函数为 <span class="math inline">\(G(s)=\dfrac{s+1}{s(s+2)}\)</span>，则闭环传递函数为__________。</p>
 <p class="answer"><strong>答案：</strong> <span class="math inline">\(\displaystyle \Phi(s)=\frac{s+1}{s^2+3s+1}\)</span></p>
-<p><strong>关键点：</strong> <span class="math inline">\(\Phi=\frac{G}{1+G}\)</span></p>
+<ul class="chain-list">
+<li><strong>完整思路链</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>套用单位负反馈闭环公式</strong>（负反馈分母为“<span class="math inline">\(+\)</span>”号，<span class="math inline">\(H(s)=1\)</span>）：
+<div class="math block">\[
+\Phi(s)=\frac{G(s)}{1+G(s)}
+=\frac{\dfrac{s+1}{s(s+2)}}{1+\dfrac{s+1}{s(s+2)}}.
+\]</div></li>
+<li><span class="step-badge">第 2 步</span><strong>去繁分式并合并同类项</strong>：分子分母同乘 <span class="math inline">\(s(s+2)\)</span>：
+<div class="math block">\[
+\Phi(s)=\frac{s+1}{s(s+2)+(s+1)}
+=\frac{s+1}{(s^2+2s)+(s+1)}
+=\frac{s+1}{s^2+3s+1}.
+\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>梅森增益公式交叉验证</strong>：前向通路 <span class="math inline">\(P_1=G\)</span>，负反馈回路 <span class="math inline">\(L_1=-G\)</span>（别漏负号！），特征式 <span class="math inline">\(\Delta=1-L_1=1+G\)</span>，余子式 <span class="math inline">\(\Delta_1=1\)</span>，得 <span class="math inline">\(\Phi(s)=\dfrac{P_1\Delta_1}{\Delta}=\dfrac{G}{1+G}\)</span>，完全一致。</li>
+<li><span class="step-badge">第 4 步</span><strong>关键性质延伸</strong>：观察分子可知，单位负反馈的<strong>闭环零点等于前向开环零点（<span class="math inline">\(s=-1\)</span>）</strong>，反馈不改变零点，只移动闭环极点（极点从开环的 <span class="math inline">\(0,-2\)</span> 变成了闭环的 <span class="math inline">\(\frac{-3\pm\sqrt5}{2}\)</span>）。</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>F12.</strong> 微分方程 <span class="math inline">\(3\ddot c+6\dot c+2c=2r\)</span> 对应的传递函数 <span class="math inline">\(C(s)/R(s)\)</span> 为__________。</p>
 <p class="answer"><strong>答案：</strong> <span class="math inline">\(\displaystyle \frac{C(s)}{R(s)}=\frac{2}{3s^2+6s+2}\)</span></p>
-<p><strong>关键点：</strong> 零初始条件下对微分方程取拉氏变换</p>
+<ul class="chain-list">
+<li><strong>完整思路链（时域求导 <span class="math inline">\(\leftrightarrow\)</span> 复域乘 <span class="math inline">\(s\)</span>）</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>声明前提</strong>：由传递函数定义，设系统处于<strong>零初始条件</strong>（<span class="math inline">\(c(0^-)=\dot c(0^-)=0\)</span>）。</li>
+<li><span class="step-badge">第 2 步</span><strong>套用拉氏变换的微分性质</strong>：在零初始条件下，<strong>时域每求导一次等价于复域乘以一个 <span class="math inline">\(s\)</span></strong>：
+<div class="math block">\[
+\mathcal L\{c(t)\}=C(s),\qquad
+\mathcal L\{\dot c(t)\}=sC(s),\qquad
+\mathcal L\{\ddot c(t)\}=s^2C(s),\qquad
+\mathcal L\{r(t)\}=R(s).
+\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>方程两端取拉氏变换并提取公因子</strong>：
+<div class="math block">\[
+3s^2C(s)+6sC(s)+2C(s)=2R(s)
+\Longrightarrow
+(3s^2+6s+2)C(s)=2R(s).
+\]</div></li>
+<li><span class="step-badge">第 4 步</span><strong>整理成“输出 / 输入”之比</strong>：
+<div class="math block">\[
+\frac{C(s)}{R(s)}=\frac{2}{3s^2+6s+2}.
+\]</div></li>
+<li><span class="step-badge">第 5 步</span><strong>检查要点</strong>：分母阶次（2）等于微分方程输出的最高导数阶次（2）；不要把 <span class="math inline">\(C(s)\)</span> 和 <span class="math inline">\(R(s)\)</span> 的位置写反。</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>F13.</strong> 标准二阶系统单位阶跃响应出现等幅振荡时，阻尼比为__________；出现衰减振荡时，阻尼比的范围为__________。</p>
 <p class="answer"><strong>答案：</strong> <span class="math inline">\(\displaystyle \xi=0\)</span>；<span class="math inline">\(\displaystyle 0&lt;\xi&lt;1\)</span></p>
-<p><strong>关键点：</strong> <span class="math inline">\(\xi=0\)</span> 等幅振荡；<span class="math inline">\(0&lt;\xi&lt;1\)</span> 衰减振荡</p>
+<ul class="chain-list">
+<li><strong>完整思路链（从特征根实虚部推导出波形特征）</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>求闭环特征根</strong>：标准二阶系统闭环传递函数 <span class="math inline">\(\Phi(s)=\dfrac{\omega_n^2}{s^2+2\xi\omega_n s+\omega_n^2}\)</span>，特征方程 <span class="math inline">\(s^2+2\xi\omega_n s+\omega_n^2=0\)</span> 的判别式 <span class="math inline">\(\Delta=4\omega_n^2(\xi^2-1)\)</span>，根为：
+<div class="math block">\[
+s_{1,2}=-\xi\omega_n\pm\omega_n\sqrt{\xi^2-1}.
+\]</div></li>
+<li><span class="step-badge">第 2 步</span><strong>把复极点实部与虚部翻译成时域波形</strong>：当 <span class="math inline">\(\xi^2&lt;1\)</span> 时极点为共轭复根 <span class="math inline">\(s_{1,2}=-\xi\omega_n\pm j\omega_d\)</span>（<span class="math inline">\(\omega_d=\omega_n\sqrt{1-\xi^2}\)</span>），对应时域暂态模态为 <span class="math inline">\(e^{-\xi\omega_n t}\sin(\omega_d t+\varphi)\)</span>，其中：
+<ul>
+<li><strong>实部 <span class="math inline">\(-\xi\omega_n\)</span></strong> 控制指数包络的衰减速度；</li>
+<li><strong>虚部 <span class="math inline">\(\omega_d\)</span></strong> 控制正弦振荡频率。</li>
+</ul></li>
+<li><span class="step-badge">第 3 步</span><strong>逐情况对应判断</strong>：
+<ul>
+<li><strong><span class="math inline">\(\xi=0\)</span>（无阻尼）</strong>：极点 <span class="math inline">\(s_{1,2}=\pm j\omega_n\)</span> 落在虚轴上，实部为 0（衰减包络 <span class="math inline">\(e^0=1\)</span> 不衰减）、虚部非零 <span class="math inline">\(\Rightarrow\)</span> <strong>等幅振荡</strong>（临界稳定）；</li>
+<li><strong><span class="math inline">\(0&lt;\xi&lt;1\)</span>（欠阻尼）</strong>：极点实部 <span class="math inline">\(-\xi\omega_n&lt;0\)</span> 且虚部 <span class="math inline">\(\omega_d&gt;0\)</span> <span class="math inline">\(\Rightarrow\)</span> 指数衰减包络下的正弦波，即<strong>衰减振荡</strong>（有超调、渐近稳定）；</li>
+<li>对比其他范围：<span class="math inline">\(\xi=1\)</span>（临界阻尼，重负实根，无振荡）、<span class="math inline">\(\xi&gt;1\)</span>（过阻尼，两不等负实根，无振荡）、<span class="math inline">\(\xi&lt;0\)</span>（负阻尼，右半平面根，发散振荡）。</li>
+</ul></li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>F14.</strong> 稳定的欠阻尼标准二阶系统，其闭环极点为一对__________复根。</p>
 <p class="answer"><strong>答案：</strong> 实部为负的共轭复根</p>
-<p><strong>关键点：</strong> 欠阻尼：<span class="math inline">\(s_{1,2}=-\xi\omega_n\pm j\omega_d\)</span>，且 <span class="math inline">\(-\xi\omega_n&lt;0\)</span></p>
+<ul class="chain-list">
+<li><strong>完整思路链（拆解题干三个限定词）</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>“标准二阶”</strong> <span class="math inline">\(\Rightarrow\)</span> 闭环特征方程 <span class="math inline">\(s^2+2\xi\omega_n s+\omega_n^2=0\)</span> 有 2 个闭环极点；</li>
+<li><span class="step-badge">第 2 步</span><strong>“欠阻尼（<span class="math inline">\(0&lt;\xi&lt;1\)</span>）”</strong> <span class="math inline">\(\Rightarrow\)</span> 判别式 <span class="math inline">\(\Delta=4\omega_n^2(\xi^2-1)&lt;0\)</span>，且方程为实系数多项式，因此两根必然是一对<strong>共轭复根</strong>：
+<div class="math block">\[
+s_{1,2}=-\xi\omega_n\pm j\omega_n\sqrt{1-\xi^2}=-\xi\omega_n\pm j\omega_d;
+\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>“稳定”</strong> <span class="math inline">\(\Rightarrow\)</span> 连续系统渐近稳定要求所有闭环极点位于 <span class="math inline">\(s\)</span> 严格左半平面，即实部 <span class="math inline">\(-\xi\omega_n&lt;0\)</span>（对应 <span class="math inline">\(\xi&gt;0,\ \omega_n&gt;0\)</span>）。</li>
+<li><span class="step-badge">第 4 步</span>合并三者，闭环极点必然是一对<strong>实部为负的共轭复根</strong>。</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>F15.</strong> 设 <span class="math inline">\(G(s)=\dfrac{4(s+3)}{s^3(s+5)}\)</span>，其型别为__________；系统的型别由开环传递函数中__________的个数决定。</p>
 <p class="answer"><strong>答案：</strong> III 型；纯积分环节（<span class="math inline">\(1/s\)</span>）</p>
-<p><strong>关键点：</strong> 分母中 <span class="math inline">\(s^3\)</span> 表示三个纯积分环节</p>
+<ul class="chain-list">
+<li><strong>完整思路链（型别与纯积分环节的深层物理关系）</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>先查能否约去公因子 <span class="math inline">\(s\)</span></strong>：分子 <span class="math inline">\(4(s+3)\)</span> 不含因子 <span class="math inline">\(s\)</span>，无法与分母 <span class="math inline">\(s^3\)</span> 约分。</li>
+<li><span class="step-badge">第 2 步</span><strong>对照尾 1 标准型读出型别 <span class="math inline">\(\nu\)</span></strong>：把开环传递函数写成标准形式
+<div class="math block">\[
+G(s)=\frac{\frac{12}{5}\left(\frac{s}{3}+1\right)}{s^3\left(\frac{s}{5}+1\right)},
+\]</div>
+<p>分母中独立因子 <span class="math inline">\(s\)</span> 的幂次为 <span class="math inline">\(\nu=3\)</span>，即串联了 <strong>3 个纯积分环节</strong>（每个 <span class="math inline">\(\dfrac1s\)</span> 在时域都是一个积分器 <span class="math inline">\(\int_0^t(\cdot)\,d\tau\)</span>），因此系统型别为 <strong>III 型</strong>。</p></li>
+<li><span class="step-badge">第 3 步</span><strong>为什么要定义“型别”</strong>：纯积分环节在输入偏差降为 0 时仍能保持非零输出（积分记忆效应），因此开环每多 1 个纯积分环节，系统能<strong>无静差跟踪</strong>的输入信号阶次就自动升高 1 阶（0 型跟阶跃有差，I 型跟阶跃无差，II 型跟斜坡无差，III 型跟加速度无差）。</li>
+<li><span class="step-badge">第 4 步</span><strong>高频避坑</strong>：型别只看<strong>化简后的开环传递函数</strong>中 <span class="math inline">\(1/s\)</span> 的个数（本题 <span class="math inline">\(\nu=3\)</span>），<strong>不是</strong>分母最高次（系统阶次 <span class="math inline">\(n=4\)</span>），也<strong>不是</strong>看闭环传递函数！</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>F16.</strong> 设 <span class="math inline">\(G(s)=\dfrac{K^*}{s(s+1)(s+2)}\)</span>，其实轴根轨迹为__________。</p>
 <p class="answer"><strong>答案：</strong> <span class="math inline">\(\displaystyle (-\infty,-2)\cup(-1,0)\)</span></p>
-<p><strong>关键点：</strong> 实轴上“右侧开环极点、零点总数为奇数”的线段</p>
+<ul class="chain-list">
+<li><strong>完整思路链（从相角条件理解“右侧数奇偶”）</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>判断根轨迹类型</strong>：默认单位负反馈且 <span class="math inline">\(K^*&gt;0\)</span>，分母各因子均为首 1 形式，闭环特征方程 <span class="math inline">\(1+G(s)=0\)</span> 满足 <strong>180° 根轨迹</strong>相角条件 <span class="math inline">\(\sum\angle(s-z_i)-\sum\angle(s-p_j)=(2k+1)\pi\)</span>。</li>
+<li><span class="step-badge">第 2 步</span><strong>为什么实轴上只看“右侧实零极点总数奇偶”</strong>：任取实轴上测试点 <span class="math inline">\(s_0\)</span>：
+<ul>
+<li>位于 <span class="math inline">\(s_0\)</span> <strong>左侧</strong>的实零/极点指向 <span class="math inline">\(s_0\)</span> 的向量角为 <span class="math inline">\(0^\circ\)</span>（不改变相角）；</li>
+<li>位于 <span class="math inline">\(s_0\)</span> <strong>右侧</strong>的每个实零/极点指向 <span class="math inline">\(s_0\)</span> 的向量角为 <span class="math inline">\(180^\circ\)</span>（极点贡献 <span class="math inline">\(-180^\circ\)</span>，零点贡献 <span class="math inline">\(+180^\circ\)</span>，二者对奇偶性效果完全等价）；</li>
+<li>共轭复零/极点成对出现，相角之和恒为 <span class="math inline">\(0^\circ\)</span> 或 <span class="math inline">\(360^\circ\)</span>，不影响奇偶性。</li>
+</ul>
+<p>因此 180° 根轨迹在实轴上存在的充要条件是：<strong>测试点右侧的开环实极点与实零点总数为奇数</strong>。</p></li>
+<li><span class="step-badge">第 3 步</span><strong>标点分段、从右向左逐段检验</strong>：开环实极点为 <span class="math inline">\(0,-1,-2\)</span>，无有限零点，将实轴分为 4 段：
+<ul>
+<li><span class="math inline">\((0,+\infty)\)</span>：右侧 0 个（偶）<span class="math inline">\(\rightarrow\)</span> 否；</li>
+<li><span class="math inline">\((-1,0)\)</span>：右侧有极点 <span class="math inline">\(0\)</span>，共 <strong>1 个（奇）</strong> <span class="math inline">\(\rightarrow\)</span> <strong>属于</strong>；</li>
+<li><span class="math inline">\((-2,-1)\)</span>：右侧有极点 <span class="math inline">\(0,-1\)</span>，共 2 个（偶）<span class="math inline">\(\rightarrow\)</span> 否；</li>
+<li><span class="math inline">\((-\infty,-2)\)</span>：右侧有极点 <span class="math inline">\(0,-1,-2\)</span>，共 <strong>3 个（奇）</strong> <span class="math inline">\(\rightarrow\)</span> <strong>属于</strong>。</li>
+</ul></li>
+<li><span class="step-badge">第 4 步</span>汇总得实轴根轨迹段为 <span class="math inline">\((-\infty,-2)\cup(-1,0)\)</span>。</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>F17.</strong> 设 <span class="math inline">\(G(s)=\dfrac{K^*(s+1)}{s(s+2)}\)</span>，其实轴根轨迹为__________。</p>
 <p class="answer"><strong>答案：</strong> <span class="math inline">\(\displaystyle (-\infty,-2)\cup(-1,0)\)</span></p>
-<p><strong>关键点：</strong> 零点 <span class="math inline">\(-1\)</span> 与极点 <span class="math inline">\(-2\)</span> 之间的奇偶性不变</p>
+<ul class="chain-list">
+<li><strong>完整思路链</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>确认类型</strong>：单位负反馈、<span class="math inline">\(K^*&gt;0\)</span>、分子分母均为首 1 因子，属 <strong>180° 根轨迹</strong>（实轴段右侧实极点 + 实零点总数为<strong>奇数</strong>）。</li>
+<li><span class="step-badge">第 2 步</span><strong>标出全部实零点与实极点</strong>：开环极点 <span class="math inline">\(p_1=0,\ p_2=-2\)</span>；开环有限零点 <span class="math inline">\(z_1=-1\)</span>。<strong>核心易错点</strong>：零点对实轴相角贡献 <span class="math inline">\(+180^\circ\)</span>，与极点的 <span class="math inline">\(-180^\circ\)</span> 在模 <span class="math inline">\(360^\circ\)</span> 下等价，因此<strong>零点必须和极点一起计数</strong>！</li>
+<li><span class="step-badge">第 3 步</span><strong>从右向左逐段数总数</strong>：
+<ul>
+<li><span class="math inline">\((0,+\infty)\)</span>：右侧 0 个（偶）<span class="math inline">\(\rightarrow\)</span> 否；</li>
+<li><span class="math inline">\((-1,0)\)</span>：右侧有极点 <span class="math inline">\(0\)</span>，共 <strong>1 个（奇）</strong> <span class="math inline">\(\rightarrow\)</span> <strong>属于</strong>；</li>
+<li><span class="math inline">\((-2,-1)\)</span>：右侧有极点 <span class="math inline">\(0\)</span> + 零点 <span class="math inline">\(-1\)</span>，共 2 个（偶）<span class="math inline">\(\rightarrow\)</span> 否；</li>
+<li><span class="math inline">\((-\infty,-2)\)</span>：右侧有极点 <span class="math inline">\(0,-2\)</span> + 零点 <span class="math inline">\(-1\)</span>，共 <strong>3 个（奇）</strong> <span class="math inline">\(\rightarrow\)</span> <strong>属于</strong>。</li>
+</ul></li>
+<li><span class="step-badge">第 4 步</span>汇总得 <span class="math inline">\((-\infty,-2)\cup(-1,0)\)</span>。（注意与 F16 对比：把 <span class="math inline">\(-1\)</span> 处的极点换成零点，实轴根轨迹段位置不变，但分支走向变成从 <span class="math inline">\(0\)</span> 出发直接终止在有限零点 <span class="math inline">\(-1\)</span>！）</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>F18.</strong> 设 <span class="math inline">\(G(s)=\dfrac{K^*(1-s)}{s(s+2)}\)</span>，其实轴根轨迹为__________。</p>
 <p class="answer"><strong>答案：</strong> <span class="math inline">\(\displaystyle (-2,0)\cup(1,+\infty)\)</span></p>
-<p><strong>关键点：</strong> 先整理成 <span class="math inline">\(1-\frac{K^*(s-1)}{s(s+2)}=0\)</span>，这是对 <span class="math inline">\(L=(s-1)/[s(s+2)]\)</span> 的负增益，按 <strong>0° 判据</strong>；不能把负号留在原式按 180° 数</p>
+<ul class="chain-list">
+<li><strong>完整思路链（4.3 边界题：如何识别隐蔽的 0° 根轨迹）</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>先查分子分母是否首 1</strong>：分子 <span class="math inline">\((1-s)=-(s-1)\)</span>，最高次项 <span class="math inline">\(s\)</span> 的系数为 <strong><span class="math inline">\(-1\)</span></strong>，不是标准首 1 形式！必须先提出负号：
+<div class="math block">\[
+G(s)=\frac{K^*(1-s)}{s(s+2)}=-\frac{K^*(s-1)}{s(s+2)}.
+\]</div></li>
+<li><span class="step-badge">第 2 步</span><strong>写闭环特征方程定相角条件</strong>：
+<div class="math block">\[
+1+G(s)=0 \Longrightarrow 1-\frac{K^*(s-1)}{s(s+2)}=0 \Longrightarrow K^*\frac{s-1}{s(s+2)}=+1.
+\]</div>
+<p>右端是 <span class="math inline">\(+1\)</span>（相角 <span class="math inline">\(2k\pi\)</span>）而不是 <span class="math inline">\(-1\)</span>（相角 <span class="math inline">\((2k+1)\pi\)</span>）！因此对首 1 函数 <span class="math inline">\(L(s)=\dfrac{s-1}{s(s+2)}\)</span> 而言，这是<strong>负增益 / 0° 根轨迹</strong>，实轴判据必须改用“<strong>右侧开环实极点 + 实零点总数为偶数</strong>”（若漏提负号直接按 180° 数，会把实轴段完全数反）。</p></li>
+<li><span class="step-badge">第 3 步</span><strong>标点分段、从右向左数偶数段</strong>：<span class="math inline">\(L(s)\)</span> 的实零点为 <span class="math inline">\(+1\)</span>，实极点为 <span class="math inline">\(0,-2\)</span>，共分 4 段：
+<ul>
+<li><span class="math inline">\((1,+\infty)\)</span>：右侧 <strong>0 个（偶）</strong> <span class="math inline">\(\rightarrow\)</span> <strong>属于</strong>；</li>
+<li><span class="math inline">\((0,1)\)</span>：右侧有零点 <span class="math inline">\(+1\)</span>，共 1 个（奇）<span class="math inline">\(\rightarrow\)</span> 否；</li>
+<li><span class="math inline">\((-2,0)\)</span>：右侧有零点 <span class="math inline">\(+1\)</span> + 极点 <span class="math inline">\(0\)</span>，共 <strong>2 个（偶）</strong> <span class="math inline">\(\rightarrow\)</span> <strong>属于</strong>；</li>
+<li><span class="math inline">\((-\infty,-2)\)</span>：右侧共 3 个（奇）<span class="math inline">\(\rightarrow\)</span> 否。</li>
+</ul></li>
+<li><span class="step-badge">第 4 步</span>汇总得实轴根轨迹为 <span class="math inline">\((-2,0)\cup(1,+\infty)\)</span>。</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>F19.</strong> 设 <span class="math inline">\(G(s)=\dfrac{5}{s(s+1)(s+a)}\)</span>，以 <span class="math inline">\(a\)</span> 为可变参数，其等效开环传递函数为__________。</p>
 <p class="answer"><strong>答案：</strong> <span class="math inline">\(\displaystyle L_a(s)=\frac{a(s^2+s)}{s^3+s^2+5}\)</span></p>
-<p><strong>关键点：</strong> 把含 <span class="math inline">\(a\)</span> 的项移到方程右边，再写成 <span class="math inline">\(1+L_a=0\)</span></p>
+<ul class="chain-list">
+<li><strong>完整思路链（4.3 边界题：参数根轨迹的构造原理）</strong>：
+<p>常规根轨迹要求变化参数以线性乘积形式出现在闭环特征方程 <span class="math inline">\(1+K^*L(s)=0\)</span> 的分子中。当变化参数是内部参数 <span class="math inline">\(a\)</span> 时，思路就是<strong>把闭环特征方程变形为 <span class="math inline">\(1+L_a(s)=0\)</span>，使 <span class="math inline">\(a\)</span> 充当新的“等效增益”</strong>：</p>
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>列闭环特征方程</strong>：由 <span class="math inline">\(1+G(s)=0\)</span> 得：
+<div class="math block">\[
+1+\frac{5}{s(s+1)(s+a)}=0 \Longrightarrow s(s+1)(s+a)+5=0.
+\]</div></li>
+<li><span class="step-badge">第 2 步</span><strong>展开并按“不含 <span class="math inline">\(a\)</span>”与“含 <span class="math inline">\(a\)</span>”两类分组</strong>：
+<div class="math block">\[
+s(s+1)\cdot s + s(s+1)\cdot a + 5 = 0
+\Longrightarrow
+(s^3+s^2+5) + a(s^2+s) = 0.
+\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>两端同除以不含 <span class="math inline">\(a\)</span> 的多项式 <span class="math inline">\((s^3+s^2+5)\)</span></strong>，凑出标准形式 <span class="math inline">\(1+L_a(s)=0\)</span>：
+<div class="math block">\[
+1+\frac{a(s^2+s)}{s^3+s^2+5}=0.
+\]</div></li>
+<li><span class="step-badge">第 4 步</span><strong>读出等效开环传递函数</strong>：
+<div class="math block">\[
+L_a(s)=\frac{a(s^2+s)}{s^3+s^2+5}.
+\]</div></li>
+</ul>
+<blockquote>
+<p>注意：后续画参数根轨迹时，要用 <span class="math inline">\(L_a(s)\)</span> 的零极点（而不是原 <span class="math inline">\(G(s)\)</span> 的零极点），因为闭环特征方程与原系统完全等价。</p>
+</blockquote></li>
+</ul>
 <hr />
 <p><strong>F20.</strong> 设 <span class="math inline">\(G(s)=\dfrac{K(s+2)}{s(s+1)(s+5)}\)</span>，单位负反馈系统的闭环特征方程为__________。</p>
 <p class="answer"><strong>答案：</strong> <span class="math inline">\(\displaystyle s^3+6s^2+(5+K)s+2K=0\)</span></p>
-<p><strong>关键点：</strong> <span class="math inline">\(s(s+1)(s+5)+K(s+2)=0\)</span></p>
+<ul class="chain-list">
+<li><strong>完整思路链</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>由单位负反馈列特征方程</strong>：<span class="math inline">\(1+G(s)=0\)</span>，通分去分母即“开环分母 + 开环分子 <span class="math inline">\(=0\)</span>”：
+<div class="math block">\[
+s(s+1)(s+5)+K(s+2)=0.
+\]</div></li>
+<li><span class="step-badge">第 2 步</span><strong>逐步展开多项式</strong>（先算括号乘积再乘 <span class="math inline">\(s\)</span>，避免漏项）：
+<div class="math block">\[
+(s+1)(s+5)=s^2+6s+5
+\Longrightarrow
+s(s^2+6s+5)=s^3+6s^2+5s,
+\]</div>
+<div class="math block">\[
+K(s+2)=Ks+2K.
+\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>按 <span class="math inline">\(s\)</span> 的降幂合并同类项</strong>：
+<div class="math block">\[
+s^3+6s^2+5s+Ks+2K=0
+\Longrightarrow
+s^3+6s^2+(5+K)s+2K=0.
+\]</div></li>
+</ul>
+<blockquote>
+<p>延伸提示：写出这个方程后，下一步常见考题就是对其列劳斯表求稳定范围（如令 <span class="math inline">\(6(5+K)&gt;2K\)</span> 且 <span class="math inline">\(2K&gt;0\)</span>）。</p>
+</blockquote></li>
+</ul>
 <hr />
 <p><strong>F21.</strong> 实系数根轨迹关于__________对称；当极点数为 4、零点数为 2 时，有__________条分支和__________条渐近线。若极点为 <span class="math inline">\(0,-2,-4,-6\)</span>、零点为 <span class="math inline">\(-1,-3\)</span>，则渐近线交点为__________。</p>
 <p class="answer"><strong>答案：</strong> 实轴；4；2；<span class="math inline">\(\displaystyle -4\)</span></p>
-<p><strong>关键点：</strong> 分支数 <span class="math inline">\(n=4\)</span>，渐近线数 <span class="math inline">\(n-m=2\)</span>，<span class="math inline">\(\sigma_a=\frac{\sum p-\sum z}{n-m}\)</span></p>
+<ul class="chain-list">
+<li><strong>完整思路链（串联法则 1、2、4）</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>为何关于实轴对称（法则 2）</strong>：物理系统的闭环特征方程是实系数多项式，由代数基本定理，复数根必然成共轭对 <span class="math inline">\(\sigma\pm j\omega\)</span> 出现（实部相同、虚部相反），因此根轨迹图形必然关于<strong>实轴</strong>上下对称。</li>
+<li><span class="step-badge">第 2 步</span><strong>分支数与渐近线条数（法则 1、4）</strong>：已知开环极点数 <span class="math inline">\(n=4\)</span>、有限零点数 <span class="math inline">\(m=2\)</span>：
+<ul>
+<li>每条根轨迹分支从开环极点出发（<span class="math inline">\(K^*=0\)</span>），分支总数 <span class="math inline">\(=\max(n,m)=n=4\)</span> 条；</li>
+<li>其中 <span class="math inline">\(m=2\)</span> 条分支终止于有限零点，剩余 <span class="math inline">\(n-m=4-2=2\)</span> 条分支随 <span class="math inline">\(K^*\to\infty\)</span> 沿渐近线趋于无穷远，故有 <strong>2 条渐近线</strong>。</li>
+</ul></li>
+<li><span class="step-badge">第 3 步</span><strong>计算渐近线与实轴的交点 <span class="math inline">\(\sigma_a\)</span>（法则 4）</strong>：
+<div class="math block">\[
+\sigma_a=\frac{\sum_{j=1}^n p_j-\sum_{i=1}^m z_i}{n-m}
+=\frac{[0+(-2)+(-4)+(-6)]-[(-1)+(-3)]}{4-2}
+=\frac{-12-(-4)}{2}
+=\frac{-12+4}{2}
+=\frac{-8}{2}=-4.
+\]</div>
+<blockquote>
+<p>易错提醒：分子是“极点之和 <strong>减去</strong> 零点之和”，减去负零点之和 <span class="math inline">\(-(-4)=+4\)</span> 时最容易丢负号！</p>
+</blockquote></li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>F22.</strong> 单位正反馈系统的开环极点为 <span class="math inline">\(0,-3,-6\)</span>、零点为 <span class="math inline">\(-1\)</span>，其实轴根轨迹为__________。</p>
 <p class="answer"><strong>答案：</strong> <span class="math inline">\(\displaystyle (-\infty,-6)\cup(-3,-1)\cup(0,+\infty)\)</span></p>
-<p><strong>关键点：</strong> 正反馈为 0° 根轨迹，实轴段右侧极点+零点数为偶数</p>
+<ul class="chain-list">
+<li><strong>完整思路链（4.3 边界题：正反馈 <span class="math inline">\(\rightarrow\)</span> 0° 根轨迹）</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>先判反馈极性定相角条件</strong>：单位<strong>正反馈</strong>系统的闭环传递函数为 <span class="math inline">\(\Phi(s)=\dfrac{G(s)}{1-G(s)}\)</span>，闭环特征方程为 <span class="math inline">\(1-G(s)=0 \Longrightarrow G(s)=+1\)</span>，相角条件为 <span class="math inline">\(\angle G(s)=2k\pi\)</span>，属于 <strong>0° 根轨迹</strong>。</li>
+<li><span class="step-badge">第 2 步</span><strong>确定实轴判据</strong>：0° 根轨迹在实轴上存在的条件是“<strong>测试点右侧的开环实极点与实零点总数为偶数</strong>”（0 也是偶数！）。</li>
+<li><span class="step-badge">第 3 步</span><strong>标点分段、从右向左逐段检验</strong>：将极点 <span class="math inline">\(0,-3,-6\)</span> 与零点 <span class="math inline">\(-1\)</span> 标在实轴上，划成 5 段：
+<ul>
+<li><span class="math inline">\((0,+\infty)\)</span>：右侧 <strong>0 个（偶）</strong> <span class="math inline">\(\rightarrow\)</span> <strong>属于</strong>；</li>
+<li><span class="math inline">\((-1,0)\)</span>：右侧有极点 <span class="math inline">\(0\)</span>，共 1 个（奇）<span class="math inline">\(\rightarrow\)</span> 否；</li>
+<li><span class="math inline">\((-3,-1)\)</span>：右侧有极点 <span class="math inline">\(0\)</span> + 零点 <span class="math inline">\(-1\)</span>，共 <strong>2 个（偶）</strong> <span class="math inline">\(\rightarrow\)</span> <strong>属于</strong>；</li>
+<li><span class="math inline">\((-6,-3)\)</span>：右侧有极点 <span class="math inline">\(0,-3\)</span> + 零点 <span class="math inline">\(-1\)</span>，共 3 个（奇）<span class="math inline">\(\rightarrow\)</span> 否；</li>
+<li><span class="math inline">\((-\infty,-6)\)</span>：右侧有极点 <span class="math inline">\(0,-3,-6\)</span> + 零点 <span class="math inline">\(-1\)</span>，共 <strong>4 个（偶）</strong> <span class="math inline">\(\rightarrow\)</span> <strong>属于</strong>。</li>
+</ul></li>
+<li><span class="step-badge">第 4 步</span>汇总得 <span class="math inline">\((-\infty,-6)\cup(-3,-1)\cup(0,+\infty)\)</span>。</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>F23.</strong> 稳定的 0 型单位负反馈系统对单位阶跃的稳态误差为__________，通常为有限__________（填“常数”或“无穷”）。</p>
 <p class="answer"><strong>答案：</strong> <span class="math inline">\(\displaystyle \frac{1}{1+K_p}\)</span>；常数</p>
-<p><strong>关键点：</strong> 0 型系统对阶跃有有限误差</p>
+<ul class="chain-list">
+<li><strong>完整思路链（从终值定理一步步推出来，不必死背）</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>确认前提并写误差表达式</strong>：系统稳定且为单位负反馈（<span class="math inline">\(H(s)=1\)</span>），误差传递函数 <span class="math inline">\(E(s)=\dfrac{R(s)}{1+G(s)}\)</span>，由终值定理：
+<div class="math block">\[
+e_{ss}=\lim_{t\to\infty}e(t)=\lim_{s\to0}sE(s)=\lim_{s\to0}\frac{sR(s)}{1+G(s)}.
+\]</div></li>
+<li><span class="step-badge">第 2 步</span><strong>代入单位阶跃输入 <span class="math inline">\(R(s)=\dfrac1s\)</span></strong>：
+<div class="math block">\[
+e_{ss}=\lim_{s\to0}\frac{s\cdot\frac1s}{1+G(s)}=\frac{1}{1+\lim\limits_{s\to0}G(s)}=\frac{1}{1+K_p},
+\]</div>
+<p>其中 <span class="math inline">\(K_p=\lim_{s\to0}G(s)\)</span> 为静态位置误差系数。</p></li>
+<li><span class="step-badge">第 3 步</span><strong>由“0 型”判断 <span class="math inline">\(K_p\)</span> 与 <span class="math inline">\(e_{ss}\)</span> 的性质</strong>：0 型系统开环传递函数不含纯积分环节 <span class="math inline">\(1/s\)</span>（<span class="math inline">\(\nu=0\)</span>），写成尾 1 标准型时 <span class="math inline">\(G(s)=K\frac{\prod(T_is+1)}{\prod(T_js+1)}\)</span>，故 <span class="math inline">\(K_p=\lim_{s\to0}G(s)=K\)</span> 是一个<strong>有限非零常数</strong>，从而 <span class="math inline">\(e_{ss}=\dfrac{1}{1+K_p}\)</span> 是一个<strong>有限非零常数</strong>（又称“有差系统”）。只有提高到 I 型（增加 1 个纯积分环节），<span class="math inline">\(K_p\)</span> 才会变成 <span class="math inline">\(\infty\)</span>，使阶跃稳态误差归零。</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>F24.</strong> 稳定的 I 型单位负反馈系统，速度误差系数 <span class="math inline">\(K_v=10\)</span>，则单位阶跃和单位斜坡的稳态误差分别为__________、__________。</p>
 <p class="answer"><strong>答案：</strong> <span class="math inline">\(\displaystyle 0\)</span>；<span class="math inline">\(\displaystyle 0.1\)</span></p>
-<p><strong>关键点：</strong> I 型：阶跃无差，斜坡误差 <span class="math inline">\(1/K_v\)</span></p>
+<ul class="chain-list">
+<li><strong>完整思路链</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>由 I 型系统确定两个误差系数</strong>：I 型系统开环分母含 1 个纯积分因子 <span class="math inline">\(s\)</span>，即 <span class="math inline">\(G(s)=\dfrac{K\prod(T_is+1)}{s\prod(T_js+1)}\)</span>，因此：
+<ul>
+<li>位置误差系数 <span class="math inline">\(K_p=\lim_{s\to0}G(s)=\infty\)</span>；</li>
+<li>速度误差系数 <span class="math inline">\(K_v=\lim_{s\to0}sG(s)=K=10\)</span>（题已直接给出）。</li>
+</ul></li>
+<li><span class="step-badge">第 2 步</span><strong>求单位阶跃输入（<span class="math inline">\(r(t)=1(t)\Rightarrow R(s)=1/s\)</span>）的稳态误差</strong>：
+<div class="math block">\[
+e_{ss,\text{step}}=\lim_{s\to0}\frac{s\cdot\frac1s}{1+G(s)}=\frac{1}{1+K_p}=\frac{1}{\infty}=0.
+\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>求单位斜坡输入（<span class="math inline">\(r(t)=t\cdot1(t)\Rightarrow R(s)=1/s^2\)</span>）的稳态误差</strong>：
+<div class="math block">\[
+e_{ss,\text{ramp}}=\lim_{s\to0}\frac{s\cdot\frac{1}{s^2}}{1+G(s)}=\lim_{s\to0}\frac{1}{s+sG(s)}=\frac{1}{0+K_v}=\frac{1}{10}=0.1.
+\]</div></li>
+</ul>
+<blockquote>
+<p>物理直觉：I 型系统含 1 个积分器，故对常值阶跃能无差跟踪（误差为 0），对匀速斜坡存在恒定滞后误差 <span class="math inline">\(1/K_v=0.1\)</span>；若再给加速度输入 <span class="math inline">\(t^2/2\)</span>，误差会发散为 <span class="math inline">\(\infty\)</span>。</p>
+</blockquote></li>
+</ul>
 <hr />
 <p><strong>F25.</strong> 稳定的 II 型单位负反馈系统，加速度误差系数 <span class="math inline">\(K_a=5\)</span>，对输入 <span class="math inline">\(r(t)=\dfrac{t^2}{2}\)</span> 的稳态误差为__________。</p>
 <p class="answer"><strong>答案：</strong> <span class="math inline">\(\displaystyle 0.2\)</span></p>
-<p><strong>关键点：</strong> II 型：<span class="math inline">\(r=t^2/2\)</span> 时 <span class="math inline">\(e_{ss}=1/K_a\)</span></p>
-<hr />
-<h3>填空题补充推导（题面与答案见前文，不重复计题）</h3>
-<p><strong>F4 补充推导：</strong><br />
+<ul class="chain-list">
+<li><strong>完整思路链</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>先确认输入信号的拉氏变换</strong>：单位加速度输入定义为 <span class="math inline">\(r(t)=\dfrac{t^2}{2}\cdot u(t)\)</span>（它是单位斜坡 <span class="math inline">\(t\,u(t)\)</span> 的一次积分），其拉氏变换恰好是 <span class="math inline">\(R(s)=\dfrac{1}{s^3}\)</span>。</li>
+<li><span class="step-badge">第 2 步</span><strong>由终值定理推导稳态误差公式</strong>（系统闭环稳定、单位负反馈）：
 <div class="math block">\[
-\Phi(s)=\frac{1}{20s+1}=\frac{1}{20}\cdot\frac{1}{s+1/20}
-\quad\Longrightarrow\quad
-g(t)=\frac{1}{20}e^{-t/20}u(t).
-\]</div></p>
-<p><strong>F6 补充推导：</strong><br />
-单位阶跃响应 <span class="math inline">\(y(t)=(1-e^{-2t})u(t)\)</span>，所以
-<div class="math block">\[
-Y(s)=\frac1s-\frac{1}{s+2}=\frac{2}{s(s+2)}=\frac{G(s)}{s}
-\quad\Longrightarrow\quad
-G(s)=\frac{2}{s+2}.
+e_{ss}=\lim_{s\to0}sE(s)=\lim_{s\to0}\frac{s\cdot\frac{1}{s^3}}{1+G(s)}=\lim_{s\to0}\frac{1}{s^2+s^2G(s)}=\frac{1}{0+K_a}=\frac{1}{K_a},
 \]</div>
-单位脉冲响应是阶跃响应的导数：
-<div class="math block">\[
-g(t)=\frac{d}{dt}\left(1-e^{-2t}\right)u(t)=2e^{-2t}u(t).
-\]</div></p>
-<p><strong>F10 补充推导：</strong><br />
-<div class="math block">\[
-1+\frac{3}{s(s+4)}=0
-\Rightarrow s^2+4s+3=0
-\Rightarrow (s+1)(s+3)=0.
-\]</div></p>
-<p><strong>F11 补充推导：</strong><br />
-<div class="math block">\[
-\Phi(s)=\frac{G}{1+G}
-=\frac{\dfrac{s+1}{s(s+2)}}{1+\dfrac{s+1}{s(s+2)}}
-=\frac{s+1}{s(s+2)+(s+1)}
-=\frac{s+1}{s^2+3s+1}.
-\]</div></p>
-<p><strong>F12 补充推导：</strong> 零初始条件下，<span class="math inline">\(\mathcal L\{\ddot c\}=s^2C\)</span>，<span class="math inline">\(\mathcal L\{\dot c\}=sC\)</span>，故
-<div class="math block">\[
-(3s^2+6s+2)C=2R
-\Rightarrow \frac{C}{R}=\frac{2}{3s^2+6s+2}.
-\]</div></p>
-<p><strong>F18 补充推导：</strong><br />
-<div class="math block">\[
-G(s)=\frac{K^*(1-s)}{s(s+2)}=-\frac{K^*(s-1)}{s(s+2)}.
-\]</div>
-闭环特征方程是
-<div class="math block">\[
-1+G(s)=0
-\Longrightarrow
-1-\frac{K^*(s-1)}{s(s+2)}=0.
-\]</div>
-这不是标准正增益的 <span class="math inline">\(1+K^*L=0\)</span>，而是 <span class="math inline">\(1-K^*L=0\)</span>，即对 <span class="math inline">\(L(s)=(s-1)/[s(s+2)]\)</span> 的<strong>负增益</strong>，所以按 <strong>0° 判据</strong>（相角 <span class="math inline">\(2k\pi\)</span>）数右侧极点、零点。不能把负号留在原式、仍按 180° 数，否则会把实轴段数反。实轴上线段右侧的极点、零点总数为偶数时，该线段属于根轨迹：</p>
-<ul>
-<li><span class="math inline">\((-2,0)\)</span>：右侧有极点 0、零点 1，共 2 个（偶）→ 属于；</li>
-<li><span class="math inline">\((1,+\infty)\)</span>：右侧没有极点、零点（0 个，偶）→ 属于；</li>
-<li>其余线段不满足。</li>
-</ul>
-<p><strong>F19 补充推导：</strong> 闭环特征方程：
-<div class="math block">\[
-s(s+1)(s+a)+5=0
-\Rightarrow s^3+s^2+5+a(s^2+s)=0.
-\]</div>
-两边除以 <span class="math inline">\(s^3+s^2+5\)</span>：
-<div class="math block">\[
-1+\frac{a(s^2+s)}{s^3+s^2+5}=0
-\Rightarrow L_a(s)=\frac{a(s^2+s)}{s^3+s^2+5}.
-\]</div></p>
-<p><strong>F21 补充推导：</strong> 分支数等于开环极点数 <span class="math inline">\(n=4\)</span>；渐近线数 <span class="math inline">\(n-m=4-2=2\)</span>。<br />
-<div class="math block">\[
-\sigma_a=\frac{(0-2-4-6)-(-1-3)}{4-2}
-=\frac{-12+4}{2}=-4.
-\]</div></p>
-<p><strong>F22 补充推导：</strong> 正反馈对应 0° 根轨迹，实轴段右侧极点、零点数为偶数：</p>
-<ul>
-<li><span class="math inline">\((-\infty,-6)\)</span>：右侧 3 个极点 + 1 个零点 = 4（偶）；</li>
-<li><span class="math inline">\((-3,-1)\)</span>：右侧极点 0、零点 <span class="math inline">\(-1\)</span> = 2（偶）；</li>
-<li><span class="math inline">\((0,+\infty)\)</span>：右侧 0 个（偶）。</li>
-</ul>
-<p><strong>F24 补充推导：</strong> I 型系统 <span class="math inline">\(K_v=10\)</span>：
-<div class="math block">\[
-e_{ss,\text{step}}=0,\qquad
-e_{ss,\text{ramp}}=\frac{1}{K_v}=0.1.
-\]</div></p>
-<p><strong>F25 补充推导：</strong> II 型系统，输入 <span class="math inline">\(r(t)=t^2/2\)</span> 对应加速度误差：
+<p>其中 <span class="math inline">\(K_a=\lim_{s\to0}s^2G(s)\)</span> 为静态加速度误差系数（II 型系统分母恰含 <span class="math inline">\(s^2\)</span>，故 <span class="math inline">\(K_a\)</span> 为有限常数）。</p></li>
+<li><span class="step-badge">第 3 步</span><strong>代入已知条件计算</strong>：已知 <span class="math inline">\(K_a=5\)</span>，得
 <div class="math block">\[
 e_{ss}=\frac{1}{K_a}=\frac15=0.2.
-\]</div></p>
+\]</div></li>
+</ul>
+<blockquote>
+<p>易错提醒：若题目把输入改成 <span class="math inline">\(r(t)=t^2=2\cdot\dfrac{t^2}{2}\)</span>，则 <span class="math inline">\(R(s)=\dfrac{2}{s^3}\)</span>，稳态误差应为 <span class="math inline">\(\dfrac{2}{K_a}=0.4\)</span>，切勿不看系数就套 <span class="math inline">\(1/K_a\)</span>！</p>
+</blockquote></li>
+</ul>
 <hr />
-<h2 id="choice">二、单项选择题（题目 + 答案）</h2>
+<h2 id="choice">二、单项选择题（题目 + 答案 + 完整思路链）</h2>
 <p><strong>C01.</strong> 传递函数的拉氏反变换为系统的哪一种响应？</p>
 <p>A. 单位脉冲响应<br />
 B. 单位阶跃响应<br />
 C. 单位斜坡响应<br />
 D. 单位加速度响应</p>
 <p class="answer"><strong>答案：A。</strong></p>
-<p>传递函数 <span class="math inline">\(G(s)\)</span> 的拉氏反变换就是单位脉冲响应 <span class="math inline">\(g(t)\)</span>。</p>
+<ul class="chain-list">
+<li><strong>完整思路链（输入—输出—微积分全链条对照）</strong>：
+<p>零初始条件下，输出与输入的拉氏变换满足 <span class="math inline">\(Y(s)=G(s)R(s)\)</span>。四个选项对应的输入信号及其响应如下：</p>
+<ul>
+<li><strong>A. 单位脉冲输入</strong> <span class="math inline">\(r(t)=\delta(t)\Rightarrow R(s)=1 \Longrightarrow Y(s)=G(s)\cdot1=G(s)\)</span>，故 <span class="math inline">\(\mathcal L^{-1}\{G(s)\}=g(t)\)</span> 正是<strong>单位脉冲响应</strong>（正确！）；</li>
+<li><strong>B. 单位阶跃输入</strong> <span class="math inline">\(r(t)=u(t)\Rightarrow R(s)=\dfrac1s \Longrightarrow Y(s)=\dfrac{G(s)}{s}\)</span>，其反变换 <span class="math inline">\(h(t)=\int_0^t g(\tau)\,d\tau\)</span> 是脉冲响应的<strong>一次积分</strong>；</li>
+<li><strong>C. 单位斜坡输入</strong> <span class="math inline">\(r(t)=t\,u(t)\Rightarrow R(s)=\dfrac{1}{s^2} \Longrightarrow Y(s)=\dfrac{G(s)}{s^2}\)</span>，其反变换是阶跃响应的<strong>一次积分</strong>（脉冲响应的二次积分）；</li>
+<li><strong>D. 单位加速度输入</strong> <span class="math inline">\(r(t)=\dfrac{t^2}{2}u(t)\Rightarrow R(s)=\dfrac{1}{s^3} \Longrightarrow Y(s)=\dfrac{G(s)}{s^3}\)</span>，其反变换是斜坡响应的<strong>一次积分</strong>。</li>
+</ul>
+<blockquote>
+<p>记忆口诀：<span class="math inline">\(g(t)\xrightarrow{\int}h(t)\xrightarrow{\int}y_{\text{ramp}}\xrightarrow{\int}y_{\text{acc}}\)</span>，反向逐次<strong>求导</strong>；对应复域向右逐次除以 <span class="math inline">\(s\)</span>，向左逐次乘以 <span class="math inline">\(s\)</span>。</p>
+</blockquote></li>
+</ul>
 <hr />
 <p><strong>C02.</strong> 以下哪项是系统参数，而不是由响应曲线直接定义的时间/超调指标？</p>
 <p>A. 延迟时间 <span class="math inline">\(t_d\)</span><br />
@@ -444,7 +783,19 @@ B. 阻尼比 <span class="math inline">\(\xi\)</span><br />
 C. 调节时间 <span class="math inline">\(t_s\)</span><br />
 D. 超调量 <span class="math inline">\(\sigma\%\)</span></p>
 <p class="answer"><strong>答案：B。</strong></p>
-<p>阻尼比 <span class="math inline">\(\xi\)</span> 是系统的固有参数；<span class="math inline">\(t_d,t_s,\sigma\%\)</span> 都是由响应曲线定义的性能指标。</p>
+<ul class="chain-list">
+<li><strong>完整思路链（区分“模型固有参数”与“时域响应指标”）</strong>：
+<ul>
+<li><strong>系统固有参数</strong>（写在传递函数/微分方程里，决定系统本质特性）：一阶系统的时间常数 <span class="math inline">\(T\)</span>、增益 <span class="math inline">\(K\)</span>；二阶系统的无阻尼自然频率 <span class="math inline">\(\omega_n\)</span>、<strong>阻尼比 <span class="math inline">\(\xi\)</span></strong>（选 <strong>B</strong>）。</li>
+<li><strong>排除其余三项（均为在单位阶跃响应曲线上直接测量的动态性能指标）</strong>：
+<ul>
+<li>A. 延迟时间 <span class="math inline">\(t_d\)</span>：响应曲线首次达到稳态值 <strong>50%</strong> 所需时间；</li>
+<li>C. 调节时间 <span class="math inline">\(t_s\)</span>：响应曲线进入并保持在稳态值 <span class="math inline">\(\pm5\%\)</span>（或 <span class="math inline">\(\pm2\%\)</span>）误差带内所需的最短时间；</li>
+<li>D. 超调量 <span class="math inline">\(\sigma\%\)</span>：响应峰值超过稳态值的百分比 <span class="math inline">\(\dfrac{y(t_p)-y(\infty)}{y(\infty)}\times100\%\)</span>。</li>
+</ul></li>
+<li><strong>两者因果关系</strong>：是固有参数（<span class="math inline">\(\xi,\omega_n\)</span>）<strong>决定</strong>了响应指标（<span class="math inline">\(t_d,t_s,\sigma\%\)</span>），不能把因果混为一谈。</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>C03.</strong> 以下哪项主要用于稳定性判别？</p>
 <p>A. 梅逊增益公式<br />
@@ -452,7 +803,15 @@ B. 结构图等效变换<br />
 C. 传递函数定义<br />
 D. 劳斯判据</p>
 <p class="answer"><strong>答案：D。</strong></p>
-<p>劳斯判据根据特征方程系数判别稳定性；梅逊公式用于求传递函数。</p>
+<ul class="chain-list">
+<li><strong>完整思路链（按课程依赖链定位每个工具的用途）</strong>：
+<ul>
+<li>A. <strong>梅逊增益公式</strong>：用于从信号流图直接写出闭环传递函数（属于<strong>建模化简</strong>阶段）；</li>
+<li>B. <strong>结构图等效变换</strong>：通过串/并联、反馈公式及节点移动求传递函数（属于<strong>建模化简</strong>阶段）；</li>
+<li>C. <strong>传递函数定义</strong>：在零初始条件下建立微分方程到复域模型的桥梁（属于<strong>建模起点</strong>）；</li>
+<li>D. <strong>劳斯判据</strong>：直接利用闭环特征方程的系数排布劳斯表，无需手解高次方程就能判定系统是否稳定及右半平面根的个数（属于<strong>稳定性判别</strong>，选 <strong>D</strong>）。</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>C04.</strong> 连续系统稳定要求闭环特征根全部位于何处？</p>
 <p>A. <span class="math inline">\(s\)</span> 上半平面<br />
@@ -460,7 +819,22 @@ B. <span class="math inline">\(s\)</span> 右半平面<br />
 C. <span class="math inline">\(s\)</span> 严格左半平面<br />
 D. 整个 <span class="math inline">\(s\)</span> 平面</p>
 <p class="answer"><strong>答案：C。</strong></p>
-<p>连续系统渐近稳定的充要条件是闭环特征根全部位于 <span class="math inline">\(s\)</span> 严格左半平面。</p>
+<ul class="chain-list">
+<li><strong>完整思路链（从极点实部推导出自由运动模态收敛性）</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span>设闭环特征根（闭环极点）为 <span class="math inline">\(s_i=\sigma_i+j\omega_i\)</span>，它在时域产生的自由运动模态形如 <span class="math inline">\(e^{s_i t}=e^{\sigma_i t}(\cos\omega_i t+j\sin\omega_i t)\)</span>。</li>
+<li><span class="step-badge">第 2 步</span>系统渐近稳定要求扰动消失后所有自由模态随 <span class="math inline">\(t\to\infty\)</span> 衰减至 0，这当且仅当指数衰减因子满足 <span class="math inline">\(\sigma_i=\operatorname{Re}(s_i)&lt;0\)</span>，即<strong>全部闭环极点都位于 <span class="math inline">\(s\)</span> 严格左半平面</strong>（选 <strong>C</strong>）。</li>
+<li><span class="step-badge">第 3 步</span><strong>排除干扰项</strong>：
+<ul>
+<li>A（上半平面）：包含实部大于 0 的第一象限，含发散根；</li>
+<li>B（右半平面）：<span class="math inline">\(\sigma_i&gt;0\)</span>，模态 <span class="math inline">\(e^{\sigma_i t}\to\infty\)</span>，指数发散不稳定；</li>
+<li>D（整个平面）：包含虚轴与右半平面，显然错误。</li>
+</ul></li>
+</ul>
+<blockquote>
+<p>补充边界：若虚轴上有单根（<span class="math inline">\(\sigma_i=0\)</span>）且其余根在左半平面，为<strong>临界稳定</strong>；虚轴上有重根（如 <span class="math inline">\(1/(s^2+\omega^2)^2\leftrightarrow t\sin\omega t\)</span>）则直接<strong>不稳定</strong>。</p>
+</blockquote></li>
+</ul>
 <hr />
 <p><strong>C05.</strong> 标准二阶单位阶跃响应为衰减振荡时，<span class="math inline">\(\xi\)</span> 的范围为？</p>
 <p>A. <span class="math inline">\(\xi\le 1\)</span><br />
@@ -468,7 +842,16 @@ B. <span class="math inline">\(0&lt;\xi&lt;1\)</span><br />
 C. <span class="math inline">\(\xi&gt;1\)</span><br />
 D. <span class="math inline">\(\xi=0\)</span></p>
 <p class="answer"><strong>答案：B。</strong></p>
-<p>欠阻尼 <span class="math inline">\(0&lt;\xi&lt;1\)</span> 时阶跃响应为衰减振荡；<span class="math inline">\(\xi=0\)</span> 为等幅振荡。</p>
+<ul class="chain-list">
+<li><strong>完整思路链（五种阻尼区间逐项排除）</strong>：
+<p>标准二阶特征根 <span class="math inline">\(s_{1,2}=-\xi\omega_n\pm\omega_n\sqrt{\xi^2-1}\)</span>：</p>
+<ul>
+<li><strong>B. <span class="math inline">\(0&lt;\xi&lt;1\)</span>（欠阻尼）</strong>：一对实部为负的共轭复根 <span class="math inline">\(-\xi\omega_n\pm j\omega_d\)</span>，阶跃响应为<strong>衰减振荡</strong>（正确！）；</li>
+<li><strong>排除 A（<span class="math inline">\(\xi\le1\)</span>）</strong>：范围过大，把 <span class="math inline">\(\xi&lt;0\)</span>（负阻尼发散）、<span class="math inline">\(\xi=0\)</span>（等幅振荡）和 <span class="math inline">\(\xi=1\)</span>（临界阻尼单调无振荡）全混进去了；</li>
+<li><strong>排除 C（<span class="math inline">\(\xi&gt;1\)</span>）</strong>：过阻尼，两个不等负实根，阶跃响应单调上升、无振荡；</li>
+<li><strong>排除 D（<span class="math inline">\(\xi=0\)</span>）</strong>：无阻尼，一对纯虚根 <span class="math inline">\(\pm j\omega_n\)</span>，阶跃响应为<strong>等幅振荡</strong>而非衰减振荡。</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>C06.</strong> 系统型别等于化简后的开环传递函数中的哪一项？</p>
 <p>A. 纯积分环节个数<br />
@@ -476,7 +859,20 @@ B. 分母最高阶次<br />
 C. 分子最高阶次<br />
 D. 纯微分环节个数</p>
 <p class="answer"><strong>答案：A。</strong></p>
-<p>型别 = 开环传递函数中纯积分环节 <span class="math inline">\(1/s\)</span> 的个数。</p>
+<ul class="chain-list">
+<li><strong>完整思路链（区分传递函数中的四个核心数字）</strong>：
+<p>将化简后的开环传递函数写成尾 1 标准型：</p>
+<div class="math block">\[
+G(s)=\frac{K\prod_{i=1}^m(T_is+1)}{s^\nu\prod_{j=1}^{n-\nu}(T_js+1)}.
+\]</div>
+<p>逐项辨析四个选项对应的概念：</p>
+<ul>
+<li><strong>A. 纯积分环节（<span class="math inline">\(1/s\)</span>）个数 <span class="math inline">\(\nu\)</span></strong> <span class="math inline">\(\longrightarrow\)</span> <strong>系统型别</strong>（决定静态误差系数与无差跟踪能力，选 <strong>A</strong>）；</li>
+<li><strong>B. 分母最高阶次 <span class="math inline">\(n\)</span></strong> <span class="math inline">\(\longrightarrow\)</span> <strong>系统阶次</strong>（决定微分方程最高阶数、特征根个数与根轨迹分支数）；</li>
+<li><strong>C. 分子最高阶次 <span class="math inline">\(m\)</span></strong> <span class="math inline">\(\longrightarrow\)</span> <strong>开环有限零点个数</strong>；</li>
+<li><strong>D. 纯微分环节个数</strong> <span class="math inline">\(\longrightarrow\)</span> 分子中独立 <span class="math inline">\(s\)</span> 因子的个数（与型别相反，会削弱低频增益）。</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>C07.</strong> 终值定理适用时，稳态误差应写成？</p>
 <p>A. <span class="math inline">\(\lim\limits_{s\to 0}sE(s)\)</span><br />
@@ -484,7 +880,18 @@ B. <span class="math inline">\(\lim\limits_{s\to\infty}sE(s)\)</span><br />
 C. <span class="math inline">\(\lim\limits_{s\to 0}E(s)\)</span><br />
 D. <span class="math inline">\(\lim\limits_{s\to\infty}E(s)\)</span></p>
 <p class="answer"><strong>答案：A。</strong></p>
-<p>终值定理：<span class="math inline">\(\lim_{t\to\infty}e(t)=\lim_{s\to0}sE(s)\)</span>，前提是 <span class="math inline">\(sE(s)\)</span> 的极点都在左半平面。</p>
+<ul class="chain-list">
+<li><strong>完整思路链（终值定理与初值定理对偶记忆）</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>时域与复域的极限对偶律</strong>：<span class="math inline">\(s\)</span> 具有“频率（1/时间）”量纲，因此：
+<ul>
+<li><strong>终值定理</strong>（看 <span class="math inline">\(t\to\infty\)</span> 稳态 <span class="math inline">\(\leftrightarrow\)</span> 复域 <span class="math inline">\(s\to0\)</span> 低频）：<span class="math inline">\(\displaystyle \lim_{t\to\infty}e(t)=\lim_{s\to0}sE(s)\)</span>（选 <strong>A</strong>）；</li>
+<li><strong>初值定理</strong>（看 <span class="math inline">\(t\to0^+\)</span> 初态 <span class="math inline">\(\leftrightarrow\)</span> 复域 <span class="math inline">\(s\to\infty\)</span> 高频）：<span class="math inline">\(\displaystyle \lim_{t\to0^+}e(t)=\lim_{s\to\infty}sE(s)\)</span>（这是干扰项 <strong>B</strong>）。</li>
+</ul></li>
+<li><span class="step-badge">第 2 步</span><strong>为什么一定要乘一个 <span class="math inline">\(s\)</span></strong>：因为 <span class="math inline">\(E(s)=\int_0^\infty e(t)e^{-st}dt\)</span> 量纲为“误差 <span class="math inline">\(\times\)</span> 时间”，乘以 <span class="math inline">\(s\)</span> 后量纲才回到“误差”本身（例如常值阶跃 <span class="math inline">\(e(t)=c\Rightarrow E(s)=c/s\)</span>，只有乘 <span class="math inline">\(s\)</span> 取极限才得 <span class="math inline">\(c\)</span>）；因此排除漏乘 <span class="math inline">\(s\)</span> 的 <strong>C、D</strong>。</li>
+<li><span class="step-badge">第 3 步</span><strong>适用前提</strong>：<span class="math inline">\(sE(s)\)</span> 的所有极点必须全部位于 <span class="math inline">\(s\)</span> 严格左半平面（实操上即<strong>闭环系统必须渐近稳定</strong>）。</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>C08.</strong> 单位负反馈系统的开环传递函数为 <span class="math inline">\(G(s)=\dfrac{K^*}{s(s+2)}\)</span>，则分离点处的 <span class="math inline">\(K^*\)</span> 为？</p>
 <p>A. <span class="math inline">\(0\)</span><br />
@@ -492,15 +899,25 @@ B. <span class="math inline">\(2\)</span><br />
 C. <span class="math inline">\(1/2\)</span><br />
 D. <span class="math inline">\(1\)</span></p>
 <p class="answer"><strong>答案：D。</strong></p>
+<ul class="chain-list">
+<li><strong>完整思路链（含“为何对 <span class="math inline">\(K^*\)</span> 求导”的底层原理）</strong>：
 <ul class="step-list">
-<li><span class="step-badge">第 1 步</span><strong>列闭环特征方程</strong>：单位负反馈下 <span class="math inline">\(1+G(s)=0\)</span>，即
-<div class="math block">\[1+\frac{K^*}{s(s+2)}=0 \Longrightarrow s^2+2s+K^*=0.\]</div></li>
-<li><span class="step-badge">第 2 步</span><strong>求分离点</strong>：分离点对应特征方程的实轴重根，可由判别式 <span class="math inline">\(\Delta=0\)</span> 或 <span class="math inline">\(\dfrac{dK^*}{ds}=0\)</span> 求解：
-<div class="math block">\[K^*=-(s^2+2s) \Longrightarrow \frac{dK^*}{ds}=-(2s+2)=0 \Longrightarrow s_d=-1.\]</div>
-检验：<span class="math inline">\(s_d=-1\)</span> 落在实轴根轨迹段 <span class="math inline">\((-2,0)\)</span> 上，有效。</li>
-<li><span class="step-badge">第 3 步</span><strong>代回求增益</strong>：
-<div class="math block">\[K^* = -s_d(s_d+2) = -(-1)(-1+2) = 1.\]</div>
-（也可由判别式 <span class="math inline">\(2^2-4K^*=0 \Rightarrow K^*=1\)</span> 直接得出。）</li>
+<li><span class="step-badge">第 1 步</span><strong>原理说明</strong>：根轨迹在实轴上的分离点，本质是两条实轴分支相遇重合形成的<strong>闭环特征方程二重实根</strong>。二重根同时满足 <span class="math inline">\(D_{cl}(s)=0\)</span> 与 <span class="math inline">\(\dfrac{dD_{cl}(s)}{ds}=0\)</span>；把 <span class="math inline">\(K^*\)</span> 解成 <span class="math inline">\(s\)</span> 的函数 <span class="math inline">\(K^*(s)\)</span> 后，上述条件恰好等价于极值条件 <strong><span class="math inline">\(\dfrac{dK^*}{ds}=0\)</span></strong>（对二次方程也等价于判别式 <span class="math inline">\(\Delta=0\)</span>）。</li>
+<li><span class="step-badge">第 2 步</span><strong>列闭环特征方程</strong>：单位负反馈下 <span class="math inline">\(1+G(s)=0\)</span>：
+<div class="math block">\[
+1+\frac{K^*}{s(s+2)}=0 \Longrightarrow s^2+2s+K^*=0.
+\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>求分离点 <span class="math inline">\(s_d\)</span> 并检验落点</strong>：反解出 <span class="math inline">\(K^*=-(s^2+2s)\)</span>，对 <span class="math inline">\(s\)</span> 求导并令其为 0：
+<div class="math block">\[
+\frac{dK^*}{ds}=-(2s+2)=0 \Longrightarrow s_d=-1.
+\]</div>
+<p>检验：实轴根轨迹段为 <span class="math inline">\((-2,0)\)</span>，<span class="math inline">\(s_d=-1\in(-2,0)\)</span>，为有效分离点。</p></li>
+<li><span class="step-badge">第 4 步</span><strong>代回求对应增益 <span class="math inline">\(K^*\)</span></strong>：
+<div class="math block">\[
+K^*=-s_d(s_d+2)=-(-1)(-1+2)=1.
+\]</div>
+<p>（用判别式快速复核：<span class="math inline">\(\Delta=2^2-4K^*=0\Rightarrow K^*=1\)</span>，一致，选 <strong>D</strong>。）</p></li>
+</ul></li>
 </ul>
 <hr />
 <p><strong>C09.</strong> 单位负反馈系统的开环传递函数为 <span class="math inline">\(G(s)=\dfrac{K^*}{s(s+4)}\)</span>，则分离点处的 <span class="math inline">\(K^*\)</span> 为？</p>
@@ -509,10 +926,21 @@ B. <span class="math inline">\(4\)</span><br />
 C. <span class="math inline">\(2\)</span><br />
 D. <span class="math inline">\(1\)</span></p>
 <p class="answer"><strong>答案：B。</strong></p>
+<ul class="chain-list">
+<li><strong>完整思路链</strong>：
 <ul class="step-list">
-<li><span class="step-badge">第 1 步</span><strong>列闭环特征方程</strong>：<span class="math inline">\(1+\dfrac{K^*}{s(s+4)}=0 \Longrightarrow s^2+4s+K^*=0\)</span>。</li>
-<li><span class="step-badge">第 2 步</span><strong>求分离点</strong>：由 <span class="math inline">\(K^*=-(s^2+4s)\)</span>，令 <span class="math inline">\(\dfrac{dK^*}{ds}=-(2s+4)=0 \Rightarrow s_d=-2\)</span>（落在实轴根轨迹段 <span class="math inline">\((-4,0)\)</span> 上，有效）。</li>
-<li><span class="step-badge">第 3 步</span><strong>代回求增益</strong>：<span class="math inline">\(K^*=-s_d(s_d+4)=-(-2)(-2+4)=4\)</span>（或由判别式 <span class="math inline">\(\Delta=4^2-4K^*=0\Rightarrow K^*=4\)</span>）。</li>
+<li><span class="step-badge">第 1 步</span><strong>列闭环特征方程</strong>：单位负反馈下 <span class="math inline">\(1+\dfrac{K^*}{s(s+4)}=0 \Longrightarrow s^2+4s+K^*=0\)</span>。</li>
+<li><span class="step-badge">第 2 步</span><strong>求分离点 <span class="math inline">\(s_d\)</span>（重根点 <span class="math inline">\(\Leftrightarrow dK^*/ds=0\)</span>）</strong>：反解出 <span class="math inline">\(K^*=-(s^2+4s)\)</span>，求导令其为 0：
+<div class="math block">\[
+\frac{dK^*}{ds}=-(2s+4)=0 \Longrightarrow s_d=-2.
+\]</div>
+<p>检验：实轴根轨迹段为 <span class="math inline">\((-4,0)\)</span>，<span class="math inline">\(s_d=-2\in(-4,0)\)</span>，有效。</p></li>
+<li><span class="step-badge">第 3 步</span><strong>代回求增益 <span class="math inline">\(K^*\)</span></strong>：
+<div class="math block">\[
+K^*=-s_d(s_d+4)=-(-2)(-2+4)=4.
+\]</div>
+<p>（判别式复核：<span class="math inline">\(\Delta=4^2-4K^*=16-4K^*=0\Rightarrow K^*=4\)</span>，选 <strong>B</strong>。）</p></li>
+</ul></li>
 </ul>
 <hr />
 <p><strong>C10.</strong> 下列哪个二阶特征方程对应的系统是稳定的？</p>
@@ -521,11 +949,15 @@ B. <span class="math inline">\(4s^2-s-1=0\)</span><br />
 C. <span class="math inline">\(4s^2-4s+1=0\)</span><br />
 D. <span class="math inline">\(4s^2+s+3=0\)</span></p>
 <p class="answer"><strong>答案：D。</strong></p>
+<ul class="chain-list">
+<li><strong>完整思路链（二阶稳定的充要判据 + 逐项验证）</strong>：
+<p>对二阶特征方程 <span class="math inline">\(a_2s^2+a_1s+a_0=0\)</span>（<span class="math inline">\(a_2&gt;0\)</span>），由韦达定理 <span class="math inline">\(s_1+s_2=-\dfrac{a_1}{a_2},\ s_1s_2=\dfrac{a_0}{a_2}\)</span>，两根实部全负（渐近稳定）的<strong>充要条件</strong>是<strong>各项系数全正且不缺项</strong>（即 <span class="math inline">\(a_2&gt;0,a_1&gt;0,a_0&gt;0\)</span>）：</p>
 <ul>
-<li>A：<span class="math inline">\(4s^2+1=0\Rightarrow s=\pm j/2\)</span>，临界稳定；</li>
-<li>B：系数有负号，不稳定；</li>
-<li>C：系数有负号，不稳定；</li>
-<li>D：<span class="math inline">\(4s^2+s+3=0\)</span>，系数全正且判别式 <span class="math inline">\(1-48&lt;0\)</span>，一对左半共轭复根，稳定。</li>
+<li><strong>A. <span class="math inline">\(4s^2+1=0\)</span></strong>：缺一次项（<span class="math inline">\(a_1=0\)</span>），解得 <span class="math inline">\(s=\pm j\dfrac12\)</span>，纯虚根 <span class="math inline">\(\rightarrow\)</span> <strong>临界稳定</strong>（非渐近稳定），排除；</li>
+<li><strong>B. <span class="math inline">\(4s^2-s-1=0\)</span></strong>：系数有负号（<span class="math inline">\(s_1s_2=-1/4&lt;0\)</span>，必有一正实根在右半平面）<span class="math inline">\(\rightarrow\)</span> <strong>不稳定</strong>，排除；</li>
+<li><strong>C. <span class="math inline">\(4s^2-4s+1=(2s-1)^2=0\)</span></strong>：系数有负号，二重正实根 <span class="math inline">\(s_{1,2}=+\dfrac12\)</span> 在右半平面 <span class="math inline">\(\rightarrow\)</span> <strong>不稳定</strong>，排除；</li>
+<li><strong>D. <span class="math inline">\(4s^2+s+3=0\)</span></strong>：系数 <span class="math inline">\(4,1,3\)</span> 全正且不缺项；求根复核 <span class="math inline">\(\Delta=1-48=-47&lt;0\Rightarrow s_{1,2}=\dfrac{-1\pm j\sqrt{47}}{8}\)</span>，实部均为 <span class="math inline">\(-\dfrac18&lt;0\)</span>，全部在严格左半平面 <span class="math inline">\(\rightarrow\)</span> <strong>稳定</strong>（选 <strong>D</strong>）。</li>
+</ul></li>
 </ul>
 <hr />
 <p><strong>C11.</strong> 以下哪个闭环特征方程对应的二阶系统是稳定的？</p>
@@ -534,11 +966,14 @@ B. <span class="math inline">\(s^2-s-10=0\)</span><br />
 C. <span class="math inline">\(s^2-2s+3=0\)</span><br />
 D. <span class="math inline">\(5s^2+4s+2=0\)</span></p>
 <p class="answer"><strong>答案：D。</strong></p>
-<p>题目问“二阶系统”：</p>
+<ul class="chain-list">
+<li><strong>完整思路链（双重筛选：先查“二阶”，再查“稳定”）</strong>：
 <ul>
-<li>A 是一阶方程 <span class="math inline">\(5s+2=0\)</span>，不符合；</li>
-<li>B、C 系数有负号，不稳定；</li>
-<li>D <span class="math inline">\(5s^2+4s+2=0\)</span> 系数全正，稳定。</li>
+<li><strong>A. <span class="math inline">\(5s+2=0\)</span></strong>：虽然其根 <span class="math inline">\(s=-\dfrac25&lt;0\)</span> 确实稳定，但最高次是 <span class="math inline">\(s^1\)</span>，属于<strong>一阶系统</strong>，不符合题干“二阶系统”的要求（典型审题陷阱！）；</li>
+<li><strong>B. <span class="math inline">\(s^2-s-10=0\)</span></strong>：一次项与常数项为负，存在正实根 <span class="math inline">\(\rightarrow\)</span> 不稳定，排除；</li>
+<li><strong>C. <span class="math inline">\(s^2-2s+3=0\)</span></strong>：一次项为负，两根为 <span class="math inline">\(s=1\pm j\sqrt2\)</span>，实部 <span class="math inline">\(+1&gt;0\)</span> 在右半平面 <span class="math inline">\(\rightarrow\)</span> 不稳定，排除；</li>
+<li><strong>D. <span class="math inline">\(5s^2+4s+2=0\)</span></strong>：最高次为 2（二阶系统），且系数 <span class="math inline">\(5,4,2\)</span> 全正不缺项（两根 <span class="math inline">\(s=\dfrac{-4\pm j\sqrt{24}}{10}=-0.4\pm j0.49\)</span>，实部均为负）<span class="math inline">\(\rightarrow\)</span> 唯一满足条件的稳定二阶系统（选 <strong>D</strong>）。</li>
+</ul></li>
 </ul>
 <hr />
 <p><strong>C12.</strong> 研究瞬时扰动消失后系统能否回到平衡，常用的理想输入是？</p>
@@ -547,7 +982,17 @@ B. 单位斜坡<br />
 C. 单位脉冲<br />
 D. 单位加速度</p>
 <p class="answer"><strong>答案：C。</strong></p>
-<p>单位脉冲相当于瞬时扰动；脉冲响应能反映系统回到平衡的能力。</p>
+<ul class="chain-list">
+<li><strong>完整思路链（结合物理含义与稳定性定义）</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span>课件稳定性定义核心是：“<strong>扰动消失后，系统能恢复到原来的平衡状态</strong>”。</li>
+<li><span class="step-badge">第 2 步</span>对比四个典型输入在 <span class="math inline">\(t&gt;0\)</span> 时的存在情况：
+<ul>
+<li><strong>C. 单位脉冲 <span class="math inline">\(\delta(t)\)</span></strong>：只在 <span class="math inline">\(t=0\)</span> 瞬间作用（持续时间趋于 0、冲量为 1），在 <span class="math inline">\(t&gt;0\)</span> 时输入<strong>立即消失为 0</strong>！因此脉冲响应 <span class="math inline">\(g(t)\)</span> 直接检验“瞬时扰动消失后，系统能否自发回到 0 平衡态”（选 <strong>C</strong>）；</li>
+<li><strong>排除 A（单位阶跃）、B（单位斜坡）、D（单位加速度）</strong>：三者在 <span class="math inline">\(t&gt;0\)</span> 始终持续作用（甚至不断增大），它们用来测试系统<strong>跟踪持续给定信号的能力</strong>（快与准），而不是“扰动消失后能否回平衡”。</li>
+</ul></li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>C13.</strong> <span class="math inline">\(f(t)=te^{-2t}\)</span> 的拉氏变换为？</p>
 <p>A. <span class="math inline">\(\dfrac{1}{s+2}\)</span><br />
@@ -555,8 +1000,26 @@ B. <span class="math inline">\(\dfrac{1}{(s+2)^2}\)</span><br />
 C. <span class="math inline">\(\dfrac{1}{s^2}\)</span><br />
 D. <span class="math inline">\(\dfrac{s}{(s+2)^2}\)</span></p>
 <p class="answer"><strong>答案：B。</strong></p>
-<p>由基础变换对 <span class="math inline">\(\mathcal L\{t\}=\dfrac{1}{s^2}\)</span>，再套用<strong>频移性质</strong>（时域乘 <span class="math inline">\(e^{-at}\)</span> 等价于复域 <span class="math inline">\(s\to s+a\)</span>），这里 <span class="math inline">\(a=2\)</span>：</p>
-<div class="math block">\[\mathcal L\{te^{-2t}\}=\left.\frac{1}{s^2}\right|_{s\to s+2}=\frac{1}{(s+2)^2}.\]</div>
+<ul class="chain-list">
+<li><strong>完整思路链（双视角讲透“频移”与“复域求导”的关系）</strong>：
+<ul>
+<li><strong>方法一：频移（指数衰减）性质法（最快）</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span>先写不含指数的基函数变换对：<span class="math inline">\(\mathcal L\{t\}=\dfrac{1}{s^2}\)</span>；</li>
+<li><span class="step-badge">第 2 步</span>再套用<strong>频移性质</strong>（时域乘以 <span class="math inline">\(e^{-at}\Longleftrightarrow\)</span> 复域所有 <span class="math inline">\(s\)</span> 替换为 <span class="math inline">\(s+a\)</span>），此处 <span class="math inline">\(a=2\)</span>：
+<div class="math block">\[
+\mathcal L\{te^{-2t}\}=\left.\frac{1}{s^2}\right|_{s\to s+2}=\frac{1}{(s+2)^2}.
+\]</div></li>
+</ul></li>
+<li><strong>方法二：复域求导性质法（理解为什么出现平方）</strong>：
+<p>拉氏变换有一条重要对偶性质：<strong>时域乘以 <span class="math inline">\(t\)</span> <span class="math inline">\(\Longleftrightarrow\)</span> 复域对 <span class="math inline">\(s\)</span> 求导再加负号</strong>，即 <span class="math inline">\(\mathcal L\{t\cdot f(t)\}=-\dfrac{dF(s)}{ds}\)</span>。<br />
+已知 <span class="math inline">\(\mathcal L\{e^{-2t}\}=\dfrac{1}{s+2}\)</span>，对其求导加负号：</p>
+<div class="math block">\[
+\mathcal L\{t\cdot e^{-2t}\}=-\frac{d}{ds}\left(\frac{1}{s+2}\right)=-\left(-\frac{1}{(s+2)^2}\right)=\frac{1}{(s+2)^2}.
+\]</div></li>
+<li><strong>排除其余干扰项</strong>：A 是 <span class="math inline">\(e^{-2t}\)</span> 的变换；C 是 <span class="math inline">\(t\)</span> 的变换；D 分子多出 <span class="math inline">\(s\)</span>（实际对应 <span class="math inline">\((1-2t)e^{-2t}\)</span>）。故选 <strong>B</strong>。</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>C14.</strong> 一阶系统 <span class="math inline">\(\Phi(s)=\dfrac{1}{2s+1}\)</span>，按 5% 误差带，调节时间约为？</p>
 <p>A. 2 秒<br />
@@ -564,10 +1027,17 @@ B. 3 秒<br />
 C. 6 秒<br />
 D. 8 秒</p>
 <p class="answer"><strong>答案：C。</strong></p>
-<p>一阶系统 <span class="math inline">\(T=2\)</span>，5% 误差带：
+<ul class="chain-list">
+<li><strong>完整思路链</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>对照一阶尾 1 标准型读时间常数</strong>：将 <span class="math inline">\(\Phi(s)=\dfrac{1}{2s+1}\)</span> 与 <span class="math inline">\(\dfrac{1}{Ts+1}\)</span> 对照，得 <span class="math inline">\(T=2\text{ s}\)</span>。</li>
+<li><span class="step-badge">第 2 步</span><strong>由 5% 误差带计算 <span class="math inline">\(t_s\)</span></strong>：阶跃响应 <span class="math inline">\(y(t)=(1-e^{-t/2})u(t)\)</span>，令相对误差 <span class="math inline">\(e^{-t_s/2}=0.05\)</span>，解得
 <div class="math block">\[
-t_s\approx 3T=6\text{ s}.
-\]</div></p>
+t_s=-2\ln 0.05\approx 5.991\text{ s}\approx 3T=3\times2=6\text{ s}.
+\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>排除干扰项</strong>：A（2 秒）是时间常数 <span class="math inline">\(T\)</span>（只到 63.2%）；B（3 秒）是误把 <span class="math inline">\(T=1\)</span> 代入 <span class="math inline">\(3T\)</span>；D（8 秒 <span class="math inline">\(=4T\)</span>）是 <strong>2% 误差带</strong>下的调节时间，而本题明确要求 5% 误差带。故选 <strong>C</strong>。</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>C15.</strong> 设 <span class="math inline">\(\Phi(s)=\dfrac{16}{s^2+4s+16}\)</span>，其阻尼比为？</p>
 <p>A. <span class="math inline">\(1/4\)</span><br />
@@ -575,11 +1045,21 @@ B. <span class="math inline">\(1/2\)</span><br />
 C. <span class="math inline">\(1\)</span><br />
 D. <span class="math inline">\(2\)</span></p>
 <p class="answer"><strong>答案：B。</strong></p>
-<p>与标准式 <span class="math inline">\(s^2+2\xi\omega_n s+\omega_n^2\)</span> 比较：
+<ul class="chain-list">
+<li><strong>完整思路链</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>确认标准首 1 形式</strong>：分母 <span class="math inline">\(s^2+4s+16\)</span> 中最高次项 <span class="math inline">\(s^2\)</span> 系数已经是 1，可直接对照二阶标准型 <span class="math inline">\(\Phi(s)=\dfrac{\omega_n^2}{s^2+2\xi\omega_n s+\omega_n^2}\)</span>。</li>
+<li><span class="step-badge">第 2 步</span><strong>先由常数项求无阻尼自然频率 <span class="math inline">\(\omega_n\)</span></strong>：
 <div class="math block">\[
-\omega_n^2=16\Rightarrow \omega_n=4,\qquad
-2\xi\omega_n=4\Rightarrow \xi=\frac12.
-\]</div></p>
+\omega_n^2=16 \Longrightarrow \omega_n=\sqrt{16}=4\text{ rad/s}\quad(\omega_n&gt;0).
+\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>再由一次项系数求阻尼比 <span class="math inline">\(\xi\)</span></strong>：
+<div class="math block">\[
+2\xi\omega_n=4 \Longrightarrow 2\cdot\xi\cdot4=4 \Longrightarrow 8\xi=4 \Longrightarrow \xi=\frac{4}{8}=\frac12.
+\]</div></li>
+<li><span class="step-badge">第 4 步</span><strong>避坑提醒</strong>：最常见失误是把一次项系数 4 直接除以 <span class="math inline">\(\omega_n=4\)</span>、<strong>忘记除以系数 2</strong>，从而误选 C（1）；或忘记对 16 开方直接算 <span class="math inline">\(4/(2\times16)\)</span>。故选 <strong>B</strong>。</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>C16.</strong> 方程 <span class="math inline">\(s^3+4s^2+5s+22=0\)</span> 的右半平面根数为？</p>
 <p>A. 0<br />
@@ -587,16 +1067,28 @@ B. 1<br />
 C. 2<br />
 D. 3</p>
 <p class="answer"><strong>答案：C。</strong></p>
-<p>劳斯表：
+<ul class="chain-list">
+<li><strong>完整思路链</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>先查必要条件与三阶快速判据</strong>：系数 <span class="math inline">\(1,4,5,22\)</span> 全正不缺项（满足必要条件）；对三阶方程 <span class="math inline">\(a_3s^3+a_2s^2+a_1s+a_0=0\)</span>，稳定充要条件为 <span class="math inline">\(a_2a_1&gt;a_3a_0\)</span>，而 <span class="math inline">\(4\times5=20&lt;1\times22=22\)</span>，立即可预判<strong>不稳定</strong>（排除 A）。</li>
+<li><span class="step-badge">第 2 步</span><strong>列完整劳斯表求右半平面根数</strong>：
+<ul>
+<li><span class="math inline">\(s^3\)</span> 行（隔项取 <span class="math inline">\(s^3,s^1\)</span> 系数）：<span class="math inline">\(1,\ 5\)</span>；</li>
+<li><span class="math inline">\(s^2\)</span> 行（隔项取 <span class="math inline">\(s^2,s^0\)</span> 系数）：<span class="math inline">\(4,\ 22\)</span>；</li>
+<li><span class="math inline">\(s^1\)</span> 行：<span class="math inline">\(b_1=\dfrac{4\times5-1\times22}{4}=\dfrac{20-22}{4}=-\dfrac12\)</span>，<span class="math inline">\(b_2=0\)</span>；</li>
+<li><span class="math inline">\(s^0\)</span> 行：<span class="math inline">\(c_1=\dfrac{(-\frac12)\times22-4\times0}{-\frac12}=22\)</span>。</li>
+</ul>
 <div class="math block">\[
 \begin{array}{c|cc}
 s^3 &amp; 1 &amp; 5\\
 s^2 &amp; 4 &amp; 22\\
-s^1 &amp; \frac{4\cdot5-22}{4}=-\frac12 &amp; 0\\
+s^1 &amp; \dfrac{4\cdot5-22}{4}=-\dfrac12 &amp; 0\\
 s^0 &amp; 22 &amp;
 \end{array}
-\]</div>
-首列 <span class="math inline">\(1,4,-\frac12,22\)</span> 变号两次，故右半平面有 <strong>2</strong> 个根。</p>
+\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>统计首列变号次数</strong>：首列元素依次为 <span class="math inline">\(1,\ 4,\ -\frac12,\ 22\)</span>，符号序列为 <span class="math inline">\(+\to+\to-\to+\)</span>，在 <span class="math inline">\(4\to-\frac12\)</span> 与 <span class="math inline">\(-\frac12\to22\)</span> 处<strong>共变号 2 次</strong>，故右半平面有 <strong>2</strong> 个根（另 <span class="math inline">\(3-2=1\)</span> 个负实根在左半平面）。故选 <strong>C</strong>。</li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>C17.</strong> 常规根轨迹 <span class="math inline">\(n=4,\ m=2\)</span>，渐近线夹角为？</p>
 <p>A. <span class="math inline">\(0^\circ,180^\circ\)</span><br />
@@ -604,10 +1096,27 @@ B. <span class="math inline">\(90^\circ,270^\circ\)</span><br />
 C. <span class="math inline">\(60^\circ,180^\circ,300^\circ\)</span><br />
 D. <span class="math inline">\(45^\circ,135^\circ,225^\circ,315^\circ\)</span></p>
 <p class="answer"><strong>答案：B。</strong></p>
+<ul class="chain-list">
+<li><strong>完整思路链</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>确认类型与渐近线条数</strong>：“常规根轨迹”即 <strong>180° 根轨迹</strong>；已知极点数 <span class="math inline">\(n=4\)</span>、有限零点数 <span class="math inline">\(m=2\)</span>，共有 <span class="math inline">\(n-m=4-2=2\)</span> 条分支沿渐近线趋于无穷远。</li>
+<li><span class="step-badge">第 2 步</span><strong>套用 180° 渐近线倾角公式</strong>：
 <div class="math block">\[
-\theta_k=\frac{(2k+1)\pi}{n-m}=\frac{(2k+1)\pi}{2}
-\Rightarrow 90^\circ,\ 270^\circ.
-\]</div>
+\theta_k=\frac{(2k+1)\pi}{n-m}=\frac{(2k+1)\times180^\circ}{2},\qquad k=0,1.
+\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>依次代入 <span class="math inline">\(k=0,1\)</span></strong>：
+<ul>
+<li><span class="math inline">\(k=0\Rightarrow \theta_0=\dfrac{1\times180^\circ}{2}=90^\circ\)</span>；</li>
+<li><span class="math inline">\(k=1\Rightarrow \theta_1=\dfrac{3\times180^\circ}{2}=270^\circ\)</span>（即 <span class="math inline">\(-90^\circ\)</span>）。</li>
+</ul></li>
+<li><span class="step-badge">第 4 步</span><strong>辨析其余干扰项</strong>：
+<ul>
+<li>A（<span class="math inline">\(0^\circ,180^\circ\)</span>）：是 <span class="math inline">\(n-m=2\)</span> 的 <strong>0° 根轨迹</strong>渐近线角；</li>
+<li>C（<span class="math inline">\(60^\circ,180^\circ,300^\circ\)</span>）：是 <span class="math inline">\(n-m=3\)</span> 的 180° 根轨迹角（如 R1）；</li>
+<li>D（<span class="math inline">\(45^\circ,135^\circ,225^\circ,315^\circ\)</span>）：是 <span class="math inline">\(n-m=4\)</span>（误用分母 <span class="math inline">\(n=4\)</span> 而漏减 <span class="math inline">\(m=2\)</span>！）的结果。故选 <strong>B</strong>。</li>
+</ul></li>
+</ul></li>
+</ul>
 <hr />
 <p><strong>C18.</strong> 零度根轨迹渐近线夹角公式为？</p>
 <p>A. <span class="math inline">\(\dfrac{(2k+1)\pi}{n-m}\)</span><br />
@@ -615,10 +1124,22 @@ B. <span class="math inline">\(\dfrac{2k\pi}{n-m}\)</span><br />
 C. <span class="math inline">\(\dfrac{k\pi}{n+m}\)</span><br />
 D. <span class="math inline">\(\dfrac{(2k+1)\pi}{n}\)</span></p>
 <p class="answer"><strong>答案：B。</strong></p>
-<p>0° 根轨迹的相角条件为 <span class="math inline">\(2k\pi\)</span>，故渐近线夹角为
+<ul class="chain-list">
+<li><strong>完整思路链（4.3 边界题：由相角条件推导渐近线角）</strong>：
+<ul class="step-list">
+<li><span class="step-badge">第 1 步</span><strong>相角条件出发</strong>：当闭环极点沿渐近线趋于无穷远（<span class="math inline">\(|s|\to\infty\)</span>）时，从所有有限零点 <span class="math inline">\(z_i\)</span> 和有限极点 <span class="math inline">\(p_j\)</span> 指向 <span class="math inline">\(s\)</span> 的向量倾角都趋近于同一个渐近线夹角 <span class="math inline">\(\theta\)</span>。</li>
+<li><span class="step-badge">第 2 步</span><strong>代入零度根轨迹相角条件</strong>：
 <div class="math block">\[
-\frac{2k\pi}{n-m}.
-\]</div></p>
+\sum_{i=1}^m\angle(s-z_i)-\sum_{j=1}^n\angle(s-p_j)
+\approx m\theta - n\theta = -(n-m)\theta = \pm 2k\pi.
+\]</div></li>
+<li><span class="step-badge">第 3 步</span><strong>解出 <span class="math inline">\(\theta_k\)</span></strong>：两边除以 <span class="math inline">\((n-m)\)</span> 得：
+<div class="math block">\[
+\theta_k=\frac{2k\pi}{n-m},\qquad k=0,1,\dots,n-m-1.
+\]</div></li>
+<li><span class="step-badge">第 4 步</span><strong>对比排除其余选项</strong>：A 是 <strong>180° 常规根轨迹</strong>公式（相角条件为 <span class="math inline">\((2k+1)\pi\)</span>）；C 分母错写成 <span class="math inline">\(n+m\)</span>；D 既用错了 180° 分子又漏减了零点数 <span class="math inline">\(m\)</span>。故选 <strong>B</strong>。</li>
+</ul></li>
+</ul>
 <hr />
 <h2 id="calc">三、计算题（题目 + 解答）</h2>
 <h3>M1 拉普拉斯反变换</h3>
@@ -649,7 +1170,11 @@ D. <span class="math inline">\(\dfrac{(2k+1)\pi}{n}\)</span></p>
 </ol>
 <h4>解答</h4>
 <blockquote>
-<p><strong>学习提示</strong>：拉普拉斯反变换固定四步法——① <strong>看真假</strong>（分子次数 <span class="math inline">\(\ge\)</span> 分母次数时先做多项式除法）；② <strong>分因式</strong>（分母拆成一次实因子与不可约二次因子）；③ <strong>求系数</strong>（单实极点用遮盖法/留数法最快，含二次因子用通分对比系数）；④ <strong>查表还原</strong>（配方凑 <span class="math inline">\(s+a\)</span> 与 <span class="math inline">\(\omega\)</span>，带 <span class="math inline">\(e^{-\tau s}\)</span> 时最后整体做时移）。</p>
+<p><strong>学习提示与底层联系</strong>：</p>
+<ul>
+<li><strong>拉普拉斯反变换固定四步法</strong>：① <strong>看真假</strong>（分子次数 <span class="math inline">\(\ge\)</span> 分母次数时先做多项式除法）；② <strong>分因式</strong>（分母拆成一次实因子与不可约二次因子）；③ <strong>求系数</strong>（单实极点用遮盖法/留数法最快，含二次因子用通分对比系数）；④ <strong>查表还原</strong>（配方凑 <span class="math inline">\(s+a\)</span> 与 <span class="math inline">\(\omega\)</span>，带 <span class="math inline">\(e^{-\tau s}\)</span> 时最后整体做时移）。</li>
+<li><strong>复域与时域的微积分对应</strong>：常数项 <span class="math inline">\(1\)</span> 反变换为冲激 <span class="math inline">\(\delta(t)\)</span>（阶跃的导数）；分母多一个 <span class="math inline">\(s\)</span> 等价于时域做一次积分（<span class="math inline">\(\frac1s\leftrightarrow u(t)\)</span>、<span class="math inline">\(\frac{1}{s^2}\leftrightarrow t\)</span>）；分母把 <span class="math inline">\(s\)</span> 换成 <span class="math inline">\(s+a\)</span> 等价于时域乘以衰减包络 <span class="math inline">\(e^{-at}\)</span>；乘以 <span class="math inline">\(e^{-\tau s}\)</span> 等价于时域整体右移 <span class="math inline">\(\tau\)</span>。</li>
+</ul>
 </blockquote>
 
 <div class="subq-block">
@@ -826,7 +1351,7 @@ A+B=0 \;\Rightarrow\; B=-A=-\dfrac12,\\[6pt]
 <li><span class="step-badge">第 2 步</span><strong>展开分子多项式 <span class="math inline">\(N(s)\)</span></strong>：<span class="math inline">\(N(s)=9(s+1)=9s+9\)</span>。</li>
 <li><span class="step-badge">第 3 步</span><strong>交叉相乘并按零初始条件反变换</strong>：由 <span class="math inline">\(\Phi_A(s)=\dfrac{Y(s)}{R(s)}=\dfrac{N(s)}{D(s)}\)</span> 得 <span class="math inline">\(D(s)Y(s)=N(s)R(s)\)</span>：
 <div class="math block">\[(s^4+4s^3+4s^2+3s)Y(s)=(9s+9)R(s).\]</div>
-在零初始条件下，将 <span class="math inline">\(s^k Y(s)\to y^{(k)}(t)\)</span>、<span class="math inline">\(s^k R(s)\to r^{(k)}(t)\)</span> 逐项反变换得：
+在零初始条件下，按拉氏微分性质（<strong>复域乘以 <span class="math inline">\(s^k\)</span> 严格等价于时域求 <span class="math inline">\(k\)</span> 阶导数 <span class="math inline">\(\dfrac{d^k}{dt^k}\)</span></strong>），将 <span class="math inline">\(s^k Y(s)\to y^{(k)}(t)\)</span>、<span class="math inline">\(s^k R(s)\to r^{(k)}(t)\)</span> 逐项反变换得：
 <div class="math block">\[\boxed{y^{(4)}+4y&#x27;&#x27;&#x27;+4y&#x27;&#x27;+3y&#x27;=9r&#x27;+9r}.\]</div></li>
 </ul>
 <p><strong>（3）零极点与分布图。</strong></p>
@@ -911,7 +1436,7 @@ G(s)=\frac{K}{s\left(0.1s+\sqrt{2}\right)}.
 <div class="math block">\[Y(s)=\frac1s-\frac{1}{s+\frac12}.\]</div>
 逐项取拉氏反变换，得单位阶跃响应：
 <div class="math block">\[\boxed{y(t)=\left(1-e^{-t/2}\right)u(t)}.\]</div>
-（也可直接套用一阶标准公式 <span class="math inline">\(y(t)=(1-e^{-t/T})u(t)\)</span>，将 <span class="math inline">\(T=2\)</span> 代入验证，结果一致。）</li>
+（也可直接套用一阶标准公式 <span class="math inline">\(y(t)=(1-e^{-t/T})u(t)\)</span>，将 <span class="math inline">\(T=2\)</span> 代入验证；<strong>求导/积分互验</strong>：对 <span class="math inline">\(y(t)\)</span> 求导即得该系统单位脉冲响应 <span class="math inline">\(g(t)=y'(t)=\frac12 e^{-t/2}u(t)=\mathcal L^{-1}\{\frac{1}{2s+1}\}\)</span>，积分 <span class="math inline">\(\int_0^t g(\tau)\,d\tau\)</span> 则精确还原 <span class="math inline">\(y(t)\)</span>。）</li>
 <li><span class="step-badge">第 3 步</span><strong>按 5% 误差带求调节时间 <span class="math inline">\(t_s\)</span></strong>：一阶系统单调上升无超调，稳态终值 <span class="math inline">\(y(\infty)=1\)</span>，相对误差为 <span class="math inline">\(\left|\frac{y(\infty)-y(t)}{y(\infty)}\right|=|1-y(t)|=e^{-t/2}\)</span>。令相对误差降到 <span class="math inline">\(5\%=0.05\)</span>，即 <span class="math inline">\(e^{-t_s/2}=0.05\)</span>，两边取自然对数：
 <div class="math block">\[-\frac{t_s}{2}=\ln 0.05\approx -2.9957 \Longrightarrow t_s=-2\ln 0.05\approx 5.991\text{ s}.\]</div>
 按课程 5% 误差带工程近似公式 <span class="math inline">\(t_s\approx 3T=3\times2=6\text{ s}\)</span>，故：
@@ -933,7 +1458,7 @@ G(s)=\frac{K}{s\left(0.1s+\sqrt{2}\right)}.
 </ul></li>
 <li><span class="step-badge">第 3 步</span><strong>代入 <span class="math inline">\(K=10\)</span> 算特征参数，并判定阻尼类型</strong>：
 <div class="math block">\[\omega_n=\sqrt{10\times10}=10\text{ rad/s},\qquad \xi=\sqrt{\frac{5}{10}}=\sqrt{\frac12}=\frac{1}{\sqrt2}\approx0.707.\]</div>
-因为 <span class="math inline">\(0&lt;\xi=\dfrac{1}{\sqrt2}&lt;1\)</span>，系统为<strong>欠阻尼</strong>，适用欠阻尼动态指标公式。先算出阻尼自然频率 <span class="math inline">\(\omega_d\)</span> 与衰减系数 <span class="math inline">\(\xi\omega_n\)</span>：
+因为 <span class="math inline">\(0&lt;\xi=\dfrac{1}{\sqrt2}&lt;1\)</span>，系统为<strong>欠阻尼</strong>，闭环极点为共轭复根 <span class="math inline">\(s_{1,2}=-\xi\omega_n\pm j\omega_d=-5\sqrt2\pm j5\sqrt2\)</span>（<strong>实部 <span class="math inline">\(-\xi\omega_n\)</span> 决定衰减快慢与调节时间 <span class="math inline">\(t_s\)</span>，虚部 <span class="math inline">\(\omega_d\)</span> 决定振荡周期 <span class="math inline">\(T_d=\frac{2\pi}{\omega_d}\)</span>，首次达到峰值的时间 <span class="math inline">\(t_p\)</span> 正好是半个周期 <span class="math inline">\(\frac{T_d}{2}=\frac{\pi}{\omega_d}\)</span></strong>）。先算出 <span class="math inline">\(\omega_d\)</span> 与 <span class="math inline">\(\xi\omega_n\)</span>：
 <div class="math block">\[\omega_d=\omega_n\sqrt{1-\xi^2}=10\sqrt{1-\frac12}=10\cdot\frac{1}{\sqrt2}=5\sqrt2\approx7.071\text{ rad/s},\]</div>
 <div class="math block">\[\xi\omega_n=\frac{1}{\sqrt2}\times10=5\sqrt2\approx7.071\text{ s}^{-1}.\]</div></li>
 <li><span class="step-badge">第 4 步</span><strong>逐一计算峰值时间、超调量、调节时间</strong>：
@@ -1158,6 +1683,7 @@ G(s)=\frac{8}{s(0.25s+1)}.
 <div class="math block">\[K_p=\lim_{s\to0}G(s)=\lim_{s\to0}\frac{8}{s(0.25s+1)}=\infty,\qquad K_v=\lim_{s\to0}sG(s)=\lim_{s\to0}\frac{8}{0.25s+1}=8.\]</div></li>
 <li><span class="step-badge">第 3 步</span><strong>分别计算各分量的稳态误差</strong>：
 <ul>
+<li><strong>为什么 I 型系统阶跃无差、斜坡有有限差</strong>：开环含 1 个纯积分器 <span class="math inline">\(\frac1s\)</span>，积分器在偏差降为 0 时仍能维持恒定输出（追踪阶跃），但要保持输出以恒定斜率 <span class="math inline">\(3\)</span> 持续增长（追踪斜坡），积分器输入端必须维持一个非零常值偏差 <span class="math inline">\(e_{ss2}=\frac{3}{K_v}\)</span>；</li>
 <li>阶跃分量 <span class="math inline">\(2u(t)\)</span>：<span class="math inline">\(e_{ss1}=\dfrac{2}{1+K_p}=\dfrac{2}{\infty}=0\)</span>（I 型系统跟踪阶跃无静差）；</li>
 <li>斜坡分量 <span class="math inline">\(3t\,u(t)\)</span>：<span class="math inline">\(e_{ss2}=\dfrac{3}{K_v}=\dfrac38=0.375\)</span>。</li>
 </ul></li>
@@ -1216,7 +1742,7 @@ G(s)=\frac{K^*}{s(s+2)(s+4)},\qquad K^*&gt;0.
 <div class="math block">\[\theta_k=\frac{(2k+1)\pi}{n-m}=\frac{(2k+1)\times180^\circ}{3},\qquad k=0,1,2.\]</div>
 依次代入 <span class="math inline">\(k=0,1,2\)</span> 得 <span class="math inline">\(\theta_0=60^\circ,\ \theta_1=180^\circ,\ \theta_2=300^\circ\)</span>（即 <span class="math inline">\(-60^\circ\)</span>）：
 <div class="math block">\[\boxed{60^\circ,\ 180^\circ,\ 300^\circ}.\]</div></li>
-<li><span class="step-badge">第 2 步</span><strong>法则 5（求有效分离点 <span class="math inline">\(s_d\)</span>）</strong>：由特征方程反解 <span class="math inline">\(K^*=-s(s+2)(s+4)=-(s^3+6s^2+8s)\)</span>，令 <span class="math inline">\(\dfrac{dK^*}{ds}=0\)</span>：
+<li><span class="step-badge">第 2 步</span><strong>法则 5（求有效分离点 <span class="math inline">\(s_d\)</span>）</strong>：<strong>原理解释（为什么分离点要对 <span class="math inline">\(K^*\)</span> 求导？）</strong>：两条根轨迹在实轴相遇并分离的点，是闭环特征方程出现<strong>二重实根</strong>的位置，同时满足 <span class="math inline">\(D_{cl}(s)=0\)</span> 与 <span class="math inline">\(\dfrac{dD_{cl}(s)}{ds}=0\)</span>；把 <span class="math inline">\(K^*\)</span> 表示成 <span class="math inline">\(s\)</span> 的函数 <span class="math inline">\(K^*(s)\)</span> 后，重根处恰好是 <span class="math inline">\(K^*(s)\)</span> 的极值点，即 <span class="math inline">\(\dfrac{dK^*}{ds}=0\)</span>。由特征方程反解 <span class="math inline">\(K^*=-s(s+2)(s+4)=-(s^3+6s^2+8s)\)</span>，令 <span class="math inline">\(\dfrac{dK^*}{ds}=0\)</span>：
 <div class="math block">\[\frac{dK^*}{ds}=-\left(3s^2+12s+8\right)=0 \Longrightarrow 3s^2+12s+8=0.\]</div>
 用求根公式求解（<span class="math inline">\(a=3,\ b=12,\ c=8\)</span>）：
 <div class="math block">\[\Delta=12^2-4\times3\times8=144-96=48,\qquad \sqrt{\Delta}=4\sqrt3,\]</div>
@@ -1381,6 +1907,6 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
-<script src="../update.js?v=2026-12-10.17"></script>
+<script src="../update.js?v=2026-12-10.18"></script>
 </body>
 </html>

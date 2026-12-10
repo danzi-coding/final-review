@@ -1109,6 +1109,50 @@ html:not([data-theme="dark"]) body:has(#progress) .markdown table tbody tr:hover
   font-variant-numeric: tabular-nums;
 }
 
+/* 完整思路链外层容器（去除多余一级圆点，强化解题推理小节层次） */
+.markdown ul.chain-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 12px 0 6px;
+}
+.markdown ul.chain-list > li {
+  margin: 11px 0;
+  padding: 11px 15px;
+  border-radius: 12px;
+  background: rgba(245, 249, 248, .72);
+  border: 1px solid rgba(214, 228, 224, .78);
+  border-left: 3px solid var(--accent, #0b6573);
+  line-height: 1.82;
+}
+.markdown ul.chain-list > li > strong:first-child {
+  color: #0b4f5b;
+}
+.markdown ul.chain-list > li > p {
+  margin: 7px 0 6px;
+}
+.markdown ul.chain-list > li > p:last-child,
+.markdown ul.chain-list > li > blockquote:last-child,
+.markdown ul.chain-list > li > ul:last-child {
+  margin-bottom: 2px;
+}
+.markdown ul.chain-list > li ul:not(.step-list) {
+  list-style: disc;
+  padding-left: 1.4em;
+  margin: 7px 0 4px;
+}
+.markdown ul.chain-list > li ul:not(.step-list) li {
+  margin: 5px 0;
+}
+.markdown ul.chain-list > li ul.step-list {
+  margin: 10px 0 4px;
+}
+.markdown ul.chain-list > li ul.step-list > li {
+  background: #ffffff;
+}
+.markdown ul.chain-list > li .math.block {
+  background: #ffffff;
+}
+
 /* 浮动按钮与目录优雅质感 */
 .toc,
 .qnav {
@@ -1253,6 +1297,21 @@ html[data-theme="dark"] .step-badge {
   background: #2b6f78 !important;
   color: #effafa !important;
 }
+html[data-theme="dark"] .markdown ul.chain-list > li {
+  background: #141f24 !important;
+  border-color: #23333b !important;
+  border-left-color: #59c3c5 !important;
+  color: var(--ink) !important;
+}
+html[data-theme="dark"] .markdown ul.chain-list > li > strong:first-child {
+  color: #7cd7d9 !important;
+}
+html[data-theme="dark"] .markdown ul.chain-list > li ul.step-list > li {
+  background: #18252b !important;
+}
+html[data-theme="dark"] .markdown ul.chain-list > li .math.block {
+  background: #0d1418 !important;
+}
 html[data-theme="dark"] .markdown details.reveal {
   border-top-color: #283840 !important;
 }
@@ -1339,6 +1398,17 @@ html[data-theme="dark"] .plan-links a {
   .markdown ul.step-list > li {
     border: 0 !important;
     padding: 3px 0 !important;
+  }
+  .markdown ul.chain-list > li {
+    box-shadow: none !important;
+    background: #fff !important;
+    border: 0 !important;
+    border-left: 2px solid #888 !important;
+    padding: 4px 0 4px 10px !important;
+    margin: 6px 0 !important;
+  }
+  .markdown ul.chain-list > li > strong:first-child {
+    color: #111 !important;
   }
   .step-badge,
   .src-badge {
