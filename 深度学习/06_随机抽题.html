@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html data-version="2026-12-10.18" lang="zh-CN">
+<html data-version="2026-12-13.19" lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -460,7 +460,13 @@ body.qrail-page{padding-right:0}
 .option input{margin-top:5px;accent-color:var(--accent);flex:none}
 .option.correct{border-color:#2c8a62;background:#f0f8f3}
 .option.wrong{border-color:#b84a3a;background:#fdf2ef}
-.option .key{font-weight:800;color:var(--brick);flex:none}
+.option .key{font-weight:800;color:var(--brick);flex:none;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.shuffle-opt{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft,#faf7f2);color:var(--ink);font-size:13.5px;font-weight:600;cursor:pointer;user-select:none;transition:border-color .15s,background .15s}
+.shuffle-opt:hover{border-color:var(--accent)}
+.shuffle-opt input{accent-color:var(--accent);width:15px;height:15px;margin:0;cursor:pointer}
+.orig-key{font-size:11px;font-weight:700;color:var(--muted);background:var(--soft,#f3ece2);border:1px solid var(--line);border-radius:4px;padding:0 4px;line-height:1.5}
+.orig-note{font-size:13px;font-weight:600;color:var(--muted);margin-left:4px}
+.orig-map{font-size:12.5px;color:var(--muted);margin:0 0 8px;padding:6px 9px;border-radius:7px;background:rgba(168,58,42,.06);border:1px dashed rgba(168,58,42,.24)}
 .fillbox{width:100%;min-height:86px;border:1px solid var(--line);border-radius:11px;padding:12px 14px;font:inherit;font-size:15px;line-height:1.7;resize:vertical;background:#fff}
 .fillbox:focus{outline:2px solid rgba(35,95,105,.18);border-color:var(--accent)}
 .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
@@ -488,8 +494,8 @@ body.qrail-page{padding-right:0}
 </style>
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
 <script defer src="_assets/tex-svg.js"></script>
-<link rel="stylesheet" href="../theme.css?v=2026-12-10.18">
-<script src="../theme.js?v=2026-12-10.18"></script>
+<link rel="stylesheet" href="../theme.css?v=2026-12-13.19">
+<script src="../theme.js?v=2026-12-13.19"></script>
 </head>
 <body class="quiz-page">
 <header class="topbar"><div class="topbar-inner"><a class="brand" href="../index.html"><span class="brand-dot"></span><span>深度学习 <em>· 期末复习</em></span></a><nav class="nav"><a href="index.html">入口</a><a href="00_知识点体系.html">知识点</a><a href="01_复习题目.html">题库</a><a href="02_参考答案与解析.html">答案</a><a href="05_动手学深度学习.html">教材</a><a href="04_复习计划.html">计划</a><a href="06_随机抽题.html" class="active">抽题</a></nav><button class="print-btn" type="button" onclick="window.print()">打印 / 存 PDF</button></div></header>
@@ -524,6 +530,10 @@ body.qrail-page{padding-right:0}
       <label class="count-item" data-type="judge"><span>判断</span><input class="count-input" id="countJudge" type="number" min="0" step="1" value="2" inputmode="numeric" aria-label="判断题数量"></label>
     </div>
     <div class="setup-note" id="countNote">已选：单选 3 + 多选 3 + 填空 2 + 判断 2 = 10 题。</div>
+  </div></div>
+  <div class="setup-row"><div class="setup-label">选项</div><div class="setup-body">
+    <label class="shuffle-opt"><input type="checkbox" id="shuffleOpts"> 打乱单选 / 多选选项顺序（防背位置）</label>
+    <div class="setup-note" id="shuffleNote">默认关闭（按题库原顺序显示）；开启后每次抽题、收藏抽题、错题重练及复习重做均会打乱单选与多选选项顺序。</div>
   </div></div>
   <button class="start-btn" id="startBtn">开始抽题 →</button>
 </section>
@@ -564,13 +574,14 @@ const BANK = [{"qno":"填1","type":"fill","topic":"basic","question":"<p>深度�
 const LABEL={single:'单选',multi:'多选',fill:'填空',judge:'判断'};
 const QORDER={single:1,multi:2,fill:3,judge:4};
 const ALL_TYPES=['single','multi','fill','judge'];
-let state={types:ALL_TYPES.slice(),count:10,counts:{single:3,multi:3,fill:2,judge:2},pool:[],items:[],idx:0,score:0,records:[],answered:false,current:null,expect:'',reviewing:false,reviewReturn:null};
+let state={types:ALL_TYPES.slice(),count:10,counts:{single:3,multi:3,fill:2,judge:2},shuffleOpts:false,pool:[],items:[],idx:0,score:0,records:[],answered:false,current:null,expect:'',reviewing:false,reviewReturn:null};
+const OPT_KEYS=['A','B','C','D','E','F'];
 const QMAP={};BANK.forEach(q=>QMAP[q.qno]=q);
 const PROFILE_KEY='dsh_quiz_profile_v1', DB_KEY='dsh_quiz_db_v1', WRONG_PREFIX='dsh_quiz_wrong_v1_';
 function loadDB(){try{const x=JSON.parse(localStorage.getItem(DB_KEY)||'{}');return (x&&x.profiles)?x:{profiles:{}}}catch(e){return{profiles:{}}}}
 let db=loadDB();
 let profile=localStorage.getItem(PROFILE_KEY)||'本机';
-function ensureProfile(name){if(!db.profiles[name])db.profiles[name]={favorites:[],auto:false};return db.profiles[name]}
+function ensureProfile(name){if(!db.profiles[name])db.profiles[name]={favorites:[],auto:false,shuffleOpts:false};return db.profiles[name]}
 function pdata(){return ensureProfile(profile)}
 function saveDB(){localStorage.setItem(DB_KEY,JSON.stringify(db))}
 let wrongBook=[];
@@ -641,7 +652,8 @@ function renderBook(){
   if(ws){ws.disabled=!wb.length;ws.textContent='错题抽题';}
 }
 function openSaved(qno){
-  const item=QMAP[qno]; if(!item)return;
+  const raw=QMAP[qno]; if(!raw)return;
+  const item=prepareItem(raw);
   if(!state.reviewing && !document.getElementById('quiz').hidden){
     state.reviewReturn={types:state.types.slice(),count:state.count,items:state.items.slice(),idx:state.idx,score:state.score,records:state.records.slice()};
   }
@@ -676,10 +688,10 @@ function switchProfile(name){
   const n=String(name||'').trim()||'本机';
   if(!document.getElementById('quiz').hidden){alert('请先结束本组或返回设置，再切换用户。');return}
   profile=n;localStorage.setItem(PROFILE_KEY,profile);ensureProfile(profile);wrongBook=loadWrong();
-  document.getElementById('profileInput').value=profile;document.getElementById('autoFav').checked=!!pdata().auto;renderBook();
+  document.getElementById('profileInput').value=profile;document.getElementById('autoFav').checked=!!pdata().auto;state.shuffleOpts=!!pdata().shuffleOpts;syncShuffleUI();renderBook();
 }
 function exportJSON(){
-  const payload={app:'final-review-quiz',version:1,exportedAt:new Date().toISOString(),profile,favorites:pdata().favorites,auto:!!pdata().auto,wrongBook};
+  const payload={app:'final-review-quiz',version:1,exportedAt:new Date().toISOString(),profile,favorites:pdata().favorites,auto:!!pdata().auto,shuffleOpts:!!pdata().shuffleOpts,wrongBook};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`收藏与错题-${profile}-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
@@ -689,13 +701,43 @@ function importJSON(file){
     const favs=Array.isArray(obj.favorites)?obj.favorites.filter(q=>QMAP[q]):[];
     const wb=Array.isArray(obj.wrongBook)?obj.wrongBook.filter(x=>x&&QMAP[x.qno]).map(x=>({qno:x.qno,streak:Number(x.streak)||0})):[];
     if(!confirm(`导入到当前用户「${profile}」？\n收藏 ${favs.length} 题，错题 ${wb.length} 题。`))return;
-    pdata().favorites=[...new Set(favs)];pdata().auto=!!obj.auto;wrongBook=wb;saveDB();saveWrong();
-    document.getElementById('autoFav').checked=!!pdata().auto;renderBook();alert('导入完成。');
+    pdata().favorites=[...new Set(favs)];pdata().auto=!!obj.auto;pdata().shuffleOpts=!!obj.shuffleOpts;wrongBook=wb;saveDB();saveWrong();
+    document.getElementById('autoFav').checked=!!pdata().auto;state.shuffleOpts=!!pdata().shuffleOpts;syncShuffleUI();renderBook();alert('导入完成。');
   });
 }
 const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a}
+function syncShuffleUI(){
+  const el=$('#shuffleOpts'); if(el)el.checked=!!state.shuffleOpts;
+  const note=$('#shuffleNote');
+  if(note)note.textContent=state.shuffleOpts
+    ?'已开启：每次抽题、收藏抽题、错题重练及复习重做均会打乱单选与多选的 A/B/C/D 顺序（判断题保持原序）；交卷后自动标出原题字母以便对照解析。'
+    :'默认关闭（按题库原顺序显示）；开启后每次抽题、收藏抽题、错题重练及复习重做均会打乱单选与多选选项顺序。';
+}
+function prepareItem(q){
+  if(!state.shuffleOpts||(q.type!=='single'&&q.type!=='multi')||!Array.isArray(q.options)||q.options.length<2)return q;
+  const origAns=cleanAnswer(q.answer);
+  const mixed=shuffle(q.options.slice());
+  const options=mixed.map((o,i)=>({key:OPT_KEYS[i],origKey:o.key,text:o.text}));
+  const answer=options.filter(o=>origAns.includes(o.origKey)).map(o=>o.key).join('');
+  const keyMap=options.map(o=>`${o.key}=原${o.origKey}`).join(' · ');
+  return {...q,options,answer,origAnswer:q.answer,keyMap,shuffled:true};
+}
+function mapUserOrigAns(item,userAns){
+  if(!item||!item.shuffled)return '';
+  const chosen=cleanAnswer(userAns);
+  return item.options.filter(o=>chosen.includes(o.key)).map(o=>o.origKey).sort().join('');
+}
+function revealOrigKeys(item){
+  if(!item||!item.shuffled)return;
+  item.options.forEach(o=>{
+    const el=document.querySelector(`.option[data-key="${o.key}"] .key`);
+    if(el&&o.origKey&&!el.querySelector('.orig-key')){
+      el.insertAdjacentHTML('beforeend',`<span class="orig-key">原${esc(o.origKey)}</span>`);
+    }
+  });
+}
 function poolForTypes(types){return BANK.filter(x=>types.includes(x.type))}
 const COUNT_INPUT={single:'#countSingle',multi:'#countMulti',fill:'#countFill',judge:'#countJudge'};
 function typeMax(t){return BANK.filter(q=>q.type===t).length}
@@ -784,7 +826,7 @@ function start(){
     picked.push(...shuffle(BANK.filter(q=>q.type===t)).slice(0,n));
   });
   if(!picked.length){alert('请至少给一个已选题型设置大于 0 的数量。');return}
-  state.items=shuffle(picked);
+  state.items=shuffle(picked).map(prepareItem);
   state.count=state.items.length;
   state.idx=0;state.score=0;state.records=[];
   $('#setup').hidden=true;$('#profileBar').hidden=true;
@@ -801,7 +843,7 @@ function startBookQuiz(kind){
   n=Math.max(1,Math.min(n,src.length));
   inp.value=String(n);
   state.reviewing=false;state.reviewReturn=null;
-  state.items=shuffle(src).slice(0,n);
+  state.items=shuffle(src).slice(0,n).map(prepareItem);
   state.count=state.items.length;state.idx=0;state.score=0;state.records=[];
   state.answered=false;state.current=null;state.expect='';
   $('#setup').hidden=true;$('#profileBar').hidden=true;
@@ -844,8 +886,13 @@ function markWrong(item,userAns){
 }
 function showFeedback(ok,item,userAns){
   const fb=$('#feedback');fb.hidden=false;
+  revealOrigKeys(item);
   const label=item.type==='fill'?'参考答案':'正确答案';
-  fb.innerHTML=`<div class="fb-title ${ok?'ok':'no'}">${ok?'✓ 答对了':'✗ 答错了'}</div><div class="answer-line"><b>你的答案：</b>${esc((userAns&&String(userAns).trim())||'（空）')}</div><div class="answer-line"><b>${label}：</b>${esc(displayAnswer(item.answer))}</div><div class="explain"><b>解析：</b>${item.exp||'（暂无解析）'}</div>`;
+  const userOrig=mapUserOrigAns(item,userAns);
+  const userTxt=esc((userAns&&String(userAns).trim())||'（空）')+(item.shuffled&&userOrig?`<span class="orig-note">（原题序：${esc(userOrig)}）</span>`:'');
+  const ansTxt=esc(displayAnswer(item.answer))+(item.shuffled?`<span class="orig-note">（原题序：${esc(displayAnswer(item.origAnswer))}）</span>`:'');
+  const mapTip=item.shuffled?`<div class="orig-map">本次选项已打乱（${esc(item.keyMap)}），下方解析中若提及字母均按原题序。</div>`:'';
+  fb.innerHTML=`<div class="fb-title ${ok?'ok':'no'}">${ok?'✓ 答对了':'✗ 答错了'}</div><div class="answer-line"><b>你的答案：</b>${userTxt}</div><div class="answer-line"><b>${label}：</b>${ansTxt}</div><div class="explain">${mapTip}<b>解析：</b>${item.exp||'（暂无解析）'}</div>`;
   typeset(fb);
   state.answered=true;
 }
@@ -862,7 +909,7 @@ function bindNav(){
 }
 function afterAnswer(item,ok,userAns){
   state.score+=ok?1:0;
-  state.records[state.idx]={qno:item.qno,topic:item.topic,type:item.type,userAns,answer:item.answer,ok};
+  state.records[state.idx]={qno:item.qno,topic:item.topic,type:item.type,userAns,userOrigAns:mapUserOrigAns(item,userAns),answer:item.answer,origAnswer:item.origAnswer||'',shuffled:!!item.shuffled,ok};
   updateWrong(item,ok);
   showFeedback(ok,item,userAns);
   $('#actions').innerHTML=navHtml();bindNav();
@@ -914,23 +961,28 @@ function finish(){
   $('#scoreBig').textContent=`${ok} / ${total}`;
   $('#scoreSub').textContent=`正确率 ${total?Math.round(ok/total*100):0}% · 共 ${total} 题`;
   const wrong=state.records.filter(r=>r&&!r.ok);
-  $('#wrongList').innerHTML=wrong.length?'<h3 style="margin:0 0 6px;font-size:15px">本组错题（需要回看）</h3>'+wrong.map(r=>`<div class="wrong-item"><b>${esc(r.qno)}</b> · ${esc(r.topic)} · ${LABEL[r.type]}<br>你的答案：${esc(r.userAns||'（空）')}　正确答案：${esc(displayAnswer(r.answer))}</div>`).join(''):'<div class="muted">这一组全对。</div>';
+  $('#wrongList').innerHTML=wrong.length?'<h3 style="margin:0 0 6px;font-size:15px">本组错题（需要回看）</h3>'+wrong.map(r=>{
+    const u=esc(r.userAns||'（空）')+(r.shuffled&&r.userOrigAns?`（原${esc(r.userOrigAns)}）`:'');
+    const a=esc(displayAnswer(r.answer))+(r.shuffled&&r.origAnswer?`（原${esc(displayAnswer(r.origAnswer))}）`:'');
+    return `<div class="wrong-item"><b>${esc(r.qno)}</b> · ${esc(r.topic)} · ${LABEL[r.type]}<br>你的答案：${u}　正确答案：${a}</div>`;
+  }).join(''):'<div class="muted">这一组全对。</div>';
   $('#wrongBookSummary').innerHTML=wrongBook.length?`当前错题单共 <b>${wrongBook.length}</b> 题；每题连续答对 3 次后自动移出。`:'当前错题单已清空。';
   renderBook();typeset($('#summary'));
 }
-function reset(){state={types:state.types.slice(),count:state.count,counts:{...state.counts},pool:[],items:[],idx:0,score:0,records:[],answered:false,current:null,expect:'',reviewing:false,reviewReturn:null};$('#setup').hidden=false;$('#profileBar').hidden=false;$('#bookPanel').hidden=false;$('#quiz').hidden=true;$('#summary').hidden=true;window.scrollTo({top:0,behavior:'smooth'})}
+function reset(){state={types:state.types.slice(),count:state.count,counts:{...state.counts},shuffleOpts:state.shuffleOpts,pool:[],items:[],idx:0,score:0,records:[],answered:false,current:null,expect:'',reviewing:false,reviewReturn:null};syncShuffleUI();$('#setup').hidden=false;$('#profileBar').hidden=false;$('#bookPanel').hidden=false;$('#quiz').hidden=true;$('#summary').hidden=true;window.scrollTo({top:0,behavior:'smooth'})}
 $$('.type-btn').forEach(b=>b.onclick=()=>toggleType(b.dataset.type));
 ALL_TYPES.forEach(t=>{const el=$(COUNT_INPUT[t]);if(!el)return;el.addEventListener('input',updateCountNote);el.addEventListener('change',()=>{readCounts();syncTypes()})});
 $('#startBtn').onclick=start;$('#favQuizBtn').onclick=()=>startBookQuiz('fav');$('#wrongStartBtn').onclick=()=>startBookQuiz('wrong');$('#againBtn').onclick=start;$('#backBtn').onclick=reset;
 $('#profileApply').onclick=()=>switchProfile($('#profileInput').value);
 $('#autoFav').onchange=()=>{pdata().auto=$('#autoFav').checked;saveDB()};
+$('#shuffleOpts').onchange=()=>{state.shuffleOpts=$('#shuffleOpts').checked;pdata().shuffleOpts=state.shuffleOpts;saveDB();syncShuffleUI()};
 $('#exportBtn').onclick=exportJSON;
 $('#importBtn').onclick=()=>$('#importFile').click();
 $('#importFile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)importJSON(f);e.target.value=''};
 $('#favList').onclick=e=>{const b=e.target.closest('[data-remove-fav]');if(b){e.stopPropagation();toggleFav(b.dataset.removeFav,false);return;}const r=e.target.closest('[data-open-q]');if(r)openSaved(r.dataset.openQ);};
 $('#wrongBookList').onclick=e=>{const b=e.target.closest('[data-remove-wrong]');if(b){e.stopPropagation();wrongBook=wrongBook.filter(x=>x.qno!==b.dataset.removeWrong);saveWrong();renderBook();return;}const r=e.target.closest('[data-open-q]');if(r)openSaved(r.dataset.openQ)};
 ensureProfile(profile);wrongBook=loadWrong();
-$('#profileInput').value=profile;$('#autoFav').checked=!!pdata().auto;renderBook();
+$('#profileInput').value=profile;$('#autoFav').checked=!!pdata().auto;state.shuffleOpts=!!pdata().shuffleOpts;syncShuffleUI();renderBook();
 function parseCountsParam(s){
   const out={};
   String(s||'').split(',').forEach(pair=>{
@@ -969,8 +1021,10 @@ if(cps){
     fillCountValues();syncTypes();
   }
 }
+if(params.get('shuffle')==='1'){state.shuffleOpts=true;syncShuffleUI();}
+else if(params.get('shuffle')==='0'){state.shuffleOpts=false;syncShuffleUI();}
 if(params.get('autostart')==='1')start();
 </script>
-<script src="../update.js?v=2026-12-10.18"></script>
+<script src="../update.js?v=2026-12-13.19"></script>
 </body>
 </html>

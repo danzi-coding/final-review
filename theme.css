@@ -1367,6 +1367,24 @@ html[data-theme="dark"] .plan-links a {
   background: #182328 !important;
   border-color: #2b3c44 !important;
 }
+html[data-theme="dark"] .shuffle-opt {
+  background: #182328 !important;
+  border-color: #2b3c44 !important;
+  color: var(--ink) !important;
+}
+html[data-theme="dark"] .shuffle-opt:hover {
+  border-color: var(--accent) !important;
+}
+html[data-theme="dark"] .orig-key {
+  background: #1c2a30 !important;
+  border-color: #30424a !important;
+  color: #b4c2c7 !important;
+}
+html[data-theme="dark"] .orig-map {
+  background: rgba(224, 138, 114, .10) !important;
+  border-color: rgba(224, 138, 114, .30) !important;
+  color: #d6c8be !important;
+}
 
 /* ==========================================================================
    Print Guard (Keep A4 Output Crisp, Flat, and Ink-Efficient)
