@@ -1,0 +1,156 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">    
+    
+    <meta http-equiv="Expires" CONTENT="0"> 
+    <meta http-equiv="Cache-Control" CONTENT="no-cache"> 
+    <meta http-equiv="Pragma" CONTENT="no-cache"> 
+    <link rel="shortcut icon" href="/images/cgicon.png">
+
+    <TITLE></TITLE>
+    
+    <!-- Bootstrap core CSS -->
+    <link href="/sv2/css/bootstrap4/bootstrap.min.css" rel="stylesheet">
+    <link href="/sv2/css/bootstrap4/docs.min.css" rel="stylesheet">    
+    
+   
+    <link href="/sv2/css/bootstrap4/fontawesome/css/all.css" rel="stylesheet">
+    <link href="/css/cg_sv2.css" rel="stylesheet">
+    
+    <link href="/css/cg-tokens.css" rel="stylesheet">
+    <link href="/css/cg-ui.css?v=20261210b" rel="stylesheet">
+    
+    <script src="/sv2/css/bootstrap4/jquery-3.5.1.min.js"></script>
+    <script src="/sv2/css/bootstrap4/popper.min.js"></script>
+    
+    <script src="/sv2/css/bootstrap4/bootstrap.bundle.min.js"></script>
+    <script src="/sv2/css/bootstrap4/docs.min.js"></script>
+
+    <link href="/js/bootstrap/bootstrap-select.min.css" rel="stylesheet">
+    <script src="/js/bootstrap/bootstrap-select.min.js"></script>
+  </head>
+
+<body>
+
+
+
+
+
+
+
+   
+    <link rel="stylesheet" href="/includes/cherrymd/mdPreview.css">
+    
+    
+    
+
+<link rel="stylesheet" type="text/css" href="/includes/cherrymd/dist/cherry-markdown.css">
+<link rel="stylesheet" href="/includes/cherrymd/dep/katex.min.css">
+<link rel="stylesheet" href="/includes/cherrymd/dep/viewer.min.css">
+<script type="text/javascript" src="/third/echart/echarts.min.js"></script>
+<script type="text/javascript" src="/includes/cherrymd/dep/katex.min.js" charset="UTF-8"></script>
+<script src="/includes/cherrymd/dist/cherry-markdown.min.js" charset="UTF-8"></script>
+<script src="/includes/cherrymd/dep/viewer.min.js" charset="UTF-8"></script>
+
+
+    <div id="cgpreviewmarkdown"></div>
+
+    
+    <script type="text/javascript">
+        if (!window.cgResAPIUrl) {
+            window.cgResAPIUrl = '/MOOC/MOOCResAPI.jsp';
+        }
+    </script>
+    <script src="/includes/cherrymd/resRender.js?v=20261126a" charset="UTF-8"></script>
+    <script src="/includes/cherrymd/mdPreview.v8.js?v=20261126a" charset="UTF-8"></script>
+    
+
+
+
+<div class="container-fluid">
+    
+    <h4 class="text-center">第7章，实验，图像分类</h4>
+    
+    
+    
+        <div class="cgProblemContentClass"><p>第7章，实验，图像分类</p><p><br/></p><p><span style="text-wrap-mode: nowrap;">一、实验名称</span></p><p><span style="text-wrap-mode: nowrap;">___图像分类__</span></p><p><span style="text-wrap-mode: nowrap;"><br/></span></p><p><span style="text-wrap-mode: nowrap;">二、实验目的和实验内容</span></p><p><span style="text-wrap-mode: nowrap;"><br/></span></p><p><span style="text-wrap-mode: nowrap;">1. 实验目的</span></p><p><span style="text-wrap-mode: nowrap;">（1）掌握基于传统手工特征的图像分类基本流程，理解从局部特征提取到全局语义表征的转换机制。</span></p><p><span style="text-wrap-mode: nowrap;">（2）熟悉尺度不变特征变换（SIFT）算法在关键点检测与描述中的应用，掌握其对尺度、旋转变化的鲁棒性原理。</span></p><p><span style="text-wrap-mode: nowrap;">（3）理解词袋模型（Bag-of-Words, BOW）在图像分类中的作用，能够利用聚类方法构建视觉词典，并将图像转化为固定维度的BOW向量。</span></p><p><span style="text-wrap-mode: nowrap;">（4）掌握使用经典机器学习分类器（如SVM）对图像BOW特征进行训练与预测的方法，并通过交叉验证评估模型性能。</span></p><p><span style="text-wrap-mode: nowrap;">（5）学会使用平均精度（mAP）、混淆矩阵等指标对多类别分类结果进行定量分析，并能结合可视化手段探讨分类错误的原因及可能的改进方向。</span></p><p><span style="text-wrap-mode: nowrap;"><br/></span></p><p><span style="text-wrap-mode: nowrap;">2. 实验内容</span></p><p><span style="text-wrap-mode: nowrap;">本实验基于 Caltech101 数据集，采用 Python 编程语言，结合 OpenCV 和 scikit-learn 等开源库，完成一个完整的传统图像分类 pipeline。具体步骤如下：</span></p><p><span style="text-wrap-mode: nowrap;">（1）数据准备</span></p><p><span style="text-wrap-mode: nowrap;">从 Caltech101 数据集中选取前 10 个按英文名称字母顺序排序的类别文件夹（如 accordion, airplanes, anchor 等）。</span></p><p><span style="text-wrap-mode: nowrap;">每个类别随机选取不少于 40 张图像，构成总计约 400+ 张的实验子集，确保数据规模适中且类别均衡。</span></p><p><span style="text-wrap-mode: nowrap;">（2）SIFT 特征提取</span></p><p><span style="text-wrap-mode: nowrap;">（3）BOW 视觉词典构建</span></p><p><span style="text-wrap-mode: nowrap;">（4）图像 BOW 表征生成</span></p><p><span style="text-wrap-mode: nowrap;">（5）分类模型训练与预测</span></p><p><span style="text-wrap-mode: nowrap;">（6）模型评估与分析</span></p><p><span style="text-wrap-mode: nowrap;"><br/></span></p><p><span style="text-wrap-mode: nowrap;">三、实验原理</span></p><p><span style="text-wrap-mode: nowrap;"><br/></span></p><p><span style="text-wrap-mode: nowrap;">四、实验步骤和结果分析</span></p><p><span style="text-wrap-mode: nowrap;"><br/></span></p><p><span style="text-wrap-mode: nowrap;">五、实验总结</span></p><p><br/></p></div>
+    
+</div> 
+<script>
+(function() {
+    // 生成唯一页面标识
+    const PAGE_KEY = 'scrollPosition_' + window.location.pathname;
+
+    // 节流函数（300ms执行一次）
+    function throttle(fn, delay) {
+        let timer = null;
+        return function() {
+            if (!timer) {
+                timer = setTimeout(() => {
+                    fn.apply(this, arguments);
+                    timer = null;
+                }, delay);
+            }
+        };
+    }
+
+    // 保存滚动位置
+    function saveScrollPosition() {
+        if(window.scrollY > 0){
+            localStorage.setItem(PAGE_KEY, window.scrollY.toString());
+        }
+    }
+
+    // 恢复滚动位置
+    function restoreScrollPosition() {
+        const savedPosition = parseInt(localStorage.getItem(PAGE_KEY));
+        if (!isNaN(savedPosition)) {
+            // 立即滚动到保存位置
+            window.scrollTo(0, savedPosition);
+            
+            // 1秒后二次校正（应对动态内容）
+            setTimeout(() => {
+                window.scrollTo(0, savedPosition);
+            }, 1500);
+        }
+    }
+
+    // 监听滚动事件（节流）
+    window.addEventListener('scroll', throttle(saveScrollPosition, 300));
+
+    // 处理页面加载
+    if (document.readyState === 'complete') {
+        restoreScrollPosition();
+    } else {
+        window.addEventListener('load', restoreScrollPosition);
+    }
+})();
+</script>
+        
+<script>(function(){var C={id:86,t:"assignment",p:0,r:0};var u="/courseVisitLog.jsp",q=[],MAXQ=20,FLUSHMS=30000;function tick(){return(window.performance&&performance.now)?performance.now():Date.now();}var t0=tick();function post(b,beacon){try{if(beacon&&navigator.sendBeacon){if(navigator.sendBeacon(u,new Blob([b],{type:"application/x-www-form-urlencoded"}))){return;}}var x=new XMLHttpRequest();x.open("POST",u,true);x.setRequestHeader("Content-Type","application/x-www-form-urlencoded");x.send(b);}catch(e){}}function flush(beacon){if(!q.length){return;}var body="events="+encodeURIComponent(JSON.stringify({c:C,ref:document.referrer||"",ev:q}));q=[];post(body,beacon);}function push(t,s){q.push({e:t,s:s||0});if(q.length>=MAXQ){flush(false);}}function open(){push("page.open",0);}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",open);}else{open();}setInterval(function(){flush(false);},FLUSHMS);var left=false;function leave(){if(left){return;}left=true;push("page.leave",Math.round((tick()-t0)/1000));flush(true);}document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){leave();}});window.addEventListener("pagehide",leave);document.addEventListener("click",function(e){var a=e.target;while(a&&a.tagName!=="A"){a=a.parentNode;}if(a&&a.getAttribute("href")){var h=a.getAttribute("href");if(h.indexOf("/")===0&&h.indexOf("//")!==0){push("page.view",0);}}},true);})();</script></body>
+</html>
+
+

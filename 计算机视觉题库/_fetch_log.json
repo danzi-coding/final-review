@@ -1,0 +1,282 @@
+[
+  {
+    "assign_id": "6490",
+    "title": "计算机视觉综述作业",
+    "status": 200,
+    "bytes": 35309,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6490",
+    "questions": 0,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6488",
+    "title": "第9章，课后，视频分析",
+    "status": 200,
+    "bytes": 38582,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6488",
+    "questions": 0,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6479",
+    "title": "第7章，课后，图像分类",
+    "status": 200,
+    "bytes": 43463,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6479",
+    "questions": 0,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6477",
+    "title": "第6章，课后，图像分割",
+    "status": 200,
+    "bytes": 42314,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6477",
+    "questions": 0,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6523",
+    "title": "第9章，复习，视频分析",
+    "status": 200,
+    "bytes": 63829,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6523",
+    "questions": 20,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6522",
+    "title": "第8章，复习，目标检测",
+    "status": 200,
+    "bytes": 63172,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6522",
+    "questions": 20,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6521",
+    "title": "第7章，复习，图像分类",
+    "status": 200,
+    "bytes": 62142,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6521",
+    "questions": 20,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6520",
+    "title": "第6章，复习，图像分割",
+    "status": 200,
+    "bytes": 63037,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6520",
+    "questions": 20,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6517",
+    "title": "第5章，复习，立体视觉",
+    "status": 200,
+    "bytes": 63659,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6517",
+    "questions": 20,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6516",
+    "title": "第4章，复习，图像匹配",
+    "status": 200,
+    "bytes": 60766,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6516",
+    "questions": 20,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6515",
+    "title": "第3章，复习，图像特征",
+    "status": 200,
+    "bytes": 62182,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6515",
+    "questions": 20,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6514",
+    "title": "第2章，复习，图像基础",
+    "status": 200,
+    "bytes": 87268,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6514",
+    "questions": 40,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6513",
+    "title": "第1章，复习，概述",
+    "status": 200,
+    "bytes": 50431,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6513",
+    "questions": 10,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6486",
+    "title": "第8章，课后，目标检测",
+    "status": 200,
+    "bytes": 38251,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6486",
+    "questions": 0,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6433",
+    "title": "第5章，课后，立体视觉",
+    "status": 200,
+    "bytes": 43251,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6433",
+    "questions": 0,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6431",
+    "title": "第4章，课后，图像匹配",
+    "status": 200,
+    "bytes": 42219,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6431",
+    "questions": 0,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6408",
+    "title": "第3章，课后，图像特征",
+    "status": 200,
+    "bytes": 40967,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6408",
+    "questions": 0,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6406",
+    "title": "第2章，课后，图像基础",
+    "status": 200,
+    "bytes": 44668,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6406",
+    "questions": 0,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6404",
+    "title": "第1章，课后，概述",
+    "status": 200,
+    "bytes": 40956,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6404",
+    "questions": 0,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6402",
+    "title": "第9章，实验，视频目标检测-副本",
+    "status": 200,
+    "bytes": 35335,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6402",
+    "questions": 0,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6400",
+    "title": "第8章，实验，行人检测-副本",
+    "status": 200,
+    "bytes": 35323,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6400",
+    "questions": 0,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6398",
+    "title": "第7章，实验，图像分类-副本",
+    "status": 200,
+    "bytes": 35323,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6398",
+    "questions": 0,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6396",
+    "title": "第6章，实验，图像分割，基于k均值聚类-副本",
+    "status": 200,
+    "bytes": 35367,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6396",
+    "questions": 0,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6394",
+    "title": "第5章，实验，立体视觉，摄像机标定-副本",
+    "status": 200,
+    "bytes": 35359,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6394",
+    "questions": 0,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6392",
+    "title": "第4章，实验，图像匹配-副本",
+    "status": 200,
+    "bytes": 35323,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6392",
+    "questions": 0,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6390",
+    "title": "第3章，实验，中层视觉，Harris算法实现-副本",
+    "status": 200,
+    "bytes": 35365,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6390",
+    "questions": 0,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6388",
+    "title": "第2章，实验，均值滤波器算法实现-副本",
+    "status": 200,
+    "bytes": 35353,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6388",
+    "questions": 0,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "assign_id": "6386",
+    "title": "第1章，实验，图像像素访问-副本",
+    "status": 200,
+    "bytes": 35335,
+    "final_url": "https://oj.vpn2.gxmzu.edu.cn/assignment/index.jsp?courseID=86&assignID=6386",
+    "questions": 0,
+    "login_or_blocked": false,
+    "content_type": "text/html;charset=UTF-8"
+  }
+]

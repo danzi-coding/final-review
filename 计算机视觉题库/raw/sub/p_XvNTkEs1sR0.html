@@ -1,0 +1,156 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">    
+    
+    <meta http-equiv="Expires" CONTENT="0"> 
+    <meta http-equiv="Cache-Control" CONTENT="no-cache"> 
+    <meta http-equiv="Pragma" CONTENT="no-cache"> 
+    <link rel="shortcut icon" href="/images/cgicon.png">
+
+    <TITLE></TITLE>
+    
+    <!-- Bootstrap core CSS -->
+    <link href="/sv2/css/bootstrap4/bootstrap.min.css" rel="stylesheet">
+    <link href="/sv2/css/bootstrap4/docs.min.css" rel="stylesheet">    
+    
+   
+    <link href="/sv2/css/bootstrap4/fontawesome/css/all.css" rel="stylesheet">
+    <link href="/css/cg_sv2.css" rel="stylesheet">
+    
+    <link href="/css/cg-tokens.css" rel="stylesheet">
+    <link href="/css/cg-ui.css?v=20261210b" rel="stylesheet">
+    
+    <script src="/sv2/css/bootstrap4/jquery-3.5.1.min.js"></script>
+    <script src="/sv2/css/bootstrap4/popper.min.js"></script>
+    
+    <script src="/sv2/css/bootstrap4/bootstrap.bundle.min.js"></script>
+    <script src="/sv2/css/bootstrap4/docs.min.js"></script>
+
+    <link href="/js/bootstrap/bootstrap-select.min.css" rel="stylesheet">
+    <script src="/js/bootstrap/bootstrap-select.min.js"></script>
+  </head>
+
+<body>
+
+
+
+
+
+
+
+   
+    <link rel="stylesheet" href="/includes/cherrymd/mdPreview.css">
+    
+    
+    
+
+<link rel="stylesheet" type="text/css" href="/includes/cherrymd/dist/cherry-markdown.css">
+<link rel="stylesheet" href="/includes/cherrymd/dep/katex.min.css">
+<link rel="stylesheet" href="/includes/cherrymd/dep/viewer.min.css">
+<script type="text/javascript" src="/third/echart/echarts.min.js"></script>
+<script type="text/javascript" src="/includes/cherrymd/dep/katex.min.js" charset="UTF-8"></script>
+<script src="/includes/cherrymd/dist/cherry-markdown.min.js" charset="UTF-8"></script>
+<script src="/includes/cherrymd/dep/viewer.min.js" charset="UTF-8"></script>
+
+
+    <div id="cgpreviewmarkdown"></div>
+
+    
+    <script type="text/javascript">
+        if (!window.cgResAPIUrl) {
+            window.cgResAPIUrl = '/MOOC/MOOCResAPI.jsp';
+        }
+    </script>
+    <script src="/includes/cherrymd/resRender.js?v=20261126a" charset="UTF-8"></script>
+    <script src="/includes/cherrymd/mdPreview.v8.js?v=20261126a" charset="UTF-8"></script>
+    
+
+
+
+<div class="container-fluid">
+    
+    <h4 class="text-center">第8章，实验，行人检测</h4>
+    
+    
+    
+        <div class="cgProblemContentClass"><p>第8章，实验，行人检测</p><p><br/></p><p><span style="text-wrap-mode: nowrap;">一、实验名称</span></p><p><span style="text-wrap-mode: nowrap;">___基于HOG、SVM的行人检测实验__</span></p><p><span style="text-wrap-mode: nowrap;"><br/></span></p><p><span style="text-wrap-mode: nowrap;">二、实验目的和实验内容</span></p><p><span style="text-wrap-mode: nowrap;">行人检测（Pedestrian Detection） 是计算机视觉领域的一项核心技术，旨在从图像或视频中自动识别并定位行人目标。其核心任务是判断图像中是否存在行人，并返回其位置（通常以边界框形式表示）。</span></p><p><span style="text-wrap-mode: nowrap;">本实验旨在通过结合方向梯度直方图（HOG）特征提取与支持向量机（SVM）分类算法，实现行人检测任务的核心目标：从静态图像或视频帧中自动识别并定位行人目标。实验聚焦于验证HOG特征对行人轮廓和纹理信息的描述能力，以及SVM在二分类任务（行人/非行人）中的性能表现，通过调整HOG参数（如细胞单元大小、块重叠策略）和SVM超参数（如核函数类型、正则化系数），评估算法在不同场景（如光照变化、遮挡、多尺度目标）下的鲁棒性，并分析检测准确率、召回率及误检率等关键指标，为后续基于深度学习的行人检测方法提供基础对比数据，同时探索传统方法在复杂场景中的优化潜力。</span></p><p><span style="text-wrap-mode: nowrap;">1. 掌握行人检测核心技术</span></p><p><span style="text-wrap-mode: nowrap;">理解方向梯度直方图（HOG）特征提取方法，掌握其在描述行人轮廓与纹理信息中的作用。</span></p><p><span style="text-wrap-mode: nowrap;">学习支持向量机（SVM）分类器的原理，掌握其在二分类任务（行人/非行人）中的应用。</span></p><p><span style="text-wrap-mode: nowrap;">2. 验证算法有效性</span></p><p><span style="text-wrap-mode: nowrap;">通过实验验证HOG+SVM组合在行人检测任务中的性能，评估其在不同场景（如光照变化、遮挡）下的鲁棒性。</span></p><p><span style="text-wrap-mode: nowrap;">分析检测准确率、召回率等指标，对比传统方法与深度学习方法的差异。</span></p><p><span style="text-wrap-mode: nowrap;">3. 熟悉算法实现与优化</span></p><p><span style="text-wrap-mode: nowrap;">掌握HOG特征提取的参数调优（如细胞单元大小、块重叠策略）。</span></p><p><span style="text-wrap-mode: nowrap;">学习SVM模型训练与参数选择（如核函数类型、正则化参数C）。</span></p><p><span style="text-wrap-mode: nowrap;">4. 探索实际应用挑战</span></p><p><span style="text-wrap-mode: nowrap;">针对复杂场景（如人群密集、小目标行人）分析算法局限性，提出改进方向（如结合其他特征或模型）。</span></p><p><span style="text-wrap-mode: nowrap;">为后续研究（如基于深度学习的行人检测）提供基础对比数据。</span></p><p><span style="text-wrap-mode: nowrap;"><br/></span></p><p><span style="text-wrap-mode: nowrap;">三、实验原理</span></p><p><span style="text-wrap-mode: nowrap;"><br/></span></p><p><span style="text-wrap-mode: nowrap;">四、实验步骤和结果分析</span></p><p><span style="text-wrap-mode: nowrap;"><br/></span></p><p><span style="text-wrap-mode: nowrap;">五、实验总结</span></p><p><br/></p></div>
+    
+</div> 
+<script>
+(function() {
+    // 生成唯一页面标识
+    const PAGE_KEY = 'scrollPosition_' + window.location.pathname;
+
+    // 节流函数（300ms执行一次）
+    function throttle(fn, delay) {
+        let timer = null;
+        return function() {
+            if (!timer) {
+                timer = setTimeout(() => {
+                    fn.apply(this, arguments);
+                    timer = null;
+                }, delay);
+            }
+        };
+    }
+
+    // 保存滚动位置
+    function saveScrollPosition() {
+        if(window.scrollY > 0){
+            localStorage.setItem(PAGE_KEY, window.scrollY.toString());
+        }
+    }
+
+    // 恢复滚动位置
+    function restoreScrollPosition() {
+        const savedPosition = parseInt(localStorage.getItem(PAGE_KEY));
+        if (!isNaN(savedPosition)) {
+            // 立即滚动到保存位置
+            window.scrollTo(0, savedPosition);
+            
+            // 1秒后二次校正（应对动态内容）
+            setTimeout(() => {
+                window.scrollTo(0, savedPosition);
+            }, 1500);
+        }
+    }
+
+    // 监听滚动事件（节流）
+    window.addEventListener('scroll', throttle(saveScrollPosition, 300));
+
+    // 处理页面加载
+    if (document.readyState === 'complete') {
+        restoreScrollPosition();
+    } else {
+        window.addEventListener('load', restoreScrollPosition);
+    }
+})();
+</script>
+        
+<script>(function(){var C={id:86,t:"assignment",p:0,r:0};var u="/courseVisitLog.jsp",q=[],MAXQ=20,FLUSHMS=30000;function tick(){return(window.performance&&performance.now)?performance.now():Date.now();}var t0=tick();function post(b,beacon){try{if(beacon&&navigator.sendBeacon){if(navigator.sendBeacon(u,new Blob([b],{type:"application/x-www-form-urlencoded"}))){return;}}var x=new XMLHttpRequest();x.open("POST",u,true);x.setRequestHeader("Content-Type","application/x-www-form-urlencoded");x.send(b);}catch(e){}}function flush(beacon){if(!q.length){return;}var body="events="+encodeURIComponent(JSON.stringify({c:C,ref:document.referrer||"",ev:q}));q=[];post(body,beacon);}function push(t,s){q.push({e:t,s:s||0});if(q.length>=MAXQ){flush(false);}}function open(){push("page.open",0);}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",open);}else{open();}setInterval(function(){flush(false);},FLUSHMS);var left=false;function leave(){if(left){return;}left=true;push("page.leave",Math.round((tick()-t0)/1000));flush(true);}document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){leave();}});window.addEventListener("pagehide",leave);document.addEventListener("click",function(e){var a=e.target;while(a&&a.tagName!=="A"){a=a.parentNode;}if(a&&a.getAttribute("href")){var h=a.getAttribute("href");if(h.indexOf("/")===0&&h.indexOf("//")!==0){push("page.view",0);}}},true);})();</script></body>
+</html>
+
+

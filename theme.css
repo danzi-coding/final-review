@@ -848,13 +848,13 @@ html:not([data-theme="dark"]) body:has(#progress) .markdown {
   transform: translateX(4px);
 }
 
-/* 深度学习卡片也增加精致悬停质感（不覆盖根入口页双色条） */
-.cards .card:not(.card--control):not(.card--dl) {
+/* 深度学习 / 计算机视觉卡片也增加精致悬停质感（不覆盖根入口页三色条） */
+.cards .card:not(.card--control):not(.card--dl):not(.card--cv) {
   position: relative;
   overflow: hidden;
   transition: transform .24s cubic-bezier(.22, 1, .36, 1), box-shadow .24s cubic-bezier(.22, 1, .36, 1), border-color .22s ease;
 }
-.cards .card:not(.card--control):not(.card--dl)::after {
+.cards .card:not(.card--control):not(.card--dl):not(.card--cv)::after {
   content: "";
   position: absolute;
   top: 0;
@@ -865,8 +865,18 @@ html:not([data-theme="dark"]) body:has(#progress) .markdown {
   opacity: .55;
   transition: opacity .22s ease;
 }
-.cards .card:not(.card--control):not(.card--dl):hover::after {
+.cards .card:not(.card--control):not(.card--dl):not(.card--cv):hover::after {
   opacity: 1;
+}
+body.cv-page .cards .card::after {
+  background: linear-gradient(90deg, var(--accent, #2b4c8c), #527ed4);
+}
+body.cv-page .count-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 440px;
+}
+@media (max-width: 720px) {
+  body.cv-page .count-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* 题卡（.qcard）质感与筛选栏胶囊修复（自适应两门课主题色） */
@@ -885,9 +895,14 @@ html:not([data-theme="dark"]) body:has(#progress) .markdown article.qcard .qhead
   border-bottom-color: rgba(214, 226, 222, .9);
   padding: 11px 16px;
 }
-html:not([data-theme="dark"]) body:not(:has(#progress)) .markdown article.qcard .qhead {
+html:not([data-theme="dark"]) body:not(:has(#progress)):not(.cv-page) .markdown article.qcard .qhead {
   background: linear-gradient(180deg, #fffdf9 0%, #f9f3ea 100%);
   border-bottom-color: rgba(228, 217, 202, .9);
+  padding: 11px 16px;
+}
+html:not([data-theme="dark"]) body.cv-page .markdown article.qcard .qhead {
+  background: linear-gradient(180deg, #fcfdff 0%, #f1f5fc 100%);
+  border-bottom-color: rgba(214, 223, 240, .95);
   padding: 11px 16px;
 }
 .markdown article.qcard .qbody {
@@ -1237,6 +1252,51 @@ html[data-theme="dark"] .card.card--dl .tag {
 }
 html[data-theme="dark"] .card.card--dl .go {
   color: #ec9a83 !important;
+}
+html[data-theme="dark"] .card.card--cv .tag {
+  background: rgba(134, 175, 255, .14) !important;
+  color: #93b8ff !important;
+  border-color: rgba(134, 175, 255, .28) !important;
+}
+html[data-theme="dark"] .card.card--cv .go {
+  color: #93b8ff !important;
+}
+html[data-theme="dark"] body.cv-page {
+  --accent: #82acff;
+  --accent-dark: #aac7ff;
+  --accent-soft: #1a2840;
+}
+html[data-theme="dark"] body.cv-page .topbar nav a.active,
+html[data-theme="dark"] body.cv-page .filterbar .chip.active,
+html[data-theme="dark"] body.cv-page .type-btn.active,
+html[data-theme="dark"] body.cv-page .start-btn,
+html[data-theme="dark"] body.cv-page .btn.primary {
+  background: #82acff !important;
+  border-color: #82acff !important;
+  color: #0d1420 !important;
+}
+html[data-theme="dark"] body.cv-page .markdown details.reveal > summary {
+  background: rgba(130, 172, 255, .12) !important;
+  border-color: rgba(130, 172, 255, .32) !important;
+  color: #9ec0ff !important;
+}
+html[data-theme="dark"] body.cv-page .markdown details.reveal[open] > summary {
+  background: #82acff !important;
+  border-color: #82acff !important;
+  color: #0d1420 !important;
+}
+html[data-theme="dark"] body.cv-page .qnav a.active {
+  background: #82acff !important;
+  border-color: #82acff !important;
+  color: #0d1420 !important;
+}
+html[data-theme="dark"] .option.correct {
+  background: #142a22 !important;
+  border-color: #3da378 !important;
+}
+html[data-theme="dark"] .option.wrong {
+  background: #2c1719 !important;
+  border-color: #c85c54 !important;
 }
 html[data-theme="dark"] .notice {
   background: #1b2119 !important;

@@ -1,0 +1,1567 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+<SCRIPT language="JavaScript" src="/js/pako.min.js"></SCRIPT>
+<SCRIPT language="JavaScript" src="/js/base64.min.js"></SCRIPT>
+<SCRIPT language="JavaScript" src="/js/cgwafencrypt2.js"></SCRIPT>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">    
+    
+    <meta http-equiv="Expires" CONTENT="0"> 
+    <meta http-equiv="Cache-Control" CONTENT="no-cache"> 
+    <meta http-equiv="Pragma" CONTENT="no-cache"> 
+    <link rel="shortcut icon" href="/images/cgicon.png">
+
+    <TITLE>CourseGrading</TITLE>
+    <script language="javascript">   
+        history.pushState(null, null, document.URL);
+        window.addEventListener('popstate', function () {
+                history.pushState(null, null, document.URL);
+        });
+    </script>
+    <!-- Bootstrap core CSS -->
+    <link href="/sv2/css/bootstrap4/bootstrap.min.css" rel="stylesheet">
+    <link href="/sv2/css/bootstrap4/docs.min.css" rel="stylesheet">    
+    
+   
+    <link href="/sv2/css/bootstrap4/fontawesome/css/all.css" rel="stylesheet">
+    <link href="/css/cg_sv2.css" rel="stylesheet">
+    
+    <script src="/sv2/css/bootstrap4/jquery-3.5.1.min.js"></script>
+    <script src="/sv2/css/bootstrap4/popper.min.js"></script>
+    
+    <script src="/sv2/css/bootstrap4/bootstrap.bundle.min.js"></script>
+    <script src="/sv2/css/bootstrap4/docs.min.js"></script>
+
+    <link href="/js/bootstrap/bootstrap-select.min.css" rel="stylesheet">
+    <script src="/js/bootstrap/bootstrap-select.min.js"></script>
+    
+    <link href="/css/studentCommonv1.css" rel="stylesheet">
+    
+    <link href="/css/cg-tokens.css" rel="stylesheet">
+    <link href="/css/cg-ui.css?v=20261210b" rel="stylesheet">
+    
+  </head>
+
+<body class="main-anjing-box">
+
+<nav class="navbar navbar-expand-lg navbar-light py-4 anjing get-navbar-height cgv2-student-nav" role="navigation" id="cgclientNAV">
+    <div style="display: flex;height: 100%;align-items: center;">
+        <a class="navbar-brand" href="/index.jsp">
+            <img src="/images/logotb.png" border="0" height="25" class="img-rounded">
+        </a>
+
+        <div class="collapse navbar-collapse" id="navbarSimple">
+            <ul class="navbar-nav">
+                <li class="nav-item current ml-2 active">
+                    <a class="nav-link" href="/includes/redirect.jsp?tab=0">
+                        <svg class="icon" width="16" height="16">
+                            <use href="/images/nav/stusidev1.svg#home"></use>
+                        </svg> 首页
+                    </a>
+                </li>
+                
+                <li class="nav-item ml-2 active">
+                    <a class="nav-link" href="/includes/redirect.jsp?tab=-1">
+                        <svg class="icon" width="16" height="16">
+                            <use href="/images/nav/stusidev1.svg#cinfo"></use>
+                        </svg> 课程信息
+                    </a>
+                </li>
+                
+                
+                <li class="nav-item ml-2 active">
+                    <a class="nav-link" href="/includes/redirect.jsp?tab=-2">
+                        <svg class="icon" width="16" height="16">
+                            <use href="/images/nav/stusidev1.svg#assign"></use>
+                        </svg> 在线作业
+                    </a>
+                </li>
+                
+                
+                <li class="nav-item ml-2 active">
+                    <a class="nav-link" href="/includes/redirect.jsp?tab=-3">
+                        <svg class="icon" width="16" height="16">
+                            <use href="/images/nav/stusidev1.svg#exam"></use>
+                        </svg> 在线考试
+                    </a>
+                </li>
+                
+                
+
+                
+
+                
+
+                
+                <li class="nav-item dropdown active ml-2">
+                    <a class="nav-link dropdown-toggle" href="#" id="cgv2StuMore" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <svg class="icon" width="16" height="16">
+                            <use href="/images/nav/stusidev1.svg#more"></use>
+                        </svg> 更多
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="cgv2StuMore">
+                        
+                        <a class="dropdown-item" href="/includes/redirect.jsp?tab=-4">
+                            在线答疑
+                        </a>
+                        
+                        
+                        
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="/pages/contest/index.jsp?my=true&contestCID=86">比赛</a>
+                        
+                        
+                        <a class="dropdown-item" href="/acm/index.jsp" target="_blank">OnlineJudge</a>
+                        
+                        
+                        <a class="dropdown-item" href="/gitlab/index.jsp" target="_blank">GitLab</a>
+                        
+                        
+                        
+                        <a class="dropdown-item" href="/pages/index.jsp">开放课程</a>
+                        
+                        
+                        
+                        
+                        
+                        <a class="dropdown-item" href="#" target="_blank" id="cgv2StuModel">模型</a>
+                        
+                    </div>
+                </li>
+                
+
+                
+                <li class="nav-item ml-2 dropdown active teachermobel">
+                    <a class="nav-link dropdown-toggle" href="#" id="cgv2StuCourseMobile" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        切换课程
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="cgv2StuCourseMobile">
+                        
+                        <span class="dropdown-item dropdown-item-course "
+                              value="4">C语言（张超群）</span>
+                        
+                        <span class="dropdown-item dropdown-item-course "
+                              value="6">计算机导论与程序设计基础</span>
+                        
+                        <span class="dropdown-item dropdown-item-course "
+                              value="9">数据结构</span>
+                        
+                        <span class="dropdown-item dropdown-item-course "
+                              value="57">程序设计基础实践（新）</span>
+                        
+                        <span class="dropdown-item dropdown-item-course "
+                              value="75">大数据技术</span>
+                        
+                        <span class="dropdown-item dropdown-item-course font-weight-bold"
+                              value="86">计算机视觉</span>
+                        
+                    </div>
+                </li>
+                <li class="nav-item ml-2 dropdown active teachermobel">
+                    <a class="nav-link dropdown-toggle" href="#" id="cgv2StuUserMobile" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <svg class="icon" width="16" height="16">
+                            <use href="/images/nav/stusidev1.svg#userinfo"></use>
+                        </svg> 蓝良生
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="cgv2StuUserMobile">
+                        <a class="dropdown-item" href="/includes/redirect.jsp?tab=-6">个人信息</a>
+                        <a class="dropdown-item" href="/login/loginproc.jsp?logout=true">退出登录</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <button class="navbar-toggler navbar-dark" type="button" data-toggle="collapse" data-target="#navbarSimple"
+            aria-controls="navbarSimple" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <form class="nav-item ml-2 active teacher teacherlist" name="courseForm" method="post" action="/main.jsp">
+        <input type="hidden" name="doChangeCourse" value="true">
+        <input type="hidden" name="changeCourse" value="">
+        <div style="position: relative;height: 100%;display: flex;align-items: center;">
+            <a class="nav-link dropdown-toggle" href="#" id="cgv2StuCourse" role="button" data-toggle="dropdown"
+               aria-haspopup="true" aria-expanded="false">
+                切换课程
+            </a>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="cgv2StuCourse">
+                
+                <span class="dropdown-item dropdown-item-course "
+                      value="4">C语言（张超群）</span>
+                
+                <span class="dropdown-item dropdown-item-course "
+                      value="6">计算机导论与程序设计基础</span>
+                
+                <span class="dropdown-item dropdown-item-course "
+                      value="9">数据结构</span>
+                
+                <span class="dropdown-item dropdown-item-course "
+                      value="57">程序设计基础实践（新）</span>
+                
+                <span class="dropdown-item dropdown-item-course "
+                      value="75">大数据技术</span>
+                
+                <span class="dropdown-item dropdown-item-course font-weight-bold"
+                      value="86">计算机视觉</span>
+                
+            </div>
+        </div>
+        <script>
+            $(function () {
+                $(document).on('click', '.dropdown-item-course', function () {
+                    var id = $(this).attr('value');
+                    document.courseForm.changeCourse.value = id;
+                    document.courseForm.submit();
+                });
+                
+                $('#cgv2StuModel').attr('href', 'https://api.educg.net/api/user/login/cgtoken?cgtoken=eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY2hvb2xpZCI6IjExMC1jb2xsZWdlIiwiZXhwIjoxNzk3NjU1MjQwLCJ1c2VybmFtZSI6IuiTneiJr-eUnyIsInNob3J0dXNlcmlkIjoiMjAyNDEzMTQzMDAwMDg5Iiwic2Nob29sbmFtZSI6IuW5v-ilv-awkeaXj-Wkp-WtpuS6uuW3peaZuuiDveWtpumZoiIsInVzZXJlbWFpbCI6IjI4OTkwODE2NTJAcXEuY29tIiwicmVzb3VyY2VxaWQiOiIiLCJ1c2VyaWQiOiIxMTAtY29sbGVnZS0yMDI0MTMxNDMwMDAwODkiLCJxaWQiOiIiLCJyb2xlIjoic3R1ZGVudCIsImNvdXJzZWlkIjoiMTEwLWNvbGxlZ2UtODYifQ.ExHTXAlJh359zr53iFlr8ULYzU_k0pknM12eWroNh54nEdCs7qPK389Rydy4DMqlhZdpoTMBS9RU0AP_Fjujq5yjSFouFlnyp-nNCx-O-4uA6EglBXclEUXFYQToE9Dju_hC96EaWTKZ2w2Aq28B28yAGKa3kYZ78CvS94xUPlSXrvJz0zkOdvANA6_mkaHkYtAOy6DJn1d8a2iKPyVnpMq3z2Z1J9xPxg1Kp7Re3AqdM-GjgAA8-ZBEHyVqKI9BZXr9dn5whgUcNulqi-K7VVVUdE1H8P83cu69LIZQjbKMxrgfaLJ8Oi9xO1beCFz50MekdjI1MTI8qPpFtdxIFQ&redirect=%2Fpricing');
+                
+            });
+        </script>
+
+        <div>
+            <a class="nav-link" href="https://docs.educg.net/web/#/119?page_id=926" target="_blank">
+                <svg class="icon" width="16" height="16">
+                    <use href="/images/nav/stusidev1.svg#help"></use>
+                </svg> 帮助
+            </a>
+        </div>
+        <span class="line"></span>
+
+        <div style="position: relative;height: 100%;display: flex;align-items: center;">
+            <a class="nav-link dropdown-toggle" href="#" id="cgv2StuUser" role="button" data-toggle="dropdown"
+               aria-haspopup="true" aria-expanded="false">
+                <svg class="icon" width="16" height="16">
+                    <use href="/images/nav/stusidev1.svg#userinfo"></use>
+                </svg> 蓝良生
+            </a>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="cgv2StuUser">
+                <a class="dropdown-item" href="/includes/redirect.jsp?tab=-6"><span>个人信息</span></a>
+                <a class="dropdown-item" href="/login/loginproc.jsp?logout=true"><span>退出登录</span></a>
+            </div>
+        </div>
+    </form>
+</nav>
+                
+                
+
+   <script src="/admin/js/anjingCommon.js"></script>
+    <script>
+        setThemeByUrl('blue');
+        $( document ).ready(function() {
+            setThemeByUrl('blue');
+        });
+    </script>
+    <style>
+        /* 数字教材 / 慕课下拉：限高滚动，避免条目多时撑高页面 */
+        .cgv2-stu-menu {
+            max-height: calc(var(--cg-space-8) * 10);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+        .cgv2-stu-menu .dropdown-item {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .cgv2-stu-tip {
+            color: var(--cg-color-text-muted);
+            font-size: var(--cg-font-size-xs);
+        }
+    </style>
+    <script>
+        /* 数字教材 / 慕课下拉：首次展开时按需加载名称，避免每个页面都遍历栏目 */
+        (function () {
+            if (!window.jQuery) {
+                return;
+            }
+            var menus = document.querySelectorAll('.cgv2-stu-menu[data-nav-type]');
+            var escapeHtml = function (value) {
+                return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+                    return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch];
+                });
+            };
+            var itemHref = function (type, id) {
+                if (type === 'mooc') {
+                    return '/includes/redirect.jsp?tab='
+                            + '-8&columnID=' + encodeURIComponent(id);
+                }
+                return '/textbook/index.jsp?textbookID=' + encodeURIComponent(id);
+            };
+            for (var i = 0; i < menus.length; i++) {
+                (function (menu) {
+                    var type = menu.getAttribute('data-nav-type') || 'textbook';
+                    var loading = false;
+                    var loaded = false;
+                    jQuery(menu).parent().on('show.bs.dropdown', function () {
+                        if (loaded || loading) {
+                            return;
+                        }
+                        loading = true;
+                        jQuery.getJSON('/includes/studentNavAPI.jsp?type=' + encodeURIComponent(type))
+                                .done(function (data) {
+                                    loading = false;
+                                    if (!data || !data.ok) {
+                                        menu.innerHTML = '<div class="dropdown-item-text cgv2-stu-tip">内容加载失败，请稍后重试</div>';
+                                        return;
+                                    }
+                                    var items = data.items || [];
+                                    var html = '';
+                                    for (var k = 0; k < items.length; k++) {
+                                        html += '<a class="dropdown-item" href="'
+                                                + itemHref(type, items[k].id) + '">'
+                                                + escapeHtml(items[k].name) + '</a>';
+                                    }
+                                    if (!html) {
+                                        html = '<div class="dropdown-item-text cgv2-stu-tip">暂无内容</div>';
+                                    }
+                                    menu.innerHTML = html;
+                                    loaded = true;
+                                }).fail(function () {
+                                    loading = false;
+                                    menu.innerHTML = '<div class="dropdown-item-text cgv2-stu-tip">内容加载失败，请稍后重试</div>';
+                                });
+                    });
+                })(menus[i]);
+            }
+        })();
+    </script>
+<link rel="stylesheet" href="/css/problemsindexv2.css">
+<SCRIPT language=JavaScript src="/js/cgcommonv1.js"></SCRIPT>
+
+
+
+
+   
+    <link rel="stylesheet" href="/includes/cherrymd/mdPreview.css">
+    
+    
+    
+
+<link rel="stylesheet" type="text/css" href="/includes/cherrymd/dist/cherry-markdown.css">
+<link rel="stylesheet" href="/includes/cherrymd/dep/katex.min.css">
+<link rel="stylesheet" href="/includes/cherrymd/dep/viewer.min.css">
+<script type="text/javascript" src="/third/echart/echarts.min.js"></script>
+<script type="text/javascript" src="/includes/cherrymd/dep/katex.min.js" charset="UTF-8"></script>
+<script src="/includes/cherrymd/dist/cherry-markdown.min.js" charset="UTF-8"></script>
+<script src="/includes/cherrymd/dep/viewer.min.js" charset="UTF-8"></script>
+
+
+    <div id="cgpreviewmarkdown"></div>
+
+    
+    <script type="text/javascript">
+        if (!window.cgResAPIUrl) {
+            window.cgResAPIUrl = '/MOOC/MOOCResAPI.jsp';
+        }
+    </script>
+    <script src="/includes/cherrymd/resRender.js?v=20261126a" charset="UTF-8"></script>
+    <script src="/includes/cherrymd/mdPreview.v8.js?v=20261126a" charset="UTF-8"></script>
+    
+
+
+
+<div class="container-fluid container-fluid-anjing mt-3" id="cgcontainerID" style="min-height:193px">
+    <div class="row mr-2 ml-1">
+        <div class="col-2 mr-2-box">
+           
+
+
+
+            <span class="text-muted"><strong>
+                    <i class="fas fa-clock"></i> 
+                    当前作业</strong></span>
+            <div class="list-group list-group-flush mb-4">
+
+                
+                        
+                       
+
+                        
+                            <a href="index.jsp?courseID=86&assignID=6490" class="list-group-item list-group-item-action">
+                                计算机视觉综述作业                                
+                                   
+                            </a>
+                             
+                        
+                  
+                        
+                       
+
+                        
+                            <a href="index.jsp?courseID=86&assignID=6488" class="list-group-item list-group-item-action">
+                                第9章，课后，视频分析                                
+                                   
+                            </a>
+                             
+                        
+                  
+                        
+                       
+
+                        
+                            <a href="index.jsp?courseID=86&assignID=6479" class="list-group-item list-group-item-action">
+                                第7章，课后，图像分类                                
+                                   
+                            </a>
+                             
+                        
+                  
+                        
+                       
+
+                        
+                            <a href="index.jsp?courseID=86&assignID=6477" class="list-group-item list-group-item-action">
+                                第6章，课后，图像分割                                
+                                   
+                            </a>
+                             
+                        
+                  
+            </div>
+
+
+            
+             <span class="text-muted"><strong>
+                    <i class="fas fa-history"></i>
+                    历史作业</strong></span>
+            <div class="list-group list-group-flush">
+                
+                  
+                    <a href="index.jsp?courseID=86&assignID=6523" class="list-group-item list-group-item-action">
+                          第9章，复习，视频分析
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6522" class="list-group-item list-group-item-action">
+                          第8章，复习，目标检测
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6521" class="list-group-item list-group-item-action">
+                          第7章，复习，图像分类
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6520" class="list-group-item list-group-item-action">
+                          第6章，复习，图像分割
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6517" class="list-group-item list-group-item-action">
+                          第5章，复习，立体视觉
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6516" class="list-group-item list-group-item-action">
+                          第4章，复习，图像匹配
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6515" class="list-group-item list-group-item-action">
+                          第3章，复习，图像特征
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6514" class="list-group-item list-group-item-primary">
+                          第2章，复习，图像基础
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6513" class="list-group-item list-group-item-action">
+                          第1章，复习，概述
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6486" class="list-group-item list-group-item-action">
+                          第8章，课后，目标检测
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6433" class="list-group-item list-group-item-action">
+                          第5章，课后，立体视觉
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6431" class="list-group-item list-group-item-action">
+                          第4章，课后，图像匹配
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6408" class="list-group-item list-group-item-action">
+                          第3章，课后，图像特征
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6406" class="list-group-item list-group-item-action">
+                          第2章，课后，图像基础
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6404" class="list-group-item list-group-item-action">
+                          第1章，课后，概述
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6402" class="list-group-item list-group-item-action">
+                          第9章，实验，视频目标检测-副本
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6400" class="list-group-item list-group-item-action">
+                          第8章，实验，行人检测-副本
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6398" class="list-group-item list-group-item-action">
+                          第7章，实验，图像分类-副本
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6396" class="list-group-item list-group-item-action">
+                          第6章，实验，图像分割，基于k均值聚类-副本
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6394" class="list-group-item list-group-item-action">
+                          第5章，实验，立体视觉，摄像机标定-副本
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6392" class="list-group-item list-group-item-action">
+                          第4章，实验，图像匹配-副本
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6390" class="list-group-item list-group-item-action">
+                          第3章，实验，中层视觉，Harris算法实现-副本
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6388" class="list-group-item list-group-item-action">
+                          第2章，实验，均值滤波器算法实现-副本
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6386" class="list-group-item list-group-item-action">
+                          第1章，实验，图像像素访问-副本
+                          
+                    </a>                                 
+                        
+              
+                
+            </div>
+            
+      
+      
+        
+        </div>
+        <div class="col-10">
+            
+            <div class="shadow-sm p-3 mb-3 bg-light rounded">
+                
+                    <h4>第2章，复习，图像基础</h4>
+                    <p>
+                        作业时间：<b>2026-12-10 16:19:00</b> 至 <b>2026-12-15 23:59:00</b>
+                    </p>
+                    <p>
+                    
+                    </p>
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            作业满分：<u><strong> 100.00 </strong></u>，共 <u><strong> 40道 题 </strong></u>
+                        </div>
+                        
+                    </div>
+                <hr>
+                
+            </div>
+            
+
+               
+            
+                
+            
+                
+               
+                      
+            <h3 align="center">总分: 28.00</h3>
+	
+
+                    
+                    
+
+
+
+
+<div id="indexProsByKindDIV65536">
+<style type="text/css">
+<!--
+.optionSingle {BORDER-RIGHT: rgb(0,0,0) 0px solid; BORDER-TOP: rgb(0,0,0) 0px solid;  BORDER-LEFT: rgb(0,0,0) 0px solid; font-size: 16px; WIDTH: 100px; BORDER-BOTTOM: rgb(0,0,0) 1px solid; }
+-->
+</style>
+
+
+<div class=" add-style-title btn-secondary">
+<i class="fas fa-pencil-alt"></i><b> 单选题</b></div>
+
+<table  class="table table-striped">
+    <tbody>
+			  
+   
+
+   <tr>
+        <th style="width:4em">1.</th>
+        <td>
+            <span id="saveTip32617" class="cgsavetip badge badge-success">已提交</span>
+            <form method="post" name="answerForm32617" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">首次提交时间: 2026-12-15 17:35:35 &nbsp;&nbsp;&nbsp;最后一次提交时间: 2026-12-15 17:35:35<br><hr>霍夫变换在累加器完成统计后需要按阈值筛选出峰值，霍夫变换检测直线时，累加器中超过阈值的点表示什么？<input name="answer" type="text" disabled value="B" class="optionSingle"> 【<strong><span style="color:#008000"> 正确答案: B</span></strong>】<br>A.&nbsp;图像中的噪声点<br>B.&nbsp;检测到的直线的参数<br>C.&nbsp;图像中的角点<br>D.&nbsp;图像中的边缘<span style="color:#0431B4">累加器中超过设定阈值的参数空间点，表示有足够的边缘点支持该直线参数，经霍夫逆变换后可在图像空间中找到对应的直线。</span></div><div class="col-3">得分：4.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="32617">      	
+                <input type="hidden" name="assignID" value="6514">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">2.</th>
+        <td>
+            <span id="saveTip32588" class="cgsavetip badge badge-success">已提交</span>
+            <form method="post" name="answerForm32588" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">首次提交时间: 2026-12-15 17:35:40 &nbsp;&nbsp;&nbsp;最后一次提交时间: 2026-12-15 17:35:40<br><hr>像素邻域用于描述图像中相邻像素之间的空间连接关系，像素p的8-邻域N8(p)包含多少个像素（不包括p自身）：<input name="answer" type="text" disabled value="C" class="optionSingle"> 【<strong><span style="color:#008000"> 正确答案: C</span></strong>】<br>A.&nbsp;4个<br>B.&nbsp;5个<br>C.&nbsp;8个<br>D.&nbsp;6个<span style="color:#0431B4">像素p(x,y)的8-邻域N8(p)包括4-邻域的4个像素加上对角线上的4个像素，共8个相邻像素。</span></div><div class="col-3">得分：4.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="32588">      	
+                <input type="hidden" name="assignID" value="6514">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">3.</th>
+        <td>
+            <span id="saveTip32634" class="cgsavetip badge badge-success">已提交</span>
+            <form method="post" name="answerForm32634" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">首次提交时间: 2026-12-15 17:35:43 &nbsp;&nbsp;&nbsp;最后一次提交时间: 2026-12-15 17:35:43<br><hr>卷积神经网络中，"特征图（Feature&nbsp;Map）"是指：<input name="answer" type="text" disabled value="B" class="optionSingle"> 【<strong><span style="color:#008000"> 正确答案: B</span></strong>】<br>A.&nbsp;输入图像的原始像素<br>B.&nbsp;卷积操作后得到的输出结果<br>C.&nbsp;卷积核的权重参数<br>D.&nbsp;激活函数的输出<span style="color:#0431B4">特征图是卷积层对输入进行卷积操作后得到的输出结果，包含了提取到的局部特征信息。</span></div><div class="col-3">得分：4.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="32634">      	
+                <input type="hidden" name="assignID" value="6514">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">4.</th>
+        <td>
+            <span id="saveTip32608" class="cgsavetip badge badge-success">已提交</span>
+            <form method="post" name="answerForm32608" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">首次提交时间: 2026-12-15 17:35:47 &nbsp;&nbsp;&nbsp;最后一次提交时间: 2026-12-15 17:35:47<br><hr>OpenCV在cv2模块中提供了多个用于霍夫直线检测的接口，OpenCV中实现标准霍夫直线变换的函数是？<input name="answer" type="text" disabled value="D" class="optionSingle"> 【<strong><span style="color:#FF0000"> 正确答案: B</span></strong>】<br>A.&nbsp;cv2.HoughCircles()<br>B.&nbsp;cv2.HoughLines()<br>C.&nbsp;cv2.HoughLinesP()<br>D.&nbsp;cv2.FastLineDetector()<span style="color:#0431B4">cv2.HoughLines()实现标准霍夫直线变换，返回无限长直线的参数(rho,&nbsp;theta)。cv2.HoughLinesP()实现概率霍夫变换，直接输出线段端点。</span></div><div class="col-3">得分：0.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="32608">      	
+                <input type="hidden" name="assignID" value="6514">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">5.</th>
+        <td>
+            <span id="saveTip32609" class="cgsavetip badge badge-success">已提交</span>
+            <form method="post" name="answerForm32609" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">首次提交时间: 2026-12-15 17:35:49 &nbsp;&nbsp;&nbsp;最后一次提交时间: 2026-12-15 17:35:49<br><hr>OpenCV中cv2.HoughLinesP()函数相比cv2.HoughLines()的主要改进是？<input name="answer" type="text" disabled value="B" class="optionSingle"> 【<strong><span style="color:#008000"> 正确答案: B</span></strong>】<br>A.&nbsp;可以检测圆<br>B.&nbsp;直接输出线段而非无限长直线<br>C.&nbsp;不需要边缘检测预处理<br>D.&nbsp;速度更慢但精度更高<span style="color:#0431B4">HoughLinesP()是概率霍夫变换，它通过随机采样和线段端点约束，直接输出具有起点和终点坐标的线段，比标准HoughLines()效率更高且更实用。</span></div><div class="col-3">得分：4.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="32609">      	
+                <input type="hidden" name="assignID" value="6514">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">6.</th>
+        <td>
+            <span id="saveTip32578" class="cgsavetip badge badge-success">已提交</span>
+            <form method="post" name="answerForm32578" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">首次提交时间: 2026-12-15 17:35:51 &nbsp;&nbsp;&nbsp;最后一次提交时间: 2026-12-15 17:35:51<br><hr>Sobel算子常用于图像边缘检测，Sobel算子是一种什么类型的算子？<input name="answer" type="text" disabled value="B" class="optionSingle"> 【<strong><span style="color:#008000"> 正确答案: B</span></strong>】<br>A.&nbsp;二阶微分算子<br>B.&nbsp;一阶微分算子（梯度算子）<br>C.&nbsp;非线性滤波器<br>D.&nbsp;均值滤波器<span style="color:#0431B4">Sobel算子是一阶微分算子（梯度算子），它同时对图像进行平滑和差分操作，对噪声有一定的容忍性，常用于边缘检测。</span></div><div class="col-3">得分：4.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="32578">      	
+                <input type="hidden" name="assignID" value="6514">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">7.</th>
+        <td>
+            <span id="saveTip32626" class="cgsavetip badge badge-success">已提交</span>
+            <form method="post" name="answerForm32626" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">首次提交时间: 2026-12-15 17:35:56 &nbsp;&nbsp;&nbsp;最后一次提交时间: 2026-12-15 17:35:56<br><hr>假设输入信号长度m=10，卷积核长度n=3，填充p=1，步长s=1，则输出信号长度为：<input name="answer" type="text" disabled value="C" class="optionSingle"> 【<strong><span style="color:#008000"> 正确答案: C</span></strong>】<br>A.&nbsp;8<br>B.&nbsp;9<br>C.&nbsp;10<br>D.&nbsp;12<span style="color:#0431B4">代入公式(m-n+2p)/s&nbsp;+&nbsp;1&nbsp;=&nbsp;(10-3+2×1)/1&nbsp;+&nbsp;1&nbsp;=&nbsp;10。</span></div><div class="col-3">得分：4.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="32626">      	
+                <input type="hidden" name="assignID" value="6514">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">8.</th>
+        <td>
+            <span id="saveTip32638" class="cgsavetip badge badge-success">已提交</span>
+            <form method="post" name="answerForm32638" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">首次提交时间: 2026-12-15 17:36:01 &nbsp;&nbsp;&nbsp;最后一次提交时间: 2026-12-15 17:36:01<br><hr>假设对输入图像进行零填充，填充层数p=0（即不填充），卷积核k=3×3，步长s=1，输入图像为5×5，则输出特征图尺寸为：<input name="answer" type="text" disabled value="A" class="optionSingle"> 【<strong><span style="color:#FF0000"> 正确答案: C</span></strong>】<br>A.&nbsp;5×5<br>B.&nbsp;3×3<br>C.&nbsp;4×4<br>D.&nbsp;6×6<span style="color:#0431B4">输出尺寸=(5-3+2×0)/1&nbsp;+&nbsp;1&nbsp;=&nbsp;3+1&nbsp;=&nbsp;4，即4×4。</span></div><div class="col-3">得分：0.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="32638">      	
+                <input type="hidden" name="assignID" value="6514">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">9.</th>
+        <td>
+            <span id="saveTip32599" class="cgsavetip badge badge-success">已提交</span>
+            <form method="post" name="answerForm32599" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">首次提交时间: 2026-12-15 17:36:05 &nbsp;&nbsp;&nbsp;最后一次提交时间: 2026-12-15 17:36:05<br><hr>仿射变换矩阵由若干独立参数构成，这些独立参数的个数即其自由度，仿射变换矩阵的自由度（控制变量数）为：<input name="answer" type="text" disabled value="C" class="optionSingle"> 【<strong><span style="color:#FF0000"> 正确答案: B</span></strong>】<br>A.&nbsp;4<br>B.&nbsp;6<br>C.&nbsp;8<br>D.&nbsp;12<span style="color:#0431B4">仿射变换矩阵为2×3矩阵（或3×3齐次矩阵最后一行为[0,0,1]），有6个自由度：平移(2)、旋转(1)、缩放(2)、错切(1)。</span></div><div class="col-3">得分：0.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="32599">      	
+                <input type="hidden" name="assignID" value="6514">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">10.</th>
+        <td>
+            <span id="saveTip32576" class="cgsavetip badge badge-success">已提交</span>
+            <form method="post" name="answerForm32576" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">首次提交时间: 2026-12-15 17:36:09 &nbsp;&nbsp;&nbsp;最后一次提交时间: 2026-12-15 17:36:09<br><hr>中值滤波与均值滤波是两类典型的平滑方法，关于中值滤波与均值滤波的比较，下列说法正确的是？<input name="answer" type="text" disabled value="C" class="optionSingle"> 【<strong><span style="color:#FF0000"> 正确答案: B</span></strong>】<br>A.&nbsp;中值滤波比均值滤波更能有效去除高斯噪声<br>B.&nbsp;中值滤波在去除噪声的同时能更好地保留边缘<br>C.&nbsp;均值滤波在去除噪声的同时能更好地保留边缘<br>D.&nbsp;中值滤波是线性滤波器<span style="color:#0431B4">中值滤波是非线性滤波器，在去除椒盐噪声的同时能较好地保留边缘和图像细节，而均值滤波虽然是线性滤波器但会导致边缘模糊。</span></div><div class="col-3">得分：0.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="32576">      	
+                <input type="hidden" name="assignID" value="6514">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">11.</th>
+        <td>
+            <span id="saveTip32570" class="cgsavetip badge badge-success">已提交</span>
+            <form method="post" name="answerForm32570" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">首次提交时间: 2026-12-15 17:36:13 &nbsp;&nbsp;&nbsp;最后一次提交时间: 2026-12-15 17:36:13<br><hr>直方图均衡化的变换函数为sk=T(rk)=(L-1)·Σpr(rj)，该变换函数基于什么构建？<input name="answer" type="text" disabled value="B" class="optionSingle"> 【<strong><span style="color:#008000"> 正确答案: B</span></strong>】<br>A.&nbsp;图像的梯度<br>B.&nbsp;原始直方图的累积分布函数（CDF）<br>C.&nbsp;图像的边缘信息<br>D.&nbsp;图像的傅里叶变换<span style="color:#0431B4">直方图均衡化使用原始直方图的累积分布函数（CDF）作为变换函数，将原始灰度分布变换为近似均匀分布，从而增强图像对比度。</span></div><div class="col-3">得分：4.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="32570">      	
+                <input type="hidden" name="assignID" value="6514">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">12.</th>
+        <td>
+            <span id="saveTip32633" class="cgsavetip badge badge-success">已提交</span>
+            <form method="post" name="answerForm32633" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">首次提交时间: 2026-12-15 17:36:34 &nbsp;&nbsp;&nbsp;最后一次提交时间: 2026-12-15 17:36:34<br><hr>在离散卷积公式g(i)=Σf(v)k(i-v)中，"i-v"体现的操作是：<input name="answer" type="text" disabled value="C" class="optionSingle"> 【<strong><span style="color:#FF0000"> 正确答案: B</span></strong>】<br>A.&nbsp;翻转<br>B.&nbsp;平移<br>C.&nbsp;相乘<br>D.&nbsp;积分<span style="color:#0431B4">"i-v"中的i控制平移量，v是求和变量。改变i值相当于将翻转后的核函数平移到不同位置。</span></div><div class="col-3">得分：0.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="32633">      	
+                <input type="hidden" name="assignID" value="6514">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">13.</th>
+        <td>
+            <span id="saveTip32618" class="cgsavetip badge badge-success">已提交</span>
+            <form method="post" name="answerForm32618" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">首次提交时间: 2026-12-15 17:36:38 &nbsp;&nbsp;&nbsp;最后一次提交时间: 2026-12-15 17:36:38<br><hr>LSD（Line&nbsp;Segment&nbsp;Detector）是一种经典的直线段检测算法，LSD（Line&nbsp;Segment&nbsp;Detector）论文发表于哪个期刊？<input name="answer" type="text" disabled value="A" class="optionSingle"> 【<strong><span style="color:#FF0000"> 正确答案: C</span></strong>】<br>A.&nbsp;CVPR<br>B.&nbsp;ICCV<br>C.&nbsp;PAMI<br>D.&nbsp;ECCV<span style="color:#0431B4">LSD（LSD:&nbsp;a&nbsp;Line&nbsp;Segment&nbsp;Detector）论文发表于IEEE&nbsp;Transactions&nbsp;on&nbsp;Pattern&nbsp;Analysis&nbsp;and&nbsp;Machine&nbsp;Intelligence&nbsp;(PAMI)&nbsp;2010年。</span></div><div class="col-3">得分：0.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="32618">      	
+                <input type="hidden" name="assignID" value="6514">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">14.</th>
+        <td>
+            <span id="saveTip32589" class="cgsavetip badge badge-success">已提交</span>
+            <form method="post" name="answerForm32589" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">首次提交时间: 2026-12-15 17:36:43 &nbsp;&nbsp;&nbsp;最后一次提交时间: 2026-12-15 17:36:43<br><hr>像素间距离是度量图像中两点空间关系的重要手段，常见有欧氏、城区和棋盘距离，两个像素p(2,3)和q(5,7)之间的欧氏距离DE为：<input name="answer" type="text" disabled value="D" class="optionSingle"> 【<strong><span style="color:#FF0000"> 正确答案: B</span></strong>】<br>A.&nbsp;3<br>B.&nbsp;5<br>C.&nbsp;7<br>D.&nbsp;25<span style="color:#0431B4">DE&nbsp;=&nbsp;sqrt((5-2)^2&nbsp;+&nbsp;(7-3)^2)&nbsp;=&nbsp;sqrt(9+16)&nbsp;=&nbsp;sqrt(25)&nbsp;=&nbsp;5。</span></div><div class="col-3">得分：0.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="32589">      	
+                <input type="hidden" name="assignID" value="6514">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">15.</th>
+        <td>
+            <span id="saveTip32612" class="cgsavetip badge badge-success">已提交</span>
+            <form method="post" name="answerForm32612" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">首次提交时间: 2026-12-15 17:36:48 &nbsp;&nbsp;&nbsp;最后一次提交时间: 2026-12-15 17:36:48<br><hr>针对经典圆检测计算量大的问题，研究者提出了基于随机采样的快速霍夫变换方法，一种快速霍夫变换检测圆的方法中，累加器是什么形式？<input name="answer" type="text" disabled value="B" class="optionSingle"> 【<strong><span style="color:#FF0000"> 正确答案: A</span></strong>】<br>A.&nbsp;一维数组（参数表）<br>B.&nbsp;二维数组<br>C.&nbsp;三维数组<br>D.&nbsp;链表结构<span style="color:#0431B4">快速霍夫变换检测圆的方法采用随机取三个点确定圆参数，累加器是一维的参数表，相比于经典算法的三维数组大大简化了计算。</span></div><div class="col-3">得分：0.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="32612">      	
+                <input type="hidden" name="assignID" value="6514">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">16.</th>
+        <td>
+            <span id="saveTip32632" class="cgsavetip badge badge-success">已提交</span>
+            <form method="post" name="answerForm32632" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">首次提交时间: 2026-12-15 17:36:56 &nbsp;&nbsp;&nbsp;最后一次提交时间: 2026-12-15 17:36:56<br><hr>假设输入m=10，卷积核n=3，填充p=1，步长s=2，则输出信号长度为：<input name="answer" type="text" disabled value="C" class="optionSingle"> 【<strong><span style="color:#FF0000"> 正确答案: B</span></strong>】<br>A.&nbsp;4<br>B.&nbsp;5<br>C.&nbsp;6<br>D.&nbsp;7<span style="color:#0431B4">代入公式(m-n+2p)/s&nbsp;+&nbsp;1&nbsp;=&nbsp;(10-3+2×1)/2&nbsp;+&nbsp;1&nbsp;=&nbsp;9/2&nbsp;+&nbsp;1&nbsp;=&nbsp;4.5取整+1=5（向下取整）。</span></div><div class="col-3">得分：0.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="32632">      	
+                <input type="hidden" name="assignID" value="6514">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">17.</th>
+        <td>
+            <span id="saveTip32631" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32631" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">连续域一维卷积的数学表达式中，积分变量τ代表的是：<input name="answer" type="text" disabled value="" class="optionSingle"> 【<strong><span style="color:#FF0000"> 正确答案: B</span></strong>】<br>A.&nbsp;卷积核的平移量<br>B.&nbsp;输入信号的自变量<br>C.&nbsp;卷积核的长度<br>D.&nbsp;输出信号的值<span style="color:#0431B4">在连续卷积公式g(x)=∫f(τ)k(x-τ)dτ中，τ是积分变量，代表输入信号函数的自变量。</span></div><div class="col-3">得分：0.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="32631">      	
+                <input type="hidden" name="assignID" value="6514">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">18.</th>
+        <td>
+            <span id="saveTip32640" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32640" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">在推导无填充一维卷积的输出长度时，结果表达式中会出现一个“加1”的项，公式(m-n+2p)/s中的"+1"在物理意义上代表：<input name="answer" type="text" disabled value="" class="optionSingle"> 【<strong><span style="color:#FF0000"> 正确答案: B</span></strong>】<br>A.&nbsp;填充的总数量<br>B.&nbsp;计数起始点（包含初始位置）<br>C.&nbsp;卷积核的步长<br>D.&nbsp;输入信号的长度<span style="color:#0431B4">"+1"代表植树问题逻辑：在计算出的间隔数基础上加1，包含起始位置的那一次计算。</span></div><div class="col-3">得分：0.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="32640">      	
+                <input type="hidden" name="assignID" value="6514">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">19.</th>
+        <td>
+            <span id="saveTip32596" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32596" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">镜像变换将图像沿某轴翻折产生左右或上下对调的效果，水平镜像变换的变换矩阵中，对角线元素为：<input name="answer" type="text" disabled value="" class="optionSingle"> 【<strong><span style="color:#FF0000"> 正确答案: B</span></strong>】<br>A.&nbsp;1,&nbsp;1<br>B.&nbsp;-1,&nbsp;1<br>C.&nbsp;1,&nbsp;-1<br>D.&nbsp;-1,&nbsp;-1<span style="color:#0431B4">水平镜像变换矩阵为[[-1,0,0],[0,1,0],[0,0,1]]（齐次坐标下），x坐标取反、y坐标不变，实现对换左右部分的镜像效果。</span></div><div class="col-3">得分：0.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="32596">      	
+                <input type="hidden" name="assignID" value="6514">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">20.</th>
+        <td>
+            <span id="saveTip32639" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32639" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">在离散一维卷积的另一种索引方案中，当核函数对称时（如[4,5,4]），翻转操作的结果是：<input name="answer" type="text" disabled value="" class="optionSingle"> 【<strong><span style="color:#FF0000"> 正确答案: A</span></strong>】<br>A.&nbsp;核函数变为[4,5,4]（不变）<br>B.&nbsp;核函数变为[4,5,4]的逆序<br>C.&nbsp;核函数全部取反<br>D.&nbsp;核函数乘以2<span style="color:#0431B4">当卷积核是对称的（如[4,5,4]），翻转后结果不变，因此可以省略翻转步骤。</span></div><div class="col-3">得分：0.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="32639">      	
+                <input type="hidden" name="assignID" value="6514">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+    
+ </tbody>
+</table>
+ </div>
+ 
+
+                    
+                    
+                    	
+
+                    
+                    
+
+
+
+<div id="indexProsByKindDIV3">
+    
+<div class=" add-style-title btn-secondary">
+<i class="fas fa-pencil-alt"></i><b> 判断题</b></div>
+<table  class="table table-striped">
+    <tbody>
+		
+			  
+   
+   
+    <tr>
+        <th style="width:4em">1.</th>
+        <td><span id="saveTip32705" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32705" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>步长（stride）越大，卷积操作产生的输出特征图尺寸越大。（&nbsp;）<p>【<strong class="text-danger"><small>正确答案：错误</small></strong>】<p>
+<br><input name="answertf32705" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf32705" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">步长越大，卷积核每次移动的距离越远，输出的特征图尺寸越小。</span>
+      	
+            <input type="hidden" name="problemID" value="32705">      	
+            <input type="hidden" name="assignID" value="6514">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">2.</th>
+        <td><span id="saveTip32679" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32679" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>图像几何变换重采样时常用插值方法确定新像素取值，双线性插值使用周围4个像素来计算新像素值（&nbsp;&nbsp;）<p>【<strong class="text-danger"><small>正确答案：正确</small></strong>】<p>
+<br><input name="answertf32679" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf32679" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">双线性插值在x方向和y方向分别进行线性插值，使用目标点周围4个最近邻像素的值来估算新像素值，效果比最近邻插值更平滑。</span>
+      	
+            <input type="hidden" name="problemID" value="32679">      	
+            <input type="hidden" name="assignID" value="6514">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">3.</th>
+        <td><span id="saveTip32718" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32718" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>卷积神经网络中，卷积层的输出称为"特征图（Feature&nbsp;Map）"。（&nbsp;）<p>【<strong class="text-danger"><small>正确答案：正确</small></strong>】<p>
+<br><input name="answertf32718" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf32718" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">卷积层对输入进行卷积操作后得到的输出结果称为特征图，包含了提取到的局部特征信息。</span>
+      	
+            <input type="hidden" name="problemID" value="32718">      	
+            <input type="hidden" name="assignID" value="6514">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">4.</th>
+        <td><span id="saveTip32702" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32702" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>在离散域一维卷积中，输出信号的长度总是等于输入信号的长度。（&nbsp;）<p>【<strong class="text-danger"><small>正确答案：错误</small></strong>】<p>
+<br><input name="answertf32702" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf32702" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">无填充时输出长度为m-n+1，通常小于输入长度m。只有添加适当零填充后才能保持长度不变。</span>
+      	
+            <input type="hidden" name="problemID" value="32702">      	
+            <input type="hidden" name="assignID" value="6514">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">5.</th>
+        <td><span id="saveTip32683" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32683" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>在直角坐标系中，使用y=mx+b参数化直线时，无法表示垂直线。（&nbsp;）<p>【<strong class="text-danger"><small>正确答案：正确</small></strong>】<p>
+<br><input name="answertf32683" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf32683" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">垂直线的斜率m为无穷大，在y=mx+b形式中无法表示，这就是霍夫变换采用极坐标参数化的原因之一。</span>
+      	
+            <input type="hidden" name="problemID" value="32683">      	
+            <input type="hidden" name="assignID" value="6514">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">6.</th>
+        <td><span id="saveTip32672" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32672" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>旋转变换是一种刚体变换，变换前后图像中任意两点间的距离保持不变（&nbsp;&nbsp;）<p>【<strong class="text-danger"><small>正确答案：正确</small></strong>】<p>
+<br><input name="answertf32672" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf32672" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">刚体变换（欧式变换）包括旋转和平移，保持图像中任意两点间的距离和角度不变，只改变图像的位置和方向。</span>
+      	
+            <input type="hidden" name="problemID" value="32672">      	
+            <input type="hidden" name="assignID" value="6514">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">7.</th>
+        <td><span id="saveTip32715" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32715" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>增大步长s可以看作对卷积输出进行下采样（Downsampling）操作。（&nbsp;）<p>【<strong class="text-danger"><small>正确答案：正确</small></strong>】<p>
+<br><input name="answertf32715" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf32715" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">步长s&gt;1时，卷积核跳过一些位置，等效于对全卷积输出进行每隔s个采样点的下采样操作。</span>
+      	
+            <input type="hidden" name="problemID" value="32715">      	
+            <input type="hidden" name="assignID" value="6514">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">8.</th>
+        <td><span id="saveTip32646" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32646" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>位平面分割中，低位平面（如位平面0）包含图像中最多的视觉重要数据。()<p>【<strong class="text-danger"><small>正确答案：错误</small></strong>】<p>
+<br><input name="answertf32646" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf32646" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">高位平面（如位平面7）包含图像中最多的视觉重要数据，低位平面主要包含细微细节和噪声信息。</span>
+      	
+            <input type="hidden" name="problemID" value="32646">      	
+            <input type="hidden" name="assignID" value="6514">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">9.</th>
+        <td><span id="saveTip32663" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32663" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>真实镜头的几何失真分为径向畸变与切向畸变两类，二者成因不同，径向畸变是由于透镜与成像平面不平行引起的（&nbsp;&nbsp;）<p>【<strong class="text-danger"><small>正确答案：错误</small></strong>】<p>
+<br><input name="answertf32663" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf32663" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">径向畸变是由透镜曲率（形状）引起的，表现为图像中心与边缘的放大率不同；切向畸变才是由透镜与成像平面不平行引起的。</span>
+      	
+            <input type="hidden" name="problemID" value="32663">      	
+            <input type="hidden" name="assignID" value="6514">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">10.</th>
+        <td><span id="saveTip32690" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32690" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>为降低计算开销，快速霍夫圆检测采用了随机采样策略，快速霍夫变换检测圆的方法中，累加器是一维的参数表。（&nbsp;）<p>【<strong class="text-danger"><small>正确答案：正确</small></strong>】<p>
+<br><input name="answertf32690" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf32690" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">快速霍夫变换检测圆的方法使用随机取三个点确定圆参数，累加器是一维的参数表，相比于经典算法的三维数组简单了很多。</span>
+      	
+            <input type="hidden" name="problemID" value="32690">      	
+            <input type="hidden" name="assignID" value="6514">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">11.</th>
+        <td><span id="saveTip32651" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32651" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>直方图匹配（规定化）可以将原始图像的直方图匹配到任意指定的目标直方图形状。()<p>【<strong class="text-danger"><small>正确答案：正确</small></strong>】<p>
+<br><input name="answertf32651" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf32651" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">直方图匹配通过均衡化作为中介，将原始图像映射到指定的目标直方图分布。</span>
+      	
+            <input type="hidden" name="problemID" value="32651">      	
+            <input type="hidden" name="assignID" value="6514">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">12.</th>
+        <td><span id="saveTip32709" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32709" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>卷积运算满足交换律，即f(x)*k(x)&nbsp;=&nbsp;k(x)*f(x)。（&nbsp;）<p>【<strong class="text-danger"><small>正确答案：正确</small></strong>】<p>
+<br><input name="answertf32709" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf32709" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">卷积运算满足交换律，即f(x)*k(x)&nbsp;=&nbsp;k(x)*f(x)，这一性质在信号处理中有重要应用。</span>
+      	
+            <input type="hidden" name="problemID" value="32709">      	
+            <input type="hidden" name="assignID" value="6514">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">13.</th>
+        <td><span id="saveTip32708" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32708" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>在公式(m-n+2p)/s&nbsp;+&nbsp;1中，(m-n)代表填充前的有效滑动范围的基础长度。（&nbsp;）<p>【<strong class="text-danger"><small>正确答案：正确</small></strong>】<p>
+<br><input name="answertf32708" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf32708" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">(m-n)是输入长度减去卷积核长度，表示没有填充且步长为1时卷积核能完全覆盖的最大相对移动距离。</span>
+      	
+            <input type="hidden" name="problemID" value="32708">      	
+            <input type="hidden" name="assignID" value="6514">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">14.</th>
+        <td><span id="saveTip32720" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32720" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>在二维卷积中，如果输入图像为H×W×C（C个通道），使用K个卷积核（每个核也是C通道），则输出特征图有K个通道。（&nbsp;）<p>【<strong class="text-danger"><small>正确答案：正确</small></strong>】<p>
+<br><input name="answertf32720" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf32720" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">多通道卷积中，每个卷积核有多个通道（与输入通道数一致），K个卷积核产生K个输出通道。</span>
+      	
+            <input type="hidden" name="problemID" value="32720">      	
+            <input type="hidden" name="assignID" value="6514">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">15.</th>
+        <td><span id="saveTip32714" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32714" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>在离散卷积计算中，如果输入信号和卷积核的长度相等（m=n），则不需要对卷积核进行移动操作。（&nbsp;）<p>【<strong class="text-danger"><small>正确答案：错误</small></strong>】<p>
+<br><input name="answertf32714" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf32714" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">即使m=n，仍然需要对卷积核进行移动操作。移动的本质是把核函数移动到不同坐标位置进行计算。</span>
+      	
+            <input type="hidden" name="problemID" value="32714">      	
+            <input type="hidden" name="assignID" value="6514">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">16.</th>
+        <td><span id="saveTip32711" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32711" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>当卷积核是对称矩阵时，翻转操作不会改变卷积核的值。（&nbsp;）<p>【<strong class="text-danger"><small>正确答案：正确</small></strong>】<p>
+<br><input name="answertf32711" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf32711" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">对称卷积核翻转后与原核相同，因此可以省略翻转步骤，简化计算。</span>
+      	
+            <input type="hidden" name="problemID" value="32711">      	
+            <input type="hidden" name="assignID" value="6514">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">17.</th>
+        <td><span id="saveTip32719" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32719" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>当步长s=1且填充p=(n-1)/2时，一维卷积的输出长度等于输入长度。（&nbsp;）<p>【<strong class="text-danger"><small>正确答案：正确</small></strong>】<p>
+<br><input name="answertf32719" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf32719" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">当s=1且p=(n-1)/2时，代入公式(m-n+2×(n-1)/2)/1&nbsp;+&nbsp;1&nbsp;=&nbsp;(m-n+n-1)/1&nbsp;+&nbsp;1&nbsp;=&nbsp;m-1+1&nbsp;=&nbsp;m，输出长度等于输入长度。</span>
+      	
+            <input type="hidden" name="problemID" value="32719">      	
+            <input type="hidden" name="assignID" value="6514">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">18.</th>
+        <td><span id="saveTip32676" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32676" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>相似变换是仿射变换的一个子类，只允许平移、旋转和等比例缩放，相似变换包含平移、旋转和均匀缩放，具有4个自由度（&nbsp;&nbsp;）<p>【<strong class="text-danger"><small>正确答案：正确</small></strong>】<p>
+<br><input name="answertf32676" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf32676" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">相似变换&nbsp;=&nbsp;平移(2个自由度)&nbsp;+&nbsp;旋转(1个自由度)&nbsp;+&nbsp;均匀缩放(1个自由度)&nbsp;=&nbsp;4个自由度。它保持形状不变，只改变位置和大小。</span>
+      	
+            <input type="hidden" name="problemID" value="32676">      	
+            <input type="hidden" name="assignID" value="6514">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">19.</th>
+        <td><span id="saveTip32698" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32698" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>关于LSD直线检测器论文的正式发表出处，LSD直线检测器论文发表于CVPR&nbsp;2010。（&nbsp;）<p>【<strong class="text-danger"><small>正确答案：错误</small></strong>】<p>
+<br><input name="answertf32698" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf32698" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">LSD（LSD:&nbsp;a&nbsp;Line&nbsp;Segment&nbsp;Detector）论文发表于PAMI（IEEE&nbsp;Transactions&nbsp;on&nbsp;Pattern&nbsp;Analysis&nbsp;and&nbsp;Machine&nbsp;Intelligence）2010年，而非CVPR。</span>
+      	
+            <input type="hidden" name="problemID" value="32698">      	
+            <input type="hidden" name="assignID" value="6514">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">20.</th>
+        <td><span id="saveTip32662" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm32662" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>带镜头的成像模型中，当物距等于2倍焦距时，像距也等于2倍焦距（&nbsp;&nbsp;）<p>【<strong class="text-danger"><small>正确答案：正确</small></strong>】<p>
+<br><input name="answertf32662" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf32662" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">根据薄透镜公式1/f=1/z_o+1/z_i，当z_o=2f时，1/z_i=1/f-1/(2f)=1/(2f)，所以z_i=2f。此时成倒立等大的实像。</span>
+      	
+            <input type="hidden" name="problemID" value="32662">      	
+            <input type="hidden" name="assignID" value="6514">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+    
+ 
+ </tbody>
+</table>
+</div>
+                    
+                    
+                     
+
+        		
+
+
+           
+        </div>
+   
+    </div>
+    
+    
+    
+    
+    
+    
+</div>
+
+<link rel="stylesheet" href="/css/problemsindexv2.css">
+<SCRIPT language="javascript" src="/js/problemsindex.js"></SCRIPT>
+<div class="add-style-modal" id="addModal">
+    <p class="add-modal-del" onclick="closeModal()">关闭</p>
+</div>
+<iframe id="iframeModal" name="iframeModal" class="add-style-iframe" width="90%" allow="microphone;camera;midi;encrypted-media;bluetooth;usb;fullscreen;gamepad;geolocation;serial;clipboard-read;clipboard-write"
+    height="90vh" frameborder="0" marginheight="0" marginwidth="0" scrolling="auto"></iframe>
+<script>
+    function showAssignRank(assignID) {
+        modalEdit("/assignment/levelmode/rank.jsp?libCenter=true&assignID=" + assignID);
+    }
+</script>  
+
+<IFRAME name="frame_problemhandler" frameBorder="0" height="0" marginHeight="0" marginWidth="0" width="0" style="display: none"></IFRAME>
+
+
+
+
+<link rel="stylesheet" type="text/css" href="/ai/aichatv1.css"> 
+<div class="modal left" id="aiLeftAssistantModalDialog" tabindex="-1" role="dialog" aria-labelledby="aiLeftAssistantLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content ai-modal-content">
+            <div class="modal-header ai-modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title ai-modal-title" id="aiLeftAssistantLabel"><i class="fas fa-robot"></i> AI助教</h4>
+            </div>
+            <div class="modal-body">                 
+                <div class="anjing_box" id='anjing_box' style="min-width: 860px">
+                    <IFRAME name="aiLeftAssistantFrame" id="aiLeftAssistantFrame" frameBorder="0" height="98%" marginHeight="0" marginWidth="0" width="100%" allow="microphone;camera;midi;encrypted-media;bluetooth;usb;fullscreen;gamepad;geolocation;serial;clipboard-read;clipboard-write"></IFRAME>                   
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openAILeftFrame(title, url){
+        document.getElementById("aiLeftAssistantLabel").innerHTML=title;
+        frames['aiLeftAssistantFrame'].location.href=url;
+        $('#aiLeftAssistantModalDialog').modal('show');
+    }
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <IFRAME src="/includes/stayalive.jsp" frameBorder="0" height="0" marginHeight="0" marginWidth="0" width="0" style="display: none"></IFRAME>
+    
+    <footer id="footer" class="footer">
+        <div class="container text-center">
+            <div class="footercontent">
+                
+                CourseGrading
+            </div>
+        </div>
+    </footer>
+    <script>
+          
+        
+        $(window).resize(function (){           
+           setTimeout(cgfooterByResize, 1000);
+        });
+        function cgfooterByResize() {
+           
+            var cgclientNAVHeight = 72;
+            var cgclientNAV = document.getElementById('cgclientNAV');
+            if (typeof(cgclientNAV) != 'undefined' && cgclientNAV != null) {  
+                cgclientNAVHeight = document.getElementById('cgclientNAV').clientHeight;
+            }
+            
+            var cgcontainerID =  document.getElementById('cgcontainerID');
+            if (typeof(cgcontainerID) != 'undefined' && cgcontainerID != null) {                
+                var cgPageBodyHeight = document.getElementById('cgcontainerID').clientHeight;
+                var cgFooterHeight = document.getElementById('footer').clientHeight;   
+                
+                var winMinHeight =  window.innerHeight - cgFooterHeight - cgclientNAVHeight - 15;
+               
+                
+                $("#cgcontainerID").attr('style', "min-height:" + winMinHeight + "px");
+                if(cgPageBodyHeight < winMinHeight){ 
+                    $("#footer").css("position","fixed");                           
+                }else{
+                    $("#footer").css("position","relative");          
+                }                
+            }    
+        }  
+        
+        $(document).ready(function(){            
+           cgfooterByResize();
+        });     
+        
+    </script>
+    
+
+    
+
+
+
+
+
+
+
+
+
+
+
+<script>
+    function CGcheckOnline() {
+        setTimeout("doOnlineCheck()", 50000);
+    }
+    
+    function doOnlineCheck() {
+        
+        $.ajax({
+            url: "/includes/cgkeepalive.jsp",
+            data:{userid:"5075"},
+            type:"POST",
+            dataType:"text",
+            timeout:20000,
+            success: function(msg) {
+                var retMsg = msg.trim();
+                if(retMsg === "null") {
+                    alert("与服务器的会话超时，请退出重新登录！");
+                } else if(retMsg === "false") {
+                    alert("用户ID发生变化，请检查是否使用其他账号登录本机！");
+                }
+                CGcheckOnline();
+            },
+            error: function(XMLHttpRequest, textStatus, erroThrown) {
+                console.log(XMLHttpRequest.status);
+                if(XMLHttpRequest.status != 404) {
+                    alert("可能由于网络问题与服务器的连接断开，请尝试退出重新登录！");
+                    CGcheckOnline();
+                }                
+            }
+        });
+    }
+    
+    $(document).ready(function () {
+        //Increment the idle time counter every minute.
+        CGcheckOnline();
+    });
+
+    
+</script>
+    
+
+
+
+
+<script>(function(){var C={id:86,t:"assignment",p:0,r:6514};var u="/courseVisitLog.jsp",q=[],MAXQ=20,FLUSHMS=30000;function tick(){return(window.performance&&performance.now)?performance.now():Date.now();}var t0=tick();function post(b,beacon){try{if(beacon&&navigator.sendBeacon){if(navigator.sendBeacon(u,new Blob([b],{type:"application/x-www-form-urlencoded"}))){return;}}var x=new XMLHttpRequest();x.open("POST",u,true);x.setRequestHeader("Content-Type","application/x-www-form-urlencoded");x.send(b);}catch(e){}}function flush(beacon){if(!q.length){return;}var body="events="+encodeURIComponent(JSON.stringify({c:C,ref:document.referrer||"",ev:q}));q=[];post(body,beacon);}function push(t,s){q.push({e:t,s:s||0});if(q.length>=MAXQ){flush(false);}}function open(){push("page.open",0);}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",open);}else{open();}setInterval(function(){flush(false);},FLUSHMS);var left=false;function leave(){if(left){return;}left=true;push("page.leave",Math.round((tick()-t0)/1000));flush(true);}document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){leave();}});window.addEventListener("pagehide",leave);document.addEventListener("click",function(e){var a=e.target;while(a&&a.tagName!=="A"){a=a.parentNode;}if(a&&a.getAttribute("href")){var h=a.getAttribute("href");if(h.indexOf("/")===0&&h.indexOf("//")!==0){push("page.view",0);}}},true);})();</script></body>
+</html>
+

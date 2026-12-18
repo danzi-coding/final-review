@@ -1,0 +1,596 @@
+{
+  "title": "第9章，复习，视频分析",
+  "course_id": "86",
+  "course_title": "计算机视觉",
+  "assignment_id": "6523",
+  "full_score": "100.00",
+  "total_questions": 20,
+  "time": "作业时间：2026-12-10 21:59:00 至 2026-12-15 23:59:00",
+  "chapter": 9,
+  "category": "复习",
+  "source_url": null,
+  "links": [
+    {
+      "assign_id": "6490",
+      "title": "计算机视觉综述作业",
+      "href": "index.jsp?courseID=86&assignID=6490"
+    },
+    {
+      "assign_id": "6488",
+      "title": "第9章，课后，视频分析",
+      "href": "index.jsp?courseID=86&assignID=6488"
+    },
+    {
+      "assign_id": "6479",
+      "title": "第7章，课后，图像分类",
+      "href": "index.jsp?courseID=86&assignID=6479"
+    },
+    {
+      "assign_id": "6477",
+      "title": "第6章，课后，图像分割",
+      "href": "index.jsp?courseID=86&assignID=6477"
+    },
+    {
+      "assign_id": "6523",
+      "title": "第9章，复习，视频分析",
+      "href": "index.jsp?courseID=86&assignID=6523"
+    },
+    {
+      "assign_id": "6522",
+      "title": "第8章，复习，目标检测",
+      "href": "index.jsp?courseID=86&assignID=6522"
+    },
+    {
+      "assign_id": "6521",
+      "title": "第7章，复习，图像分类",
+      "href": "index.jsp?courseID=86&assignID=6521"
+    },
+    {
+      "assign_id": "6520",
+      "title": "第6章，复习，图像分割",
+      "href": "index.jsp?courseID=86&assignID=6520"
+    },
+    {
+      "assign_id": "6517",
+      "title": "第5章，复习，立体视觉",
+      "href": "index.jsp?courseID=86&assignID=6517"
+    },
+    {
+      "assign_id": "6516",
+      "title": "第4章，复习，图像匹配",
+      "href": "index.jsp?courseID=86&assignID=6516"
+    },
+    {
+      "assign_id": "6515",
+      "title": "第3章，复习，图像特征",
+      "href": "index.jsp?courseID=86&assignID=6515"
+    },
+    {
+      "assign_id": "6514",
+      "title": "第2章，复习，图像基础",
+      "href": "index.jsp?courseID=86&assignID=6514"
+    },
+    {
+      "assign_id": "6513",
+      "title": "第1章，复习，概述",
+      "href": "index.jsp?courseID=86&assignID=6513"
+    },
+    {
+      "assign_id": "6486",
+      "title": "第8章，课后，目标检测",
+      "href": "index.jsp?courseID=86&assignID=6486"
+    },
+    {
+      "assign_id": "6433",
+      "title": "第5章，课后，立体视觉",
+      "href": "index.jsp?courseID=86&assignID=6433"
+    },
+    {
+      "assign_id": "6431",
+      "title": "第4章，课后，图像匹配",
+      "href": "index.jsp?courseID=86&assignID=6431"
+    },
+    {
+      "assign_id": "6408",
+      "title": "第3章，课后，图像特征",
+      "href": "index.jsp?courseID=86&assignID=6408"
+    },
+    {
+      "assign_id": "6406",
+      "title": "第2章，课后，图像基础",
+      "href": "index.jsp?courseID=86&assignID=6406"
+    },
+    {
+      "assign_id": "6404",
+      "title": "第1章，课后，概述",
+      "href": "index.jsp?courseID=86&assignID=6404"
+    },
+    {
+      "assign_id": "6402",
+      "title": "第9章，实验，视频目标检测-副本",
+      "href": "index.jsp?courseID=86&assignID=6402"
+    },
+    {
+      "assign_id": "6400",
+      "title": "第8章，实验，行人检测-副本",
+      "href": "index.jsp?courseID=86&assignID=6400"
+    },
+    {
+      "assign_id": "6398",
+      "title": "第7章，实验，图像分类-副本",
+      "href": "index.jsp?courseID=86&assignID=6398"
+    },
+    {
+      "assign_id": "6396",
+      "title": "第6章，实验，图像分割，基于k均值聚类-副本",
+      "href": "index.jsp?courseID=86&assignID=6396"
+    },
+    {
+      "assign_id": "6394",
+      "title": "第5章，实验，立体视觉，摄像机标定-副本",
+      "href": "index.jsp?courseID=86&assignID=6394"
+    },
+    {
+      "assign_id": "6392",
+      "title": "第4章，实验，图像匹配-副本",
+      "href": "index.jsp?courseID=86&assignID=6392"
+    },
+    {
+      "assign_id": "6390",
+      "title": "第3章，实验，中层视觉，Harris算法实现-副本",
+      "href": "index.jsp?courseID=86&assignID=6390"
+    },
+    {
+      "assign_id": "6388",
+      "title": "第2章，实验，均值滤波器算法实现-副本",
+      "href": "index.jsp?courseID=86&assignID=6388"
+    },
+    {
+      "assign_id": "6386",
+      "title": "第1章，实验，图像像素访问-副本",
+      "href": "index.jsp?courseID=86&assignID=6386"
+    }
+  ],
+  "questions": [
+    {
+      "problem_id": "33734",
+      "assign_id": "6523",
+      "number": "1",
+      "type": "单选题",
+      "stem": "在静止单摄像机、多运动目标场景中，运动目标检测的常用方法可按原理归为几大类。下列哪一组全部属于运动目标检测的主要方法类别？（ ）",
+      "options": [
+        "A. 时间差分法、背景减除法、光流法",
+        "B. 反向传播、梯度下降、动量法",
+        "C. K均值、层次聚类、DBSCAN",
+        "D. 边缘检测、形态学、Hough变换"
+      ],
+      "option_map": {
+        "A": "时间差分法、背景减除法、光流法",
+        "B": "反向传播、梯度下降、动量法",
+        "C": "K均值、层次聚类、DBSCAN",
+        "D": "边缘检测、形态学、Hough变换"
+      },
+      "answer": "A",
+      "explanation": "运动目标检测按原理主要分为时间差分法、背景减除法和光流法三大类；后三项分别是深度学习优化、聚类和图像处理算子，不构成运动目标检测的方法大类。",
+      "images": [],
+      "leftover_option_text": [],
+      "source_url": null
+    },
+    {
+      "problem_id": "33732",
+      "assign_id": "6523",
+      "number": "2",
+      "type": "单选题",
+      "stem": "运动目标检测是序列图像分析的一项基础性工作，其本质是从连续帧构成的序列中，把发生运动变化的区域从静止背景中分割提取出来。下列关于运动目标检测任务的表述，最准确的是（ ）",
+      "options": [
+        "A. 为整段视频打上单一类别标签",
+        "B. 为每个像素标注语义类别",
+        "C. 把运动变化区域从背景中分割提取出来",
+        "D. 压缩视频以减少存储空间"
+      ],
+      "option_map": {
+        "A": "为整段视频打上单一类别标签",
+        "B": "为每个像素标注语义类别",
+        "C": "把运动变化区域从背景中分割提取出来",
+        "D": "压缩视频以减少存储空间"
+      },
+      "answer": "C",
+      "explanation": "运动目标检测的核心是把场景中的运动（变化）区域从背景图像中分割提取出来，为后续跟踪、分类与行为理解提供基础；打整体标签是视频分类，逐像素标注是语义分割。",
+      "images": [],
+      "leftover_option_text": [],
+      "source_url": null
+    },
+    {
+      "problem_id": "33743",
+      "assign_id": "6523",
+      "number": "3",
+      "type": "单选题",
+      "stem": "二帧差分法把相邻两帧作差并阈值化来检测运动，实现简单、检测速度快，但存在明显缺陷。关于二帧差分法的缺陷，下列表述正确的是（ ）",
+      "options": [
+        "A. 相邻两帧目标的重叠部分无法被检出，目标内部易出现空洞",
+        "B. 一定能得到目标完整的内部区域",
+        "C. 不会受光照剧烈变化的影响",
+        "D. 检测出的目标位置总是精确无拉伸"
+      ],
+      "option_map": {
+        "A": "相邻两帧目标的重叠部分无法被检出，目标内部易出现空洞",
+        "B": "一定能得到目标完整的内部区域",
+        "C": "不会受光照剧烈变化的影响",
+        "D": "检测出的目标位置总是精确无拉伸"
+      },
+      "answer": "A",
+      "explanation": "二帧差分只能检测两帧之间的差异，目标在两帧中重叠的区域差不出来，故目标内部易产生空洞、轮廓不完整，位置也常在运动方向上被拉伸；剧烈光照变化还会使其失效。",
+      "images": [],
+      "leftover_option_text": [],
+      "source_url": null
+    },
+    {
+      "problem_id": "33746",
+      "assign_id": "6523",
+      "number": "4",
+      "type": "单选题",
+      "stem": "自适应背景模型用递推方式不断更新背景，形式为 B_t=α·I_t+(1−α)·B_{t-1}。关于该模型中的自适应参数 α，下列说法正确的是（ ）",
+      "options": [
+        "A. α 直接决定背景更新的质量与快慢",
+        "B. α 越大模型对噪声的抑制一定越强",
+        "C. α 固定取 0 即可",
+        "D. α 只影响前景分割阈值"
+      ],
+      "option_map": {
+        "A": "α 直接决定背景更新的质量与快慢",
+        "B": "α 越大模型对噪声的抑制一定越强",
+        "C": "α 固定取 0 即可",
+        "D": "α 只影响前景分割阈值"
+      },
+      "answer": "A",
+      "explanation": "α 是自适应（递归/指数加权）背景更新的参数，取值直接影响背景更新的速度与质量：过大易把运动物体学进背景、过小则背景更新迟钝，典型取值如 α=0.03。",
+      "images": [],
+      "leftover_option_text": [],
+      "source_url": null
+    },
+    {
+      "problem_id": "33745",
+      "assign_id": "6523",
+      "number": "5",
+      "type": "单选题",
+      "stem": "中值模型是一种背景建模方法，它取一段图像窗口中像素值的中间值作为背景。使用中值模型估计背景的前提条件是（ ）",
+      "options": [
+        "A. 在前 K 帧中，该像素点超过一半的时间呈现的是背景像素值",
+        "B. 运动目标始终不遮挡背景",
+        "C. 摄像机必须高速运动",
+        "D. 图像必须是彩色的"
+      ],
+      "option_map": {
+        "A": "在前 K 帧中，该像素点超过一半的时间呈现的是背景像素值",
+        "B": "运动目标始终不遮挡背景",
+        "C": "摄像机必须高速运动",
+        "D": "图像必须是彩色的"
+      },
+      "answer": "A",
+      "explanation": "中值模型用最近 K 帧的中值近似背景，其成立前提是像素点在超过一半的时间里处于背景状态，这样中值才稳定地对应背景；典型参数如 K=3、阈值 T=60。",
+      "images": [],
+      "leftover_option_text": [],
+      "source_url": null
+    },
+    {
+      "problem_id": "33737",
+      "assign_id": "6523",
+      "number": "6",
+      "type": "单选题",
+      "stem": "光流法通过对序列图像光流场的分析计算出运动场，进而对场景进行分割以检测运动目标。关于光流法的特点，下列表述正确的是（ ）",
+      "options": [
+        "A. 计算复杂度低、抗噪能力强",
+        "B. 可用于摄像机运动的情形，能提取目标完整运动信息，但计算复杂度高、抗噪性差",
+        "C. 只能检测静止背景",
+        "D. 不需要图像序列即可求解"
+      ],
+      "option_map": {
+        "A": "计算复杂度低、抗噪能力强",
+        "B": "可用于摄像机运动的情形，能提取目标完整运动信息，但计算复杂度高、抗噪性差",
+        "C": "只能检测静止背景",
+        "D": "不需要图像序列即可求解"
+      },
+      "answer": "B",
+      "explanation": "光流法可处理摄像机运动的场景并能提取包括运动信息在内的目标完整信息，但代价是计算复杂度高、抗噪性能较差。",
+      "images": [],
+      "leftover_option_text": [],
+      "source_url": null
+    },
+    {
+      "problem_id": "33747",
+      "assign_id": "6523",
+      "number": "7",
+      "type": "单选题",
+      "stem": "单高斯背景模型假设每个像素的灰度在时间上近似服从正态分布，并用 |I_t−μ|>λ·δ 来判定前景。该模型中的 λ 的作用是（ ）",
+      "options": [
+        "A. 作为判定阈值，划分背景的正常波动与前景的异常突变",
+        "B. 作为学习率控制参数更新速度",
+        "C. 作为高斯分量的个数",
+        "D. 作为图像的空间尺度"
+      ],
+      "option_map": {
+        "A": "作为判定阈值，划分背景的正常波动与前景的异常突变",
+        "B": "作为学习率控制参数更新速度",
+        "C": "作为高斯分量的个数",
+        "D": "作为图像的空间尺度"
+      },
+      "answer": "A",
+      "explanation": "单高斯模型用 λ·δ 作为门限，λ 越大模型越宽容（允许更大波动仍判为背景），典型取 λ=4.5；它不是学习率，也不是高斯个数或空间尺度。",
+      "images": [],
+      "leftover_option_text": [],
+      "source_url": null
+    },
+    {
+      "problem_id": "33741",
+      "assign_id": "6523",
+      "number": "8",
+      "type": "单选题",
+      "stem": "从客观物体连续运动的视觉感知原理出发，可推出光流的基本约束方程。推导该方程所依赖的核心假设是（ ）",
+      "options": [
+        "A. 灰度（亮度）不变性假设",
+        "B. 颜色恒常性假设",
+        "C. 尺度不变性假设",
+        "D. 旋转不变性假设"
+      ],
+      "option_map": {
+        "A": "灰度（亮度）不变性假设",
+        "B": "颜色恒常性假设",
+        "C": "尺度不变性假设",
+        "D": "旋转不变性假设"
+      },
+      "answer": "A",
+      "explanation": "光流约束方程基于灰度不变性假设：同一物理点在极短时间间隔内投影灰度保持不变，对 I(x,y,t)=I(x+dx,y+dy,t+dt) 做泰勒展开即得光流基本方程。",
+      "images": [],
+      "leftover_option_text": [],
+      "source_url": null
+    },
+    {
+      "problem_id": "33744",
+      "assign_id": "6523",
+      "number": "9",
+      "type": "单选题",
+      "stem": "三帧差分法是对二帧差分的一种改进。相比二帧差分法，三帧差分法最主要的改进在于（ ）",
+      "options": [
+        "A. 在一定程度上克服了目标内部空洞现象、定位更准确",
+        "B. 完全消除了所有噪声",
+        "C. 可以自动建立背景模型",
+        "D. 不再需要任何阈值"
+      ],
+      "option_map": {
+        "A": "在一定程度上克服了目标内部空洞现象、定位更准确",
+        "B": "完全消除了所有噪声",
+        "C": "可以自动建立背景模型",
+        "D": "不再需要任何阈值"
+      },
+      "answer": "A",
+      "explanation": "三帧差分利用前、中、后三帧做差分并取交集，能在一定程度上缓解二帧差分的空洞现象、改善运动定位，但仍存在滞后性，也仍需设定阈值。",
+      "images": [],
+      "leftover_option_text": [],
+      "source_url": null
+    },
+    {
+      "problem_id": "33748",
+      "assign_id": "6523",
+      "number": "10",
+      "type": "单选题",
+      "stem": "为了描述树叶晃动、水面反光、缓慢光照变化等更复杂的背景，常用多个单高斯叠加来建模每个像素。这种把每个像素表示为若干高斯加权和的模型称为（ ）",
+      "options": [
+        "A. 混合高斯模型",
+        "B. 二帧差分模型",
+        "C. 块匹配模型",
+        "D. 纹理模型"
+      ],
+      "option_map": {
+        "A": "混合高斯模型",
+        "B": "二帧差分模型",
+        "C": "块匹配模型",
+        "D": "纹理模型"
+      },
+      "answer": "A",
+      "explanation": "混合高斯模型（GMM，如 Stauffer 等提出）用 K 个单高斯的加权和描述每个像素的分布，能刻画多模态背景，可靠处理光照缓慢变化、背景混乱运动等。",
+      "images": [],
+      "leftover_option_text": [],
+      "source_url": null
+    },
+    {
+      "problem_id": "33752",
+      "assign_id": "6523",
+      "number": "1",
+      "type": "判断题",
+      "stem": "关于运动目标检测的地位，有如下说法：运动目标的有效分割是序列图像分析的基础性工作，会显著影响后续的分类、跟踪与行为理解。（ ）",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "option_map": {
+        "正确": "正确",
+        "错误": "错误"
+      },
+      "answer": "正确",
+      "explanation": "运动目标的有效分割是后续分类、跟踪、行为理解等的基础，检测质量直接影响下游任务。",
+      "images": [],
+      "leftover_option_text": [],
+      "source_url": null
+    },
+    {
+      "problem_id": "33751",
+      "assign_id": "6523",
+      "number": "2",
+      "type": "判断题",
+      "stem": "关于序列图像运动分析的应用范围，有如下说法：序列图像的运动分析可广泛应用于智能监控、视频会议、医疗诊断等方向。（ ）",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "option_map": {
+        "正确": "正确",
+        "错误": "错误"
+      },
+      "answer": "正确",
+      "explanation": "序列图像运动分析确实广泛应用于高级人机交互、智能监控、视频会议、医疗诊断以及基于内容的图像检索等。",
+      "images": [],
+      "leftover_option_text": [],
+      "source_url": null
+    },
+    {
+      "problem_id": "33754",
+      "assign_id": "6523",
+      "number": "3",
+      "type": "判断题",
+      "stem": "关于运动目标检测方法的分类，有如下说法：可按摄像机数目、摄像机是否运动、运动目标数目及目标类型等标准对检测方法进行分类。（ ）",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "option_map": {
+        "正确": "正确",
+        "错误": "错误"
+      },
+      "answer": "正确",
+      "explanation": "运动目标检测方法可按摄像机数目（单/多）、摄像机是否运动、目标数目、目标类型（刚体/非刚体）等标准分类。",
+      "images": [],
+      "leftover_option_text": [],
+      "source_url": null
+    },
+    {
+      "problem_id": "33760",
+      "assign_id": "6523",
+      "number": "4",
+      "type": "判断题",
+      "stem": "关于光流法开销，有如下说法：光流法计算复杂度低且抗噪声能力强，是实时性最好的运动检测方法。（ ）",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "option_map": {
+        "正确": "正确",
+        "错误": "错误"
+      },
+      "answer": "错误",
+      "explanation": "光流法计算复杂度高、抗噪性能差，并非实时性最好；实时性较好的通常是帧差类方法。",
+      "images": [],
+      "leftover_option_text": [],
+      "source_url": null
+    },
+    {
+      "problem_id": "33762",
+      "assign_id": "6523",
+      "number": "5",
+      "type": "判断题",
+      "stem": "关于 Horn & Schunck 算法，有如下说法：该算法引入全局平滑性约束，假设光流在整幅图像上光滑变化。（ ）",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "option_map": {
+        "正确": "正确",
+        "错误": "错误"
+      },
+      "answer": "正确",
+      "explanation": "Horn 与 Schunck 的算法采用全局平滑约束，假设光流场整体光滑，并用变分/迭代求解全局光流。",
+      "images": [],
+      "leftover_option_text": [],
+      "source_url": null
+    },
+    {
+      "problem_id": "33758",
+      "assign_id": "6523",
+      "number": "6",
+      "type": "判断题",
+      "stem": "关于背景减除法的稳定性，有如下说法：背景减除法对光照、天气等变化天然免疫，无需对背景做任何更新。（ ）",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "option_map": {
+        "正确": "正确",
+        "错误": "错误"
+      },
+      "answer": "错误",
+      "explanation": "光照、天气、随机扰动等会破坏背景，背景减除法必须依靠背景自动更新等机制来适应变化，并非天然免疫。",
+      "images": [],
+      "leftover_option_text": [],
+      "source_url": null
+    },
+    {
+      "problem_id": "33765",
+      "assign_id": "6523",
+      "number": "7",
+      "type": "判断题",
+      "stem": "关于二帧差分法，有如下说法：二帧差分法能够完整检测出运动目标的内部区域，不会出现空洞。（ ）",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "option_map": {
+        "正确": "正确",
+        "错误": "错误"
+      },
+      "answer": "错误",
+      "explanation": "二帧差分因只检测相邻帧差异，重叠部分检不出，内部易出现空洞、轮廓不完整，并非完整无空洞。",
+      "images": [],
+      "leftover_option_text": [],
+      "source_url": null
+    },
+    {
+      "problem_id": "33753",
+      "assign_id": "6523",
+      "number": "8",
+      "type": "判断题",
+      "stem": "关于序列图像分析的递进流程，有如下说法：在典型流程中，行为理解环节先于目标检测环节完成。（ ）",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "option_map": {
+        "正确": "正确",
+        "错误": "错误"
+      },
+      "answer": "错误",
+      "explanation": "实际顺序是目标检测在前、行为理解在后，先检出目标、再跟踪、分类，最后才理解行为，题述顺序颠倒了。",
+      "images": [],
+      "leftover_option_text": [],
+      "source_url": null
+    },
+    {
+      "problem_id": "33763",
+      "assign_id": "6523",
+      "number": "9",
+      "type": "判断题",
+      "stem": "关于 Lucas & Kanade 算法，有如下说法：该算法假设光流在整个图像上处处光滑变化，而非仅限于小邻域。（ ）",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "option_map": {
+        "正确": "正确",
+        "错误": "错误"
+      },
+      "answer": "错误",
+      "explanation": "Lucas 与 Kanade 用的是局部平滑性约束——小邻域内运动一致；假设整图光滑的是 Horn & Schunck 全局法。",
+      "images": [],
+      "leftover_option_text": [],
+      "source_url": null
+    },
+    {
+      "problem_id": "33770",
+      "assign_id": "6523",
+      "number": "10",
+      "type": "判断题",
+      "stem": "关于混合高斯的背景生成阈值 T，有如下说法：混合高斯生成背景时按 ω/σ 排序，取前若干分量权值和刚超过阈值 T 即作为背景。（ ）",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "option_map": {
+        "正确": "正确",
+        "错误": "错误"
+      },
+      "answer": "正确",
+      "explanation": "混合高斯按 ω/σ 优先级排序，取权值和刚超过背景比例阈值 T 的前若干分量作为背景分布，T 常取 0.25 或 0.75 等。",
+      "images": [],
+      "leftover_option_text": [],
+      "source_url": null
+    }
+  ]
+}

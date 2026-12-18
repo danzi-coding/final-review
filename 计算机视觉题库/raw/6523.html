@@ -1,0 +1,1236 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+<SCRIPT language="JavaScript" src="/js/pako.min.js"></SCRIPT>
+<SCRIPT language="JavaScript" src="/js/base64.min.js"></SCRIPT>
+<SCRIPT language="JavaScript" src="/js/cgwafencrypt2.js"></SCRIPT>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">    
+    
+    <meta http-equiv="Expires" CONTENT="0"> 
+    <meta http-equiv="Cache-Control" CONTENT="no-cache"> 
+    <meta http-equiv="Pragma" CONTENT="no-cache"> 
+    <link rel="shortcut icon" href="/images/cgicon.png">
+
+    <TITLE>CourseGrading</TITLE>
+    <script language="javascript">   
+        history.pushState(null, null, document.URL);
+        window.addEventListener('popstate', function () {
+                history.pushState(null, null, document.URL);
+        });
+    </script>
+    <!-- Bootstrap core CSS -->
+    <link href="/sv2/css/bootstrap4/bootstrap.min.css" rel="stylesheet">
+    <link href="/sv2/css/bootstrap4/docs.min.css" rel="stylesheet">    
+    
+   
+    <link href="/sv2/css/bootstrap4/fontawesome/css/all.css" rel="stylesheet">
+    <link href="/css/cg_sv2.css" rel="stylesheet">
+    
+    <script src="/sv2/css/bootstrap4/jquery-3.5.1.min.js"></script>
+    <script src="/sv2/css/bootstrap4/popper.min.js"></script>
+    
+    <script src="/sv2/css/bootstrap4/bootstrap.bundle.min.js"></script>
+    <script src="/sv2/css/bootstrap4/docs.min.js"></script>
+
+    <link href="/js/bootstrap/bootstrap-select.min.css" rel="stylesheet">
+    <script src="/js/bootstrap/bootstrap-select.min.js"></script>
+    
+    <link href="/css/studentCommonv1.css" rel="stylesheet">
+    
+    <link href="/css/cg-tokens.css" rel="stylesheet">
+    <link href="/css/cg-ui.css?v=20261210b" rel="stylesheet">
+    
+  </head>
+
+<body class="main-anjing-box">
+
+<nav class="navbar navbar-expand-lg navbar-light py-4 anjing get-navbar-height cgv2-student-nav" role="navigation" id="cgclientNAV">
+    <div style="display: flex;height: 100%;align-items: center;">
+        <a class="navbar-brand" href="/index.jsp">
+            <img src="/images/logotb.png" border="0" height="25" class="img-rounded">
+        </a>
+
+        <div class="collapse navbar-collapse" id="navbarSimple">
+            <ul class="navbar-nav">
+                <li class="nav-item current ml-2 active">
+                    <a class="nav-link" href="/includes/redirect.jsp?tab=0">
+                        <svg class="icon" width="16" height="16">
+                            <use href="/images/nav/stusidev1.svg#home"></use>
+                        </svg> 首页
+                    </a>
+                </li>
+                
+                <li class="nav-item ml-2 active">
+                    <a class="nav-link" href="/includes/redirect.jsp?tab=-1">
+                        <svg class="icon" width="16" height="16">
+                            <use href="/images/nav/stusidev1.svg#cinfo"></use>
+                        </svg> 课程信息
+                    </a>
+                </li>
+                
+                
+                <li class="nav-item ml-2 active">
+                    <a class="nav-link" href="/includes/redirect.jsp?tab=-2">
+                        <svg class="icon" width="16" height="16">
+                            <use href="/images/nav/stusidev1.svg#assign"></use>
+                        </svg> 在线作业
+                    </a>
+                </li>
+                
+                
+                <li class="nav-item ml-2 active">
+                    <a class="nav-link" href="/includes/redirect.jsp?tab=-3">
+                        <svg class="icon" width="16" height="16">
+                            <use href="/images/nav/stusidev1.svg#exam"></use>
+                        </svg> 在线考试
+                    </a>
+                </li>
+                
+                
+
+                
+
+                
+
+                
+                <li class="nav-item dropdown active ml-2">
+                    <a class="nav-link dropdown-toggle" href="#" id="cgv2StuMore" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <svg class="icon" width="16" height="16">
+                            <use href="/images/nav/stusidev1.svg#more"></use>
+                        </svg> 更多
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="cgv2StuMore">
+                        
+                        <a class="dropdown-item" href="/includes/redirect.jsp?tab=-4">
+                            在线答疑
+                        </a>
+                        
+                        
+                        
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="/pages/contest/index.jsp?my=true&contestCID=86">比赛</a>
+                        
+                        
+                        <a class="dropdown-item" href="/acm/index.jsp" target="_blank">OnlineJudge</a>
+                        
+                        
+                        <a class="dropdown-item" href="/gitlab/index.jsp" target="_blank">GitLab</a>
+                        
+                        
+                        
+                        <a class="dropdown-item" href="/pages/index.jsp">开放课程</a>
+                        
+                        
+                        
+                        
+                        
+                        <a class="dropdown-item" href="#" target="_blank" id="cgv2StuModel">模型</a>
+                        
+                    </div>
+                </li>
+                
+
+                
+                <li class="nav-item ml-2 dropdown active teachermobel">
+                    <a class="nav-link dropdown-toggle" href="#" id="cgv2StuCourseMobile" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        切换课程
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="cgv2StuCourseMobile">
+                        
+                        <span class="dropdown-item dropdown-item-course "
+                              value="4">C语言（张超群）</span>
+                        
+                        <span class="dropdown-item dropdown-item-course "
+                              value="6">计算机导论与程序设计基础</span>
+                        
+                        <span class="dropdown-item dropdown-item-course "
+                              value="9">数据结构</span>
+                        
+                        <span class="dropdown-item dropdown-item-course "
+                              value="57">程序设计基础实践（新）</span>
+                        
+                        <span class="dropdown-item dropdown-item-course "
+                              value="75">大数据技术</span>
+                        
+                        <span class="dropdown-item dropdown-item-course font-weight-bold"
+                              value="86">计算机视觉</span>
+                        
+                    </div>
+                </li>
+                <li class="nav-item ml-2 dropdown active teachermobel">
+                    <a class="nav-link dropdown-toggle" href="#" id="cgv2StuUserMobile" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <svg class="icon" width="16" height="16">
+                            <use href="/images/nav/stusidev1.svg#userinfo"></use>
+                        </svg> 蓝良生
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="cgv2StuUserMobile">
+                        <a class="dropdown-item" href="/includes/redirect.jsp?tab=-6">个人信息</a>
+                        <a class="dropdown-item" href="/login/loginproc.jsp?logout=true">退出登录</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <button class="navbar-toggler navbar-dark" type="button" data-toggle="collapse" data-target="#navbarSimple"
+            aria-controls="navbarSimple" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <form class="nav-item ml-2 active teacher teacherlist" name="courseForm" method="post" action="/main.jsp">
+        <input type="hidden" name="doChangeCourse" value="true">
+        <input type="hidden" name="changeCourse" value="">
+        <div style="position: relative;height: 100%;display: flex;align-items: center;">
+            <a class="nav-link dropdown-toggle" href="#" id="cgv2StuCourse" role="button" data-toggle="dropdown"
+               aria-haspopup="true" aria-expanded="false">
+                切换课程
+            </a>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="cgv2StuCourse">
+                
+                <span class="dropdown-item dropdown-item-course "
+                      value="4">C语言（张超群）</span>
+                
+                <span class="dropdown-item dropdown-item-course "
+                      value="6">计算机导论与程序设计基础</span>
+                
+                <span class="dropdown-item dropdown-item-course "
+                      value="9">数据结构</span>
+                
+                <span class="dropdown-item dropdown-item-course "
+                      value="57">程序设计基础实践（新）</span>
+                
+                <span class="dropdown-item dropdown-item-course "
+                      value="75">大数据技术</span>
+                
+                <span class="dropdown-item dropdown-item-course font-weight-bold"
+                      value="86">计算机视觉</span>
+                
+            </div>
+        </div>
+        <script>
+            $(function () {
+                $(document).on('click', '.dropdown-item-course', function () {
+                    var id = $(this).attr('value');
+                    document.courseForm.changeCourse.value = id;
+                    document.courseForm.submit();
+                });
+                
+                $('#cgv2StuModel').attr('href', 'https://api.educg.net/api/user/login/cgtoken?cgtoken=eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY2hvb2xpZCI6IjExMC1jb2xsZWdlIiwiZXhwIjoxNzk3NjU1MjI0LCJ1c2VybmFtZSI6IuiTneiJr-eUnyIsInNob3J0dXNlcmlkIjoiMjAyNDEzMTQzMDAwMDg5Iiwic2Nob29sbmFtZSI6IuW5v-ilv-awkeaXj-Wkp-WtpuS6uuW3peaZuuiDveWtpumZoiIsInVzZXJlbWFpbCI6IjI4OTkwODE2NTJAcXEuY29tIiwicmVzb3VyY2VxaWQiOiIiLCJ1c2VyaWQiOiIxMTAtY29sbGVnZS0yMDI0MTMxNDMwMDAwODkiLCJxaWQiOiIiLCJyb2xlIjoic3R1ZGVudCIsImNvdXJzZWlkIjoiMTEwLWNvbGxlZ2UtODYifQ.FGau82UgUI3PXe9iG2DSojP0I1WQXiwgGA6hAo6HiF70H5j9avUSw0HXshWGJdg9gzdTolY4mDXmaPyUeosMxNoancselF3fzUE0bz35OTwUaoJbT34Czt8fhV0RxxmmvchlVlacPupipk0gFFytQkQWbKr2Htr4i3HeimgNuUnPk2JBfMKm4S6Ftl2ZJLtxAX8JG9tkJGpUhElmudEUQ1k_NPkygqA31sgPwk_jQVACcZHCSSo6CPPIpS6hNEOjfj5aFWmGxvssNKzCJsRvyzUsdXzXInvikxlwyH9S9fHpNkvK8bPGrNTyltchOWeCahfSs0UF0bA8PP7AFLMAPg&redirect=%2Fpricing');
+                
+            });
+        </script>
+
+        <div>
+            <a class="nav-link" href="https://docs.educg.net/web/#/119?page_id=926" target="_blank">
+                <svg class="icon" width="16" height="16">
+                    <use href="/images/nav/stusidev1.svg#help"></use>
+                </svg> 帮助
+            </a>
+        </div>
+        <span class="line"></span>
+
+        <div style="position: relative;height: 100%;display: flex;align-items: center;">
+            <a class="nav-link dropdown-toggle" href="#" id="cgv2StuUser" role="button" data-toggle="dropdown"
+               aria-haspopup="true" aria-expanded="false">
+                <svg class="icon" width="16" height="16">
+                    <use href="/images/nav/stusidev1.svg#userinfo"></use>
+                </svg> 蓝良生
+            </a>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="cgv2StuUser">
+                <a class="dropdown-item" href="/includes/redirect.jsp?tab=-6"><span>个人信息</span></a>
+                <a class="dropdown-item" href="/login/loginproc.jsp?logout=true"><span>退出登录</span></a>
+            </div>
+        </div>
+    </form>
+</nav>
+                
+                
+
+   <script src="/admin/js/anjingCommon.js"></script>
+    <script>
+        setThemeByUrl('blue');
+        $( document ).ready(function() {
+            setThemeByUrl('blue');
+        });
+    </script>
+    <style>
+        /* 数字教材 / 慕课下拉：限高滚动，避免条目多时撑高页面 */
+        .cgv2-stu-menu {
+            max-height: calc(var(--cg-space-8) * 10);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+        .cgv2-stu-menu .dropdown-item {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .cgv2-stu-tip {
+            color: var(--cg-color-text-muted);
+            font-size: var(--cg-font-size-xs);
+        }
+    </style>
+    <script>
+        /* 数字教材 / 慕课下拉：首次展开时按需加载名称，避免每个页面都遍历栏目 */
+        (function () {
+            if (!window.jQuery) {
+                return;
+            }
+            var menus = document.querySelectorAll('.cgv2-stu-menu[data-nav-type]');
+            var escapeHtml = function (value) {
+                return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+                    return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch];
+                });
+            };
+            var itemHref = function (type, id) {
+                if (type === 'mooc') {
+                    return '/includes/redirect.jsp?tab='
+                            + '-8&columnID=' + encodeURIComponent(id);
+                }
+                return '/textbook/index.jsp?textbookID=' + encodeURIComponent(id);
+            };
+            for (var i = 0; i < menus.length; i++) {
+                (function (menu) {
+                    var type = menu.getAttribute('data-nav-type') || 'textbook';
+                    var loading = false;
+                    var loaded = false;
+                    jQuery(menu).parent().on('show.bs.dropdown', function () {
+                        if (loaded || loading) {
+                            return;
+                        }
+                        loading = true;
+                        jQuery.getJSON('/includes/studentNavAPI.jsp?type=' + encodeURIComponent(type))
+                                .done(function (data) {
+                                    loading = false;
+                                    if (!data || !data.ok) {
+                                        menu.innerHTML = '<div class="dropdown-item-text cgv2-stu-tip">内容加载失败，请稍后重试</div>';
+                                        return;
+                                    }
+                                    var items = data.items || [];
+                                    var html = '';
+                                    for (var k = 0; k < items.length; k++) {
+                                        html += '<a class="dropdown-item" href="'
+                                                + itemHref(type, items[k].id) + '">'
+                                                + escapeHtml(items[k].name) + '</a>';
+                                    }
+                                    if (!html) {
+                                        html = '<div class="dropdown-item-text cgv2-stu-tip">暂无内容</div>';
+                                    }
+                                    menu.innerHTML = html;
+                                    loaded = true;
+                                }).fail(function () {
+                                    loading = false;
+                                    menu.innerHTML = '<div class="dropdown-item-text cgv2-stu-tip">内容加载失败，请稍后重试</div>';
+                                });
+                    });
+                })(menus[i]);
+            }
+        })();
+    </script>
+<link rel="stylesheet" href="/css/problemsindexv2.css">
+<SCRIPT language=JavaScript src="/js/cgcommonv1.js"></SCRIPT>
+
+
+
+
+   
+    <link rel="stylesheet" href="/includes/cherrymd/mdPreview.css">
+    
+    
+    
+
+<link rel="stylesheet" type="text/css" href="/includes/cherrymd/dist/cherry-markdown.css">
+<link rel="stylesheet" href="/includes/cherrymd/dep/katex.min.css">
+<link rel="stylesheet" href="/includes/cherrymd/dep/viewer.min.css">
+<script type="text/javascript" src="/third/echart/echarts.min.js"></script>
+<script type="text/javascript" src="/includes/cherrymd/dep/katex.min.js" charset="UTF-8"></script>
+<script src="/includes/cherrymd/dist/cherry-markdown.min.js" charset="UTF-8"></script>
+<script src="/includes/cherrymd/dep/viewer.min.js" charset="UTF-8"></script>
+
+
+    <div id="cgpreviewmarkdown"></div>
+
+    
+    <script type="text/javascript">
+        if (!window.cgResAPIUrl) {
+            window.cgResAPIUrl = '/MOOC/MOOCResAPI.jsp';
+        }
+    </script>
+    <script src="/includes/cherrymd/resRender.js?v=20261126a" charset="UTF-8"></script>
+    <script src="/includes/cherrymd/mdPreview.v8.js?v=20261126a" charset="UTF-8"></script>
+    
+
+
+
+<div class="container-fluid container-fluid-anjing mt-3" id="cgcontainerID" style="min-height:193px">
+    <div class="row mr-2 ml-1">
+        <div class="col-2 mr-2-box">
+           
+
+
+
+            <span class="text-muted"><strong>
+                    <i class="fas fa-clock"></i> 
+                    当前作业</strong></span>
+            <div class="list-group list-group-flush mb-4">
+
+                
+                        
+                       
+
+                        
+                            <a href="index.jsp?courseID=86&assignID=6490" class="list-group-item list-group-item-action">
+                                计算机视觉综述作业                                
+                                   
+                            </a>
+                             
+                        
+                  
+                        
+                       
+
+                        
+                            <a href="index.jsp?courseID=86&assignID=6488" class="list-group-item list-group-item-action">
+                                第9章，课后，视频分析                                
+                                   
+                            </a>
+                             
+                        
+                  
+                        
+                       
+
+                        
+                            <a href="index.jsp?courseID=86&assignID=6479" class="list-group-item list-group-item-action">
+                                第7章，课后，图像分类                                
+                                   
+                            </a>
+                             
+                        
+                  
+                        
+                       
+
+                        
+                            <a href="index.jsp?courseID=86&assignID=6477" class="list-group-item list-group-item-action">
+                                第6章，课后，图像分割                                
+                                   
+                            </a>
+                             
+                        
+                  
+            </div>
+
+
+            
+             <span class="text-muted"><strong>
+                    <i class="fas fa-history"></i>
+                    历史作业</strong></span>
+            <div class="list-group list-group-flush">
+                
+                  
+                    <a href="index.jsp?courseID=86&assignID=6523" class="list-group-item list-group-item-primary">
+                          第9章，复习，视频分析
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6522" class="list-group-item list-group-item-action">
+                          第8章，复习，目标检测
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6521" class="list-group-item list-group-item-action">
+                          第7章，复习，图像分类
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6520" class="list-group-item list-group-item-action">
+                          第6章，复习，图像分割
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6517" class="list-group-item list-group-item-action">
+                          第5章，复习，立体视觉
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6516" class="list-group-item list-group-item-action">
+                          第4章，复习，图像匹配
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6515" class="list-group-item list-group-item-action">
+                          第3章，复习，图像特征
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6514" class="list-group-item list-group-item-action">
+                          第2章，复习，图像基础
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6513" class="list-group-item list-group-item-action">
+                          第1章，复习，概述
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6486" class="list-group-item list-group-item-action">
+                          第8章，课后，目标检测
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6433" class="list-group-item list-group-item-action">
+                          第5章，课后，立体视觉
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6431" class="list-group-item list-group-item-action">
+                          第4章，课后，图像匹配
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6408" class="list-group-item list-group-item-action">
+                          第3章，课后，图像特征
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6406" class="list-group-item list-group-item-action">
+                          第2章，课后，图像基础
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6404" class="list-group-item list-group-item-action">
+                          第1章，课后，概述
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6402" class="list-group-item list-group-item-action">
+                          第9章，实验，视频目标检测-副本
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6400" class="list-group-item list-group-item-action">
+                          第8章，实验，行人检测-副本
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6398" class="list-group-item list-group-item-action">
+                          第7章，实验，图像分类-副本
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6396" class="list-group-item list-group-item-action">
+                          第6章，实验，图像分割，基于k均值聚类-副本
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6394" class="list-group-item list-group-item-action">
+                          第5章，实验，立体视觉，摄像机标定-副本
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6392" class="list-group-item list-group-item-action">
+                          第4章，实验，图像匹配-副本
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6390" class="list-group-item list-group-item-action">
+                          第3章，实验，中层视觉，Harris算法实现-副本
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6388" class="list-group-item list-group-item-action">
+                          第2章，实验，均值滤波器算法实现-副本
+                          
+                    </a>                                 
+                        
+              
+                  
+                    <a href="index.jsp?courseID=86&assignID=6386" class="list-group-item list-group-item-action">
+                          第1章，实验，图像像素访问-副本
+                          
+                    </a>                                 
+                        
+              
+                
+            </div>
+            
+      
+      
+        
+        </div>
+        <div class="col-10">
+            
+            <div class="shadow-sm p-3 mb-3 bg-light rounded">
+                
+                    <h4>第9章，复习，视频分析</h4>
+                    <p>
+                        作业时间：<b>2026-12-10 21:59:00</b> 至 <b>2026-12-15 23:59:00</b>
+                    </p>
+                    <p>
+                    
+                    </p>
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            作业满分：<u><strong> 100.00 </strong></u>，共 <u><strong> 20道 题 </strong></u>
+                        </div>
+                        
+                    </div>
+                <hr>
+                
+            </div>
+            
+
+               
+            
+                
+            
+                
+               
+                      
+            	
+
+                    
+                    
+
+
+
+
+<div id="indexProsByKindDIV65536">
+<style type="text/css">
+<!--
+.optionSingle {BORDER-RIGHT: rgb(0,0,0) 0px solid; BORDER-TOP: rgb(0,0,0) 0px solid;  BORDER-LEFT: rgb(0,0,0) 0px solid; font-size: 16px; WIDTH: 100px; BORDER-BOTTOM: rgb(0,0,0) 1px solid; }
+-->
+</style>
+
+
+<div class=" add-style-title btn-secondary">
+<i class="fas fa-pencil-alt"></i><b> 单选题</b></div>
+
+<table  class="table table-striped">
+    <tbody>
+			  
+   
+
+   <tr>
+        <th style="width:4em">1.</th>
+        <td>
+            <span id="saveTip33734" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm33734" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">在静止单摄像机、多运动目标场景中，运动目标检测的常用方法可按原理归为几大类。下列哪一组全部属于运动目标检测的主要方法类别？（&nbsp;&nbsp;）<input name="answer" type="text" disabled value="" class="optionSingle"> 【<strong><span style="color:#FF0000"> 正确答案: A</span></strong>】<br>A.&nbsp;时间差分法、背景减除法、光流法<br>B.&nbsp;反向传播、梯度下降、动量法<br>C.&nbsp;K均值、层次聚类、DBSCAN<br>D.&nbsp;边缘检测、形态学、Hough变换<span style="color:#0431B4">运动目标检测按原理主要分为时间差分法、背景减除法和光流法三大类；后三项分别是深度学习优化、聚类和图像处理算子，不构成运动目标检测的方法大类。</span></div><div class="col-3">得分：0.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="33734">      	
+                <input type="hidden" name="assignID" value="6523">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">2.</th>
+        <td>
+            <span id="saveTip33732" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm33732" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">运动目标检测是序列图像分析的一项基础性工作，其本质是从连续帧构成的序列中，把发生运动变化的区域从静止背景中分割提取出来。下列关于运动目标检测任务的表述，最准确的是（&nbsp;&nbsp;）<input name="answer" type="text" disabled value="" class="optionSingle"> 【<strong><span style="color:#FF0000"> 正确答案: C</span></strong>】<br>A.&nbsp;为整段视频打上单一类别标签<br>B.&nbsp;为每个像素标注语义类别<br>C.&nbsp;把运动变化区域从背景中分割提取出来<br>D.&nbsp;压缩视频以减少存储空间<span style="color:#0431B4">运动目标检测的核心是把场景中的运动（变化）区域从背景图像中分割提取出来，为后续跟踪、分类与行为理解提供基础；打整体标签是视频分类，逐像素标注是语义分割。</span></div><div class="col-3">得分：0.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="33732">      	
+                <input type="hidden" name="assignID" value="6523">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">3.</th>
+        <td>
+            <span id="saveTip33743" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm33743" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">二帧差分法把相邻两帧作差并阈值化来检测运动，实现简单、检测速度快，但存在明显缺陷。关于二帧差分法的缺陷，下列表述正确的是（&nbsp;&nbsp;）<input name="answer" type="text" disabled value="" class="optionSingle"> 【<strong><span style="color:#FF0000"> 正确答案: A</span></strong>】<br>A.&nbsp;相邻两帧目标的重叠部分无法被检出，目标内部易出现空洞<br>B.&nbsp;一定能得到目标完整的内部区域<br>C.&nbsp;不会受光照剧烈变化的影响<br>D.&nbsp;检测出的目标位置总是精确无拉伸<span style="color:#0431B4">二帧差分只能检测两帧之间的差异，目标在两帧中重叠的区域差不出来，故目标内部易产生空洞、轮廓不完整，位置也常在运动方向上被拉伸；剧烈光照变化还会使其失效。</span></div><div class="col-3">得分：0.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="33743">      	
+                <input type="hidden" name="assignID" value="6523">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">4.</th>
+        <td>
+            <span id="saveTip33746" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm33746" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">自适应背景模型用递推方式不断更新背景，形式为&nbsp;B_t=α·I_t+(1−α)·B_{t-1}。关于该模型中的自适应参数&nbsp;α，下列说法正确的是（&nbsp;&nbsp;）<input name="answer" type="text" disabled value="" class="optionSingle"> 【<strong><span style="color:#FF0000"> 正确答案: A</span></strong>】<br>A.&nbsp;α&nbsp;直接决定背景更新的质量与快慢<br>B.&nbsp;α&nbsp;越大模型对噪声的抑制一定越强<br>C.&nbsp;α&nbsp;固定取&nbsp;0&nbsp;即可<br>D.&nbsp;α&nbsp;只影响前景分割阈值<span style="color:#0431B4">α&nbsp;是自适应（递归/指数加权）背景更新的参数，取值直接影响背景更新的速度与质量：过大易把运动物体学进背景、过小则背景更新迟钝，典型取值如&nbsp;α=0.03。</span></div><div class="col-3">得分：0.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="33746">      	
+                <input type="hidden" name="assignID" value="6523">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">5.</th>
+        <td>
+            <span id="saveTip33745" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm33745" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">中值模型是一种背景建模方法，它取一段图像窗口中像素值的中间值作为背景。使用中值模型估计背景的前提条件是（&nbsp;&nbsp;）<input name="answer" type="text" disabled value="" class="optionSingle"> 【<strong><span style="color:#FF0000"> 正确答案: A</span></strong>】<br>A.&nbsp;在前&nbsp;K&nbsp;帧中，该像素点超过一半的时间呈现的是背景像素值<br>B.&nbsp;运动目标始终不遮挡背景<br>C.&nbsp;摄像机必须高速运动<br>D.&nbsp;图像必须是彩色的<span style="color:#0431B4">中值模型用最近&nbsp;K&nbsp;帧的中值近似背景，其成立前提是像素点在超过一半的时间里处于背景状态，这样中值才稳定地对应背景；典型参数如&nbsp;K=3、阈值&nbsp;T=60。</span></div><div class="col-3">得分：0.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="33745">      	
+                <input type="hidden" name="assignID" value="6523">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">6.</th>
+        <td>
+            <span id="saveTip33737" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm33737" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">光流法通过对序列图像光流场的分析计算出运动场，进而对场景进行分割以检测运动目标。关于光流法的特点，下列表述正确的是（&nbsp;&nbsp;）<input name="answer" type="text" disabled value="" class="optionSingle"> 【<strong><span style="color:#FF0000"> 正确答案: B</span></strong>】<br>A.&nbsp;计算复杂度低、抗噪能力强<br>B.&nbsp;可用于摄像机运动的情形，能提取目标完整运动信息，但计算复杂度高、抗噪性差<br>C.&nbsp;只能检测静止背景<br>D.&nbsp;不需要图像序列即可求解<span style="color:#0431B4">光流法可处理摄像机运动的场景并能提取包括运动信息在内的目标完整信息，但代价是计算复杂度高、抗噪性能较差。</span></div><div class="col-3">得分：0.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="33737">      	
+                <input type="hidden" name="assignID" value="6523">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">7.</th>
+        <td>
+            <span id="saveTip33747" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm33747" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">单高斯背景模型假设每个像素的灰度在时间上近似服从正态分布，并用&nbsp;|I_t−μ|&gt;λ·δ&nbsp;来判定前景。该模型中的&nbsp;λ&nbsp;的作用是（&nbsp;&nbsp;）<input name="answer" type="text" disabled value="" class="optionSingle"> 【<strong><span style="color:#FF0000"> 正确答案: A</span></strong>】<br>A.&nbsp;作为判定阈值，划分背景的正常波动与前景的异常突变<br>B.&nbsp;作为学习率控制参数更新速度<br>C.&nbsp;作为高斯分量的个数<br>D.&nbsp;作为图像的空间尺度<span style="color:#0431B4">单高斯模型用&nbsp;λ·δ&nbsp;作为门限，λ&nbsp;越大模型越宽容（允许更大波动仍判为背景），典型取&nbsp;λ=4.5；它不是学习率，也不是高斯个数或空间尺度。</span></div><div class="col-3">得分：0.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="33747">      	
+                <input type="hidden" name="assignID" value="6523">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">8.</th>
+        <td>
+            <span id="saveTip33741" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm33741" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">从客观物体连续运动的视觉感知原理出发，可推出光流的基本约束方程。推导该方程所依赖的核心假设是（&nbsp;&nbsp;）<input name="answer" type="text" disabled value="" class="optionSingle"> 【<strong><span style="color:#FF0000"> 正确答案: A</span></strong>】<br>A.&nbsp;灰度（亮度）不变性假设<br>B.&nbsp;颜色恒常性假设<br>C.&nbsp;尺度不变性假设<br>D.&nbsp;旋转不变性假设<span style="color:#0431B4">光流约束方程基于灰度不变性假设：同一物理点在极短时间间隔内投影灰度保持不变，对&nbsp;I(x,y,t)=I(x+dx,y+dy,t+dt)&nbsp;做泰勒展开即得光流基本方程。</span></div><div class="col-3">得分：0.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="33741">      	
+                <input type="hidden" name="assignID" value="6523">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">9.</th>
+        <td>
+            <span id="saveTip33744" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm33744" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">三帧差分法是对二帧差分的一种改进。相比二帧差分法，三帧差分法最主要的改进在于（&nbsp;&nbsp;）<input name="answer" type="text" disabled value="" class="optionSingle"> 【<strong><span style="color:#FF0000"> 正确答案: A</span></strong>】<br>A.&nbsp;在一定程度上克服了目标内部空洞现象、定位更准确<br>B.&nbsp;完全消除了所有噪声<br>C.&nbsp;可以自动建立背景模型<br>D.&nbsp;不再需要任何阈值<span style="color:#0431B4">三帧差分利用前、中、后三帧做差分并取交集，能在一定程度上缓解二帧差分的空洞现象、改善运动定位，但仍存在滞后性，也仍需设定阈值。</span></div><div class="col-3">得分：0.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="33744">      	
+                <input type="hidden" name="assignID" value="6523">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+   
+
+   <tr>
+        <th style="width:4em">10.</th>
+        <td>
+            <span id="saveTip33748" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm33748" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler" autocomplete="off">
+                <div class="row"><div class="col-9">为了描述树叶晃动、水面反光、缓慢光照变化等更复杂的背景，常用多个单高斯叠加来建模每个像素。这种把每个像素表示为若干高斯加权和的模型称为（&nbsp;&nbsp;）<input name="answer" type="text" disabled value="" class="optionSingle"> 【<strong><span style="color:#FF0000"> 正确答案: A</span></strong>】<br>A.&nbsp;混合高斯模型<br>B.&nbsp;二帧差分模型<br>C.&nbsp;块匹配模型<br>D.&nbsp;纹理模型<span style="color:#0431B4">混合高斯模型（GMM，如&nbsp;Stauffer&nbsp;等提出）用&nbsp;K&nbsp;个单高斯的加权和描述每个像素的分布，能刻画多模态背景，可靠处理光照缓慢变化、背景混乱运动等。</span></div><div class="col-3">得分：0.00</div></div>
+      	
+                <input type="hidden" name="problemID" value="33748">      	
+                <input type="hidden" name="assignID" value="6523">  
+            </form>  
+             
+        </td>
+        
+   </tr>   
+    
+ </tbody>
+</table>
+ </div>
+ 
+
+                    
+                    
+                    	
+
+                    
+                    
+
+
+
+<div id="indexProsByKindDIV3">
+    
+<div class=" add-style-title btn-secondary">
+<i class="fas fa-pencil-alt"></i><b> 判断题</b></div>
+<table  class="table table-striped">
+    <tbody>
+		
+			  
+   
+   
+    <tr>
+        <th style="width:4em">1.</th>
+        <td><span id="saveTip33752" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm33752" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>关于运动目标检测的地位，有如下说法：运动目标的有效分割是序列图像分析的基础性工作，会显著影响后续的分类、跟踪与行为理解。（&nbsp;）<p>【<strong class="text-danger"><small>正确答案：正确</small></strong>】<p>
+<br><input name="answertf33752" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf33752" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">运动目标的有效分割是后续分类、跟踪、行为理解等的基础，检测质量直接影响下游任务。</span>
+      	
+            <input type="hidden" name="problemID" value="33752">      	
+            <input type="hidden" name="assignID" value="6523">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">2.</th>
+        <td><span id="saveTip33751" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm33751" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>关于序列图像运动分析的应用范围，有如下说法：序列图像的运动分析可广泛应用于智能监控、视频会议、医疗诊断等方向。（&nbsp;）<p>【<strong class="text-danger"><small>正确答案：正确</small></strong>】<p>
+<br><input name="answertf33751" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf33751" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">序列图像运动分析确实广泛应用于高级人机交互、智能监控、视频会议、医疗诊断以及基于内容的图像检索等。</span>
+      	
+            <input type="hidden" name="problemID" value="33751">      	
+            <input type="hidden" name="assignID" value="6523">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">3.</th>
+        <td><span id="saveTip33754" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm33754" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>关于运动目标检测方法的分类，有如下说法：可按摄像机数目、摄像机是否运动、运动目标数目及目标类型等标准对检测方法进行分类。（&nbsp;）<p>【<strong class="text-danger"><small>正确答案：正确</small></strong>】<p>
+<br><input name="answertf33754" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf33754" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">运动目标检测方法可按摄像机数目（单/多）、摄像机是否运动、目标数目、目标类型（刚体/非刚体）等标准分类。</span>
+      	
+            <input type="hidden" name="problemID" value="33754">      	
+            <input type="hidden" name="assignID" value="6523">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">4.</th>
+        <td><span id="saveTip33760" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm33760" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>关于光流法开销，有如下说法：光流法计算复杂度低且抗噪声能力强，是实时性最好的运动检测方法。（&nbsp;）<p>【<strong class="text-danger"><small>正确答案：错误</small></strong>】<p>
+<br><input name="answertf33760" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf33760" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">光流法计算复杂度高、抗噪性能差，并非实时性最好；实时性较好的通常是帧差类方法。</span>
+      	
+            <input type="hidden" name="problemID" value="33760">      	
+            <input type="hidden" name="assignID" value="6523">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">5.</th>
+        <td><span id="saveTip33762" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm33762" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>关于&nbsp;Horn&nbsp;&amp;&nbsp;Schunck&nbsp;算法，有如下说法：该算法引入全局平滑性约束，假设光流在整幅图像上光滑变化。（&nbsp;）<p>【<strong class="text-danger"><small>正确答案：正确</small></strong>】<p>
+<br><input name="answertf33762" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf33762" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">Horn&nbsp;与&nbsp;Schunck&nbsp;的算法采用全局平滑约束，假设光流场整体光滑，并用变分/迭代求解全局光流。</span>
+      	
+            <input type="hidden" name="problemID" value="33762">      	
+            <input type="hidden" name="assignID" value="6523">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">6.</th>
+        <td><span id="saveTip33758" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm33758" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>关于背景减除法的稳定性，有如下说法：背景减除法对光照、天气等变化天然免疫，无需对背景做任何更新。（&nbsp;）<p>【<strong class="text-danger"><small>正确答案：错误</small></strong>】<p>
+<br><input name="answertf33758" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf33758" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">光照、天气、随机扰动等会破坏背景，背景减除法必须依靠背景自动更新等机制来适应变化，并非天然免疫。</span>
+      	
+            <input type="hidden" name="problemID" value="33758">      	
+            <input type="hidden" name="assignID" value="6523">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">7.</th>
+        <td><span id="saveTip33765" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm33765" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>关于二帧差分法，有如下说法：二帧差分法能够完整检测出运动目标的内部区域，不会出现空洞。（&nbsp;）<p>【<strong class="text-danger"><small>正确答案：错误</small></strong>】<p>
+<br><input name="answertf33765" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf33765" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">二帧差分因只检测相邻帧差异，重叠部分检不出，内部易出现空洞、轮廓不完整，并非完整无空洞。</span>
+      	
+            <input type="hidden" name="problemID" value="33765">      	
+            <input type="hidden" name="assignID" value="6523">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">8.</th>
+        <td><span id="saveTip33753" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm33753" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>关于序列图像分析的递进流程，有如下说法：在典型流程中，行为理解环节先于目标检测环节完成。（&nbsp;）<p>【<strong class="text-danger"><small>正确答案：错误</small></strong>】<p>
+<br><input name="answertf33753" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf33753" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">实际顺序是目标检测在前、行为理解在后，先检出目标、再跟踪、分类，最后才理解行为，题述顺序颠倒了。</span>
+      	
+            <input type="hidden" name="problemID" value="33753">      	
+            <input type="hidden" name="assignID" value="6523">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">9.</th>
+        <td><span id="saveTip33763" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm33763" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>关于&nbsp;Lucas&nbsp;&amp;&nbsp;Kanade&nbsp;算法，有如下说法：该算法假设光流在整个图像上处处光滑变化，而非仅限于小邻域。（&nbsp;）<p>【<strong class="text-danger"><small>正确答案：错误</small></strong>】<p>
+<br><input name="answertf33763" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf33763" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">Lucas&nbsp;与&nbsp;Kanade&nbsp;用的是局部平滑性约束——小邻域内运动一致；假设整图光滑的是&nbsp;Horn&nbsp;&amp;&nbsp;Schunck&nbsp;全局法。</span>
+      	
+            <input type="hidden" name="problemID" value="33763">      	
+            <input type="hidden" name="assignID" value="6523">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+   
+   
+    <tr>
+        <th style="width:4em">10.</th>
+        <td><span id="saveTip33770" class="cgsavetip badge badge-success"></span>
+            <form method="post" name="answerForm33770" action="/assignment/stuAnswerHandler.jsp" target="frame_problemhandler">
+            <div class="row"><div class="col-9">首次提交时间: - &nbsp;&nbsp;&nbsp;最后一次提交时间: -</div><div class="col-3">得分：0.00</div></div><hr>关于混合高斯的背景生成阈值&nbsp;T，有如下说法：混合高斯生成背景时按&nbsp;ω/σ&nbsp;排序，取前若干分量权值和刚超过阈值&nbsp;T&nbsp;即作为背景。（&nbsp;）<p>【<strong class="text-danger"><small>正确答案：正确</small></strong>】<p>
+<br><input name="answertf33770" type="radio" disabled> 正确 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input name="answertf33770" type="radio" disabled> 错误&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fas fa-times text-danger"></i><span style="color:#0431B4">混合高斯按&nbsp;ω/σ&nbsp;优先级排序，取权值和刚超过背景比例阈值&nbsp;T&nbsp;的前若干分量作为背景分布，T&nbsp;常取&nbsp;0.25&nbsp;或&nbsp;0.75&nbsp;等。</span>
+      	
+            <input type="hidden" name="problemID" value="33770">      	
+            <input type="hidden" name="assignID" value="6523">  
+            </form>
+            
+        </td>
+        
+    </tr>    
+		 
+    
+ 
+ </tbody>
+</table>
+</div>
+                    
+                    
+                     
+
+        		
+
+
+           
+        </div>
+   
+    </div>
+    
+    
+    
+    
+    
+    
+</div>
+
+<link rel="stylesheet" href="/css/problemsindexv2.css">
+<SCRIPT language="javascript" src="/js/problemsindex.js"></SCRIPT>
+<div class="add-style-modal" id="addModal">
+    <p class="add-modal-del" onclick="closeModal()">关闭</p>
+</div>
+<iframe id="iframeModal" name="iframeModal" class="add-style-iframe" width="90%" allow="microphone;camera;midi;encrypted-media;bluetooth;usb;fullscreen;gamepad;geolocation;serial;clipboard-read;clipboard-write"
+    height="90vh" frameborder="0" marginheight="0" marginwidth="0" scrolling="auto"></iframe>
+<script>
+    function showAssignRank(assignID) {
+        modalEdit("/assignment/levelmode/rank.jsp?libCenter=true&assignID=" + assignID);
+    }
+</script>  
+
+<IFRAME name="frame_problemhandler" frameBorder="0" height="0" marginHeight="0" marginWidth="0" width="0" style="display: none"></IFRAME>
+
+
+
+
+<link rel="stylesheet" type="text/css" href="/ai/aichatv1.css"> 
+<div class="modal left" id="aiLeftAssistantModalDialog" tabindex="-1" role="dialog" aria-labelledby="aiLeftAssistantLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content ai-modal-content">
+            <div class="modal-header ai-modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title ai-modal-title" id="aiLeftAssistantLabel"><i class="fas fa-robot"></i> AI助教</h4>
+            </div>
+            <div class="modal-body">                 
+                <div class="anjing_box" id='anjing_box' style="min-width: 860px">
+                    <IFRAME name="aiLeftAssistantFrame" id="aiLeftAssistantFrame" frameBorder="0" height="98%" marginHeight="0" marginWidth="0" width="100%" allow="microphone;camera;midi;encrypted-media;bluetooth;usb;fullscreen;gamepad;geolocation;serial;clipboard-read;clipboard-write"></IFRAME>                   
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openAILeftFrame(title, url){
+        document.getElementById("aiLeftAssistantLabel").innerHTML=title;
+        frames['aiLeftAssistantFrame'].location.href=url;
+        $('#aiLeftAssistantModalDialog').modal('show');
+    }
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <IFRAME src="/includes/stayalive.jsp" frameBorder="0" height="0" marginHeight="0" marginWidth="0" width="0" style="display: none"></IFRAME>
+    
+    <footer id="footer" class="footer">
+        <div class="container text-center">
+            <div class="footercontent">
+                
+                CourseGrading
+            </div>
+        </div>
+    </footer>
+    <script>
+          
+        
+        $(window).resize(function (){           
+           setTimeout(cgfooterByResize, 1000);
+        });
+        function cgfooterByResize() {
+           
+            var cgclientNAVHeight = 72;
+            var cgclientNAV = document.getElementById('cgclientNAV');
+            if (typeof(cgclientNAV) != 'undefined' && cgclientNAV != null) {  
+                cgclientNAVHeight = document.getElementById('cgclientNAV').clientHeight;
+            }
+            
+            var cgcontainerID =  document.getElementById('cgcontainerID');
+            if (typeof(cgcontainerID) != 'undefined' && cgcontainerID != null) {                
+                var cgPageBodyHeight = document.getElementById('cgcontainerID').clientHeight;
+                var cgFooterHeight = document.getElementById('footer').clientHeight;   
+                
+                var winMinHeight =  window.innerHeight - cgFooterHeight - cgclientNAVHeight - 15;
+               
+                
+                $("#cgcontainerID").attr('style', "min-height:" + winMinHeight + "px");
+                if(cgPageBodyHeight < winMinHeight){ 
+                    $("#footer").css("position","fixed");                           
+                }else{
+                    $("#footer").css("position","relative");          
+                }                
+            }    
+        }  
+        
+        $(document).ready(function(){            
+           cgfooterByResize();
+        });     
+        
+    </script>
+    
+
+    
+
+
+
+
+
+
+
+
+
+
+
+<script>
+    function CGcheckOnline() {
+        setTimeout("doOnlineCheck()", 50000);
+    }
+    
+    function doOnlineCheck() {
+        
+        $.ajax({
+            url: "/includes/cgkeepalive.jsp",
+            data:{userid:"5075"},
+            type:"POST",
+            dataType:"text",
+            timeout:20000,
+            success: function(msg) {
+                var retMsg = msg.trim();
+                if(retMsg === "null") {
+                    alert("与服务器的会话超时，请退出重新登录！");
+                } else if(retMsg === "false") {
+                    alert("用户ID发生变化，请检查是否使用其他账号登录本机！");
+                }
+                CGcheckOnline();
+            },
+            error: function(XMLHttpRequest, textStatus, erroThrown) {
+                console.log(XMLHttpRequest.status);
+                if(XMLHttpRequest.status != 404) {
+                    alert("可能由于网络问题与服务器的连接断开，请尝试退出重新登录！");
+                    CGcheckOnline();
+                }                
+            }
+        });
+    }
+    
+    $(document).ready(function () {
+        //Increment the idle time counter every minute.
+        CGcheckOnline();
+    });
+
+    
+</script>
+    
+
+
+
+
+<script>(function(){var C={id:86,t:"assignment",p:0,r:6523};var u="/courseVisitLog.jsp",q=[],MAXQ=20,FLUSHMS=30000;function tick(){return(window.performance&&performance.now)?performance.now():Date.now();}var t0=tick();function post(b,beacon){try{if(beacon&&navigator.sendBeacon){if(navigator.sendBeacon(u,new Blob([b],{type:"application/x-www-form-urlencoded"}))){return;}}var x=new XMLHttpRequest();x.open("POST",u,true);x.setRequestHeader("Content-Type","application/x-www-form-urlencoded");x.send(b);}catch(e){}}function flush(beacon){if(!q.length){return;}var body="events="+encodeURIComponent(JSON.stringify({c:C,ref:document.referrer||"",ev:q}));q=[];post(body,beacon);}function push(t,s){q.push({e:t,s:s||0});if(q.length>=MAXQ){flush(false);}}function open(){push("page.open",0);}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",open);}else{open();}setInterval(function(){flush(false);},FLUSHMS);var left=false;function leave(){if(left){return;}left=true;push("page.leave",Math.round((tick()-t0)/1000));flush(true);}document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){leave();}});window.addEventListener("pagehide",leave);document.addEventListener("click",function(e){var a=e.target;while(a&&a.tagName!=="A"){a=a.parentNode;}if(a&&a.getAttribute("href")){var h=a.getAttribute("href");if(h.indexOf("/")===0&&h.indexOf("//")!==0){push("page.view",0);}}},true);})();</script></body>
+</html>
+

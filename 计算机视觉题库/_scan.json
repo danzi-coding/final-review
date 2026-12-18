@@ -1,0 +1,541 @@
+[
+  {
+    "file": "6386.html",
+    "title": "第1章，实验，图像像素访问-副本",
+    "total": null,
+    "forms": 0,
+    "brief": [],
+    "experiments": [
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=crHaV6Yt1OI')",
+        "第1章，实验，图像像素访问"
+      ]
+    ],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 0
+  },
+  {
+    "file": "6388.html",
+    "title": "第2章，实验，均值滤波器算法实现-副本",
+    "total": null,
+    "forms": 0,
+    "brief": [],
+    "experiments": [
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=7eN8EulswPc')",
+        "第2章，实验，均值滤波器算法实现"
+      ]
+    ],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 0
+  },
+  {
+    "file": "6390.html",
+    "title": "第3章，实验，中层视觉，Harris算法实现-副本",
+    "total": null,
+    "forms": 0,
+    "brief": [],
+    "experiments": [
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=slXrufkD03Y')",
+        "第3章，实验，中层视觉，Harris算法实现"
+      ]
+    ],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 0
+  },
+  {
+    "file": "6392.html",
+    "title": "第4章，实验，图像匹配-副本",
+    "total": null,
+    "forms": 0,
+    "brief": [],
+    "experiments": [
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=uZ_oQlsrGBU')",
+        "第4章，实验，图像匹配"
+      ]
+    ],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 0
+  },
+  {
+    "file": "6394.html",
+    "title": "第5章，实验，立体视觉，摄像机标定-副本",
+    "total": null,
+    "forms": 0,
+    "brief": [],
+    "experiments": [
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=OeVjB6a6rlU')",
+        "第5章，实验，立体视觉，摄像机标定"
+      ]
+    ],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 0
+  },
+  {
+    "file": "6396.html",
+    "title": "第6章，实验，图像分割，基于k均值聚类-副本",
+    "total": null,
+    "forms": 0,
+    "brief": [],
+    "experiments": [
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=ITbuJ21I1t4')",
+        "第6章，实验，图像分割，基于k均值聚类"
+      ]
+    ],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 0
+  },
+  {
+    "file": "6398.html",
+    "title": "第7章，实验，图像分类-副本",
+    "total": null,
+    "forms": 0,
+    "brief": [],
+    "experiments": [
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=IWBGHE1GYIU')",
+        "第7章，实验，图像分类"
+      ]
+    ],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 0
+  },
+  {
+    "file": "6400.html",
+    "title": "第8章，实验，行人检测-副本",
+    "total": null,
+    "forms": 0,
+    "brief": [],
+    "experiments": [
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=XvNTkEs1sR0')",
+        "第8章，实验，行人检测"
+      ]
+    ],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 0
+  },
+  {
+    "file": "6402.html",
+    "title": "第9章，实验，视频目标检测-副本",
+    "total": null,
+    "forms": 0,
+    "brief": [],
+    "experiments": [
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=djuYx0Fgu0Y')",
+        "第9章，实验，视频目标检测"
+      ]
+    ],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 0
+  },
+  {
+    "file": "6404.html",
+    "title": "第1章，课后，概述",
+    "total": null,
+    "forms": 0,
+    "brief": [],
+    "experiments": [
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=qPu_DKkX0tc')",
+        "简述图像工程三个层次（图像处理、图像分析、图像理解）的区别与联系。"
+      ],
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=46t2AJSEVpA')",
+        "简述常见图像文件格式（BMP、GIF、JPEG、TIFF、PCX、TGA）的主要"
+      ],
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=IRMcJ-3MFHo')",
+        "对一幅灰度图像进行量化，若量化级数L=256（即8位量化），则该图像最多能表示多"
+      ]
+    ],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 1
+  },
+  {
+    "file": "6406.html",
+    "title": "第2章，课后，图像基础",
+    "total": null,
+    "forms": 0,
+    "brief": [],
+    "experiments": [
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=Iwjiuk_kTQ0')",
+        "平滑滤波常用于图像去噪处理，简述中值滤波的工作原理及其与均值滤波的比较。"
+      ],
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=m6IU8y5dgCE')",
+        "简述仿射变换和投影变换的区别，并说明它们各自保持哪些几何性质不变。"
+      ],
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=_aJT01oy9kU')",
+        "掌握霍夫变换的工程实现需要理清其完整的处理流程，简述霍夫变换检测直线的完整步骤。"
+      ],
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=6MAHWNsBUVw')",
+        "假设输入图像分辨率为H=28，W=28，卷积核大小k=5×5，填充p=2，步长s"
+      ],
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=eNuWqEyQAOA')",
+        "已知卷积输出信号长度为7，输入信号长度m=10，卷积核长度n=3，步长s=1，请"
+      ]
+    ],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 2
+  },
+  {
+    "file": "6408.html",
+    "title": "第3章，课后，图像特征",
+    "total": null,
+    "forms": 0,
+    "brief": [],
+    "experiments": [
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=dSede5ltym0')",
+        "边缘检测是图像处理和计算机视觉领域的一项基础技术，简述边缘检测的基本原理及其在图"
+      ],
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=5NFKbpdlFbA')",
+        "Canny算法被公认为较完善的经典边缘检测流程，简述Canny边缘检测算法的完整"
+      ],
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=5_3A5_imJoY')",
+        "给定一个5×5的灰度图像子区域，其像素值如下：[[10, 20,&nb"
+      ],
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=TtsStypfB6w')",
+        "Harris角点检测是计算机视觉中最经典的特征提取方法之一，简述Harris角点"
+      ],
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=9Tnj4_HjTI0')",
+        "DoG金字塔是SIFT算法实现关键点检测的关键数据结构，简述SIFT算法中DoG"
+      ]
+    ],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 1
+  },
+  {
+    "file": "6431.html",
+    "title": "第4章，课后，图像匹配",
+    "total": null,
+    "forms": 0,
+    "brief": [],
+    "experiments": [
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=Tx4EW6S4XTo')",
+        "图像拼接是计算机视觉中生成大视场图像的核心技术，简述图像拼接的基本概念、主要步骤"
+      ],
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=w6-W-1srMnI')",
+        "RANSAC是图像拼接中估计单应性矩阵常用的鲁棒方法，详述RANSAC算法的基本"
+      ],
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=hxHefUNBYYc')",
+        "SIFT特征匹配是图像配准与目标识别中的关键技术，涉及特征提取、描述子生成、匹配"
+      ],
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=pctH0oij9Rc')",
+        "已知两幅图像中存在以下4组SIFT匹配点对（简化为2维坐标）：A(1,2)↔A'"
+      ],
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=DUtv8qdsDbY')",
+        "在SIFT特征匹配中，为什么要进行错配点消除？常用的消除错配点的方法有哪些？"
+      ]
+    ],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 1
+  },
+  {
+    "file": "6433.html",
+    "title": "第5章，课后，立体视觉",
+    "total": null,
+    "forms": 0,
+    "brief": [],
+    "experiments": [
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=ejIwLvFbKs4')",
+        "摄像机参数无法直接测得，需要通过标定求解；请简述摄像机标定的目的，并分别说明内部"
+      ],
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=pK5Zy9_pMfY')",
+        "真实镜头并不能完美地理想投影，会产生光学畸变；请简述摄像机镜头畸变的主要类型及其"
+      ],
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=82JJFpuApH8')",
+        "张正友平面靶标标定法因灵活低成本而被广泛采用；请按操作流程简述其主要标定步骤"
+      ],
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=B8pKM4uRsyI')",
+        "在张正友平面标定法中，内参矩阵含5个自由度、需6个方程才能线性求解，且每拍摄一幅"
+      ],
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=aBTBfho17pc')",
+        "极几何是双视图三维重建的几何基础。请简述极几何中的极平面、基线、极线与极点四个概"
+      ],
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=RCjkQ9gSuXQ')",
+        "在平行视图双目模型中，设摄像机等效焦距 Kd=1000 像素"
+      ]
+    ],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 1
+  },
+  {
+    "file": "6477.html",
+    "title": "第6章，课后，图像分割",
+    "total": null,
+    "forms": 0,
+    "brief": [
+      [
+        "1",
+        "在迭代阈值法中，设初始阈值 T=100，分割后大于 T&nb"
+      ],
+      [
+        "2",
+        "图像像素级理解包含语义分割、实例分割与全景分割三类任务，它们对“是否区分个体”“"
+      ],
+      [
+        "3",
+        "全卷积网络FCN是深度学习语义分割的奠基性工作。请简述FCN的核心思想，并说明F"
+      ],
+      [
+        "4",
+        "转置卷积的尺寸关系为 OH=(H−1)·s−2p+k（不取向下取整的情"
+      ],
+      [
+        "5",
+        "经典卷积输出尺寸满足 OH=⌊(H+2p−k)/s⌋+1。某分割网络中"
+      ]
+    ],
+    "experiments": [],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 0
+  },
+  {
+    "file": "6479.html",
+    "title": "第7章，课后，图像分类",
+    "total": null,
+    "forms": 0,
+    "brief": [
+      [
+        "1",
+        "请比较计算机视觉中的手工特征与自动（深度学习）特征，说明二者的获取方式、各自优点"
+      ],
+      [
+        "2",
+        "某医疗团队希望用深度学习对样本量很少的肺炎 X 光片进行分类"
+      ],
+      [
+        "3",
+        "请说明卷积神经网络中卷积层、池化层、全连接层与softmax各自的作用，并解释参"
+      ],
+      [
+        "4",
+        "输入为 224×224×3 的图像，先经过一个 C"
+      ],
+      [
+        "5",
+        "图像分类的结果需要借助量化指标来衡量，不同类型指标面向不同的任务需求，简述图像分"
+      ],
+      [
+        "6",
+        "某二分类的混淆矩阵为 TP=40、FP=10、FN=20，求精确率&n"
+      ]
+    ],
+    "experiments": [],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 1
+  },
+  {
+    "file": "6486.html",
+    "title": "第8章，课后，目标检测",
+    "total": null,
+    "forms": 0,
+    "brief": [],
+    "experiments": [
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=50w-GQZmDRI')",
+        "两个候选检测框A=[0,0,60,60]、B=[30,30,90,90]（坐标为"
+      ],
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=u_uEkuQRR0Y')",
+        "在NMS中，设三个同类候选框的置信度分别为0.9、0.7、0.8，IoU阈值设为"
+      ],
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=2tVHmM0rcNM')",
+        "请简述基于深度学习的目标检测算法中“两阶段（two-stage）”与“一阶段（o"
+      ],
+      [
+        "javascript:openAILeftFrame('题目内容', '/assignment/problemContent.jsp?problemID=g215TNbOG_E')",
+        "YOLOv1 采用 448×448 输入，把图像划"
+      ]
+    ],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 2
+  },
+  {
+    "file": "6488.html",
+    "title": "第9章，课后，视频分析",
+    "total": null,
+    "forms": 0,
+    "brief": [
+      [
+        "1",
+        "请比较运动目标检测中的时间差分法与背景减除法，说明二者的基本原理、是否需要背景模"
+      ],
+      [
+        "2",
+        "单高斯背景模型中，某像素在 t-1 时刻均值 μ_"
+      ],
+      [
+        "3",
+        "二帧差分法中，差分判定式为 D(x,y)=1（当 |I_t("
+      ],
+      [
+        "4",
+        "中值背景模型取最近 K 帧的中间值作为背景。设某像素最近&n"
+      ]
+    ],
+    "experiments": [],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 3
+  },
+  {
+    "file": "6490.html",
+    "title": "计算机视觉综述作业",
+    "total": null,
+    "forms": 0,
+    "brief": [],
+    "experiments": [],
+    "uploads": [
+      [
+        "/assignment/fileUploadList.jsp?proNum=1&assignID=6490",
+        "计算机视觉综述"
+      ]
+    ],
+    "content_divs": 0,
+    "user_images": 0
+  },
+  {
+    "file": "6513.html",
+    "title": "第1章，复习，概述",
+    "total": null,
+    "forms": 10,
+    "brief": [],
+    "experiments": [],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 0
+  },
+  {
+    "file": "6514.html",
+    "title": "第2章，复习，图像基础",
+    "total": null,
+    "forms": 40,
+    "brief": [],
+    "experiments": [],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 0
+  },
+  {
+    "file": "6515.html",
+    "title": "第3章，复习，图像特征",
+    "total": null,
+    "forms": 20,
+    "brief": [],
+    "experiments": [],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 0
+  },
+  {
+    "file": "6516.html",
+    "title": "第4章，复习，图像匹配",
+    "total": null,
+    "forms": 20,
+    "brief": [],
+    "experiments": [],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 0
+  },
+  {
+    "file": "6517.html",
+    "title": "第5章，复习，立体视觉",
+    "total": null,
+    "forms": 20,
+    "brief": [],
+    "experiments": [],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 0
+  },
+  {
+    "file": "6520.html",
+    "title": "第6章，复习，图像分割",
+    "total": null,
+    "forms": 20,
+    "brief": [],
+    "experiments": [],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 0
+  },
+  {
+    "file": "6521.html",
+    "title": "第7章，复习，图像分类",
+    "total": null,
+    "forms": 20,
+    "brief": [],
+    "experiments": [],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 0
+  },
+  {
+    "file": "6522.html",
+    "title": "第8章，复习，目标检测",
+    "total": null,
+    "forms": 20,
+    "brief": [],
+    "experiments": [],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 0
+  },
+  {
+    "file": "6523.html",
+    "title": "第9章，复习，视频分析",
+    "total": null,
+    "forms": 20,
+    "brief": [],
+    "experiments": [],
+    "uploads": [],
+    "content_divs": 0,
+    "user_images": 0
+  }
+]

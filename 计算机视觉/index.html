@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html data-version="2026-12-18.24" lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>计算机视觉 · 期末复习入口</title>
+<style>
+:root {
+  --ink: #172133;
+  --ink-soft: #2c394f;
+  --muted: #5f6c82;
+  --paper: #fcfdff;
+  --bg: #f1f4fa;
+  --accent: #2b4c8c;
+  --accent-dark: #1d3566;
+  --accent-soft: #e8eefb;
+  --brick: #2b4c8c;
+  --teal: #1b7862;
+  --teal-deep: #125646;
+  --gold: #a6711f;
+  --soft: #f4f7fc;
+  --line: #dbe2f0;
+  --code-bg: #141d2e;
+  --code-ink: #e8effa;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 0%, rgba(43, 76, 140, .09), transparent 34rem),
+    radial-gradient(circle at 88% 8%, rgba(27, 120, 98, .07), transparent 32rem),
+    var(--bg);
+  font-family: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--accent-dark); }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px max(18px, calc((100vw - 1120px) / 2));
+  background: rgba(252, 253, 255, .88);
+  border-bottom: 1px solid rgba(219, 226, 240, .92);
+  backdrop-filter: blur(16px);
+}
+.topbar-inner { display: flex; align-items: center; gap: 18px; width: 100%; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: .01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), #4f79cc);
+  box-shadow: 0 0 0 5px rgba(43, 76, 140, .14);
+}
+.brand em { font-style: normal; color: var(--muted); font-weight: 500; }
+.topbar nav { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+.topbar nav a {
+  padding: 7px 13px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.topbar nav a:hover { background: var(--accent-soft); color: var(--accent-dark); }
+.topbar nav a.active { background: var(--ink); color: #fff; }
+.print-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.print-btn:hover { border-color: var(--accent); color: var(--accent); }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 26px 24px 90px; }
+.hero {
+  padding: 40px 0 28px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.kicker::before { content: ""; width: 22px; height: 2px; background: var(--accent); border-radius: 2px; }
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(30px, 4.8vw, 46px);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.lead { max-width: 780px; margin: 0; color: #4a576d; font-size: 16.5px; line-height: 1.82; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .72);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.footer {
+  max-width: 1060px;
+  margin: 34px auto 0;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.footer a:hover { text-decoration: underline; }
+.to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 30;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--accent);
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(23, 33, 51, .14);
+  opacity: 0;
+  pointer-events: none;
+  transition: .2s ease;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.note {
+  margin-top: 26px;
+  padding: 18px 22px;
+  border: 1px solid #d5e0f4;
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  background: #f5f8ff;
+  color: #354769;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.note strong { color: var(--accent-dark); }
+.img-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(10, 15, 24, .82);
+  backdrop-filter: blur(4px);
+  cursor: zoom-out;
+}
+.img-lightbox[hidden] { display: none !important; }
+.img-lightbox img {
+  max-width: min(94vw, 1100px);
+  max-height: 90vh;
+  border-radius: 12px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .55);
+  background: #fff;
+  cursor: default;
+}
+.img-lightbox-close {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 50%;
+  background: rgba(18, 26, 40, .78);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.zoomable-img {
+  cursor: zoom-in;
+  display: block;
+  max-width: min(100%, 620px);
+  height: auto;
+  margin: 12px auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(23, 33, 51, .08);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.zoomable-img:hover {
+  transform: scale(1.01);
+  box-shadow: 0 12px 30px rgba(23, 33, 51, .16);
+}
+@media (max-width: 760px) {
+  body { font-size: 15.5px; }
+  .topbar { gap: 8px; padding: 10px 14px; }
+  .brand { font-size: 14px; }
+  .topbar nav a { padding: 6px 9px; font-size: 12.5px; }
+  .print-btn { display: none; }
+  .wrap { padding: 18px 16px 70px; }
+  .hero { padding-top: 26px; }
+}
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .topbar, .to-top, .print-btn, .hero-meta, .img-lightbox { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
+}
+
+.section-block { margin: 28px 0 34px; }
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -.015em;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.section-head h2::before {
+  content: "";
+  width: 4px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--accent);
+}
+.section-head span { color: var(--muted); font-size: 13.5px; }
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.mode-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 22px 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 28px -14px rgba(23, 33, 51, .10);
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1), box-shadow .22s ease, border-color .22s ease;
+}
+.mode-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--accent), #527ed4);
+}
+.mode-card.mode-hw::before { background: linear-gradient(90deg, #1b7862, #3ea88c); }
+.mode-card.mode-task::before { background: linear-gradient(90deg, #a6711f, #d79a3b); }
+.mode-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(43, 76, 140, .38);
+  box-shadow: 0 18px 40px -16px rgba(23, 33, 51, .16);
+}
+.mode-tag {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.mode-card.mode-hw .mode-tag { background: #e6f5f0; color: #156653; }
+.mode-card.mode-task .mode-tag { background: #fbf3e3; color: #8c5d16; }
+.mode-card h3 { margin: 12px 0 8px; font-size: 21px; letter-spacing: -.015em; }
+.mode-card p { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.72; flex: 1; }
+.mode-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+.mode-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.mode-btn.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+.mode-card.mode-hw .mode-btn.primary { background: #1b7862; border-color: #1b7862; }
+.mode-card.mode-hw .mode-btn.primary:hover { background: #145b4a; border-color: #145b4a; }
+.mode-card.mode-task .mode-btn.primary { background: #9c6818; border-color: #9c6818; }
+.mode-card.mode-task .mode-btn.primary:hover { background: #7e5210; border-color: #7e5210; }
+.mode-btn:not(.primary):hover { border-color: var(--accent); color: var(--accent); background: #fff; }
+
+.quick-panel {
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 28px -16px rgba(23, 33, 51, .08);
+}
+.quick-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.quick-row:first-child { padding-top: 0; }
+.quick-row:last-child { padding-bottom: 0; border-bottom: 0; }
+.quick-label {
+  flex: none;
+  width: 78px;
+  padding-top: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+}
+.quick-pills { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
+.quick-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: border-color .16s ease, background .16s ease, color .16s ease, transform .14s ease;
+}
+.quick-pill:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  transform: translateY(-1px);
+}
+.quick-pill em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(43, 76, 140, .10);
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 14px 0 22px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 12px 30px rgba(23, 33, 51, .06);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(43, 76, 140, .4);
+  box-shadow: 0 18px 44px rgba(23, 33, 51, .11);
+  color: var(--ink);
+}
+.card .num { color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+.card h2 { margin: 8px 0 8px; font-size: 22px; }
+.card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; flex: 1; }
+.card .go { display: inline-flex; align-items: center; margin-top: 16px; color: var(--accent); font-weight: 800; font-size: 14px; }
+
+html[data-theme="dark"] .mode-card,
+html[data-theme="dark"] .quick-panel {
+  background: var(--paper) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+html[data-theme="dark"] .mode-tag {
+  background: rgba(134, 175, 255, .14) !important;
+  color: #99beff !important;
+}
+html[data-theme="dark"] .mode-card.mode-hw .mode-tag {
+  background: rgba(89, 195, 197, .14) !important;
+  color: #77d4d6 !important;
+}
+html[data-theme="dark"] .mode-card.mode-task .mode-tag {
+  background: rgba(215, 175, 107, .14) !important;
+  color: #e2be7b !important;
+}
+html[data-theme="dark"] .mode-btn:not(.primary),
+html[data-theme="dark"] .quick-pill {
+  background: var(--soft) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+html[data-theme="dark"] .mode-btn:not(.primary):hover,
+html[data-theme="dark"] .quick-pill:hover {
+  border-color: #86afff !important;
+  color: #99beff !important;
+  background: #1d2a3d !important;
+}
+html[data-theme="dark"] .quick-pill em {
+  background: rgba(134, 175, 255, .16) !important;
+  color: #a9c7ff !important;
+}
+html[data-theme="dark"] .mode-btn.primary {
+  background: #7da8ff !important;
+  border-color: #7da8ff !important;
+  color: #0d1420 !important;
+}
+html[data-theme="dark"] .mode-card.mode-hw .mode-btn.primary {
+  background: #59c3c5 !important;
+  border-color: #59c3c5 !important;
+  color: #0c1618 !important;
+}
+html[data-theme="dark"] .mode-card.mode-task .mode-btn.primary {
+  background: #d7af6b !important;
+  border-color: #d7af6b !important;
+  color: #16120a !important;
+}
+@media (max-width: 900px) {
+  .mode-grid, .cards { grid-template-columns: 1fr; }
+  .quick-row { flex-direction: column; gap: 8px; }
+  .quick-label { width: auto; padding-top: 0; }
+}
+
+</style>
+<link rel="stylesheet" href="../theme.css?v=2026-12-18.24">
+<script src="../theme.js?v=2026-12-18.24"></script>
+</head>
+<body class="cv-page">
+<header class="topbar">
+  <a class="brand" href="../index.html">计算机视觉 <em>· 期末复习</em></a>
+  <nav><a href="index.html" class="active">入口</a><a href="01_复习题目.html">题库</a><a href="02_参考答案与解析.html">答案与解析</a><a href="03_随机抽题.html">随机抽题</a></nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">COMPUTER VISION · 期末复习</div>
+    <h1>计算机视觉题库<br>按模块 · 按题型 · 按章节</h1>
+    <p class="lead">整合《计算机视觉》第 1～9 章共 243 条作业与复习题：包含 190 道带官方答案与解析的复习客观题、43 道课后简答题（附答题要点与计算步骤），以及 9 项实验与 1 项综述任务。可直接选“复习 / 课后”或按“题型 / 章节”切入刷题。</p>
+    <div class="hero-meta">
+      <span class="chip">共 243 条</span>
+      <span class="chip">复习题 190</span>
+      <span class="chip">课后题 43</span>
+      <span class="chip">实验/综述 10</span>
+      <span class="chip">第 1～9 章全覆盖</span>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head">
+      <h2>方式一：按模块复习（复习 / 课后 / 实验综述）</h2>
+      <span>直接切到你现在要攻克的作业模块，支持顺序刷题或随机抽测</span>
+    </div>
+    <div class="mode-grid">
+      <div class="mode-card mode-review">
+        <span class="mode-tag">REVIEW · 190 题</span>
+        <h3>复习题专刷</h3>
+        <p>95 道单选题 + 95 道判断题，均附课程平台<strong>官方答案与官方解析</strong>；最适合考前集中冲刺客观题。</p>
+        <div class="mode-actions">
+          <a class="mode-btn primary" href="01_复习题目.html?module=review">顺序刷复习题 →</a>
+          <a class="mode-btn" href="03_随机抽题.html?module=review">随机抽复习题</a>
+        </div>
+      </div>
+      <div class="mode-card mode-hw">
+        <span class="mode-tag">HOMEWORK · 43 题</span>
+        <h3>课后简答题</h3>
+        <p>覆盖第 1～9 章的 43 道课后简答题。概念题突出<strong>关键词和区别</strong>，计算题保留<strong>公式、代入与结论</strong>。</p>
+        <div class="mode-actions">
+          <a class="mode-btn primary" href="01_复习题目.html?module=homework&group=chapter">按章刷课后题 →</a>
+          <a class="mode-btn" href="03_随机抽题.html?module=homework">随机抽课后题</a>
+        </div>
+      </div>
+      <div class="mode-card mode-task">
+        <span class="mode-tag">LAB &amp; ESSAY · 10 项</span>
+        <h3>实验与综述任务</h3>
+        <p>收录第 1～9 章全部 9 份 OpenCV / 算法实验任务说明（含第 3 章配图）与 1 份课程综述要求，方便考前快速回顾实验流程。</p>
+        <div class="mode-actions">
+          <a class="mode-btn primary" href="01_复习题目.html?module=task&group=module">查看实验与综述 →</a>
+          <a class="mode-btn" href="01_复习题目.html?type=lab">仅看实验 (9)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head">
+      <h2>方式二：按题型 / 按章节直达</h2>
+      <span>点击任一标签直接进入对应筛选视图，页内仍可随时叠加切换</span>
+    </div>
+    <div class="quick-panel">
+      <div class="quick-row">
+        <div class="quick-label">按题型</div>
+        <div class="quick-pills">
+          <a class="quick-pill" href="01_复习题目.html?type=single">单选题 <em>95</em></a>
+          <a class="quick-pill" href="01_复习题目.html?type=judge">判断题 <em>95</em></a>
+          <a class="quick-pill" href="01_复习题目.html?type=short&group=chapter">简答题（课后） <em>43</em></a>
+          <a class="quick-pill" href="01_复习题目.html?type=lab">实验任务 <em>9</em></a>
+          <a class="quick-pill" href="01_复习题目.html?type=essay">文件上传（综述） <em>1</em></a>
+        </div>
+      </div>
+      <div class="quick-row">
+        <div class="quick-label">按章节</div>
+        <div class="quick-pills">
+        <a class="quick-pill" href="01_复习题目.html?chapter=1&group=chapter">第1章 概述 <em>14</em></a>
+        <a class="quick-pill" href="01_复习题目.html?chapter=2&group=chapter">第2章 图像基础 <em>46</em></a>
+        <a class="quick-pill" href="01_复习题目.html?chapter=3&group=chapter">第3章 图像特征 <em>26</em></a>
+        <a class="quick-pill" href="01_复习题目.html?chapter=4&group=chapter">第4章 图像匹配 <em>26</em></a>
+        <a class="quick-pill" href="01_复习题目.html?chapter=5&group=chapter">第5章 立体视觉 <em>27</em></a>
+        <a class="quick-pill" href="01_复习题目.html?chapter=6&group=chapter">第6章 图像分割 <em>26</em></a>
+        <a class="quick-pill" href="01_复习题目.html?chapter=7&group=chapter">第7章 图像分类 <em>27</em></a>
+        <a class="quick-pill" href="01_复习题目.html?chapter=8&group=chapter">第8章 目标检测 <em>25</em></a>
+        <a class="quick-pill" href="01_复习题目.html?chapter=9&group=chapter">第9章 视频分析 <em>25</em></a>
+        <a class="quick-pill" href="01_复习题目.html?chapter=0&group=chapter">综述作业 <em>1</em></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head">
+      <h2>全部学习工具</h2>
+      <span>完整题库、随机自测与全展开速查表</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="01_复习题目.html">
+        <div class="num">STEP 01 · 全量题库</div>
+        <h2>复习题目（答案折叠）</h2>
+        <p>243 条完整题库，支持「模块 × 题型 × 章节」三重叠加筛选，可切换按题型/模块/章节分组，支持单题收藏与一键展折答案。</p>
+        <span class="go">进入完整题库 →</span>
+      </a>
+      <a class="card" href="03_随机抽题.html">
+        <div class="num">STEP 02 · 自测抽题</div>
+        <h2>随机抽题练习</h2>
+        <p>从 233 道可测题（190 复习 + 43 课后）中自由组合模块、题型、章节与题量；支持打乱单选选项顺序、自动计分与独立收藏/错题单。</p>
+        <span class="go">开始随机抽题 →</span>
+      </a>
+      <a class="card" href="02_参考答案与解析.html">
+        <div class="num">STEP 03 · 速查核对</div>
+        <h2>参考答案与解析</h2>
+        <p>顶部提供 95 单选 + 95 判断紧凑速查答案表，下方完整展开全部 243 条题面、官方解析与课后文字解答，支持打印存档。</p>
+        <span class="go">打开答案与解析 →</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="note">
+    <strong>数据口径说明：</strong>复习题（190 题）保留课程平台自带的<strong>官方答案与官方解析</strong>（第 8 章复习单选第 8 题解析在源页面本身存在截断，按原样保留）；课后题（43 题）无官方标准答案，按题目各问整理了答题要点与计算步骤，<strong>供复习核对</strong>；实验（9 项）与综述（1 项）仅保留任务要求说明。
+  </div>
+
+  <footer class="footer">
+    <span>计算机视觉 · 期末复习（数据来源：课程作业题库 28 份，共 243 条）</span>
+    <span>切换科目：<a href="../index.html">总入口</a> · <a href="../自动控制原理/index.html">自动控制原理</a> · <a href="../深度学习/index.html">深度学习</a></span>
+  </footer>
+</main>
+<script src="../update.js?v=2026-12-18.24"></script>
+</body>
+</html>
