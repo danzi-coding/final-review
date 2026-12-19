@@ -1,59 +1,300 @@
-(function () {
-  var KEY = "dsh-theme";
-  var root = document.documentElement;
-  var saved = null;
-  try { saved = localStorage.getItem(KEY); } catch (e) {}
-  var queryTheme = null;
-  try { queryTheme = new URLSearchParams(location.search).get("theme"); } catch (e) {}
-  if (queryTheme !== "dark" && queryTheme !== "light") queryTheme = null;
-  var initial = queryTheme || saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  root.setAttribute("data-theme", initial);
+(() => {
+  const root = document.documentElement;
+  const key = 'dsh-theme';
+  const media = matchMedia('(prefers-color-scheme: dark)');
+  const choice = new URLSearchParams(location.search).get('theme');
+  let saved;
+  try { saved = localStorage.getItem(key); } catch {}
+  root.dataset.theme = [choice, saved].find(v => ['light', 'dark'].includes(v)) || (media.matches ? 'dark' : 'light');
 
-  function label() {
-    return root.getAttribute("data-theme") === "dark" ? "☀" : "☾";
+  const icons = {
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+    moon: '<path d="M20.6 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11.1 11.1Z"/>',
+    arrow: '<path d="M4 12h16m-7-7 7 7-7 7"/>',
+    down: '<path d="m6 9 6 6 6-6"/>',
+    menu: '<path d="M3 7h18M3 17h18"/>',
+    close: '<path d="M6 6l12 12M6 18 18 6"/>',
+    search: '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
+    print: '<path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/>',
+    book: '<path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/>',
+    pen: '<path d="m4 16 12-12a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-5 1zM14 6l4 4"/>',
+    check: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8 12 3 3 5-6"/>',
+    shuffle: '<path d="M3 6h3c5 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-3-3 3 3-3 3"/>',
+    layers: '<path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>'
+  };
+  const icon = name => '<svg aria-hidden="true" class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + icons[name] + '</svg>';
+  const moduleIcons = {题库练习:'pen', 答案解析:'check', 随机抽题:'shuffle', 实验与综述:'layers', 教材精读:'layers'};
+  const courses = window.reviewCourses;
+  const modules = (course, name) => course.modules.find(row => row[0] === name)?.[1];
+  const topicLinks = course => course.chapters
+    ? course.chapters.map((title, i) => ['第' + (i + 1) + '章 ' + title, '01_复习题目.html?chapter=' + (i + 1) + '&group=chapter'])
+    : course.topics.map(([title, slug]) => [title, '01_复习题目.html?topic=' + slug]);
+
+  function buildOverview(course) {
+    const target = document.querySelector('#courseModules');
+    if (!target) return;
+    const list = [...course.modules];
+    if (course.id === 'control') list.push(['随机抽题','01_复习题目.html?draw=1','按题型与知识点抽题，自行核对答案']);
+    target.style.setProperty('--columns',list.length);
+    target.innerHTML = list.map(([name,path,note],i) => {
+      const links = course.shortcuts.filter(([, , group]) => group === name)
+        .map(([title, url]) => `<a href="${url}">${title}</a>`).join('');
+      return `<div class="module-row">
+        <a class="module-link" href="${path}">
+          <span class="topic-id">${String(i+1).padStart(2,'0')}</span>
+          <b>${name}${icon('down')}</b><small>${note}</small>
+        </a>
+        ${links ? `<div class="module-shortcuts" role="group" aria-label="${name}快速访问">${links}</div>` : ''}
+      </div>`;
+    }).join('');
+    document.querySelector('#topicLinks').innerHTML = topicLinks(course).map(([title, path], i) =>
+      `<a href="${path}" aria-label="${title}"><span class="topic-id" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${course.chapters?.[i] || title}</a>`
+    ).join('');
   }
-  function title() {
-    return root.getAttribute("data-theme") === "dark" ? "切换到浅色模式" : "切换到深色模式";
+
+  function buildHome() {
+    const grid = document.querySelector('#courseGrid');
+    if (!grid) return;
+    grid.innerHTML = courses.map(c => `
+      <article class="course-tile" data-subject="${c.id}">
+        <a class="tile-main" href="${c.name}/index.html" title="${c.description}">
+          <div class="visual"><canvas data-art="${c.id}" aria-hidden="true"></canvas></div>
+          <div class="tile-copy">
+            <h3>${c.name}</h3>
+            <small>${c.count}</small>
+          </div>
+        </a>
+        <div class="tile-end"><a aria-label="${c.name}题库" href="${c.name}/${modules(c,'题库练习')}">题库${icon('arrow')}</a></div>
+      </article>`).join('');
   }
 
-  function mount() {
-    if (document.getElementById("themeToggle")) return;
-    var btn = document.createElement("button");
-    btn.id = "themeToggle";
-    btn.className = "theme-toggle";
-    btn.type = "button";
-    btn.setAttribute("aria-label", title());
-    btn.title = title();
-    btn.textContent = label();
+  function navigation(active) {
+    const prefix = active ? '../' : '';
+    const nav = document.querySelector('#siteNav');
+    const header = nav.closest('header');
+    const toggle = document.querySelector('#navToggle');
+    const drop = (label, links) => `<details class="nav-drop"><summary>${label}${icon('down')}</summary><div class="nav-list">${links}</div></details>`;
+    function destinations(name) {
+      return courses.map(c => {
+        const path = name ? modules(c, name) : 'index.html';
+        return path ? `<a data-subject="${c.id}" href="${prefix}${c.name}/${path}">${c.name}${icon('arrow')}</a>` : '';
+      }).join('');
+    }
+    nav.innerHTML = drop(active?.name || '全部课程', destinations());
+    if (active) {
+      const current = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html';
+      const tasks = new URLSearchParams(location.search).get('module') === 'task';
+      nav.innerHTML += [['课程概览', 'index.html'], ...active.modules].map(([name, path]) => {
+        const on = path.split('?')[0] === current && (path.includes('?') === tasks || current !== '01_复习题目.html');
+        return `<a href="${path}" ${on ? 'aria-current="page"' : ''}>${name}</a>`;
+      }).join('');
+    } else {
+      nav.innerHTML += drop('题库练习', destinations('题库练习')) + drop('随机抽题', destinations('随机抽题'));
+    }
+    if (document.body.classList.contains('workspace')) {
+      const side = document.createElement('aside');
+      side.className = 'desk-side';
+      const brand = document.querySelector('.brand').cloneNode(true);
+      const tools = [...nav.querySelectorAll(':scope > a')];
+      side.innerHTML = `<nav aria-label="我的课程"><small>我的课程</small>${courses.map(c =>
+        `<a href="../${c.name}/index.html" ${c===active?'aria-current="true"':''}>${c.name}</a>`).join('')}</nav>
+        <nav aria-label="学习工具"><small>学习工具</small></nav><span>${active.count}</span>`;
+      side.prepend(brand);
+      const section = side.querySelector('nav:last-of-type');
+      for (const link of tools) {
+        const copy = link.cloneNode(true);
+        copy.insertAdjacentHTML('afterbegin',icon(moduleIcons[link.textContent] || 'book'));
+        section.append(copy);
+      }
+      if (active.id === 'control') section.insertAdjacentHTML('beforeend',`<a href="01_复习题目.html?draw=1">${icon('shuffle')}随机抽题</a>`);
+      header.before(side);
+      document.querySelector('.bar').insertAdjacentHTML('afterbegin',`<div class="desk-path"><a href="index.html">${active.name}</a><span>/</span>${document.querySelector('.page-heading h1').textContent}</div>`);
+    }
+    const drops = [...nav.querySelectorAll('details')];
+    function setOpen(open) {
+      nav.classList.toggle('opened', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+      toggle.innerHTML = icon(open ? 'close' : 'menu');
+      if (!open) drops.forEach(item => item.open = false);
+    }
+    setOpen(false);
+    toggle.onclick = () => setOpen(!nav.classList.contains('opened'));
+    for (const item of drops) {
+      item.addEventListener('toggle', () => {
+        if (item.open) drops.forEach(other => { if (item !== other) other.open = false; });
+      });
+    }
+    document.addEventListener('click', e => {
+      if (!nav.contains(e.target) && !e.composedPath().includes(toggle)) setOpen(false);
+    });
+    header.addEventListener('focusout', e => {
+      if (e.relatedTarget && !header.contains(e.relatedTarget)) setOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      const open = nav.querySelector('details[open]');
+      if (open) {
+        open.open = false;
+        open.querySelector('summary').focus();
+      } else if (nav.classList.contains('opened')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    const progress = () => header.classList.toggle('scrolled', scrollY > 8);
+    progress();
+    window.addEventListener('scroll', progress, {passive:true});
 
-    // 全站固定按钮：不依赖各页面的 header 结构
-    btn.classList.add("theme-fab");
-    document.body.appendChild(btn);
-
-    btn.addEventListener("click", function () {
-      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem(KEY, next); } catch (e) {}
-      btn.textContent = label();
-      btn.title = title();
-      btn.setAttribute("aria-label", title());
+    const theme = document.querySelector('#themeToggle');
+    function themeLabel() {
+      const dark = root.dataset.theme === 'dark';
+      theme.innerHTML = icon(dark ? 'sun' : 'moon');
+      theme.title = dark ? '切换到浅色模式' : '切换到深色模式';
+      theme.setAttribute('aria-label',theme.title);
+    }
+    themeLabel();
+    theme.onclick = () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(key,root.dataset.theme); } catch {}
+      themeLabel();
+      document.dispatchEvent(new Event('review-theme'));
+    };
+    const print = header.querySelector('.print-btn');
+    if (print) {
+      print.innerHTML = icon('print');
+      print.onclick = () => window.print();
+    }
+    const search = document.querySelector('#searchToggle');
+    search.innerHTML = icon('search') + '<span>搜索</span><kbd>Ctrl K</kbd>';
+    const dialog = document.createElement('dialog');
+    dialog.className = 'finder';
+    dialog.innerHTML = `<div class="finder-head">${icon('search')}<input type="search" aria-label="搜索课程与知识点" placeholder="搜索课程、知识点或练习" autocomplete="off"><button aria-label="关闭">${icon('close')}</button></div><div class="matches"></div>`;
+    document.body.append(dialog);
+    const input = dialog.querySelector('input');
+    const list = dialog.querySelector('.matches');
+    const records = courses.flatMap(c => [
+      ['课程概览','index.html'], ...c.modules, ...c.shortcuts, ...topicLinks(c)
+    ].map(([title, path]) => ({title, path: prefix+c.name+'/'+path, course:c.name, id:c.id})));
+    function render(quiz) {
+      const keyword = input.value.trim().toLowerCase();
+      const matches = records.filter(r => quiz ? r.title === '随机抽题' :
+        keyword ? (r.course + ' ' + r.title).toLowerCase().includes(keyword) : ['课程概览','题库练习','随机抽题'].includes(r.title));
+      list.innerHTML = matches.map(r => `<a href="${r.path}" data-subject="${r.id}"><b>${r.title}</b><span>${r.course}</span>${icon('arrow')}</a>`).join('') || '<p>未找到匹配项，可以试试课程名或章节名。</p>';
+    }
+    function openFinder(quiz = false) {
+      setOpen(false);
+      input.value = quiz ? '随机抽题' : '';
+      render(quiz);
+      dialog.showModal();
+      input.focus();
+      input.select();
+    }
+    dialog.querySelector('button').onclick = () => dialog.close();
+    dialog.addEventListener('click', e => {
+      if (e.target === dialog || e.target.closest('a')) dialog.close();
+    });
+    input.oninput = () => render(false);
+    dialog.onkeydown = e => {
+      if (e.isComposing) return;
+      if (e.key === 'Enter' && e.target === input) list.querySelector('a')?.click();
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const links = [input, ...list.querySelectorAll('a')];
+        const i = links.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1);
+        links[(i + links.length) % links.length].focus();
+      }
+    };
+    search.onclick = () => openFinder();
+    document.querySelector('#pickQuiz')?.addEventListener('click', () => openFinder(true));
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (!dialog.open) openFinder();
+      }
     });
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mount);
-  } else {
-    mount();
+  function readingTools() {
+    document.querySelectorAll('table').forEach(table => {
+      if (table.closest('.table-wrap, .quick-answers, .diagram')) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      table.before(wrap);
+      wrap.append(table);
+    });
+    document.querySelectorAll('.table-wrap').forEach(el => {
+      el.tabIndex = 0;
+      el.setAttribute('role', 'region');
+      el.setAttribute('aria-label', '表格，可横向滚动');
+    });
+    const filter = document.getElementById('filterStatus');
+    if (filter) {
+      filter.setAttribute('role','status');
+      const panel = document.getElementById('filterbar');
+      const head = panel.querySelector('.filter-head');
+      const toggle = document.createElement('button');
+      const summary = document.createElement('div');
+      summary.className = 'filter-summary';
+      toggle.className = 'filter-toggle';
+      toggle.type = 'button';
+      head.append(toggle);
+      head.after(summary);
+      const describe = () => {
+        const selected = [...panel.querySelectorAll('.chip.active[data-filter]:not([data-value="all"])')]
+          .map(el => el.firstChild.textContent.trim());
+        summary.textContent = selected.join(' · ') || '全部题目';
+      };
+      function expand(open) {
+        panel.classList.toggle('compact', !open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.innerHTML = (open ? '收起' : '展开筛选') + icon('down');
+        describe();
+      }
+      toggle.onclick = () => expand(panel.classList.contains('compact'));
+      expand(!document.body.classList.contains('cv-page'));
+      new MutationObserver(describe).observe(panel, {attributes:true,attributeFilter:['class'],subtree:true});
+      new MutationObserver(() => {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+          filter.animate([{opacity:.35},{opacity:1}], {duration:220});
+      }).observe(filter,{childList:true});
+    }
+    const bar = document.querySelector('.utilities');
+    for (const tool of document.querySelectorAll('.toc-fab, .qnav-toggle, .to-top')) {
+      if (tool.classList.contains('toc-fab')) tool.textContent = '目录';
+      if (tool.classList.contains('qnav-toggle')) tool.textContent = '题号';
+      bar.prepend(tool);
+    }
+    // Resolve legacy section URLs by chapter number after the learning routes changed.
+    function locateSection() {
+      let hash;
+      try { hash = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+      if (!hash || document.getElementById(hash) || !document.body.matches('.study')) return;
+      const chapter = /^day-\d/.test(hash) ? '14' : /^(\d+)-/.exec(hash)?.[1];
+      if (chapter) document.querySelector('.markdown :is(h2,h3)[id^="' + chapter + '-"]')?.scrollIntoView();
+    }
+    window.addEventListener('load', locateSection);
+    window.addEventListener('hashchange', locateSection);
+    const rail = document.querySelector('.qnav');
+    if (rail) {
+      const button = document.querySelector('.qnav-toggle');
+      button.setAttribute('aria-controls',rail.id);
+      const state = () => button.setAttribute('aria-expanded',String(rail.classList.contains('open')));
+      new MutationObserver(state).observe(rail, {attributes:true, attributeFilter:['class']});
+      state();
+      document.addEventListener('keydown',e => {
+        if (e.key==='Escape' && rail.classList.contains('open')) {
+          rail.querySelector('.qnav-close').click();
+          button.focus();
+        }
+      });
+    }
   }
-
-  // 打印时临时恢复浅色，避免深色背景浪费墨水
-  var printTheme = null;
-  window.addEventListener("beforeprint", function () {
-    printTheme = root.getAttribute("data-theme");
-    if (printTheme === "dark") root.removeAttribute("data-theme");
-  });
-  window.addEventListener("afterprint", function () {
-    if (printTheme === "dark") root.setAttribute("data-theme", "dark");
-    printTheme = null;
+  document.addEventListener('DOMContentLoaded', () => {
+    const active = courses.find(c => c.id === document.body.dataset.subject);
+    navigation(active);
+    if (active) buildOverview(active);
+    else buildHome();
+    readingTools();
   });
 })();

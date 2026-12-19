@@ -1,401 +1,14 @@
-﻿<!DOCTYPE html>
-<html data-version="2026-12-18.24" lang="zh-CN">
+<!doctype html>
+<html lang="zh-CN" data-version="2026-12-19.41">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>深度学习复习题目 · 全部 209 题 · 期末复习</title>
-<style>
-:root {
-  --ink: #1d2433;
-  --muted: #667085;
-  --paper: #fffdf9;
-  --bg: #f3efe7;
-  --accent: #a83a2a;
-  --accent-dark: #7f281c;
-  --blue: #1f5f8b;
-  --line: #e4ddd2;
-  --code-bg: #172033;
-  --code-ink: #e9eef7;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  color: var(--ink);
-  background:
-    radial-gradient(circle at 12% 0%, rgba(168, 58, 42, .08), transparent 32rem),
-    radial-gradient(circle at 88% 8%, rgba(31, 95, 139, .08), transparent 30rem),
-    var(--bg);
-  font-family: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
-  font-size: 17px;
-  line-height: 1.9;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { color: var(--accent); }
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 12px max(18px, calc((100vw - 1120px) / 2));
-  background: rgba(255, 253, 249, .9);
-  border-bottom: 1px solid rgba(228, 221, 210, .9);
-  backdrop-filter: blur(14px);
-}
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--ink);
-  font-weight: 800;
-  letter-spacing: .02em;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.brand::before {
-  content: "";
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 5px rgba(168, 58, 42, .12);
-}
-.topbar nav { display: flex; gap: 6px; margin-left: auto; }
-.topbar nav a {
-  padding: 7px 12px;
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-}
-.topbar nav a:hover { background: #f3ece2; color: var(--ink); }
-.topbar nav a.active { background: var(--ink); color: #fff; }
-.print-btn {
-  border: 1px solid var(--line);
-  background: #fff;
-  color: var(--ink);
-  border-radius: 999px;
-  padding: 8px 14px;
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.print-btn:hover { border-color: var(--accent); color: var(--accent); }
-.wrap { max-width: 1060px; margin: 0 auto; padding: 26px 24px 90px; }
-.hero {
-  padding: 42px 0 30px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 36px;
-}
-.kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-.kicker::before { content: ""; width: 22px; height: 2px; background: var(--accent); }
-h1 {
-  margin: 0 0 12px;
-  font-size: clamp(30px, 5vw, 48px);
-  line-height: 1.22;
-  letter-spacing: -.02em;
-}
-.lead { max-width: 760px; margin: 0; color: #4b5565; font-size: 17px; }
-.hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 20px;
-}
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(255,255,255,.6);
-  color: var(--muted);
-  font-size: 12.5px;
-  font-weight: 600;
-}
-.markdown { max-width: 900px; }
-.markdown h1 { display: none; }
-.markdown h2 {
-  margin: 2.5em 0 .9em;
-  padding-left: 15px;
-  border-left: 5px solid var(--accent);
-  font-size: 25px;
-  line-height: 1.35;
-  letter-spacing: -.01em;
-}
-.markdown h3 {
-  margin: 1.8em 0 .6em;
-  color: var(--accent-dark);
-  font-size: 19.5px;
-}
-.markdown h4 { margin: 1.5em 0 .5em; font-size: 17px; }
-.markdown p { margin: .75em 0; }
-.markdown ul, .markdown ol { margin: .6em 0 1.1em; padding-left: 1.55em; }
-.markdown li { margin: .22em 0; }
-.markdown li::marker { color: var(--accent); }
-.markdown strong { color: #121826; }
-.markdown blockquote {
-  margin: 1.4em 0;
-  padding: 15px 19px;
-  border-left: 4px solid #d99a3d;
-  border-radius: 0 12px 12px 0;
-  background: #fff7e8;
-  color: #5b4a32;
-}
-.markdown blockquote p { margin: .3em 0; white-space: pre-line; }
-.markdown .answer {
-  margin: 1.15em 0;
-  padding: 13px 17px;
-  border: 1px solid #eadfce;
-  border-left: 4px solid #b4482f;
-  border-radius: 0 11px 11px 0;
-  background: #fffdf9;
-}
-.markdown .answer strong { color: #9f3a26; }
-.markdown hr { border: 0; border-top: 1px solid var(--line); margin: 2.4em 0; }
-.markdown table {
-  width: 100%;
-  margin: 1.2em 0 1.6em;
-  border-collapse: collapse;
-  border: 1px solid var(--line);
-  background: #fff;
-  font-size: 14px;
-  line-height: 1.55;
-  box-shadow: 0 8px 24px rgba(29, 36, 51, .04);
-}
-.markdown th {
-  padding: 9px 10px;
-  background: #263247;
-  color: #fff;
-  font-weight: 700;
-  text-align: center;
-  border: 1px solid #263247;
-}
-.markdown td {
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  text-align: center;
-  vertical-align: top;
-}
-.markdown tbody tr:nth-child(even) td { background: #fbf7f0; }
-.markdown code {
-  padding: .14em .38em;
-  border-radius: 5px;
-  background: #f0e9df;
-  color: #8b2f22;
-  font-family: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: .88em;
-}
-.markdown pre {
-  margin: 1.2em 0 1.5em;
-  padding: 17px 19px;
-  overflow: auto;
-  border-radius: 13px;
-  background: var(--code-bg);
-  color: var(--code-ink);
-  box-shadow: 0 14px 34px rgba(23, 32, 51, .14);
-  line-height: 1.65;
-}
-.markdown pre code {
-  padding: 0;
-  background: transparent;
-  color: inherit;
-  font-size: 13.5px;
-}
-.markdown img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin: 1.3em auto;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  box-shadow: 0 10px 28px rgba(29, 36, 51, .08);
-}
-.markdown .question {
-  margin-top: 1.65em;
-  padding-top: 1.25em;
-  border-top: 1px dashed #ddd2c3;
-}
-.markdown .qnum {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 34px;
-  height: 28px;
-  margin-right: 7px;
-  border-radius: 7px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 800;
-}
-mjx-container {
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  font-size: 1.03em !important;
-}
-.to-top {
-  position: fixed;
-  right: 22px;
-  bottom: 22px;
-  z-index: 20;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: #fff;
-  color: var(--ink);
-  font-size: 18px;
-  cursor: pointer;
-  box-shadow: 0 8px 24px rgba(29, 36, 51, .14);
-  opacity: 0;
-  pointer-events: none;
-  transition: .2s ease;
-}
-.to-top.show { opacity: 1; pointer-events: auto; }
-.footer {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 22px 0 0;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 12.5px;
-}
-.footer a { color: var(--accent-dark); text-decoration: none; }
-.footer a:hover { text-decoration: underline; }
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  margin: 30px 0 18px;
-}
-.card {
-  display: block;
-  padding: 24px 24px 20px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: #fff;
-  color: var(--ink);
-  text-decoration: none;
-  box-shadow: 0 12px 30px rgba(29, 36, 51, .06);
-  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
-}
-.card:hover { transform: translateY(-3px); border-color: #cbb8a3; box-shadow: 0 18px 44px rgba(29, 36, 51, .11); color: var(--ink); }
-.card .num { color: var(--accent); font-size: 13px; font-weight: 800; letter-spacing: .12em; }
-.card h2 { margin: 8px 0 8px; font-size: 25px; }
-.card p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.7; }
-.card .go { display: inline-block; margin-top: 16px; color: var(--accent); font-weight: 800; font-size: 14px; }
-.note {
-  margin-top: 28px;
-  padding: 18px 20px;
-  border: 1px solid #ecd9bd;
-  border-radius: 14px;
-  background: #fff8ea;
-  color: #5b4a32;
-  font-size: 14.5px;
-}
-@media (max-width: 760px) {
-  body { font-size: 16px; }
-  .topbar { gap: 8px; padding: 10px 14px; }
-  .brand { font-size: 14px; }
-  .topbar nav a { padding: 6px 8px; font-size: 12.5px; }
-  .print-btn { display: none; }
-  .wrap { padding: 18px 16px 70px; }
-  .hero { padding-top: 28px; }
-  .markdown table { display: block; overflow-x: auto; white-space: nowrap; }
-  .cards { grid-template-columns: 1fr; }
-}
-@media print {
-  body { background: #fff; font-size: 11.5pt; }
-  .topbar, .to-top, .print-btn, .hero-meta { display: none !important; }
-  .wrap { max-width: none; padding: 0; }
-  .hero { padding-top: 0; }
-  .markdown { max-width: none; }
-  .markdown h2, .markdown h3 { break-after: avoid; }
-  .markdown table, .markdown pre, .markdown img { break-inside: avoid; }
-  .markdown pre { white-space: pre-wrap; }
-  a { color: inherit; text-decoration: none; }
-}
-
-.markdown article.qcard { border:1px solid #e5e0d6; border-radius:10px; background:#fff; margin:13px 0; overflow:hidden; }
-.markdown article.qcard .qhead { padding:10px 14px; display:flex; gap:8px; align-items:center; background:#fbf8f1; border-bottom:1px solid #e5e0d6; }
-.markdown article.qcard .qbody { padding:11px 16px 14px; }
-.markdown .qno { font:600 12px/1.4 ui-monospace,Consolas,monospace; color:#8a3e1f; background:#f2e4dc; padding:2px 6px; border-radius:4px; }
-.markdown .badge { font-size:12px; color:#fff; background:#a64b2a; padding:2px 7px; border-radius:4px; }
-.markdown details.reveal { margin-top:9px; border-top:1px dashed #ded6c8; padding-top:8px; }
-.markdown details.reveal > summary { cursor:pointer; color:#8a3e1f; font-weight:600; font-size:14px; list-style:none; }
-.markdown details.reveal > summary::-webkit-details-marker { display:none; }
-.markdown details.reveal > summary::before { content:"▸ "; }
-.markdown details.reveal[open] > summary::before { content:"▾ "; }
-.markdown .section-hint { background:#f7f3ea; border-left:3px solid #c49a5a; padding:8px 12px; font-size:14px; margin:10px 0 6px; }
-
-
-/* ---- 右侧题号目录 ---- */
-body.qrail-page{padding-right:0}
-.qnav{position:fixed;z-index:85;top:88px;right:20px;width:252px;max-height:calc(100vh - 112px);overflow:auto;padding:13px 12px 15px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px rgba(30,50,45,.12);backdrop-filter:blur(10px);scrollbar-width:thin}
-.qnav-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
-.qnav-title{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800}
-.qnav-close{display:none;border:0;background:transparent;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;padding:2px 4px}
-.qnav-scroll{display:block}
-.qnav a{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:26px;padding:0 4px;margin:2px 1px;border:1px solid #e4ece9;border-radius:7px;background:#fff;color:var(--muted);font-size:11px;font-weight:600;line-height:1;text-decoration:none;font-variant-numeric:tabular-nums}
-.qnav a:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft,#f5f9f8)}
-.qnav a.active{background:var(--accent);border-color:var(--accent);color:#fff}
-.qnav-sep{display:block;margin:10px 0 4px;padding-top:8px;border-top:1px dashed #e4ece9;font-size:9.5px;color:var(--muted);letter-spacing:.08em;font-weight:700}
-.qnav-sep:first-child{margin-top:0;padding-top:0;border-top:0}
-.qnav-toggle{display:none}
-.qcard,h2{scroll-margin-top:92px}
-@media(max-width:1439px){
-  body.qrail-page{padding-right:0}
-  .qnav{display:none;top:auto;right:12px;bottom:14px;left:12px;width:auto;max-height:58vh;border-radius:16px;padding:14px}
-  .qnav.open{display:block}
-  .qnav-close{display:inline-flex}
-  .qnav-toggle{display:inline-flex;position:fixed;right:16px;bottom:18px;z-index:90;align-items:center;justify-content:center;padding:10px 15px;border:1px solid var(--line);border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:12px;font-weight:800;box-shadow:0 8px 22px rgba(30,50,45,.25);cursor:pointer}
-}
-@media print{body.qrail-page{padding-right:0}.qnav,.qnav-toggle{display:none!important}}
-
-/* ==== unified bank filters & new-card answers ==== */
-.filterbar{margin:0 0 28px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(80,40,30,.04)}
-.filter-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding-bottom:10px;border-bottom:1px dashed var(--line)}
-.filter-title{font-weight:800;color:var(--ink);font-size:15px}
-.filter-hint{color:var(--muted);font-size:12.5px}
-.filter-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed #eee7db}
-.filter-label{flex:none;width:52px;color:var(--muted);font-size:12.5px;font-weight:700;padding-top:6px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;padding:6px 11px;font:inherit;font-size:12.5px;cursor:pointer;transition:.15s}
-.chip:hover{border-color:var(--accent);color:var(--accent)}
-.chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
-.chip em{font-style:normal;opacity:.65;font-size:11.5px;margin-left:2px}
-.filter-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;padding-top:12px;color:var(--muted);font-size:12.5px}
-.filter-reset{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
-.filter-reset:hover{color:var(--accent);border-color:var(--accent)}
-.qsection[hidden],.qcard[hidden],.qnav a[hidden],.qnav-sep[hidden]{display:none!important}
-.qtag{margin-left:auto;color:var(--muted);font-size:11.5px;background:#f7f3ea;border:1px solid #eee5d5;border-radius:999px;padding:2px 8px;white-space:nowrap}
-.qcard .ans{margin:10px 0 0;padding:10px 12px;background:#f1f8f4;border-left:3px solid var(--teal);border-radius:8px;color:var(--ink-soft);font-size:14px}
-.qcard .ans b{color:var(--teal-deep)}
-.qcard .hook{margin-top:8px;padding:8px 11px;background:#fbf7ec;border:1px dashed #e8dcc4;border-radius:8px;color:#6b5a35;font-size:12.5px}
-.qcard .opts{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;margin:11px 0 4px}
-.qcard .opt{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.6;color:var(--ink-soft)}
-.qcard .opt b{color:var(--brick);flex:none;font-weight:800}
-@media(max-width:700px){.qcard .opts{grid-template-columns:1fr}.filter-row{flex-direction:column;gap:6px}.filter-label{width:auto;padding-top:0}}
-
-</style>
+<title>题库练习 · 深度学习 · Final Review</title>
+<meta name="description" content="209 道题，含 28 道填空、90 道单选、48 道多选和 43 道判断。">
+<link rel="stylesheet" href="../theme.css?v=2026-12-19.41">
+<script src="../courses.js?v=2026-12-19.41"></script>
+<script src="../theme.js?v=2026-12-19.41"></script>
+<script src="../practice.js?v=2026-12-19.41"></script>
 <script>
 window.MathJax = {
   tex: {
@@ -408,32 +21,25 @@ window.MathJax = {
 };
 </script>
 <script defer src="_assets/tex-svg.js"></script>
-<link rel="stylesheet" href="../theme.css?v=2026-12-18.24">
-<script src="../theme.js?v=2026-12-18.24"></script>
 </head>
-<body>
-<header class="topbar">
-  <a class="brand" href="../index.html">深度学习 · 期末复习</a>
-  <nav>
-    <a href="index.html">入口</a>
-    <a href="00_知识点体系.html">知识点</a>
-    <a href="01_复习题目.html" class="active">题目</a>
-    <a href="02_参考答案与解析.html">答案与解析</a>
-  <a href="05_动手学深度学习.html">教材</a>
-  <a href="04_复习计划.html">计划</a><a href="06_随机抽题.html">抽题</a>
-</nav>
-  <button class="print-btn" type="button" onclick="window.print()">打印 / 存 PDF</button>
+<body class="bank qrail-page workspace" data-subject="learning">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="shell bar">
+    <a class="brand" href="../index.html" aria-label="Final Review 首页"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Final Review</a>
+    <nav id="siteNav" aria-label="主导航"></nav>
+    <div class="utilities">
+      <button id="searchToggle" aria-label="搜索课程与知识点"></button>
+      <button type="button" class="print-btn" title="打印或存为 PDF" aria-label="打印或存为 PDF"></button><button id="themeToggle" aria-label="切换主题"></button>
+      <button id="navToggle" aria-label="打开菜单" aria-controls="siteNav"></button>
+    </div>
+  </div>
 </header>
-<main class="wrap">
-  <section class="hero">
-    <div class="kicker">期末机试 · 全部题库</div>
-    <h1>深度学习复习题目</h1>
-    <p class="lead">共 209 题：28 填空、90 单选、48 多选、43 判断。四份来源题库的选择、判断、填空已去重合并；题干和选项直接显示，答案折叠。可按题型或知识点筛选练习。</p>
-    <div class="hero-meta"><span class="chip">209 题</span><span class="chip">11 个知识点</span><span class="chip">4 种题型</span><span class="chip">答案折叠</span></div>
-  </section>
+<main id="main" class="wrap">
+  <section class="page-heading"><a href="index.html">深度学习</a><h1>题库练习</h1><p>209 道题，含 28 道填空、90 道单选、48 道多选和 43 道判断。</p></section>
   <article class="markdown" id="bank">
 <div class="filterbar" id="filterbar">
-  <div class="filter-head"><span class="filter-title">筛选练习</span><span class="filter-hint">题型和知识点可以叠加；选“全部”恢复。</span></div>
+  <div class="filter-head"><span class="filter-title">筛选条件</span><span class="filter-hint">题型和知识点可以叠加；选“全部”恢复。</span></div>
   <div class="filter-row"><span class="filter-label">题型</span><div class="chips"><button class="chip active" type="button" data-filter="type" data-value="all" aria-pressed="true">全部 <em>209</em></button>
 <button class="chip" type="button" data-filter="type" data-value="fill" aria-pressed="false">填空 <em>28</em></button>
 <button class="chip" type="button" data-filter="type" data-value="single" aria-pressed="false">单选 <em>90</em></button>
@@ -511,7 +117,7 @@ output = model(input_tensor)</code></pre><p>请根据上述代码的参数设置
 <article class="qcard" data-type="single" data-topic="basic" data-seq="4"><div class="qhead"><span class="qno">单4</span><span class="badge">单选</span><span class="qtag">基础与实验常识</span></div><div class="qbody"><p>以下哪种优化算法是深度学习中默认的求解算法？</p><div class="opts"><div class="opt"><b>A</b><span>牛顿法</span></div><div class="opt"><b>B</b><span>小批量随机梯度下降</span></div><div class="opt"><b>C</b><span>坐标下降法</span></div><div class="opt"><b>D</b><span>共轭梯度法</span></div></div><details class="reveal"><summary>查看答案与解析</summary><div class="ans"><b>答案：</b>B</div><div class="exp"><b>解析：</b>小批量随机梯度下降（mini-batch SGD）是深度学习默认优化算法；牛顿法、共轭梯度法需要二阶信息，坐标下降不是默认。</div><div class="hook"><b>记忆钩子：</b>实验课：Anaconda 管环境，PyTorch 写模型；目标函数度量好坏，优化算法搜参数。</div></details></div></article>
 <article class="qcard" data-type="single" data-topic="tensor" data-seq="5"><div class="qhead"><span class="qno">单5</span><span class="badge">单选</span><span class="qtag">张量与广播</span></div><div class="qbody"><p>独热编码（One-hot encoding）的主要作用是？</p><div class="opts"><div class="opt"><b>A</b><span>压缩特征维度</span></div><div class="opt"><b>B</b><span>将类别特征转换为数值特征</span></div><div class="opt"><b>C</b><span>加速模型训练</span></div><div class="opt"><b>D</b><span>提高模型精度</span></div></div><details class="reveal"><summary>查看答案与解析</summary><div class="ans"><b>答案：</b>B。</div><div class="exp"><b>解析：</b>独热编码把 <span class="math inline">\(K\)</span> 个互斥类别映射为长度为 <span class="math inline">\(K\)</span> 的 0/1 向量（如类别 2 → <code>[0,1,0]</code>），作用是把<strong>非数值的类别特征转成数值特征</strong>，使模型可以参与运算。它不会压缩维度（反而把 1 维扩成 <span class="math inline">\(K\)</span> 维），也不直接加速训练或提升精度。</div></details></div></article>
 <article class="qcard" data-type="single" data-topic="tensor" data-seq="6"><div class="qhead"><span class="qno">单6</span><span class="badge">单选</span><span class="qtag">张量与广播</span></div><div class="qbody"><p>PyTorch 中创建一个形状为 <span class="math inline">\((2,3)\)</span> 的全零张量的正确代码是？</p><div class="opts"><div class="opt"><b>A</b><span><code>torch.zeros(2,3)</code></span></div><div class="opt"><b>B</b><span><code>torch.Zeros(2,3)</code></span></div><div class="opt"><b>C</b><span><code>torch.zeros([2,3])</code></span></div><div class="opt"><b>D</b><span><code>torch.create_zeros(2,3)</code></span></div></div><details class="reveal"><summary>查看答案与解析</summary><div class="ans"><b>答案：</b>A。</div><div class="exp"><b>解析：</b>PyTorch 创建全零张量的接口是 <code>torch.zeros(*size)</code>，<code>torch.zeros(2,3)</code> 与 <code>torch.zeros((2,3))</code> 均得到形状 <span class="math inline">\((2,3)\)</span> 的全零张量。B 大小写错误（无 <code>torch.Zeros</code>），D 无此函数。
-说明：选项 C 的 <code>torch.zeros([2,3])</code> 在 PyTorch 中同样可以执行（接受 list/tuple 形式的 size），本题按“最标准写法”取 A，考试时以 A 为准。</div></details></div></article>
+说明：选项 C 的 <code>torch.zeros([2,3])</code> 在 PyTorch 中同样可以执行（接受 list/tuple 形式的 size），本题按“最标准写法”取 A。</div></details></div></article>
 <article class="qcard" data-type="single" data-topic="tensor" data-seq="7"><div class="qhead"><span class="qno">单7</span><span class="badge">单选</span><span class="qtag">张量与广播</span></div><div class="qbody"><p>在使用 NumPy 或 PyTorch 进行张量运算时，下列哪组形状（Shape）的两个张量无法通过广播机制进行逐元素相加？</p><div class="opts"><div class="opt"><b>A</b><span><span class="math inline">\((4,3)\)</span> 和 <span class="math inline">\((3,)\)</span></span></div><div class="opt"><b>B</b><span><span class="math inline">\((2,1,6)\)</span> 和 <span class="math inline">\((8,6)\)</span></span></div><div class="opt"><b>C</b><span><span class="math inline">\((5,3)\)</span> 和 <span class="math inline">\((5,)\)</span></span></div><div class="opt"><b>D</b><span><span class="math inline">\((3,1)\)</span> 和 <span class="math inline">\((1,4)\)</span></span></div></div><details class="reveal"><summary>查看答案与解析</summary><div class="ans"><b>答案：</b>C。</div><div class="exp"><b>解析：</b>广播从<strong>最后一维</strong>开始向前对齐，每一维必须满足“相等，或其中一个为 1”。
 A：<span class="math inline">\((4,3)\)</span> 与 <span class="math inline">\((3,)\)</span> → <span class="math inline">\((4,3)\)</span> 与 <span class="math inline">\((1,3)\)</span>，末维 3=3，可广播；
 B：<span class="math inline">\((2,1,6)\)</span> 与 <span class="math inline">\((8,6)\)</span> → 补成 <span class="math inline">\((2,1,6)\)</span> 与 <span class="math inline">\((1,8,6)\)</span>，逐维 <span class="math inline">\(2/1\)</span>、<span class="math inline">\(1/8\)</span>、<span class="math inline">\(6/6\)</span> 均兼容，可广播为 <span class="math inline">\((2,8,6)\)</span>；
@@ -557,7 +163,7 @@ def train_one_epoch(dataloader, model, loss_fn, optimizer):
 <article class="qcard" data-type="single" data-topic="autograd" data-seq="24"><div class="qhead"><span class="qno">单24</span><span class="badge">单选</span><span class="qtag">自动微分与梯度</span></div><div class="qbody"><p>f(a)=a²在a=2处的导数值是多少？</p><div class="opts"><div class="opt"><b>A</b><span>2</span></div><div class="opt"><b>B</b><span>4</span></div><div class="opt"><b>C</b><span>5</span></div><div class="opt"><b>D</b><span>10</span></div></div><details class="reveal"><summary>查看答案与解析</summary><div class="ans"><b>答案：</b>B</div><div class="exp"><b>解析：</b>\(f'(a)=2a\)，代入 \(a=2\) 得 4。</div><div class="hook"><b>记忆钩子：</b>backward 从标量开始；.grad 会累加；no_grad 只关闭记录，不改变前向。</div></details></div></article>
 <article class="qcard" data-type="single" data-topic="data" data-seq="25"><div class="qhead"><span class="qno">单25</span><span class="badge">单选</span><span class="qtag">数据与训练流程</span></div><div class="qbody"><p>小批量随机梯度下降中，批量大小 <span class="math inline">\(b\)</span> 的选择应考虑？</p><div class="opts"><div class="opt"><b>A</b><span>越大越好</span></div><div class="opt"><b>B</b><span>越小越好</span></div><div class="opt"><b>C</b><span>平衡计算效率和梯度稳定性</span></div><div class="opt"><b>D</b><span>等于样本总数</span></div></div><details class="reveal"><summary>查看答案与解析</summary><div class="ans"><b>答案：</b>C。</div><div class="exp"><b>解析：</b>批量大小 <span class="math inline">\(b\)</span> 是一个典型的“效率—稳定性”权衡。<span class="math inline">\(b\)</span> 越小，单个 batch 的梯度是对全量梯度的噪声估计，方差大、更新方向抖动；<span class="math inline">\(b\)</span> 越大，梯度估计越稳定，但单次迭代的计算与显存开销越大，且参数更新次数变少。因此要平衡计算效率与梯度稳定性，实践中常用 16–256。D 错在只有全批量梯度下降才等于样本总数。</div></details></div></article>
 <article class="qcard" data-type="single" data-topic="data" data-seq="26"><div class="qhead"><span class="qno">单26</span><span class="badge">单选</span><span class="qtag">数据与训练流程</span></div><div class="qbody"><p>在 PyTorch 中，以下哪个类用于定义自定义数据集时必须实现的方法不包括？</p><div class="opts"><div class="opt"><b>A</b><span><code>__init__</code></span></div><div class="opt"><b>B</b><span><code>__getitem__</code></span></div><div class="opt"><b>C</b><span><code>__len__</code></span></div><div class="opt"><b>D</b><span><code>__iter__</code></span></div></div><details class="reveal"><summary>查看答案与解析</summary><div class="ans"><b>答案：</b>D。</div><div class="exp"><b>解析：</b>自定义数据集需继承 <code>torch.utils.data.Dataset</code> 并实现三个方法：<code>__init__</code>（初始化、记录路径或数据）、<code>__getitem__</code>（按索引返回一个样本）、<code>__len__</code>（返回样本总数）。<code>__iter__</code> 不是必须实现的，DataLoader 会通过索引采样，不要求数据集本身可迭代。</div></details></div></article>
-<article class="qcard" data-type="single" data-topic="data" data-seq="27"><div class="qhead"><span class="qno">单27</span><span class="badge">单选</span><span class="qtag">数据与训练流程</span></div><div class="qbody"><p>已知线性回归模型y = wx + b，现有样本x=2, y=5，若w=1, b=2，则该样本的平方损失为？</p><div class="opts"><div class="opt"><b>A</b><span>0.5</span></div><div class="opt"><b>B</b><span>1</span></div><div class="opt"><b>C</b><span>2</span></div><div class="opt"><b>D</b><span>0.5*(5-4)^2=0.5</span></div></div><details class="reveal"><summary>查看答案与解析</summary><div class="ans"><b>答案：</b>D</div><div class="exp"><b>解析：</b>先算预测值：<span class="math inline">\(\hat y=wx+b=1\times2+2=4\)</span>；残差 <span class="math inline">\(y-\hat y=5-4=1\)</span>。按标准平方损失 <span class="math inline">\(L=(y-\hat y)^2\)</span>，结果是 1（B）。本题原答案 D 采用的是带 <span class="math inline">\(\frac12\)</span> 系数的约定 <span class="math inline">\(L=\frac12(y-\hat y)^2\)</span>，所以 <span class="math inline">\(\frac12(5-4)^2=0.5\)</span>。题目把“平方损失”和“1/2 平方损失”混用了：考试按老师口径选 D，但要知道标准定义下 B 也成立。</div><div class="hook"><b>记忆钩子：</b>平方损失先算残差再平方；带 1/2 的版本只是求导方便，别和标准 MSE 混。</div></details></div></article>
+<article class="qcard" data-type="single" data-topic="data" data-seq="27"><div class="qhead"><span class="qno">单27</span><span class="badge">单选</span><span class="qtag">数据与训练流程</span></div><div class="qbody"><p>已知线性回归模型y = wx + b，现有样本x=2, y=5，若w=1, b=2，则该样本的平方损失为？</p><div class="opts"><div class="opt"><b>A</b><span>0.5</span></div><div class="opt"><b>B</b><span>1</span></div><div class="opt"><b>C</b><span>2</span></div><div class="opt"><b>D</b><span>0.5*(5-4)^2=0.5</span></div></div><details class="reveal"><summary>查看答案与解析</summary><div class="ans"><b>答案：</b>D</div><div class="exp"><b>解析：</b>先算预测值：<span class="math inline">\(\hat y=wx+b=1\times2+2=4\)</span>；残差 <span class="math inline">\(y-\hat y=5-4=1\)</span>。按标准平方损失 <span class="math inline">\(L=(y-\hat y)^2\)</span>，结果是 1（B）。本题原答案 D 采用的是带 <span class="math inline">\(\frac12\)</span> 系数的约定 <span class="math inline">\(L=\frac12(y-\hat y)^2\)</span>，所以 <span class="math inline">\(\frac12(5-4)^2=0.5\)</span>。题目把“平方损失”和“1/2 平方损失”混用了：原题按半平方损失取 D，按标准平方损失定义则 B 也成立。</div><div class="hook"><b>记忆钩子：</b>平方损失先算残差再平方；带 1/2 的版本只是求导方便，别和标准 MSE 混。</div></details></div></article>
 <article class="qcard" data-type="single" data-topic="data" data-seq="28"><div class="qhead"><span class="qno">单28</span><span class="badge">单选</span><span class="qtag">数据与训练流程</span></div><div class="qbody"><p>单层感知机学习的损失函数是所有______样本到超平面距离的总和。</p><div class="opts"><div class="opt"><b>A</b><span>测试集</span></div><div class="opt"><b>B</b><span>训练集</span></div><div class="opt"><b>C</b><span>错误分类</span></div><div class="opt"><b>D</b><span>正确分类</span></div></div><details class="reveal"><summary>查看答案与解析</summary><div class="ans"><b>答案：</b>C</div><div class="exp"><b>解析：</b>感知机只惩罚误分类样本，损失是所有误分类点到超平面距离的总和；正确分类点不产生损失。</div><div class="hook"><b>记忆钩子：</b>batch 是一步，epoch 是一遍；训练三步：zero_grad → backward → step。</div></details></div></article>
 <article class="qcard" data-type="single" data-topic="data" data-seq="29"><div class="qhead"><span class="qno">单29</span><span class="badge">单选</span><span class="qtag">数据与训练流程</span></div><div class="qbody"><p>感知机训练算法中，当样本被误分类时，权重更新公式是什么？</p><div class="opts"><div class="opt"><b>A</b><span>w←w+ηy_i x_i</span></div><div class="opt"><b>B</b><span>w←w-ηy_i x_i</span></div><div class="opt"><b>C</b><span>w←ηy_i x_i</span></div><div class="opt"><b>D</b><span>w←w+ηx_i</span></div></div><details class="reveal"><summary>查看答案与解析</summary><div class="ans"><b>答案：</b>A</div><div class="exp"><b>解析：</b>误分类时沿负梯度方向更新：\(w\leftarrow w+\eta y_i x_i\)，其中 \(y_i\in\{-1,+1\}\)。</div><div class="hook"><b>记忆钩子：</b>batch 是一步，epoch 是一遍；训练三步：zero_grad → backward → step。</div></details></div></article>
 <article class="qcard" data-type="single" data-topic="linear" data-seq="30"><div class="qhead"><span class="qno">单30</span><span class="badge">单选</span><span class="qtag">线性模型</span></div><div class="qbody"><p>线性回归的闭式解（closed-form solution）公式是？</p><div class="opts"><div class="opt"><b>A</b><span><span class="math inline">\(w^*=(X^{\mathsf T}X)^{-1}X^{\mathsf T}y\)</span></span></div><div class="opt"><b>B</b><span><span class="math inline">\(w^*=X^{\mathsf T}(y-Xw)\)</span></span></div><div class="opt"><b>C</b><span><span class="math inline">\(w^*=\arg\min\|y-Xw\|\)</span></span></div><div class="opt"><b>D</b><span><span class="math inline">\(w^*=y/X\)</span></span></div></div><details class="reveal"><summary>查看答案与解析</summary><div class="ans"><b>答案：</b>A。</div><div class="exp"><b>解析：</b>线性回归最小化 <span class="math inline">\(\|y-Xw\|^2\)</span>，对 <span class="math inline">\(w\)</span> 求导令其为零得正规方程 <span class="math inline">\(X^{\mathsf T}Xw=X^{\mathsf T}y\)</span>，当 <span class="math inline">\(X^{\mathsf T}X\)</span> 可逆时 <span class="math inline">\(w^*=(X^{\mathsf T}X)^{-1}X^{\mathsf T}y\)</span>。B 是梯度表达式而不是解，C 是最小化问题的写法而非闭式解，D 只在 <span class="math inline">\(X\)</span> 为标量时成立。</div></details></div></article>
@@ -1323,9 +929,9 @@ print(f&quot;Final Output Shape: {output.shape}&quot;)
 <article class="qcard" data-type="judge" data-topic="cnn" data-seq="43"><div class="qhead"><span class="qno">判43</span><span class="badge">判断</span><span class="qtag">CNN与池化</span></div><div class="qbody"><p>彩色图像转换为灰度图会丢失通道信息。</p><details class="reveal"><summary>查看答案与解析</summary><div class="ans"><b>答案：</b>正确</div><div class="exp"><b>解析：</b>彩色图像包含 R、G、B 三个颜色通道，转换为单通道灰度图后会丢失原有的多通道色彩信息。</div><div class="hook"><b>记忆钩子：</b>卷积/池化输出 floor((H+2p-k)/s)+1；池化不改变通道数且做下采样；1×1 卷积融合通道。</div></details></div></article>
 </section>
 </article>
-  <footer class="footer">知识点：<a href="00_知识点体系.html">00_知识点体系.html</a> · 全部答案已折叠在本题库；<a href="02_参考答案与解析.html">02 为原 82 题答案册</a> · 原始资料：深度学习(1).doc</footer>
+  <footer class="shell footer"><span>深度学习</span><a href="index.html">返回课程概览</a></footer>
 </main>
-<button class="to-top" id="toTop" type="button" title="回到顶部">↑</button>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
 <script>
 (function () {
   var btn = document.getElementById('toTop');
@@ -1335,7 +941,7 @@ print(f&quot;Final Output Shape: {output.shape}&quot;)
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-  btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
   window.addEventListener('load', function () {
     if (!window.MathJax || !window.MathJax.startup) {
       var s = document.createElement('script');
@@ -1453,7 +1059,7 @@ print(f&quot;Final Output Shape: {output.shape}&quot;)
   update();
 
   if (location.hash) {
-    const target = document.getElementById(location.hash.slice(1));
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (target) setTimeout(() => target.scrollIntoView({ block: 'start' }), 80);
   }
 })();
@@ -1576,7 +1182,7 @@ print(f&quot;Final Output Shape: {output.shape}&quot;)
 }
 </style>
 
-<script src="../update.js?v=2026-12-18.24"></script>
+<script src="../update.js?v=2026-12-19.41"></script>
 
 <script>
 /* 题库页：每道题都可以收藏，和随机抽题页共用同一份 localStorage 数据 */

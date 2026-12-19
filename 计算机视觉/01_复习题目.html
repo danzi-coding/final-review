@@ -1,643 +1,37 @@
-<!DOCTYPE html>
-<html data-version="2026-12-18.24" lang="zh-CN">
+<!doctype html>
+<html lang="zh-CN" data-version="2026-12-19.41">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>计算机视觉复习题目 · 全部 243 条 · 期末复习</title>
-<style>
-:root {
-  --ink: #172133;
-  --ink-soft: #2c394f;
-  --muted: #5f6c82;
-  --paper: #fcfdff;
-  --bg: #f1f4fa;
-  --accent: #2b4c8c;
-  --accent-dark: #1d3566;
-  --accent-soft: #e8eefb;
-  --brick: #2b4c8c;
-  --teal: #1b7862;
-  --teal-deep: #125646;
-  --gold: #a6711f;
-  --soft: #f4f7fc;
-  --line: #dbe2f0;
-  --code-bg: #141d2e;
-  --code-ink: #e8effa;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  color: var(--ink);
-  background:
-    radial-gradient(circle at 12% 0%, rgba(43, 76, 140, .09), transparent 34rem),
-    radial-gradient(circle at 88% 8%, rgba(27, 120, 98, .07), transparent 32rem),
-    var(--bg);
-  font-family: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 16.5px;
-  line-height: 1.85;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { color: var(--accent-dark); }
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 12px max(18px, calc((100vw - 1120px) / 2));
-  background: rgba(252, 253, 255, .88);
-  border-bottom: 1px solid rgba(219, 226, 240, .92);
-  backdrop-filter: blur(16px);
-}
-.topbar-inner { display: flex; align-items: center; gap: 18px; width: 100%; }
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--ink);
-  font-weight: 800;
-  letter-spacing: .01em;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.brand::before {
-  content: "";
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), #4f79cc);
-  box-shadow: 0 0 0 5px rgba(43, 76, 140, .14);
-}
-.brand em { font-style: normal; color: var(--muted); font-weight: 500; }
-.topbar nav { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
-.topbar nav a {
-  padding: 7px 13px;
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-}
-.topbar nav a:hover { background: var(--accent-soft); color: var(--accent-dark); }
-.topbar nav a.active { background: var(--ink); color: #fff; }
-.print-btn {
-  border: 1px solid var(--line);
-  background: #fff;
-  color: var(--ink);
-  border-radius: 999px;
-  padding: 8px 14px;
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.print-btn:hover { border-color: var(--accent); color: var(--accent); }
-.wrap { max-width: 1060px; margin: 0 auto; padding: 26px 24px 90px; }
-.hero {
-  padding: 40px 0 28px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 32px;
-}
-.kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
-  color: var(--accent);
-  font-size: 12.5px;
-  font-weight: 800;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-.kicker::before { content: ""; width: 22px; height: 2px; background: var(--accent); border-radius: 2px; }
-h1 {
-  margin: 0 0 12px;
-  font-size: clamp(30px, 4.8vw, 46px);
-  line-height: 1.2;
-  letter-spacing: -.025em;
-}
-.lead { max-width: 780px; margin: 0; color: #4a576d; font-size: 16.5px; line-height: 1.82; }
-.hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .72);
-  color: var(--muted);
-  font-size: 12.5px;
-  font-weight: 600;
-}
-.footer {
-  max-width: 1060px;
-  margin: 34px auto 0;
-  padding: 22px 0 0;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 13px;
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
-.footer a:hover { text-decoration: underline; }
-.to-top {
-  position: fixed;
-  right: 22px;
-  bottom: 22px;
-  z-index: 30;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: #fff;
-  color: var(--accent);
-  font-size: 18px;
-  cursor: pointer;
-  box-shadow: 0 8px 24px rgba(23, 33, 51, .14);
-  opacity: 0;
-  pointer-events: none;
-  transition: .2s ease;
-}
-.to-top.show { opacity: 1; pointer-events: auto; }
-.note {
-  margin-top: 26px;
-  padding: 18px 22px;
-  border: 1px solid #d5e0f4;
-  border-left: 4px solid var(--accent);
-  border-radius: 14px;
-  background: #f5f8ff;
-  color: #354769;
-  font-size: 14px;
-  line-height: 1.8;
-}
-.note strong { color: var(--accent-dark); }
-.img-lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: rgba(10, 15, 24, .82);
-  backdrop-filter: blur(4px);
-  cursor: zoom-out;
-}
-.img-lightbox[hidden] { display: none !important; }
-.img-lightbox img {
-  max-width: min(94vw, 1100px);
-  max-height: 90vh;
-  border-radius: 12px;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, .55);
-  background: #fff;
-  cursor: default;
-}
-.img-lightbox-close {
-  position: fixed;
-  top: 18px;
-  right: 22px;
-  width: 40px;
-  height: 40px;
-  border: 1px solid rgba(255, 255, 255, .28);
-  border-radius: 50%;
-  background: rgba(18, 26, 40, .78);
-  color: #fff;
-  font-size: 22px;
-  line-height: 1;
-  cursor: pointer;
-}
-.zoomable-img {
-  cursor: zoom-in;
-  display: block;
-  max-width: min(100%, 620px);
-  height: auto;
-  margin: 12px auto;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 8px 24px rgba(23, 33, 51, .08);
-  transition: transform .18s ease, box-shadow .18s ease;
-}
-.zoomable-img:hover {
-  transform: scale(1.01);
-  box-shadow: 0 12px 30px rgba(23, 33, 51, .16);
-}
-@media (max-width: 760px) {
-  body { font-size: 15.5px; }
-  .topbar { gap: 8px; padding: 10px 14px; }
-  .brand { font-size: 14px; }
-  .topbar nav a { padding: 6px 9px; font-size: 12.5px; }
-  .print-btn { display: none; }
-  .wrap { padding: 18px 16px 70px; }
-  .hero { padding-top: 26px; }
-}
-@media print {
-  body { background: #fff; font-size: 11pt; }
-  .topbar, .to-top, .print-btn, .hero-meta, .img-lightbox { display: none !important; }
-  .wrap { max-width: none; padding: 0; }
-}
+<title>题库练习 · 计算机视觉 · Final Review</title>
+<meta name="description" content="190 道客观题、43 道简答题，另有 9 项实验和 1 项综述。可按模块、题型与章节交叉筛选。">
+<link rel="stylesheet" href="../theme.css?v=2026-12-19.41">
+<script src="../courses.js?v=2026-12-19.41"></script>
+<script src="../theme.js?v=2026-12-19.41"></script>
+<script src="../practice.js?v=2026-12-19.41"></script>
 
-.markdown { max-width: 920px; }
-.markdown h2 {
-  margin: 2.1em 0 .85em;
-  padding-left: 14px;
-  border-left: 4px solid var(--accent);
-  font-size: 22px;
-  line-height: 1.35;
-  letter-spacing: -.01em;
-  scroll-margin-top: 90px;
-}
-.markdown h4 { margin: 1.1em 0 .4em; font-size: 16px; color: var(--accent-dark); }
-.markdown p { margin: .55em 0; }
-.markdown ul, .markdown ol { margin: .5em 0 .9em; padding-left: 1.5em; }
-.markdown li { margin: .24em 0; }
-.markdown article.qcard {
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: #fff;
-  margin: 14px 0;
-  overflow: hidden;
-  scroll-margin-top: 90px;
-}
-.markdown article.qcard .qhead {
-  padding: 10px 15px;
-  display: flex;
-  gap: 7px;
-  align-items: center;
-  flex-wrap: wrap;
-  background: linear-gradient(180deg, #fcfdff 0%, #f2f5fc 100%);
-  border-bottom: 1px solid var(--line);
-}
-.markdown article.qcard .qbody { padding: 14px 18px 16px; }
-.markdown .qno {
-  font: 700 12px/1.4 ui-monospace, Consolas, monospace;
-  color: var(--accent-dark);
-  background: var(--accent-soft);
-  padding: 2px 8px;
-  border-radius: 6px;
-}
-.markdown .badge {
-  font-size: 11.5px;
-  font-weight: 700;
-  color: #fff;
-  background: var(--accent);
-  padding: 2px 8px;
-  border-radius: 6px;
-}
-.markdown .badge.type-judge { background: #365f9e; }
-.markdown .badge.type-short { background: #1b7862; }
-.markdown .badge.type-lab { background: #9c6818; }
-.markdown .badge.type-essay { background: #7a4b8c; }
-.markdown .modtag {
-  font-size: 11.5px;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 999px;
-  border: 1px solid #d5e0f4;
-  background: #eff4fd;
-  color: var(--accent-dark);
-}
-.markdown .modtag.mod-homework { background: #e8f6f2; border-color: #c7e6dd; color: #145b4a; }
-.markdown .modtag.mod-lab,
-.markdown .modtag.mod-essay { background: #fbf3e3; border-color: #ead7b4; color: #875914; }
-.qtag {
-  color: var(--muted);
-  font-size: 11.5px;
-  background: var(--soft);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 2px 9px;
-  white-space: nowrap;
-}
-.qorig {
-  font-size: 11px;
-  color: var(--muted);
-  background: transparent;
-  padding: 1px 4px;
-}
-.qcard .opts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px 16px;
-  margin: 12px 0 4px;
-}
-.qcard .opt {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-  font-size: 14.5px;
-  line-height: 1.65;
-  color: var(--ink-soft);
-  padding: 7px 10px;
-  border: 1px solid #e6ecf7;
-  border-radius: 9px;
-  background: #fafcff;
-}
-.qcard .opt b { color: var(--accent); flex: none; font-weight: 800; }
-.markdown details.reveal {
-  margin-top: 12px;
-  border-top: 1px dashed var(--line);
-  padding-top: 10px;
-}
-.markdown details.reveal > summary {
-  cursor: pointer;
-  list-style: none;
-}
-.markdown details.reveal > summary::-webkit-details-marker { display: none; }
-.qcard .ans {
-  margin: 10px 0 0;
-  padding: 11px 14px;
-  background: #eef8f4;
-  border-left: 3px solid var(--teal);
-  border-radius: 8px;
-  color: var(--ink-soft);
-  font-size: 14.5px;
-  line-height: 1.75;
-}
-.qcard .ans b, .qcard .ans strong { color: var(--teal-deep); }
-.qcard .ans.personal {
-  background: #f5f7fc;
-  border-left-color: var(--accent);
-}
-.qcard .ans.personal b, .qcard .ans.personal strong { color: var(--accent-dark); }
-.qcard .ans.authored {
-  background: #eef7f5;
-  border-left-color: var(--teal);
-}
-.qcard .ans.authored b, .qcard .ans.authored strong { color: var(--teal-deep); }
-.personal-note {
-  display: inline-block;
-  margin-bottom: 8px;
-  padding: 2px 9px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 700;
-  background: rgba(43, 76, 140, .10);
-  color: var(--accent-dark);
-}
-.authored-note {
-  display: inline-block;
-  margin-bottom: 8px;
-  padding: 2px 9px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 700;
-  background: rgba(27, 120, 98, .12);
-  color: var(--teal-deep);
-}
-.qcard .exp {
-  margin-top: 8px;
-  padding: 10px 13px;
-  background: #faf6ec;
-  border: 1px dashed #e6d7ba;
-  border-radius: 8px;
-  color: #55472c;
-  font-size: 14px;
-  line-height: 1.78;
-}
-.qcard .exp b { color: #8c5d16; }
-.task-banner {
-  margin-top: 10px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: #fbf5e8;
-  border: 1px dashed #e6d3ad;
-  color: #78531b;
-  font-size: 13px;
-}
-.table-wrap { overflow-x: auto; margin: 12px 0; border: 1px solid var(--line); border-radius: 10px; }
-.markdown table { width: 100%; border-collapse: collapse; background: #fff; font-size: 13.5px; line-height: 1.6; }
-.markdown th { padding: 8px 10px; background: #edf2fb; color: var(--accent-dark); font-weight: 700; text-align: left; border-bottom: 1px solid var(--line); }
-.markdown td { padding: 8px 10px; border-bottom: 1px solid #e9eef7; text-align: left; vertical-align: top; }
-.markdown tr:last-child td { border-bottom: 0; }
-
-/* Filterbar */
-.filterbar {
-  margin: 0 0 26px;
-  padding: 16px 18px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-}
-.filter-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 14px;
-  align-items: baseline;
-  flex-wrap: wrap;
-  padding-bottom: 10px;
-  border-bottom: 1px dashed var(--line);
-}
-.filter-title { font-weight: 800; color: var(--ink); font-size: 15px; }
-.filter-hint { color: var(--muted); font-size: 12.5px; }
-.filter-row {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  padding: 10px 0;
-  border-bottom: 1px dashed #e7ecf6;
-}
-.filter-label {
-  flex: none;
-  width: 56px;
-  color: var(--muted);
-  font-size: 12.5px;
-  font-weight: 700;
-  padding-top: 6px;
-}
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.filterbar .chip {
-  border: 1px solid var(--line);
-  background: #fff;
-  color: var(--ink);
-  border-radius: 999px;
-  padding: 6px 11px;
-  font: inherit;
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: .15s;
-}
-.filterbar .chip em { font-style: normal; opacity: .68; font-size: 11.5px; margin-left: 2px; }
-.filter-foot {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  align-items: center;
-  flex-wrap: wrap;
-  padding-top: 12px;
-  color: var(--muted);
-  font-size: 12.5px;
-}
-.filter-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.filter-reset, .tool-btn {
-  border: 1px solid var(--line);
-  background: #fff;
-  border-radius: 999px;
-  padding: 5px 12px;
-  color: var(--muted);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.filter-reset:hover, .tool-btn:hover { color: var(--accent); border-color: var(--accent); }
-.tool-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-.empty-state {
-  padding: 36px 20px;
-  text-align: center;
-  color: var(--muted);
-  border: 1px dashed var(--line);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, .6);
-}
-.qsection[hidden], .qcard[hidden], .qnav a[hidden], .qnav-sep[hidden] { display: none !important; }
-
-/* Right question nav rail */
-.qnav {
-  position: fixed;
-  z-index: 85;
-  top: 86px;
-  right: 20px;
-  width: 248px;
-  max-height: calc(100vh - 110px);
-  overflow: auto;
-  padding: 13px 12px 15px;
-  background: rgba(255, 255, 255, .96);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  box-shadow: 0 14px 34px rgba(23, 33, 51, .12);
-  scrollbar-width: thin;
-}
-.qnav-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
-.qnav-title { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 800; }
-.qnav-close { display: none; border: 0; background: transparent; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; padding: 2px 4px; }
-.qnav a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 34px;
-  height: 26px;
-  padding: 0 5px;
-  margin: 2px 1px;
-  border: 1px solid #e2e8f4;
-  border-radius: 7px;
-  background: #fff;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1;
-  text-decoration: none;
-  font-variant-numeric: tabular-nums;
-}
-.qnav a:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-.qnav a.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-.qnav-sep {
-  display: block;
-  margin: 10px 0 4px;
-  padding-top: 8px;
-  border-top: 1px dashed #dfe6f2;
-  font-size: 10px;
-  color: var(--muted);
-  letter-spacing: .04em;
-  font-weight: 700;
-}
-.qnav-sep:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
-.qnav-toggle { display: none; }
-
-/* Dark mode tweaks for CV bank */
-html[data-theme="dark"] .qcard .ans,
-html[data-theme="dark"] .qcard .ans.authored { background: #142622 !important; border-left-color: #59c3c5 !important; color: var(--ink) !important; }
-html[data-theme="dark"] .qcard .ans b,
-html[data-theme="dark"] .qcard .ans strong,
-html[data-theme="dark"] .qcard .ans.authored b,
-html[data-theme="dark"] .qcard .ans.authored strong { color: #7cd7d9 !important; }
-html[data-theme="dark"] .qcard .ans.personal { background: #16202e !important; border-left-color: #86afff !important; }
-html[data-theme="dark"] .qcard .ans.personal b,
-html[data-theme="dark"] .qcard .ans.personal strong { color: #99beff !important; }
-html[data-theme="dark"] .personal-note { background: rgba(134, 175, 255, .16) !important; color: #a7c6ff !important; }
-html[data-theme="dark"] .authored-note { background: rgba(89, 195, 197, .16) !important; color: #7ed8d5 !important; }
-html[data-theme="dark"] .qcard .exp { background: #21201a !important; border-color: #46402d !important; color: #dfd7c4 !important; }
-html[data-theme="dark"] .qcard .exp b { color: #e2be7b !important; }
-html[data-theme="dark"] .task-banner { background: #211f17 !important; border-color: #453c24 !important; color: #dfc99b !important; }
-html[data-theme="dark"] .markdown .modtag { background: #1c293a !important; border-color: #314561 !important; color: #a6c4ff !important; }
-html[data-theme="dark"] .markdown .modtag.mod-homework { background: #172b28 !important; border-color: #294945 !important; color: #7ed8d5 !important; }
-html[data-theme="dark"] .markdown .modtag.mod-lab,
-html[data-theme="dark"] .markdown .modtag.mod-essay { background: #282217 !important; border-color: #4a3f26 !important; color: #e4c17f !important; }
-html[data-theme="dark"] .tool-btn { background: #182328 !important; border-color: #2a3a42 !important; color: var(--muted) !important; }
-html[data-theme="dark"] .tool-btn.active { background: var(--accent) !important; border-color: var(--accent) !important; color: #101517 !important; }
-html[data-theme="dark"] .empty-state { background: var(--soft) !important; border-color: var(--line) !important; }
-@media (max-width: 1439px) {
-  .qnav { display: none; top: auto; right: 12px; bottom: 14px; left: 12px; width: auto; max-height: 58vh; border-radius: 16px; padding: 14px; }
-  .qnav.open { display: block; }
-  .qnav-close { display: inline-flex; }
-  .qnav-toggle {
-    display: inline-flex;
-    position: fixed;
-    right: 16px;
-    bottom: 18px;
-    z-index: 90;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 15px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--accent);
-    color: #fff;
-    font: inherit;
-    font-size: 12px;
-    font-weight: 800;
-    box-shadow: 0 8px 22px rgba(23, 33, 51, .28);
-    cursor: pointer;
-  }
-}
-@media (max-width: 720px) {
-  .qcard .opts { grid-template-columns: 1fr; }
-  .filter-row { flex-direction: column; gap: 6px; }
-  .filter-label { width: auto; padding-top: 0; }
-}
-@media print {
-  .filterbar, .qnav, .qnav-toggle, .fav-btn { display: none !important; }
-  .markdown { max-width: none; }
-  .markdown article.qcard { break-inside: avoid; box-shadow: none; }
-}
-
-
-</style>
-<link rel="stylesheet" href="../theme.css?v=2026-12-18.24">
-<script src="../theme.js?v=2026-12-18.24"></script>
 </head>
-<body class="cv-page qrail-page">
-<header class="topbar">
-  <a class="brand" href="../index.html">计算机视觉 <em>· 期末复习</em></a>
-  <nav><a href="index.html">入口</a><a href="01_复习题目.html" class="active">题库</a><a href="02_参考答案与解析.html">答案与解析</a><a href="03_随机抽题.html">随机抽题</a></nav>
-  <button class="print-btn" type="button" onclick="window.print()">打印 / 存 PDF</button>
-</header>
-<main class="wrap">
-  <section class="hero">
-    <div class="kicker">COMPUTER VISION · 全部题库</div>
-    <h1>计算机视觉复习题目</h1>
-    <p class="lead">共 243 条：复习题 190（单选 95 + 判断 95）、课后简答 43（附精简要点与计算步骤）、实验 9、综述 1。答案默认折叠，支持按模块、题型、章节组合筛选与分组切换。</p>
-    <div class="hero-meta">
-      <span class="chip">共 243 条</span>
-      <span class="chip">复习题 190</span>
-      <span class="chip">课后题 43</span>
-      <span class="chip">实验/综述 10</span>
-      <span class="chip">答案默认折叠</span>
+<body class="bank cv-page qrail-page workspace" data-subject="vision">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="shell bar">
+    <a class="brand" href="../index.html" aria-label="Final Review 首页"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Final Review</a>
+    <nav id="siteNav" aria-label="主导航"></nav>
+    <div class="utilities">
+      <button id="searchToggle" aria-label="搜索课程与知识点"></button>
+      <button type="button" class="print-btn" title="打印或存为 PDF" aria-label="打印或存为 PDF"></button><button id="themeToggle" aria-label="切换主题"></button>
+      <button id="navToggle" aria-label="打开菜单" aria-controls="siteNav"></button>
     </div>
-  </section>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section class="page-heading"><a href="index.html">计算机视觉</a><h1>题库练习</h1><p>190 道客观题、43 道简答题，另有 9 项实验和 1 项综述。可按模块、题型与章节交叉筛选。</p></section>
   
   <article class="markdown" id="bank">
     <div class="filterbar" id="filterbar">
       <div class="filter-head">
-        <span class="filter-title">多维筛选与分组</span>
-        <span class="filter-hint">模块、题型、章节可自由叠加；支持按题型 / 模块 / 章节三种视图浏览。</span>
+        <span class="filter-title">筛选与分组</span>
+        <span class="filter-hint">可同时选择模块、题型和章节。</span>
       </div>
       <div class="filter-row">
         <span class="filter-label">模块</span>
@@ -656,7 +50,7 @@ html[data-theme="dark"] .empty-state { background: var(--soft) !important; borde
           <button class="chip" type="button" data-filter="type" data-value="judge" aria-pressed="false">判断题 <em>95</em></button>
           <button class="chip" type="button" data-filter="type" data-value="short" aria-pressed="false">简答题 <em>43</em></button>
           <button class="chip" type="button" data-filter="type" data-value="lab" aria-pressed="false">实验 <em>9</em></button>
-          <button class="chip" type="button" data-filter="type" data-value="essay" aria-pressed="false">文件上传题 <em>1</em></button>
+          <button class="chip" type="button" data-filter="type" data-value="essay" aria-pressed="false">综述题 <em>1</em></button>
         </div>
       </div>
       <div class="filter-row">
@@ -680,8 +74,8 @@ html[data-theme="dark"] .empty-state { background: var(--soft) !important; borde
         <span class="filter-label">分组</span>
         <div class="chips">
           <button class="chip active" type="button" data-group="type" aria-pressed="true">按题型分组</button>
-          <button class="chip" type="button" data-group="module" aria-pressed="false">按模块分组（复习/课后/实验/综述）</button>
-          <button class="chip" type="button" data-group="chapter" aria-pressed="false">按章节分组（第1～9章）</button>
+          <button class="chip" type="button" data-group="module" aria-pressed="false">按模块分组</button>
+          <button class="chip" type="button" data-group="chapter" aria-pressed="false">按章节分组</button>
         </div>
       </div>
       <div class="filter-foot">
@@ -988,7 +382,7 @@ html[data-theme="dark"] .empty-state { background: var(--soft) !important; borde
 <article class="qcard" id="cv-h-43" data-qno="简43" data-type="short" data-module="homework" data-chapter="9"><div class="qhead"><span class="qno">简43</span><span class="badge type-short">简答题</span><span class="modtag mod-homework">课后题</span><span class="qtag">第9章 视频分析</span><span class="qorig">原题号 8</span></div><div class="qbody"><p>中值背景模型取最近 K 帧的中间值作为背景。设某像素最近 K=3 帧的灰度依次为 102、105、104，请写出背景中值 B；若下一帧该像素灰度为 160、差分阈值 T=60，判定该像素是前景还是背景。</p><details class="reveal"><summary>查看解题步骤</summary><div class="ans authored"><span class="authored-note">参考解答（关键步骤）</span><p>排序得 102、104、105，背景中值 <strong>B = 104</strong>。</p>
 <p>｜160−104｜ = 56 ≤ 60，未超过阈值，判为<strong>背景</strong>。</p></div></details></div></article>
 <article class="qcard" id="cv-l-1" data-qno="实1" data-type="lab" data-module="lab" data-chapter="1"><div class="qhead"><span class="qno">实1</span><span class="badge type-lab">实验</span><span class="modtag mod-lab">实验作业</span><span class="qtag">第1章 概述</span></div><div class="qbody"><p>第1章，实验，图像像素访问</p><p>一、实验名称</p><p>___图像像素访问__</p><p>二、实验目的和实验内容</p><p>1. 实验目的</p><p>熟悉基于C、C++语言编写的OpenCV类库的安装、使用、编程风格等；</p><p>熟悉图像矩阵如何存储在内存；</p><p>掌握高效的方式（有效的方式），即采用经典的C风格操作符[]（指针）进行图像像素访问；</p><p>2. 实验内容</p><p>读入2张图像，其中一张灰度图像，一张彩色图像；</p><p>采用“C风格操作符”进行图像像素访问，即图像像素遍历，打印输出图像尺寸、通道数量、遍历时间；</p><p>对比分析进行灰度图像、彩色图像的访问方法；</p><p>三、实验原理</p><p>四、实验步骤和结果分析</p><p>五、实验总结</p><div class="task-banner">本项为课程作业任务说明，页面无标准参考答案。</div></div></article>
-<article class="qcard" id="cv-l-2" data-qno="实2" data-type="lab" data-module="lab" data-chapter="2"><div class="qhead"><span class="qno">实2</span><span class="badge type-lab">实验</span><span class="modtag mod-lab">实验作业</span><span class="qtag">第2章 图像基础</span></div><div class="qbody"><p>第2章，实验，均值滤波器算法实现</p><p>一、实验名称</p><p>___均值滤波器算法实现与分析__</p><p>二、实验目的和实验内容</p><p>均值滤波器可以归为低通滤波器，是一种线性滤波器，其输出为邻域模板内的像素的简单平均值，主要用于图像的模糊和降噪。</p><p>根据均值计算方法的不同，均值滤波器有以下几种：算术均值滤波器、几何均值滤波器、谐波均值滤波器、逆谐波均值滤波器。</p><p>本次实验，重点是算术均值滤波器。</p><p>1. 实验目的</p><p>熟悉和掌握一维卷积、二维卷积等相关算法；</p><p>熟悉椒盐噪声、高斯噪声的形成机理、处理方法；</p><p>掌握均值滤波、平滑滤波、中值滤波等相关算法；</p><p>2. 实验内容</p><p>读入1张图像，即一张彩色图像；</p><p>采用“C风格操作符”进行图像像素访问，即图像像素遍历；</p><p>编写算法，为图像增加椒盐噪声；</p><p>编写均值滤波器算法代码，并针对图像进行滤波；</p><p>调用接口函数（平滑滤波、中值滤波等），进行滤波效果对比分析。给出滤波后的图像，以及多维度进行结果分析。</p><p>三、实验原理</p><p>四、实验步骤和结果分析</p><p>五、实验总结</p><div class="task-banner">本项为课程作业任务说明，页面无标准参考答案。</div></div></article>
+<article class="qcard" id="cv-l-2" data-qno="实2" data-type="lab" data-module="lab" data-chapter="2"><div class="qhead"><span class="qno">实2</span><span class="badge type-lab">实验</span><span class="modtag mod-lab">实验作业</span><span class="qtag">第2章 图像基础</span></div><div class="qbody"><p>第2章，实验，均值滤波器算法实现</p><p>一、实验名称</p><p>___均值滤波器算法实现与分析__</p><p>二、实验目的和实验内容</p><p>均值滤波器可以归为低通滤波器，是一种线性滤波器，其输出为邻域模板内的像素的简单平均值，主要用于图像的模糊和降噪。</p><p>根据均值计算方法的不同，均值滤波器有以下几种：算术均值滤波器、几何均值滤波器、谐波均值滤波器、逆谐波均值滤波器。</p><p>实验重点是算术均值滤波器。</p><p>1. 实验目的</p><p>熟悉和掌握一维卷积、二维卷积等相关算法；</p><p>熟悉椒盐噪声、高斯噪声的形成机理、处理方法；</p><p>掌握均值滤波、平滑滤波、中值滤波等相关算法；</p><p>2. 实验内容</p><p>读入1张图像，即一张彩色图像；</p><p>采用“C风格操作符”进行图像像素访问，即图像像素遍历；</p><p>编写算法，为图像增加椒盐噪声；</p><p>编写均值滤波器算法代码，并针对图像进行滤波；</p><p>调用接口函数（平滑滤波、中值滤波等），进行滤波效果对比分析。给出滤波后的图像，以及多维度进行结果分析。</p><p>三、实验原理</p><p>四、实验步骤和结果分析</p><p>五、实验总结</p><div class="task-banner">本项为课程作业任务说明，页面无标准参考答案。</div></div></article>
 <article class="qcard" id="cv-l-3" data-qno="实3" data-type="lab" data-module="lab" data-chapter="3"><div class="qhead"><span class="qno">实3</span><span class="badge type-lab">实验</span><span class="modtag mod-lab">实验作业</span><span class="qtag">第3章 图像特征</span><span class="qorig">含配图</span></div><div class="qbody"><p>第3章，实验，中层视觉，Harris算法实现</p><p>一、实验名称</p><p>___中层视觉，Harris算法实现__</p><p>二、实验目的和实验内容</p><p>在计算机视觉中，角点被视为图像中信息量丰富、能稳定被匹配和跟踪的特征点。Harris角点检测算法通过局部结构信息来衡量一个点附近的强度变化情况，从而筛选出角点。</p><p>本实验旨在通过对灰度图的梯度信息、局部自相关矩阵等计算，以及非极大抑制和双阈值控制等过程，提取图像中的稳健角点；</p><p>分析不同参数对检测结果的影响，进而讨论该方法在不同场景下的可用性与局限性。整个过程以直观的方式呈现，力求更容易理解其原理、实现要点以及结果解读。</p><p>1. 实验目的</p><p>（1）理解并掌握角点的基本概念，明确角点在计算机视觉中作为稳定特征点的重要作用。</p><p>（2）理解Harris角点检测算法的核心思想，即利用局部窗口在各个方向上的灰度变化来判别角点、边缘和平坦区域。</p><p>（3）掌握Harris角点检测算法的完整实现流程，包括图像灰度化处理、梯度计算（通常使用Sobel算子）、构建自相关矩阵、计算角点响应值以及非极大值抑制等关键步骤。</p><p>（4）学会通过调整算法中的关键参数（如邻域窗口大小、阈值、非极大值抑制半径等）来分析其对角点检测结果的影响，并探讨其在不同场景下的适用性与局限性。</p><p>（5）能够通过编程实现Harris角点检测，并对提取出的角点进行可视化展示。</p><p>2. 实验内容</p><p>（1）图像预处理与梯度计算</p><p>（2）构建自相关矩阵并计算角点响应值</p><p>（3）非极大值抑制与角点筛选</p><p>（4）角点检测结果可视化</p><p>（5）参数影响分析与局限性探讨</p><p>三、实验原理</p><p><img src="images/6390_q1_content.png" class="zoomable-img" loading="lazy" alt="题目配图"></p><p>四、实验步骤和结果分析</p><p>五、实验总结</p><div class="task-banner">本项为课程作业任务说明，页面无标准参考答案。</div></div></article>
 <article class="qcard" id="cv-l-4" data-qno="实4" data-type="lab" data-module="lab" data-chapter="4"><div class="qhead"><span class="qno">实4</span><span class="badge type-lab">实验</span><span class="modtag mod-lab">实验作业</span><span class="qtag">第4章 图像匹配</span></div><div class="qbody"><p>第4章，实验，图像匹配</p><p>一、实验名称</p><p>___图像匹配__</p><p>二、实验目的和实验内容</p><p>图像匹配与特征点匹配是计算机视觉中的基础而核心技术，其核心目标是在两幅或多幅图像之间建立像素或区域之间的对应关系。通过检测并匹配具有显著性和不变性的局部特征点（如SIFT、SURF、ORB等），系统能够实现对同一场景在不同视角、尺度、光照甚至部分遮挡条件下的鲁棒识别。</p><p>这一技术广泛应用于图像拼接（如全景图生成）、三维重建（如双目立体视觉与结构光扫描）、目标识别与跟踪、相机位姿估计、增强现实以及自动驾驶中的环境感知等多个关键领域。可以说，特征点匹配构成了现代视觉系统理解空间几何与语义内容的重要桥梁。</p><p>1. 实验目的</p><p>本实验旨在系统性地掌握图像匹配的基本理论与关键技术流程，深入理解局部特征描述子在计算机视觉任务中的核心作用。通过采集具有重叠区域的多视角图像，利用SIFT（Scale-Invariant Feature Transform）算法提取对尺度、旋转甚至一定程度光照变化保持不变的关键点及其描述子，实现图像间稳健的特征对应。在此基础上，采用最近邻匹配策略完成初始特征配准，并引入RANSAC（Random Sample Consensus）算法剔除误匹配，提高匹配结果的几何一致性与鲁棒性。最终，基于优化后的匹配点估计图像间的单应性变换矩阵（Homography），完成多幅图像的几何对齐与融合，构建高质量的全景图。通过本实验，学生不仅能够掌握SIFT特征提取、特征匹配、几何验证和图像拼接等关键步骤的实现方法，还能加深对图像配准、三维重建、增强现实等高级视觉应用中底层技术的理解，为后续开展科研或工程实践奠定坚实基础。</p><p>2. 实验内容</p><p>（1）数据集采集，可以是两张，也可以是多张；</p><p>（2）提取每张图片的SIFT特征并展示部分区域以及特征数据；</p><p>（3）计算给定两张图片的SIFT特征匹配（基础项）；</p><p>（4）计算给定多张图片的SIFT特征匹配（加分项）；</p><p>（5）基于RANSAC算法消除部分错误匹配；</p><p>（6）重新计算特征匹配；</p><p>（7）建立全景图；</p><p>三、实验原理</p><p>四、实验步骤和结果分析</p><p>五、实验总结</p><div class="task-banner">本项为课程作业任务说明，页面无标准参考答案。</div></div></article>
 <article class="qcard" id="cv-l-5" data-qno="实5" data-type="lab" data-module="lab" data-chapter="5"><div class="qhead"><span class="qno">实5</span><span class="badge type-lab">实验</span><span class="modtag mod-lab">实验作业</span><span class="qtag">第5章 立体视觉</span></div><div class="qbody"><p>第5章，实验，立体视觉，摄像机标定</p><p>一、实验名称</p><p>___图像匹配__</p><p>二、实验目的和实验内容</p><p>图像匹配与特征点匹配是计算机视觉中的基础而核心技术，其核心目标是在两幅或多幅图像之间建立像素或区域之间的对应关系。通过检测并匹配具有显著性和不变性的局部特征点（如SIFT、SURF、ORB等），系统能够实现对同一场景在不同视角、尺度、光照甚至部分遮挡条件下的鲁棒识别。</p><p>这一技术广泛应用于图像拼接（如全景图生成）、三维重建（如双目立体视觉与结构光扫描）、目标识别与跟踪、相机位姿估计、增强现实以及自动驾驶中的环境感知等多个关键领域。可以说，特征点匹配构成了现代视觉系统理解空间几何与语义内容的重要桥梁。</p><p>1. 实验目的</p><p>本实验旨在系统性地掌握图像匹配的基本理论与关键技术流程，深入理解局部特征描述子在计算机视觉任务中的核心作用。通过采集具有重叠区域的多视角图像，利用SIFT（Scale-Invariant Feature Transform）算法提取对尺度、旋转甚至一定程度光照变化保持不变的关键点及其描述子，实现图像间稳健的特征对应。在此基础上，采用最近邻匹配策略完成初始特征配准，并引入RANSAC（Random Sample Consensus）算法剔除误匹配，提高匹配结果的几何一致性与鲁棒性。最终，基于优化后的匹配点估计图像间的单应性变换矩阵（Homography），完成多幅图像的几何对齐与融合，构建高质量的全景图。通过本实验，学生不仅能够掌握SIFT特征提取、特征匹配、几何验证和图像拼接等关键步骤的实现方法，还能加深对图像配准、三维重建、增强现实等高级视觉应用中底层技术的理解，为后续开展科研或工程实践奠定坚实基础。</p><p>2. 实验内容</p><p>（1）数据集采集，可以是两张，也可以是多张；</p><p>（2）提取每张图片的SIFT特征并展示部分区域以及特征数据；</p><p>（3）计算给定两张图片的SIFT特征匹配（基础项）；</p><p>（4）计算给定多张图片的SIFT特征匹配（加分项）；</p><p>（5）基于RANSAC算法消除部分错误匹配；</p><p>（6）重新计算特征匹配；</p><p>（7）建立全景图；</p><p>三、实验原理</p><p>四、实验步骤和结果分析</p><p>五、实验总结</p><div class="task-banner">本项为课程作业任务说明，页面无标准参考答案。</div></div></article>
@@ -996,13 +390,10 @@ html[data-theme="dark"] .empty-state { background: var(--soft) !important; borde
 <article class="qcard" id="cv-l-7" data-qno="实7" data-type="lab" data-module="lab" data-chapter="7"><div class="qhead"><span class="qno">实7</span><span class="badge type-lab">实验</span><span class="modtag mod-lab">实验作业</span><span class="qtag">第7章 图像分类</span></div><div class="qbody"><p>第7章，实验，图像分类</p><p>一、实验名称</p><p>___图像分类__</p><p>二、实验目的和实验内容</p><p>1. 实验目的</p><p>（1）掌握基于传统手工特征的图像分类基本流程，理解从局部特征提取到全局语义表征的转换机制。</p><p>（2）熟悉尺度不变特征变换（SIFT）算法在关键点检测与描述中的应用，掌握其对尺度、旋转变化的鲁棒性原理。</p><p>（3）理解词袋模型（Bag-of-Words, BOW）在图像分类中的作用，能够利用聚类方法构建视觉词典，并将图像转化为固定维度的BOW向量。</p><p>（4）掌握使用经典机器学习分类器（如SVM）对图像BOW特征进行训练与预测的方法，并通过交叉验证评估模型性能。</p><p>（5）学会使用平均精度（mAP）、混淆矩阵等指标对多类别分类结果进行定量分析，并能结合可视化手段探讨分类错误的原因及可能的改进方向。</p><p>2. 实验内容</p><p>本实验基于 Caltech101 数据集，采用 Python 编程语言，结合 OpenCV 和 scikit-learn 等开源库，完成一个完整的传统图像分类 pipeline。具体步骤如下：</p><p>（1）数据准备</p><p>从 Caltech101 数据集中选取前 10 个按英文名称字母顺序排序的类别文件夹（如 accordion, airplanes, anchor 等）。</p><p>每个类别随机选取不少于 40 张图像，构成总计约 400+ 张的实验子集，确保数据规模适中且类别均衡。</p><p>（2）SIFT 特征提取</p><p>（3）BOW 视觉词典构建</p><p>（4）图像 BOW 表征生成</p><p>（5）分类模型训练与预测</p><p>（6）模型评估与分析</p><p>三、实验原理</p><p>四、实验步骤和结果分析</p><p>五、实验总结</p><div class="task-banner">本项为课程作业任务说明，页面无标准参考答案。</div></div></article>
 <article class="qcard" id="cv-l-8" data-qno="实8" data-type="lab" data-module="lab" data-chapter="8"><div class="qhead"><span class="qno">实8</span><span class="badge type-lab">实验</span><span class="modtag mod-lab">实验作业</span><span class="qtag">第8章 目标检测</span></div><div class="qbody"><p>第8章，实验，行人检测</p><p>一、实验名称</p><p>___基于HOG、SVM的行人检测实验__</p><p>二、实验目的和实验内容</p><p>行人检测（Pedestrian Detection） 是计算机视觉领域的一项核心技术，旨在从图像或视频中自动识别并定位行人目标。其核心任务是判断图像中是否存在行人，并返回其位置（通常以边界框形式表示）。</p><p>本实验旨在通过结合方向梯度直方图（HOG）特征提取与支持向量机（SVM）分类算法，实现行人检测任务的核心目标：从静态图像或视频帧中自动识别并定位行人目标。实验聚焦于验证HOG特征对行人轮廓和纹理信息的描述能力，以及SVM在二分类任务（行人/非行人）中的性能表现，通过调整HOG参数（如细胞单元大小、块重叠策略）和SVM超参数（如核函数类型、正则化系数），评估算法在不同场景（如光照变化、遮挡、多尺度目标）下的鲁棒性，并分析检测准确率、召回率及误检率等关键指标，为后续基于深度学习的行人检测方法提供基础对比数据，同时探索传统方法在复杂场景中的优化潜力。</p><p>1. 掌握行人检测核心技术</p><p>理解方向梯度直方图（HOG）特征提取方法，掌握其在描述行人轮廓与纹理信息中的作用。</p><p>学习支持向量机（SVM）分类器的原理，掌握其在二分类任务（行人/非行人）中的应用。</p><p>2. 验证算法有效性</p><p>通过实验验证HOG+SVM组合在行人检测任务中的性能，评估其在不同场景（如光照变化、遮挡）下的鲁棒性。</p><p>分析检测准确率、召回率等指标，对比传统方法与深度学习方法的差异。</p><p>3. 熟悉算法实现与优化</p><p>掌握HOG特征提取的参数调优（如细胞单元大小、块重叠策略）。</p><p>学习SVM模型训练与参数选择（如核函数类型、正则化参数C）。</p><p>4. 探索实际应用挑战</p><p>针对复杂场景（如人群密集、小目标行人）分析算法局限性，提出改进方向（如结合其他特征或模型）。</p><p>为后续研究（如基于深度学习的行人检测）提供基础对比数据。</p><p>三、实验原理</p><p>四、实验步骤和结果分析</p><p>五、实验总结</p><div class="task-banner">本项为课程作业任务说明，页面无标准参考答案。</div></div></article>
 <article class="qcard" id="cv-l-9" data-qno="实9" data-type="lab" data-module="lab" data-chapter="9"><div class="qhead"><span class="qno">实9</span><span class="badge type-lab">实验</span><span class="modtag mod-lab">实验作业</span><span class="qtag">第9章 视频分析</span></div><div class="qbody"><p>第9章，实验，视频目标检测</p><p>一、实验名称</p><p>___视频目标检测__</p><p>二、实验目的和实验内容</p><p>1. 相关技术</p><p>（1）时间差分法(Temporal difference)</p><p>通过比较相邻2或3帧图像差异实现场景变化检测，对动态环境有较强适应性，但检测精度不高，难获得目标精确描述。 </p><p>（2）背景减除法(Background subtraction)</p><p>适用于摄像机静止情形，其关键是背景建模，性能与监控场景复杂情况和系统要求有关，典型算法有中值、自适应模型、高斯模型、多模态均值等。 </p><p>2. 实验目的</p><p>（1）对比算法性能：验证时间差分法与背景减除法在视频目标检测中的实时性、抗干扰性及检测精度差异。</p><p>（2）探索适用场景：明确不同算法在动态背景、光照变化、目标运动速度等条件下的适用性。</p><p>（3）优化技术方案：为后续算法融合或改进提供数据支撑，推动视频监控、自动驾驶等领域的实际应用。</p><p>3. 实验要求</p><p>（1）时间差分法。编写源代码。</p><p>（2）背景减除法。采用混合高斯模型算法，可以调用Opencv接口。</p><p>（3）把上述几种算法的检测结果进行对比分析。</p><p>三、实验原理</p><p>四、实验步骤和结果分析</p><p>五、实验总结</p><div class="task-banner">本项为课程作业任务说明，页面无标准参考答案。</div></div></article>
-<article class="qcard" id="cv-e-1" data-qno="综1" data-type="essay" data-module="essay" data-chapter="0"><div class="qhead"><span class="qno">综1</span><span class="badge type-essay">文件上传题</span><span class="modtag mod-essay">综述作业</span><span class="qtag">综述作业</span></div><div class="qbody"><p><strong>计算机视觉综述</strong></p><h4>一、作业总体目标</h4><p>（1）学会检索、阅读、归纳领域文献，看懂一条技术主线的发展脉络；</p><p>（2）区分传统视觉方法、深度学习视觉、最新前沿方向；</p><p>（3）掌握综述的规范：研究背景、问题、发展阶段、方法分类、对比、挑战、未来方向；</p><p>（4）锻炼学术写作、文献梳理、批判性总结能力，而不是简单复制。</p><p>（5）以下题目列表，每个题目，每个班最多五个同学选择同一个题目，班长分配统计好。</p><p>（6）字数 &amp; 查重要求（附上查重报告）</p><p>本科：4000–6000 字（不含参考文献），查重 ≤20%</p><p>严禁人工智能生成，直接翻译、大段复制论文原文，综述重在归纳梳理、对比评述</p><p>（7）实验报告文件名称应为“学号姓名”，比如：“202513143000101张三.docx”。</p><p>注意：所提交的实验报告要求是Word文件（其扩展名是.docx），其他文件格式可能会打不开，影响评分。（注意是docx，不是doc、pdf等其他格式）。</p><h4>二、选题设置（分难度三档，方便学生自选）</h4><p>1）目标检测算法综述（两阶段、单阶段、Anchor-Free 等）</p><p>2）图像分割综述（语义分割、实例分割）</p><p>3）人脸检测与识别综述</p><p>4）图像去噪 / 超分辨率综述</p><p>5）小样本 / 零样本图像识别综述</p><p>6）多目标跟踪综述</p><p>7）双目视觉、立体匹配综述</p><p>8）Transformer 在计算机视觉中的应用综述（vit）</p><p>9）轻量化视觉模型综述（移动端、边缘端）</p><p>10）多模态大模型视觉（VLM）综述</p><p>11）点云理解、3D 视觉综述</p><p>12）自监督视觉表征学习综述</p><p>13）视觉基础模型、Foundation Model 综述</p><p>14）具身智能、机器人视觉综述</p><p>15）视觉领域的对抗攻击、鲁棒性综述</p><p>16）图像分类方法综述</p><p>17）以及其他一些特定场景的应用综述（不得与其他作业的重复）</p><h4>三、格式要求</h4><p>  （1）字体字号（中文）</p><p><strong>封面：</strong>居中，题目、姓名、学号、班级、日期</p><p><strong>封面标题：</strong>居中，黑体，二号；</p><p><strong>摘要标题：</strong>居中，一级标题：黑体，小三</p><p><strong>二级标题：</strong>黑体，四号</p><p><strong>三级标题：</strong>黑体，小四号</p><p><strong>正文：</strong>宋体，小四号</p><p><strong>图题、表题、脚注、参考文献文字：</strong>宋体，五号</p><p><strong>英文、公式：</strong>Times New Roman；变量斜体，函数名（如 sin、ReLU）正体</p><p>章节结构顺序（固定）</p><p><strong>摘要（中文，150</strong><strong>～300 </strong><strong>字：</strong>任务定义、综述范围、方法归类、主要结论、现存挑战）</p><p>关键词（3～5 个，逗号分隔）</p><p>Abstract（可选，研究生建议加上，对应中文摘要）</p><p><strong>正文</strong></p><p>1 引言：任务背景、应用价值、综述范围、行文框架</p><p>2 综述思路与章节安排：方法分类与发展脉络（综述核心，分类逻辑自洽，不要按论文逐条罗列）</p><p>3 列举关键代表模型方法：写出关键模型的公式，架构等创新点</p><p>4 方法对比分析：精度、速度、适用场景、优缺点、约束条件</p><p>5 当前挑战与存在问题</p><p>6 未来发展趋势</p><p>7 总结</p><h4>参考文献</h4><p>附录（可选：技术路线图、补充表格）</p><p>图、表规范</p><p>图编号：图 1、图 2……；图题放在图下方，居中；图来源标注清楚（自己整理 / 引用论文），禁止无出处直接截图</p><p>表编号：表 1、表 2……；表题放在表上方，居中</p><p>图表尽量放在正文就近位置，正文要有文字引用 “如图 1 所示、见表 1”</p><p>图片清晰，分辨率足够；线图尽量矢量风格，不要模糊截图堆砌</p><p>公式规范</p><p>公式居中编号，编号靠右对齐，如 (1)、(2)</p><p>变量使用斜体，算子、缩写、函数使用正体</p><p>正文内提及公式：如式 (1)</p><p>参考文献格式（二选一）</p><p>选项 1：GB/T 7714（顺序编码制，国内课程最常用）</p><p>期刊：</p><p>[序号] 作者。题名 [J]. 刊名，年份，卷 (期): 起止页码.</p><p>会议论文：</p><p>[序号] 作者。题名 [C]// 会议名称。会议地点，年份：起止页码.</p><p>预印本：</p><p>[序号] 作者。题名 [EB/OL]. (发布时间)[引用时间]. 网址.</p><p>选项 2：IEEE（偏顶会、海外风格）</p><p>[1] A. Author and B. Author, “Paper title,” in Proc. Conference Name, City, Year, pp. xxx–xxx.</p><p>要求：优先保留近 3 年顶会（CVPR / ICCV / ECCV / NeurIPS 等）+ 经典奠基论文；不要大量低质量水刊。</p><div class="task-banner">本项为课程作业任务说明，页面无标准参考答案。</div></div></article>
+<article class="qcard" id="cv-e-1" data-qno="综1" data-type="essay" data-module="essay" data-chapter="0"><div class="qhead"><span class="qno">综1</span><span class="badge type-essay">综述题</span><span class="modtag mod-essay">综述作业</span><span class="qtag">综述作业</span></div><div class="qbody"><p><strong>计算机视觉综述</strong></p><h4>一、作业总体目标</h4><p>（1）学会检索、阅读、归纳领域文献，看懂一条技术主线的发展脉络；</p><p>（2）区分传统视觉方法、深度学习视觉、最新前沿方向；</p><p>（3）掌握综述的规范：研究背景、问题、发展阶段、方法分类、对比、挑战、未来方向；</p><p>（4）锻炼学术写作、文献梳理、批判性总结能力，而不是简单复制。</p><p>（5）以下题目列表，每个题目，每个班最多五个同学选择同一个题目，班长分配统计好。</p><p>（6）字数 &amp; 查重要求（附上查重报告）</p><p>本科：4000–6000 字（不含参考文献），查重 ≤20%</p><p>严禁人工智能生成，直接翻译、大段复制论文原文，综述重在归纳梳理、对比评述</p><p>参考提交格式为 Word 文档，具体要求以课程规定为准。</p><h4>二、选题设置（分难度三档，方便学生自选）</h4><p>1）目标检测算法综述（两阶段、单阶段、Anchor-Free 等）</p><p>2）图像分割综述（语义分割、实例分割）</p><p>3）人脸检测与识别综述</p><p>4）图像去噪 / 超分辨率综述</p><p>5）小样本 / 零样本图像识别综述</p><p>6）多目标跟踪综述</p><p>7）双目视觉、立体匹配综述</p><p>8）Transformer 在计算机视觉中的应用综述（vit）</p><p>9）轻量化视觉模型综述（移动端、边缘端）</p><p>10）多模态大模型视觉（VLM）综述</p><p>11）点云理解、3D 视觉综述</p><p>12）自监督视觉表征学习综述</p><p>13）视觉基础模型、Foundation Model 综述</p><p>14）具身智能、机器人视觉综述</p><p>15）视觉领域的对抗攻击、鲁棒性综述</p><p>16）图像分类方法综述</p><p>17）以及其他一些特定场景的应用综述（不得与其他作业的重复）</p><h4>三、格式要求</h4><p>  （1）字体字号（中文）</p><p><strong>封面：</strong>居中，注明综述题目和日期</p><p><strong>封面标题：</strong>居中，黑体，二号；</p><p><strong>摘要标题：</strong>居中，一级标题：黑体，小三</p><p><strong>二级标题：</strong>黑体，四号</p><p><strong>三级标题：</strong>黑体，小四号</p><p><strong>正文：</strong>宋体，小四号</p><p><strong>图题、表题、脚注、参考文献文字：</strong>宋体，五号</p><p><strong>英文、公式：</strong>Times New Roman；变量斜体，函数名（如 sin、ReLU）正体</p><p>章节结构顺序（固定）</p><p><strong>摘要（中文，150</strong><strong>～300 </strong><strong>字：</strong>任务定义、综述范围、方法归类、主要结论、现存挑战）</p><p>关键词（3～5 个，逗号分隔）</p><p>Abstract（可选，研究生建议加上，对应中文摘要）</p><p><strong>正文</strong></p><p>1 引言：任务背景、应用价值、综述范围、行文框架</p><p>2 综述思路与章节安排：方法分类与发展脉络（综述核心，分类逻辑自洽，不要按论文逐条罗列）</p><p>3 列举关键代表模型方法：写出关键模型的公式，架构等创新点</p><p>4 方法对比分析：精度、速度、适用场景、优缺点、约束条件</p><p>5 当前挑战与存在问题</p><p>6 未来发展趋势</p><p>7 总结</p><h4>参考文献</h4><p>附录（可选：技术路线图、补充表格）</p><p>图、表规范</p><p>图编号：图 1、图 2……；图题放在图下方，居中；图来源标注清楚（自己整理 / 引用论文），禁止无出处直接截图</p><p>表编号：表 1、表 2……；表题放在表上方，居中</p><p>图表尽量放在正文就近位置，正文要有文字引用 “如图 1 所示、见表 1”</p><p>图片清晰，分辨率足够；线图尽量矢量风格，不要模糊截图堆砌</p><p>公式规范</p><p>公式居中编号，编号靠右对齐，如 (1)、(2)</p><p>变量使用斜体，算子、缩写、函数使用正体</p><p>正文内提及公式：如式 (1)</p><p>参考文献格式（二选一）</p><p>选项 1：GB/T 7714（顺序编码制，国内课程最常用）</p><p>期刊：</p><p>[序号] 作者。题名 [J]. 刊名，年份，卷 (期): 起止页码.</p><p>会议论文：</p><p>[序号] 作者。题名 [C]// 会议名称。会议地点，年份：起止页码.</p><p>预印本：</p><p>[序号] 作者。题名 [EB/OL]. (发布时间)[引用时间]. 网址.</p><p>选项 2：IEEE（偏顶会、海外风格）</p><p>[1] A. Author and B. Author, “Paper title,” in Proc. Conference Name, City, Year, pp. xxx–xxx.</p><p>要求：优先保留近 3 年顶会（CVPR / ICCV / ECCV / NeurIPS 等）+ 经典奠基论文；不要大量低质量水刊。</p><div class="task-banner">本项为课程作业任务说明，页面无标准参考答案。</div></div></article>
     </div>
   </article>
-  <footer class="footer">
-    <span>计算机视觉 · 期末复习（共 243 条，与随机抽题页共享收藏档案）</span>
-    <span><a href="index.html">返回入口</a> · <a href="03_随机抽题.html">去随机抽题</a> · <a href="../index.html">总站首页</a></span>
-  </footer>
+  <footer class="shell footer"><span>计算机视觉</span><a href="index.html">返回课程概览</a></footer>
 </main>
 
 <aside class="qnav" id="qnav" aria-label="题号目录">
@@ -1231,7 +622,7 @@ html[data-theme="dark"] .empty-state { background: var(--soft) !important; borde
   window.addEventListener('scroll', () => {
     toTop.classList.toggle('show', window.scrollY > 520);
   }, { passive: true });
-  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
 
   const lb = document.getElementById('imgLightbox');
   const lbImg = document.getElementById('lightboxImg');
@@ -1253,11 +644,11 @@ html[data-theme="dark"] .empty-state { background: var(--soft) !important; borde
 
   renderView();
   if (location.hash) {
-    const t = document.getElementById(location.hash.slice(1));
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (t) setTimeout(() => t.scrollIntoView({ block: 'start' }), 80);
   }
 })();
 </script>
-<script src="../update.js?v=2026-12-18.24"></script>
+<script src="../update.js?v=2026-12-19.41"></script>
 </body>
 </html>

@@ -7,3 +7,16 @@ README.md
 _work
 _*.png
 期末复习网站
+_tools
+计算机视觉题库
+AGENTS.md
+DESIGN.md
+TASKS.md
+HANDOFF.md
+*.md
+**/*.md
+*.ps1
+*.cmd
+**/*.doc*
+**/*.pdf
+**/*.xlsx

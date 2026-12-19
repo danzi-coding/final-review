@@ -9,3 +9,13 @@ _preview*.html
 _tools/
 __pycache__/
 *.pyc
+
+# 交接资料、原始采集和本机备份
+_work/
+/AGENTS.md
+/DESIGN.md
+/TASKS.md
+/HANDOFF.md
+/计算机视觉题库/
+/双科复习计划.md
+/知识点复习顺序.md
