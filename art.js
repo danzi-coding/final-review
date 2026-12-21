@@ -155,6 +155,85 @@
         });
       };
       return draw;
+    } else if (name === 'database') {
+      // Three coaxial storage layers. A moving read head illuminates one column at a time.
+      const radius = compact ? 91 : 107;
+      const tilt = .295;
+      const height = 36;
+      const step = compact ? 50 : 57;
+      const gold = dark ? '255,220,143' : '248,146,44';
+      const edge = compact ? 3.6 : 1.15;
+      function ring(y,r,color,width) {
+        ctx.beginPath();
+        ctx.ellipse(0,y,r,r*tilt,0,0,tau);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.stroke();
+      }
+      const side = ctx.createLinearGradient(-radius,0,radius,0);
+      side.addColorStop(0,tint(.38));
+      side.addColorStop(.3,tint(.08));
+      side.addColorStop(.72,tint(.28));
+      side.addColorStop(1,tint(.54));
+      return seconds => {
+        clear();
+        const time = compact ? seconds+4 : seconds;
+        const phase = time*.58;
+        for (let k=1; k>=-1; k--) {
+          const progress = smooth((time-.24-(1-k)*.32)/1.15);
+          if (!progress) continue;
+          const y = k*step - height/2 + (1-progress)*31 + k*2*Math.sin(time*.9);
+          ctx.globalAlpha = progress;
+          ctx.beginPath();
+          ctx.ellipse(0,y,radius,radius*tilt,0,Math.PI,0,true);
+          ctx.lineTo(radius,y+height);
+          ctx.ellipse(0,y+height,radius,radius*tilt,0,0,Math.PI);
+          ctx.closePath();
+          ctx.fillStyle = white;
+          ctx.fill();
+          ctx.fillStyle = side;
+          ctx.fill();
+          ctx.strokeStyle = tint(.82);
+          ctx.lineWidth = edge;
+          ctx.stroke();
+          const columns = compact ? 20 : 70;
+          for (let i=1;i<columns;i++) {
+            const angle = i*Math.PI/columns;
+            const x = radius*Math.cos(angle);
+            const top = y+radius*tilt*Math.sin(angle);
+            const active = Math.max(0,Math.cos(angle-phase+k*.55))**18;
+            path([[x,top+3],[x,top+height-3]],tint(.17+active*.64),compact?2:.85);
+            if (!compact && (i+2*k)%4===0) {
+              dot(x,top+height*.54,1.45+active,'rgba('+gold+','+(.62+active*.35)+')');
+            }
+          }
+          // Narrow moving band along the front face, with a bright read position.
+          const scan = .5+.485*Math.sin(phase*1.7-k*.94);
+          const front = Math.acos(2*scan-1);
+          const lineY = y+height*.7;
+          ctx.beginPath();
+          ctx.ellipse(0,lineY,radius,radius*tilt,0,front-.16,front+.16);
+          ctx.strokeStyle = 'rgb('+gold+')';
+          ctx.lineWidth = compact ? 4 : 2;
+          ctx.stroke();
+          const px = Math.cos(front)*radius, py = lineY+Math.sin(front)*radius*tilt;
+          dot(px,py,compact?11:8,tint(.2));
+          dot(px,py,compact?6:3.2,dark?'#fff5d8':'#fff');
+          ring(y,radius,tint(.94),edge);
+          ctx.fillStyle = white;
+          ctx.fill();
+          ctx.fillStyle = tint(.12);
+          ctx.fill();
+          for (let j=1;j<7;j++) ring(y,radius*j/7,tint(.17+j*.035),compact?1.8:.78);
+          const a = phase - k*.55;
+          const x = Math.cos(a)*radius*.85, z = Math.sin(a)*radius*.85*tilt;
+          path([[0,y],[x,y+z]],tint(.74),edge);
+          dot(0,y,compact?9:5,tint(.94));
+          dot(x,y+z,compact?7:4,tint(.95));
+          dot(x,y+z,compact?4:2.3,white);
+        }
+        ctx.globalAlpha = 1;
+      };
     } else if (name === 'learning') {
       // Isometric layers with a sparse set of highlighted activations.
       if (!compact) ctx.scale(1.19,1.19);
@@ -766,7 +845,7 @@
       const w = canvas.clientWidth, h = canvas.clientHeight;
       if (!w || !h) return;
       const ctx = prepare(canvas,w,h,Math.min(1.6,devicePixelRatio || 1));
-      const seeds = {control:761, learning:883, vision:947};
+      const seeds = {control:761, learning:883, vision:947, database:1543};
       const random = generator(seeds[kind] || 761);
       // Dedicated PRNG for per-particle scatter/recovery physics so resting star fields stay identical.
       const physRng = generator((seeds[kind] || 761) + 4099);
@@ -779,6 +858,9 @@
         learning: dark
           ? [tint, '124,176,255', '222,140,255', '240,230,255']
           : [tint, '56,98,226', '156,60,202', '104,68,218'],
+        database: dark
+          ? [tint, '255,212,135', '255,137,92', '255,238,178']
+          : [tint, '242,153,34', '201,82,19', '236,121,37'],
         vision: dark
           ? [tint, '106,252,222', '112,186,255', '216,255,248']
           : [tint, '0,164,142', '32,102,196', '12,142,164']
@@ -1205,6 +1287,28 @@
                 ctx.lineTo(b.x, b.y);
                 ctx.stroke();
               }
+            }
+          }
+        } else if (kind === 'database') {
+          // Elliptical streams share the vertical pitch of the storage layers.
+          for (const s of stars) {
+            const enter = smooth((time - s.u*.57 - (1-s.layer)*.26)/1.7);
+            if (!enter) continue;
+            const a = tau*s.u + time*(.115+s.layer*.018);
+            const spread = 1 + s.scatter*.6 + (1-enter)*.42;
+            const hx = s.field ? s.x : cx+rx*Math.cos(a)*spread*(1-.09*Math.abs(s.layer));
+            const hy = s.field ? s.y : cy+ry*(s.layer*.49+Math.sin(a)*.36+s.scatter*.76);
+            applyScatter(s,hx,hy,enter);
+            const {x,y,e} = scattered;
+            const depth = .76+.28*Math.sin(a);
+            const pulse = Math.max(0,Math.cos(2*a-time*.95+s.layer*.62))**14;
+            ctx.globalAlpha = clamp(enter*fadeAt(x,y)*s.a*(s.field ? .48 : depth+.34*pulse+e));
+            if (s.r>1.11 || e>.21) {
+              drawGlow(x,y,s.r*(5.1+4.2*pulse)+3*e,s.tone,s.r>1.465 && pulse>.56);
+            } else {
+              ctx.fillStyle = 'rgb('+colors[s.tone]+')';
+              const d = s.r*(1.85+pulse);
+              ctx.fillRect(x-d/2,y-d/2,d,d);
             }
           }
         } else {

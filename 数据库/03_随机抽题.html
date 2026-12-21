@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="zh-CN" data-version="2026-12-20.42">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>随机抽题 · 数据库 · Final Review</title>
+<meta name="description" content="按章节和题型组合练习。判断、单选自动判分，填空和综合题对照答案自评。">
+<link rel="stylesheet" href="../theme.css?v=2026-12-20.42">
+<script src="../courses.js?v=2026-12-20.42"></script>
+<script src="../theme.js?v=2026-12-20.42"></script>
+<script src="../practice.js?v=2026-12-20.42"></script>
+
+</head>
+<body class="practice quiz-page database-page workspace" data-subject="database">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="shell bar">
+    <a class="brand" href="../index.html" aria-label="Final Review 首页"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Final Review</a>
+    <nav id="siteNav" aria-label="主导航"></nav>
+    <div class="utilities">
+      <button id="searchToggle" aria-label="搜索课程与知识点"></button>
+      <button type="button" class="print-btn" title="打印或存为 PDF" aria-label="打印或存为 PDF"></button><button id="themeToggle" aria-label="切换主题"></button>
+      <button id="navToggle" aria-label="打开菜单" aria-controls="siteNav"></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap quiz-main">
+  <section class="page-heading"><a href="index.html">数据库</a><h1>随机抽题</h1><p>按章节和题型组合练习。判断、单选自动判分，填空和综合题对照答案自评。</p></section>
+
+  <div class="quiz-shell">
+    <div class="profile-bar" id="profileBar">
+      <span class="profile-label">当前用户</span>
+      <input class="profile-input" id="profileInput" maxlength="20" aria-label="用户名" placeholder="例如：本机">
+      <button class="btn small" type="button" id="profileApply">切换/新建</button>
+      <label class="auto-fav"><input type="checkbox" id="autoFav"> 错题自动加入收藏</label>
+      <span class="profile-actions">
+        <button class="btn small" type="button" id="exportBtn">导出记录</button>
+        <button class="btn small" type="button" id="importBtn">导入记录</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+      </span>
+    </div>
+
+    <section id="setup" class="setup-card">
+      <h2>练习设置</h2>
+      <p class="sub">可测题库共 <b>79</b> 题：判断 20 / 单选 30 / 填空 15 / 简答 5 / 关系代数 2 / SQL 2 / 设计 5。</p>
+
+      <div class="setup-row">
+        <div class="setup-label">模块</div>
+        <div class="setup-body">
+          <div class="type-grid" id="modGrid">
+            <button class="type-btn mod-btn active" type="button" data-mod="all">全部可测 <small>79</small></button>
+            <button class="type-btn mod-btn" type="button" data-mod="review">客观题 <small>50</small></button>
+            <button class="type-btn mod-btn" type="button" data-mod="homework">自评题 <small>29</small></button>
+          </div>
+          <div class="setup-note" id="modNote">客观题自动判分，自评题提交后对照参考答案评分。</div>
+        </div>
+      </div>
+
+      <div class="setup-row">
+        <div class="setup-label">题型</div>
+        <div class="setup-body">
+          <div class="type-grid" id="typeGrid">
+            <button class="type-btn t-btn active" type="button" data-type="all">全部 <small id="maxAll">79</small></button>
+            <button class="type-btn t-btn active" type="button" data-type="judge">判断 <small id="maxJudge">20</small></button>
+<button class="type-btn t-btn active" type="button" data-type="single">单选 <small id="maxSingle">30</small></button>
+<button class="type-btn t-btn active" type="button" data-type="fill">填空 <small id="maxFill">15</small></button>
+<button class="type-btn t-btn active" type="button" data-type="short">简答 <small id="maxShort">5</small></button>
+<button class="type-btn t-btn active" type="button" data-type="algebra">关系代数 <small id="maxAlgebra">2</small></button>
+<button class="type-btn t-btn active" type="button" data-type="sql">SQL 应用 <small id="maxSql">2</small></button>
+<button class="type-btn t-btn active" type="button" data-type="design">数据库设计 <small id="maxDesign">5</small></button></div>
+          <div class="setup-note" id="typeNote"></div>
+        </div>
+      </div>
+
+      <div class="setup-row">
+        <div class="setup-label">章节</div>
+        <div class="setup-body">
+          <div class="type-grid" id="chGrid">
+            <button class="type-btn ch-btn active" type="button" data-ch="all">全部章节</button>
+            <button class="type-btn ch-btn active" type="button" data-ch="1" title="绪论">第1章 <small>11</small></button>
+<button class="type-btn ch-btn active" type="button" data-ch="2" title="关系数据库">第2章 <small>13</small></button>
+<button class="type-btn ch-btn active" type="button" data-ch="3" title="关系数据库标准语言SQL">第3章 <small>18</small></button>
+<button class="type-btn ch-btn active" type="button" data-ch="4" title="数据库安全性">第4章 <small>5</small></button>
+<button class="type-btn ch-btn active" type="button" data-ch="5" title="数据库完整性">第5章 <small>9</small></button>
+<button class="type-btn ch-btn active" type="button" data-ch="6" title="关系数据理论">第6章 <small>11</small></button>
+<button class="type-btn ch-btn active" type="button" data-ch="7" title="数据库设计">第7章 <small>11</small></button>
+<button class="type-btn ch-btn active" type="button" data-ch="8" title="数据库编程">第8章 <small>1</small></button></div>
+          <div class="setup-note" id="chNote">当前范围：第 1～8 章全部章节（可多选，点击切换章节）。</div>
+        </div>
+      </div>
+
+      <div class="setup-row">
+        <div class="setup-label">题量</div>
+        <div class="setup-body">
+          <div class="count-grid" id="countGrid">
+            <label class="count-item" data-type="judge"><span>判断</span><input class="count-input" id="countJudge" type="number" min="0" step="1" value="2" inputmode="numeric" aria-label="判断题数量"></label>
+<label class="count-item" data-type="single"><span>单选</span><input class="count-input" id="countSingle" type="number" min="0" step="1" value="2" inputmode="numeric" aria-label="单选题数量"></label>
+<label class="count-item" data-type="fill"><span>填空</span><input class="count-input" id="countFill" type="number" min="0" step="1" value="2" inputmode="numeric" aria-label="填空题数量"></label>
+<label class="count-item" data-type="short"><span>简答</span><input class="count-input" id="countShort" type="number" min="0" step="1" value="1" inputmode="numeric" aria-label="简答题数量"></label>
+<label class="count-item" data-type="algebra"><span>关系代数</span><input class="count-input" id="countAlgebra" type="number" min="0" step="1" value="1" inputmode="numeric" aria-label="关系代数题数量"></label>
+<label class="count-item" data-type="sql"><span>SQL 应用</span><input class="count-input" id="countSql" type="number" min="0" step="1" value="1" inputmode="numeric" aria-label="SQL 应用题数量"></label>
+<label class="count-item" data-type="design"><span>数据库设计</span><input class="count-input" id="countDesign" type="number" min="0" step="1" value="1" inputmode="numeric" aria-label="数据库设计题数量"></label></div>
+          <div class="count-line" style="margin-top:9px">
+            <button type="button" class="count-all" id="countAllBtn">设为全部（79 题）</button>
+            <span class="setup-note" id="countNote" style="margin-top:0"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="setup-row">
+        <div class="setup-label">选项</div>
+        <div class="setup-body">
+          <label class="shuffle-opt"><input type="checkbox" id="shuffleOpts"> 打乱单选题选项顺序（防背位置）</label>
+          <div class="setup-note" id="shuffleNote">默认关闭（按题库原顺序显示）；开启后每次抽题、收藏抽题、错题重练均会打乱单选题 A/B/C/D 顺序，交卷后自动标出原题字母。</div>
+        </div>
+      </div>
+
+      <button class="start-btn" type="button" id="startBtn">开始抽题 →</button>
+    </section>
+
+    <section id="quiz" class="quiz-card" hidden>
+      <div class="quiz-top">
+        <div class="quiz-meta">
+          <span class="qbadge" id="qbadge">单选</span>
+          <span class="qtopic" id="qmod"></span>
+          <span class="qtopic" id="qtopic"></span>
+        </div>
+        <div class="qprogress" id="qprogress"></div>
+      </div>
+      <div class="progress"><i id="progressBar"></i></div>
+      <div id="qtext" class="qtext"></div>
+      <div id="answerArea"></div>
+      <div class="qa-tools" id="qaTools"></div>
+      <div class="actions" id="actions"></div>
+      <div id="feedback" class="feedback" hidden></div>
+    </section>
+
+    <section id="summary" class="summary-card" hidden>
+      <div class="kicker">本组完成</div>
+      <h2>练习结果</h2>
+      <div class="summary-big" id="scoreBig">0 / 0</div>
+      <p class="summary-sub" id="scoreSub"></p>
+      <div class="wrong-list" id="wrongList"></div>
+      <div id="wrongBookSummary" class="wrong-book-summary"></div>
+      <div class="actions">
+        <button class="btn primary" type="button" id="againBtn">再抽一组</button>
+        <button class="btn" type="button" id="backBtn">返回设置</button>
+      </div>
+    </section>
+
+    <details id="bookPanel" class="setup-card book-card" open>
+      <summary>收藏夹 <b id="favCount">0</b> · 错题单 <b id="wrongCount">0</b></summary>
+      <div id="bookBody" class="book-body">
+        <p class="book-hint">收藏夹与错题单独立保存在数据库档案中（与其他课程互不干扰）。错题可手动移除，或连续答对 3 次自动移出。</p>
+        <h3>收藏夹</h3>
+        <div id="favList" class="book-list"></div>
+        <div class="book-quiz-row">
+          <input class="book-quiz-count" id="favPickCount" type="number" min="1" value="5" inputmode="numeric" aria-label="收藏抽题数量">
+          <button class="wrong-start" id="favQuizBtn" type="button" disabled>收藏抽题</button>
+        </div>
+        <h3>错题单</h3>
+        <div id="wrongBookList" class="book-list"></div>
+        <div class="book-quiz-row">
+          <input class="book-quiz-count" id="wrongPickCount" type="number" min="1" value="5" inputmode="numeric" aria-label="错题抽题数量">
+          <button class="wrong-start" id="wrongStartBtn" type="button" disabled>错题抽题</button>
+        </div>
+      </div>
+    </details>
+  </div>
+</main>
+
+<div class="img-lightbox" id="imgLightbox" hidden>
+  <button class="img-lightbox-close" type="button" id="lightboxClose" aria-label="关闭图片">×</button>
+  <img id="lightboxImg" src="" alt="放大预览">
+</div>
+
+<script>
+const BANK = [{"qno": "判1", "type": "judge", "module": "review", "moduleLabel": "客观题", "chapter": 1, "chapterLabel": "第1章 绪论", "origNo": "", "question": "<p>数据库系统与文件系统相比，最本质的区别在于数据库系统具有统一的数据管理和较高的数据独立性。</p>", "options": [], "answer": "正确", "answerFull": "正确", "answerHtml": "<p>正确</p>", "exp": "统一管理和数据独立性使数据更易共享与维护。", "answerNature": "authored"}, {"qno": "判2", "type": "judge", "module": "review", "moduleLabel": "客观题", "chapter": 1, "chapterLabel": "第1章 绪论", "origNo": "", "question": "<p>数据库三级模式结构中，外模式描述数据的物理存储细节。</p>", "options": [], "answer": "错误", "answerFull": "错误", "answerHtml": "<p>错误</p>", "exp": "外模式面向用户，模式反映全局逻辑，内模式描述物理存储。", "answerNature": "authored"}, {"qno": "判3", "type": "judge", "module": "review", "moduleLabel": "客观题", "chapter": 2, "chapterLabel": "第2章 关系数据库", "origNo": "", "question": "<p>关系模型要求关系的每个属性都是不可再分的原子项。</p>", "options": [], "answer": "正确", "answerFull": "正确", "answerHtml": "<p>正确</p>", "exp": "属性值在当前关系模型下应是原子的。", "answerNature": "authored"}, {"qno": "判4", "type": "judge", "module": "review", "moduleLabel": "客观题", "chapter": 2, "chapterLabel": "第2章 关系数据库", "origNo": "", "question": "<p>关系代数中的自然连接会自动去掉连接属性重复出现的列。</p>", "options": [], "answer": "正确", "answerFull": "正确", "answerHtml": "<p>正确</p>", "exp": "自然连接按同名属性匹配，结果仅保留一组公共列。", "answerNature": "authored"}, {"qno": "判5", "type": "judge", "module": "review", "moduleLabel": "客观题", "chapter": 3, "chapterLabel": "第3章 关系数据库标准语言SQL", "origNo": "", "question": "<p>SQL查询中使用DISTINCT可以消除结果集中的重复行。</p>", "options": [], "answer": "正确", "answerFull": "正确", "answerHtml": "<p>正确</p>", "exp": "DISTINCT 对选出的列组合去重。", "answerNature": "authored"}, {"qno": "判6", "type": "judge", "module": "review", "moduleLabel": "客观题", "chapter": 4, "chapterLabel": "第4章 数据库安全性", "origNo": "", "question": "<p>GRANT用于收回用户权限，REVOKE 用于授予用户权限。</p>", "options": [], "answer": "错误", "answerFull": "错误", "answerHtml": "<p>错误</p>", "exp": "GRANT 授权，REVOKE 收回权限。", "answerNature": "authored"}, {"qno": "判7", "type": "judge", "module": "review", "moduleLabel": "客观题", "chapter": 3, "chapterLabel": "第3章 关系数据库标准语言SQL", "origNo": "", "question": "<p>视图是从基本表导出的虚表，本身不独立存储实际数据。</p>", "options": [], "answer": "正确", "answerFull": "正确", "answerHtml": "<p>正确</p>", "exp": "普通视图保存查询定义，按需从基表取数。", "answerNature": "authored"}, {"qno": "判8", "type": "judge", "module": "review", "moduleLabel": "客观题", "chapter": 5, "chapterLabel": "第5章 数据库完整性", "origNo": "", "question": "<p>触发器本质上是特殊存储过程，由插入、删除、更新等事件自动激活。</p>", "options": [], "answer": "正确", "answerFull": "正确", "answerHtml": "<p>正确</p>", "exp": "数据修改触发器由指定的 DML 事件触发。", "answerNature": "authored"}, {"qno": "判9", "type": "judge", "module": "review", "moduleLabel": "客观题", "chapter": 6, "chapterLabel": "第6章 关系数据理论", "origNo": "", "question": "<p>若关系模式 R 满足 BCNF，则 R 一定满足 3NF。</p>", "options": [], "answer": "正确", "answerFull": "正确", "answerHtml": "<p>正确</p>", "exp": "BCNF 对决定因素的限制比 3NF 更严格。", "answerNature": "authored"}, {"qno": "判10", "type": "judge", "module": "review", "moduleLabel": "客观题", "chapter": 6, "chapterLabel": "第6章 关系数据理论", "origNo": "", "question": "<p>若 X→Y 且 Y⊄X，则称 X→Y 为非平凡函数依赖。</p>", "options": [], "answer": "正确", "answerFull": "正确", "answerHtml": "<p>正确</p>", "exp": "非平凡依赖的右部不完全包含于左部。", "answerNature": "authored"}, {"qno": "判11", "type": "judge", "module": "review", "moduleLabel": "客观题", "chapter": 7, "chapterLabel": "第7章 数据库设计", "origNo": "", "question": "<p>数据库需求分析阶段的主要成果通常包括数据流图和数据字典。</p>", "options": [], "answer": "正确", "answerFull": "正确", "answerHtml": "<p>正确</p>", "exp": "数据流图描述流向，数据字典定义数据项。", "answerNature": "authored"}, {"qno": "判12", "type": "judge", "module": "review", "moduleLabel": "客观题", "chapter": 7, "chapterLabel": "第7章 数据库设计", "origNo": "", "question": "<p>E-R 模型中，m:n 联系转换为关系模式时必须单独成为一个关系。</p>", "options": [], "answer": "正确", "answerFull": "正确", "answerHtml": "<p>正确</p>", "exp": "多对多联系需用中间关系保存两端实体的对应。", "answerNature": "authored"}, {"qno": "判13", "type": "judge", "module": "review", "moduleLabel": "客观题", "chapter": 5, "chapterLabel": "第5章 数据库完整性", "origNo": "", "question": "<p>参照完整性要求外码要么为空，要么等于被参照关系某个元组的主码值。</p>", "options": [], "answer": "正确", "answerFull": "正确", "answerHtml": "<p>正确</p>", "exp": "非空外码必须能匹配所引用的键。", "answerNature": "authored"}, {"qno": "判14", "type": "judge", "module": "review", "moduleLabel": "客观题", "chapter": 1, "chapterLabel": "第1章 绪论", "origNo": "", "question": "<p>数据库管理系统（DBMS）是系统软件。</p>", "options": [], "answer": "正确", "answerFull": "正确", "answerHtml": "<p>正确</p>", "exp": "DBMS 属于管理数据库的系统软件。", "answerNature": "authored"}, {"qno": "判15", "type": "judge", "module": "review", "moduleLabel": "客观题", "chapter": 2, "chapterLabel": "第2章 关系数据库", "origNo": "", "question": "<p>关系模型中的主键可以重复。</p>", "options": [], "answer": "错误", "answerFull": "错误", "answerHtml": "<p>错误</p>", "exp": "主键唯一且非空。", "answerNature": "authored"}, {"qno": "判16", "type": "judge", "module": "review", "moduleLabel": "客观题", "chapter": 3, "chapterLabel": "第3章 关系数据库标准语言SQL", "origNo": "", "question": "<p>SQL语言中，删除数据的语句是DELETE。</p>", "options": [], "answer": "正确", "answerFull": "正确", "answerHtml": "<p>正确</p>", "exp": "DELETE 删除符合条件的行，DROP TABLE 删除表。", "answerNature": "authored"}, {"qno": "判17", "type": "judge", "module": "review", "moduleLabel": "客观题", "chapter": 3, "chapterLabel": "第3章 关系数据库标准语言SQL", "origNo": "", "question": "<p>视图是数据库中的一种实际表，它存储在数据库中。</p>", "options": [], "answer": "错误", "answerFull": "错误", "answerHtml": "<p>错误</p>", "exp": "普通视图是虚表，保存定义而非实际行。", "answerNature": "authored"}, {"qno": "判18", "type": "judge", "module": "review", "moduleLabel": "客观题", "chapter": 1, "chapterLabel": "第1章 绪论", "origNo": "", "question": "<p>数据库的事务不具有持久性。</p>", "options": [], "answer": "错误", "answerFull": "错误", "answerHtml": "<p>错误</p>", "exp": "持久性是 ACID 的 D，提交结果应能保留。", "answerNature": "authored"}, {"qno": "判19", "type": "judge", "module": "review", "moduleLabel": "客观题", "chapter": 3, "chapterLabel": "第3章 关系数据库标准语言SQL", "origNo": "", "question": "<p>索引会占用额外的存储空间。</p>", "options": [], "answer": "正确", "answerFull": "正确", "answerHtml": "<p>正确</p>", "exp": "索引以额外存储和维护开销换取访问效率。", "answerNature": "authored"}, {"qno": "判20", "type": "judge", "module": "review", "moduleLabel": "客观题", "chapter": 1, "chapterLabel": "第1章 绪论", "origNo": "", "question": "<p>数据库的备份可以完全替代数据库的恢复操作。</p>", "options": [], "answer": "错误", "answerFull": "错误", "answerHtml": "<p>错误</p>", "exp": "备份提供副本，恢复还需还原数据，必要时重做或撤销事务。", "answerNature": "authored"}, {"qno": "单1", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 1, "chapterLabel": "第1章 绪论", "origNo": "", "question": "<p>数据库（DB）、数据库管理系统（DBMS）和数据库系统（DBS）三者关系是（  ）</p>", "options": [{"key": "A", "text": "DB 包含 DBMS 和 DBS"}, {"key": "B", "text": "DBS 包含 DB 和 DBMS"}, {"key": "C", "text": "DBMS 包含 DB 和 DBS"}, {"key": "D", "text": "三者互不包含"}], "answer": "B", "answerFull": "B. DBS 包含 DB 和 DBMS", "answerHtml": "<p>B. DBS 包含 DB 和 DBMS</p>", "exp": "DBS 包含数据库、DBMS、应用系统及相关人员等。", "answerNature": "authored"}, {"qno": "单2", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 1, "chapterLabel": "第1章 绪论", "origNo": "", "question": "<p>数据模型三要素不包括（  ）</p>", "options": [{"key": "A", "text": "数据结构"}, {"key": "B", "text": "数据操作"}, {"key": "C", "text": "数据存储介质"}, {"key": "D", "text": "完整性约束"}], "answer": "C", "answerFull": "C. 数据存储介质", "answerHtml": "<p>C. 数据存储介质</p>", "exp": "三要素为数据结构、数据操作、完整性约束。", "answerNature": "authored"}, {"qno": "单3", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 1, "chapterLabel": "第1章 绪论", "origNo": "", "question": "<p>数据库三级模式之间，通过（  ）保证物理独立性。</p>", "options": [{"key": "A", "text": "外模式/模式映像"}, {"key": "B", "text": "模式/内模式映像"}, {"key": "C", "text": "用户模式映像"}, {"key": "D", "text": "存储映像"}], "answer": "B", "answerFull": "B. 模式/内模式映像", "answerHtml": "<p>B. 模式/内模式映像</p>", "exp": "存储结构改变时调整模式与内模式之间的映像。", "answerNature": "authored"}, {"qno": "单4", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 2, "chapterLabel": "第2章 关系数据库", "origNo": "", "question": "<p>关系模型中，一个关系对应（  ）</p>", "options": [{"key": "A", "text": "一张二维表"}, {"key": "B", "text": "一条记录"}, {"key": "C", "text": "一个字段"}, {"key": "D", "text": "一个索引"}], "answer": "A", "answerFull": "A. 一张二维表", "answerHtml": "<p>A. 一张二维表</p>", "exp": "一张二维表表示一个关系，行是元组，列是属性。", "answerNature": "authored"}, {"qno": "单5", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 2, "chapterLabel": "第2章 关系数据库", "origNo": "", "question": "<p>关系中的候选码是（  ）</p>", "options": [{"key": "A", "text": "任一属性"}, {"key": "B", "text": "是最小的超码"}, {"key": "C", "text": "主码"}, {"key": "D", "text": "是唯一的"}], "answer": "B", "answerFull": "B. 是最小的超码", "answerHtml": "<p>B. 是最小的超码</p>", "exp": "满足唯一性且不可再删属性的超码就是候选码。", "answerNature": "authored"}, {"qno": "单6", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 2, "chapterLabel": "第2章 关系数据库", "origNo": "", "question": "<p>关系 R 有 m 个元组，关系 S 有 n 个元组，则 R×S 的元组数为（  ）</p>", "options": [{"key": "A", "text": "m+n"}, {"key": "B", "text": "m−n"}, {"key": "C", "text": "m×n"}, {"key": "D", "text": "max(m,n)"}], "answer": "C", "answerFull": "C. m×n", "answerHtml": "<p>C. m×n</p>", "exp": "每个 R 元组与全部 n 个 S 元组配对。", "answerNature": "authored"}, {"qno": "单7", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 2, "chapterLabel": "第2章 关系数据库", "origNo": "", "question": "<p>专门的关系运算不包括（  ）</p>", "options": [{"key": "A", "text": "选择 σ"}, {"key": "B", "text": "投影 π"}, {"key": "C", "text": "并 ∪"}, {"key": "D", "text": "连接 ⋈"}], "answer": "C", "answerFull": "C. 并 ∪", "answerHtml": "<p>C. 并 ∪</p>", "exp": "并是传统集合运算。", "answerNature": "authored"}, {"qno": "单8", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 2, "chapterLabel": "第2章 关系数据库", "origNo": "", "question": "<p>要查询关系 R 中属性 A 满足条件的元组，应使用（  ）</p>", "options": [{"key": "A", "text": "π"}, {"key": "B", "text": "σ"}, {"key": "C", "text": "∪"}, {"key": "D", "text": "−"}], "answer": "B", "answerFull": "B. σ", "answerHtml": "<p>B. σ</p>", "exp": "选择 σ 按条件筛行，投影 π 按属性取列。", "answerNature": "authored"}, {"qno": "单9", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 3, "chapterLabel": "第3章 关系数据库标准语言SQL", "origNo": "", "question": "<p>关系运算中“选择”对应 SQL 关键字（  ）</p>", "options": [{"key": "A", "text": "WHERE"}, {"key": "B", "text": "SELECT"}, {"key": "C", "text": "FROM"}, {"key": "D", "text": "GROUP BY"}], "answer": "A", "answerFull": "A. WHERE", "answerHtml": "<p>A. WHERE</p>", "exp": "原稿参考答案为 B。关系代数的选择 σ 按条件筛行，对应 WHERE。SELECT 的列清单对应投影 π。本站按原选项 A 判分。", "answerNature": "authored"}, {"qno": "单10", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 3, "chapterLabel": "第3章 关系数据库标准语言SQL", "origNo": "", "question": "<p>下列关于空值 NULL 的说法正确的是（  ）</p>", "options": [{"key": "A", "text": "NULL 等于 0"}, {"key": "B", "text": "NULL 等于空字符串"}, {"key": "C", "text": "NULL 参与比较时结果为 UNKNOWN"}, {"key": "D", "text": "主码可以取 NULL"}], "answer": "C", "answerFull": "C. NULL 参与比较时结果为 UNKNOWN", "answerHtml": "<p>C. NULL 参与比较时结果为 UNKNOWN</p>", "exp": "NULL 表示未知，普通比较结果为 UNKNOWN，判空用 IS NULL。", "answerNature": "authored"}, {"qno": "单11", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 3, "chapterLabel": "第3章 关系数据库标准语言SQL", "origNo": "", "question": "<p>SQL 中创建基本表的语句是（  ）</p>", "options": [{"key": "A", "text": "CREATE VIEW"}, {"key": "B", "text": "CREATE TABLE"}, {"key": "C", "text": "CREATE INDEX"}, {"key": "D", "text": "CREATE SCHEMA"}], "answer": "B", "answerFull": "B. CREATE TABLE", "answerHtml": "<p>B. CREATE TABLE</p>", "exp": "CREATE TABLE 定义基本表。", "answerNature": "authored"}, {"qno": "单12", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 3, "chapterLabel": "第3章 关系数据库标准语言SQL", "origNo": "", "question": "<p>查询全体学生姓名并按年龄降序排列，正确的是（  ）</p>", "options": [{"key": "A", "text": "ORDER BY Sage DESC"}, {"key": "B", "text": "ORDER BY Sage"}, {"key": "C", "text": "GROUP BY Sage"}, {"key": "D", "text": "SORT BY Sage DESC"}], "answer": "A", "answerFull": "A. ORDER BY Sage DESC", "answerHtml": "<p>A. ORDER BY Sage DESC</p>", "exp": "ORDER BY 排序，DESC 降序，默认升序。", "answerNature": "authored"}, {"qno": "单13", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 3, "chapterLabel": "第3章 关系数据库标准语言SQL", "origNo": "", "question": "<p>统计选课门数，并按学号分组，正确子句是（  ）</p>", "options": [{"key": "A", "text": "GROUP BY Sno"}, {"key": "B", "text": "ORDER BY Sno"}, {"key": "C", "text": "HAVING Sno"}, {"key": "D", "text": "WHERE Sno"}], "answer": "A", "answerFull": "A. GROUP BY Sno", "answerHtml": "<p>A. GROUP BY Sno</p>", "exp": "按 Sno 分组后对各组计数。", "answerNature": "authored"}, {"qno": "单14", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 3, "chapterLabel": "第3章 关系数据库标准语言SQL", "origNo": "", "question": "<p>查询选修了课程且成绩非空的学生学号，应使用（  ）</p>", "options": [{"key": "A", "text": "Grade = 0"}, {"key": "B", "text": "Grade &lt;&gt; 0"}, {"key": "C", "text": "Grade IS NOT NULL"}, {"key": "D", "text": "Grade NOT = NULL"}], "answer": "C", "answerFull": "C. Grade IS NOT NULL", "answerHtml": "<p>C. Grade IS NOT NULL</p>", "exp": "非空条件应使用 IS NOT NULL。", "answerNature": "authored"}, {"qno": "单15", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 3, "chapterLabel": "第3章 关系数据库标准语言SQL", "origNo": "", "question": "<p>子查询返回多行多列时，外层可用（  ）进行比较。</p>", "options": [{"key": "A", "text": "="}, {"key": "B", "text": "IN"}, {"key": "C", "text": "&gt;"}, {"key": "D", "text": "LIKE"}], "answer": "B", "answerFull": "B. IN", "answerHtml": "<p>B. IN</p>", "exp": "多列时需匹配列数的行值与 IN，部分数据库需改用 EXISTS。", "answerNature": "authored"}, {"qno": "单16", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 3, "chapterLabel": "第3章 关系数据库标准语言SQL", "origNo": "", "question": "<p>视图的作用不包括（  ）</p>", "options": [{"key": "A", "text": "简化查询"}, {"key": "B", "text": "提供一定安全保护"}, {"key": "C", "text": "一定提高基表更新效率并存储数据"}, {"key": "D", "text": "逻辑独立性支持"}], "answer": "C", "answerFull": "C. 一定提高基表更新效率并存储数据", "answerHtml": "<p>C. 一定提高基表更新效率并存储数据</p>", "exp": "普通视图不物化数据，无法保证更新提速。", "answerNature": "authored"}, {"qno": "单17", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 4, "chapterLabel": "第4章 数据库安全性", "origNo": "", "question": "<p>授予用户查询权限使用（  ）</p>", "options": [{"key": "A", "text": "GRANT"}, {"key": "B", "text": "REVOKE"}, {"key": "C", "text": "DENY"}, {"key": "D", "text": "COMMIT"}], "answer": "A", "answerFull": "A. GRANT", "answerHtml": "<p>A. GRANT</p>", "exp": "GRANT 授权，REVOKE 撤权。", "answerNature": "authored"}, {"qno": "单18", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 4, "chapterLabel": "第4章 数据库安全性", "origNo": "", "question": "<p>数据库安全性控制优先级合理的顺序是（  ）</p>", "options": [{"key": "A", "text": "用户识别→存取控制→审计→数据加密"}, {"key": "B", "text": "数据加密→审计→存取控制→用户识别"}, {"key": "C", "text": "存取控制→用户识别→审计→加密"}, {"key": "D", "text": "审计→加密→授权→用户识别"}], "answer": "A", "answerFull": "A. 用户识别→存取控制→审计→数据加密", "answerHtml": "<p>A. 用户识别→存取控制→审计→数据加密</p>", "exp": "按原稿顺序先鉴别身份，再控制访问、审计与加密。", "answerNature": "authored"}, {"qno": "单19", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 5, "chapterLabel": "第5章 数据库完整性", "origNo": "", "question": "<p>实体完整性要求（  ）</p>", "options": [{"key": "A", "text": "主码不能为空"}, {"key": "B", "text": "外码不能为空"}, {"key": "C", "text": "属性值唯一"}, {"key": "D", "text": "参照必须一致"}], "answer": "A", "answerFull": "A. 主码不能为空", "answerHtml": "<p>A. 主码不能为空</p>", "exp": "主码各分量均不得为空。", "answerNature": "authored"}, {"qno": "单20", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 5, "chapterLabel": "第5章 数据库完整性", "origNo": "", "question": "<p>触发器不可以定义在下列哪种事件上（  ）</p>", "options": [{"key": "A", "text": "INSERT"}, {"key": "B", "text": "UPDATE"}, {"key": "C", "text": "SELECT"}, {"key": "D", "text": "DELETE"}], "answer": "C", "answerFull": "C. SELECT", "answerHtml": "<p>C. SELECT</p>", "exp": "这里指数据修改触发器，SELECT 不属于修改事件。", "answerNature": "authored"}, {"qno": "单21", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 6, "chapterLabel": "第6章 关系数据理论", "origNo": "", "question": "<p>若 X→Y，且 Y⊆X，则 X→Y 是（  ）</p>", "options": [{"key": "A", "text": "非平凡依赖"}, {"key": "B", "text": "平凡依赖"}, {"key": "C", "text": "完全依赖"}, {"key": "D", "text": "部分依赖"}], "answer": "B", "answerFull": "B. 平凡依赖", "answerHtml": "<p>B. 平凡依赖</p>", "exp": "右部已包含于左部，依赖平凡。", "answerNature": "authored"}, {"qno": "单22", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 6, "chapterLabel": "第6章 关系数据理论", "origNo": "", "question": "<p>关系模式R中，若每个非主属性都完全函数依赖于候选码，则R至少达到（  ）</p>", "options": [{"key": "A", "text": "1NF"}, {"key": "B", "text": "2NF"}, {"key": "C", "text": "3NF"}, {"key": "D", "text": "BCNF"}], "answer": "B", "answerFull": "B. 2NF", "answerHtml": "<p>B. 2NF</p>", "exp": "在 1NF 上消除非主属性对候选码的部分依赖即达到 2NF。", "answerNature": "authored"}, {"qno": "单23", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 6, "chapterLabel": "第6章 关系数据理论", "origNo": "", "question": "<p>若 X→Y，但 Y↛X，则 X 与 Y 的关系是（  ）</p>", "options": [{"key": "A", "text": "相互决定"}, {"key": "B", "text": "X 不决定 Y"}, {"key": "C", "text": "Y 函数依赖于 X 而 X 不依赖于 Y"}, {"key": "D", "text": "无函数依赖"}], "answer": "C", "answerFull": "C. Y 函数依赖于 X 而 X 不依赖于 Y", "answerHtml": "<p>C. Y 函数依赖于 X 而 X 不依赖于 Y</p>", "exp": "箭头从决定因素指向依赖它的属性。", "answerNature": "authored"}, {"qno": "单24", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 6, "chapterLabel": "第6章 关系数据理论", "origNo": "", "question": "<p>关于BCNF，正确的是（  ）</p>", "options": [{"key": "A", "text": "BCNF 要求每个决定因素都含候选码"}, {"key": "B", "text": "BCNF 一定不是 3NF"}, {"key": "C", "text": "3NF 一定满足 BCNF"}, {"key": "D", "text": "BCNF 允许非平凡依赖左部非超码"}], "answer": "A", "answerFull": "A. BCNF 要求每个决定因素都含候选码", "answerHtml": "<p>A. BCNF 要求每个决定因素都含候选码</p>", "exp": "每个非平凡函数依赖的左部均为超码。", "answerNature": "authored"}, {"qno": "单26", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 7, "chapterLabel": "第7章 数据库设计", "origNo": "", "question": "<p>数据库设计中，把 E-R 图转换为关系模式属于（  ）</p>", "options": [{"key": "A", "text": "需求分析"}, {"key": "B", "text": "概念结构设计"}, {"key": "C", "text": "逻辑结构设计"}, {"key": "D", "text": "物理结构设计"}], "answer": "C", "answerFull": "C. 逻辑结构设计", "answerHtml": "<p>C. 逻辑结构设计</p>", "exp": "逻辑结构设计将概念模型映射为关系模式。", "answerNature": "authored"}, {"qno": "单27", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 7, "chapterLabel": "第7章 数据库设计", "origNo": "", "question": "<p>E-R 模型中，实体与联系之间“一个学生可选多门课，一门课可被多名学生选”，应建模为（  ）</p>", "options": [{"key": "A", "text": "1:1"}, {"key": "B", "text": "1:n"}, {"key": "C", "text": "m:n"}, {"key": "D", "text": "n:1"}], "answer": "C", "answerFull": "C. m:n", "answerHtml": "<p>C. m:n</p>", "exp": "学生与课程两端均可对应多个实体。", "answerNature": "authored"}, {"qno": "单28", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 7, "chapterLabel": "第7章 数据库设计", "origNo": "", "question": "<p>需求分析阶段用来描述“数据从哪里来、到哪里去”的工具主要是（  ）</p>", "options": [{"key": "A", "text": "数据流图"}, {"key": "B", "text": "E-R 图"}, {"key": "C", "text": "关系模式"}, {"key": "D", "text": "索引设计表"}], "answer": "A", "answerFull": "A. 数据流图", "answerHtml": "<p>A. 数据流图</p>", "exp": "数据流图描述数据来源、加工、存储与去向。", "answerNature": "authored"}, {"qno": "单29", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 2, "chapterLabel": "第2章 关系数据库", "origNo": "", "question": "<p>已知R(A,B,C)和S(A,D,E)，则R⋈S（自然连接）结果包含（　）个属性列。</p>", "options": [{"key": "A", "text": "3"}, {"key": "B", "text": "4"}, {"key": "C", "text": "5"}, {"key": "D", "text": "6"}], "answer": "C", "answerFull": "C. 5", "answerHtml": "<p>C. 5</p>", "exp": "公共属性 A 只保留一次，共 3 + 3 − 1 = 5 列。", "answerNature": "authored"}, {"qno": "单30", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 8, "chapterLabel": "第8章 数据库编程", "origNo": "", "question": "<p>数据库编程时，声明了变量DECLARE @a int，现为@a赋值，正确的是（      ）。</p>", "options": [{"key": "A", "text": "a=10"}, {"key": "B", "text": "@a=10"}, {"key": "C", "text": "LET @a=10"}, {"key": "D", "text": "SELECT @a=10"}], "answer": "D", "answerFull": "D. SELECT @a=10", "answerHtml": "<p>D. SELECT @a=10</p>", "exp": "T-SQL 可用 SELECT @a=10 或 SET @a=10 赋值。", "answerNature": "authored"}, {"qno": "单31", "type": "single", "module": "review", "moduleLabel": "客观题", "chapter": 5, "chapterLabel": "第5章 数据库完整性", "origNo": "", "question": "<p>在 SQL Server 中，为供货表 Supply(供货编号，供应商号，商品号，供货数量) 定义 CHECK 约束，要求供货数量必须大于 0，下列写法正确的是（）</p>", "options": [{"key": "A", "text": "CHECK (Num &gt; 0)"}, {"key": "B", "text": "CHECK (Num &gt;= 0)"}, {"key": "C", "text": "CHECK (Num != 0)"}, {"key": "D", "text": "CHECK (Num &lt; 0)"}], "answer": "A", "answerFull": "A. CHECK (Num > 0)", "answerHtml": "<p>A. CHECK (Num &gt; 0)</p>", "exp": "严格大于零排除零和负数。", "answerNature": "authored"}, {"qno": "填1", "type": "fill", "module": "homework", "moduleLabel": "自评题", "chapter": 1, "chapterLabel": "第1章 绪论", "origNo": "", "question": "<p>数据模型是对现实世界________的抽象。</p>", "options": [], "answer": "数据特征", "answerFull": "数据特征", "answerHtml": "<p>数据特征</p>", "exp": "", "answerNature": "authored"}, {"qno": "填2", "type": "fill", "module": "homework", "moduleLabel": "自评题", "chapter": 1, "chapterLabel": "第1章 绪论", "origNo": "", "question": "<p>数据库系统的三级模式结构包括________、________和________；两级映像分别是________映像和________映像。</p>", "options": [], "answer": "外模式；模式；内模式；外模式/模式；模式/内模式", "answerFull": "外模式；模式；内模式；外模式/模式；模式/内模式", "answerHtml": "<p>外模式；模式；内模式；外模式/模式；模式/内模式</p>", "exp": "", "answerNature": "authored"}, {"qno": "填3", "type": "fill", "module": "homework", "moduleLabel": "自评题", "chapter": 2, "chapterLabel": "第2章 关系数据库", "origNo": "", "question": "<p>在关系模型中，能唯一标识一个元组，并且其任意真子集都不能再唯一标识元组的属性或属性组称为________。</p>", "options": [], "answer": "候选码", "answerFull": "候选码", "answerHtml": "<p>候选码</p>", "exp": "", "answerNature": "authored"}, {"qno": "填4", "type": "fill", "module": "homework", "moduleLabel": "自评题", "chapter": 2, "chapterLabel": "第2章 关系数据库", "origNo": "", "question": "<p>关系代数中专门的关系运算主要包括选择、投影、________和________。</p>", "options": [], "answer": "连接；除", "answerFull": "连接；除", "answerHtml": "<p>连接；除</p>", "exp": "", "answerNature": "authored"}, {"qno": "填5", "type": "fill", "module": "homework", "moduleLabel": "自评题", "chapter": 5, "chapterLabel": "第5章 数据库完整性", "origNo": "", "question": "<p>实体完整性要求关系的主码属性取值必须满足________。</p>", "options": [], "answer": "不能为空", "answerFull": "不能为空", "answerHtml": "<p>不能为空</p>", "exp": "", "answerNature": "authored"}, {"qno": "填6", "type": "fill", "module": "homework", "moduleLabel": "自评题", "chapter": 5, "chapterLabel": "第5章 数据库完整性", "origNo": "", "question": "<p>参照完整性规则中，外码取值必须为________，或者取________。</p>", "options": [], "answer": "空值；被参照关系某元组的主码值", "answerFull": "空值；被参照关系某元组的主码值", "answerHtml": "<p>空值；被参照关系某元组的主码值</p>", "exp": "", "answerNature": "authored"}, {"qno": "填7", "type": "fill", "module": "homework", "moduleLabel": "自评题", "chapter": 3, "chapterLabel": "第3章 关系数据库标准语言SQL", "origNo": "", "question": "<p>在 SQL 查询语句中，用于过滤分组后结果的条件短语是________。</p>", "options": [], "answer": "HAVING", "answerFull": "HAVING", "answerHtml": "<p>HAVING</p>", "exp": "", "answerNature": "authored"}, {"qno": "填8", "type": "fill", "module": "homework", "moduleLabel": "自评题", "chapter": 3, "chapterLabel": "第3章 关系数据库标准语言SQL", "origNo": "", "question": "<p>视图是从一个或几个基本表导出的________，数据库中只存放视图的________，不存放视图对应的数据。</p>", "options": [], "answer": "虚表；定义", "answerFull": "虚表；定义", "answerHtml": "<p>虚表；定义</p>", "exp": "", "answerNature": "authored"}, {"qno": "填9", "type": "fill", "module": "homework", "moduleLabel": "自评题", "chapter": 4, "chapterLabel": "第4章 数据库安全性", "origNo": "", "question": "<p>SQL 中用于授予权限的语句是________，用于收回权限的语句是________。</p>", "options": [], "answer": "GRANT；REVOKE", "answerFull": "GRANT；REVOKE", "answerHtml": "<p>GRANT；REVOKE</p>", "exp": "", "answerNature": "authored"}, {"qno": "填10", "type": "fill", "module": "homework", "moduleLabel": "自评题", "chapter": 5, "chapterLabel": "第5章 数据库完整性", "origNo": "", "question": "<p>触发器可以在对基本表执行________、________和________操作时自动触发执行。</p>", "options": [], "answer": "INSERT；UPDATE；DELETE", "answerFull": "INSERT；UPDATE；DELETE", "answerHtml": "<p>INSERT；UPDATE；DELETE</p>", "exp": "", "answerNature": "authored"}, {"qno": "填11", "type": "fill", "module": "homework", "moduleLabel": "自评题", "chapter": 6, "chapterLabel": "第6章 关系数据理论", "origNo": "", "question": "<p>若函数依赖 X→Y 中且 Y⊆X，则称 X→Y 为________函数依赖。</p>", "options": [], "answer": "平凡", "answerFull": "平凡", "answerHtml": "<p>平凡</p>", "exp": "", "answerNature": "authored"}, {"qno": "填12", "type": "fill", "module": "homework", "moduleLabel": "自评题", "chapter": 6, "chapterLabel": "第6章 关系数据理论", "origNo": "", "question": "<p>关系模式满足 2NF 要求消除了非主属性对候选码的________依赖。</p>", "options": [], "answer": "部分函数", "answerFull": "部分函数", "answerHtml": "<p>部分函数</p>", "exp": "", "answerNature": "authored"}, {"qno": "填13", "type": "fill", "module": "homework", "moduleLabel": "自评题", "chapter": 6, "chapterLabel": "第6章 关系数据理论", "origNo": "", "question": "<p>BCNF 要求每一个决定因素都包含________。</p>", "options": [], "answer": "候选码", "answerFull": "候选码", "answerHtml": "<p>候选码</p>", "exp": "", "answerNature": "authored"}, {"qno": "填14", "type": "fill", "module": "homework", "moduleLabel": "自评题", "chapter": 4, "chapterLabel": "第4章 数据库安全性", "origNo": "", "question": "<p>数据库安全控制中，________是验证用户身份是否合法的第一道关卡。</p>", "options": [], "answer": "身份鉴别（身份认证）", "answerFull": "身份鉴别（身份认证）", "answerHtml": "<p>身份鉴别（身份认证）</p>", "exp": "", "answerNature": "authored"}, {"qno": "填15", "type": "fill", "module": "homework", "moduleLabel": "自评题", "chapter": 7, "chapterLabel": "第7章 数据库设计", "origNo": "", "question": "<p>需求分析阶段常用的两类主要描述工具是________和________。</p>", "options": [], "answer": "数据流图；数据字典", "answerFull": "数据流图；数据字典", "answerHtml": "<p>数据流图；数据字典</p>", "exp": "", "answerNature": "authored"}, {"qno": "简1", "type": "short", "module": "homework", "moduleLabel": "自评题", "chapter": 1, "chapterLabel": "第1章 绪论", "origNo": "", "question": "<p>简述数据库系统三级模式和两级映像，并说明其如何保证逻辑独立性与物理独立性。</p>", "options": [], "answer": "见参考解答", "answerFull": "见参考解答", "answerHtml": "<p>三级模式为外模式、模式、内模式。外模式/模式映像——当模式改变时调整外模式映像，可使外模式不变，从而应用程序不必修改，保证逻辑独立性；模式/内模式映像——当内模式/存储结构改变时调整该映像，可使模式不变，从而外模式与应用程序不变，保证物理独立性。</p>", "exp": "", "answerNature": "authored"}, {"qno": "简2", "type": "short", "module": "homework", "moduleLabel": "自评题", "chapter": 5, "chapterLabel": "第5章 数据库完整性", "origNo": "", "question": "<p>简述关系模型三类完整性约束的含义，并各举一个 SQL 实现方式。</p>", "options": [], "answer": "见参考解答", "answerFull": "见参考解答", "answerHtml": "<p>实体完整性：主码非空且唯一，PRIMARY KEY(Sno)；参照完整性：外码为空或等于被参照主码，FOREIGN KEY(Sno) REFERENCES Student(Sno)；用户定义完整性：域、CHECK、UNIQUE、NOT NULL，如 CHECK(Sage BETWEEN 15 AND 60)。</p>", "exp": "", "answerNature": "authored"}, {"qno": "简3", "type": "short", "module": "homework", "moduleLabel": "自评题", "chapter": 3, "chapterLabel": "第3章 关系数据库标准语言SQL", "origNo": "", "question": "<p>简述视图的主要作用及其更新受限的原因。</p>", "options": [], "answer": "见参考解答", "answerFull": "见参考解答", "answerHtml": "<p>简化查询、提供逻辑独立性、按用户授权暴露部分数据增强安全、同一数据多种表达。更新受限原因：视图多由连接/聚合/分组/去重/含表达式得到，无法唯一映射回基表行，可能歧义或破坏完整性，故只允许行列子集等“可更新视图”。</p>", "exp": "", "answerNature": "authored"}, {"qno": "简4", "type": "short", "module": "homework", "moduleLabel": "自评题", "chapter": 6, "chapterLabel": "第6章 关系数据理论", "origNo": "", "question": "<p>简述 2NF、3NF、BCNF 的规范化目标及相互关系。</p>", "options": [], "answer": "见参考解答", "answerFull": "见参考解答", "answerHtml": "<p>1NF 属性原子；2NF 消除非主属性对候选码的部分依赖；3NF 消除非主属性对候选码的传递依赖；BCNF 消除所有非平凡依赖左部非超码。关系：BCNF⊂3NF⊂2NF⊂1NF；BCNF 一定 3NF，3NF 未必 BCNF。</p>", "exp": "", "answerNature": "authored"}, {"qno": "简5", "type": "short", "module": "homework", "moduleLabel": "自评题", "chapter": 7, "chapterLabel": "第7章 数据库设计", "origNo": "", "question": "<p>简述数据库设计各阶段任务及主要产出。</p>", "options": [], "answer": "见参考解答", "answerFull": "见参考解答", "answerHtml": "<p>需求分析—调查与数据分析，产出 DFD、数据字典；概念结构设计—建 E-R 模型；逻辑结构设计—E-R 转关系模式并规范化；物理结构设计—存取方法、索引、存储参数；实施与维护—DDL 加载数据、试运行、运行维护。</p>", "exp": "", "answerNature": "authored"}, {"qno": "代1", "type": "algebra", "module": "homework", "moduleLabel": "自评题", "chapter": 2, "chapterLabel": "第2章 关系数据库", "origNo": "", "question": "<p>设：Student(Sno, Sname, Sage, Sdept)，Course(Cno, Cname, Cpno, Ccredit)，SC(Sno, Cno, Grade)。</p><ol><li>查询计算机系全体学生姓名。</li><li>查询选修了课程号 C2 的学生学号与成绩。</li><li>查询选修课程名为“数据库”的学生姓名。</li><li>查询至少选修了两门课的学生学号。</li><li>查询没有选修任何课程的学生学号与姓名。</li></ol>", "options": [], "answer": "见参考解答", "answerFull": "见参考解答", "answerHtml": "<ol><li>π<sub>Sname</sub>(σ<sub>Sdept=′CS′</sub>(Student))</li><li>π<sub>Sno, Grade</sub>(σ<sub>Cno=′C2′</sub>(SC))</li><li>π<sub>Sname</sub>(Student ⋈ (SC ⋈ π<sub>Cno</sub>(σ<sub>Cname=′数据库′</sub>(Course))))。先取课程号，再连接选课表和学生表。</li><li>π<sub>SC1.Sno</sub>(σ<sub>SC1.Sno=SC2.Sno ∧ SC1.Cno&lt;SC2.Cno</sub>(ρ<sub>SC1</sub>(SC) × ρ<sub>SC2</sub>(SC)))</li><li>π<sub>Sno, Sname</sub>(Student) − π<sub>Sno, Sname</sub>(Student ⋈ SC)。也可先求学号差集，再与 Student 连接并投影学号、姓名。</li></ol>", "exp": "", "answerNature": "authored"}, {"qno": "代2", "type": "algebra", "module": "homework", "moduleLabel": "自评题", "chapter": 2, "chapterLabel": "第2章 关系数据库", "origNo": "", "question": "<p>给定以下三个关系，计算 R ∪ S、R − S、σ B&gt;4 (R)、π C,B,A (R)、R ⋈ S 和 R ÷ P。</p><div class=\"db-tables\"><div class=\"table-wrap\"><table><caption>R</caption><tr><th>A</th><th>B</th><th>C</th></tr><tr><td>1</td><td>4</td><td>8</td></tr><tr><td>2</td><td>6</td><td>9</td></tr><tr><td>3</td><td>5</td><td>8</td></tr><tr><td>4</td><td>5</td><td>7</td></tr></table></div><div class=\"table-wrap\"><table><caption>S</caption><tr><th>A</th><th>B</th><th>C</th></tr><tr><td>3</td><td>5</td><td>8</td></tr><tr><td>5</td><td>2</td><td>4</td></tr></table></div><div class=\"table-wrap\"><table><caption>P</caption><tr><th>A</th><th>B</th></tr><tr><td>3</td><td>5</td></tr><tr><td>4</td><td>5</td></tr></table></div></div>", "options": [], "answer": "见参考解答", "answerFull": "见参考解答", "answerHtml": "<div class=\"db-tables\"><div class=\"table-wrap\"><table><caption>R ∪ S</caption><tr><th>A</th><th>B</th><th>C</th></tr><tr><td>1</td><td>4</td><td>8</td></tr><tr><td>2</td><td>6</td><td>9</td></tr><tr><td>3</td><td>5</td><td>8</td></tr><tr><td>4</td><td>5</td><td>7</td></tr><tr><td>5</td><td>2</td><td>4</td></tr></table></div><div class=\"table-wrap\"><table><caption>R − S</caption><tr><th>A</th><th>B</th><th>C</th></tr><tr><td>1</td><td>4</td><td>8</td></tr><tr><td>2</td><td>6</td><td>9</td></tr><tr><td>4</td><td>5</td><td>7</td></tr></table></div><div class=\"table-wrap\"><table><caption>σ B&gt;4 (R)</caption><tr><th>A</th><th>B</th><th>C</th></tr><tr><td>2</td><td>6</td><td>9</td></tr><tr><td>3</td><td>5</td><td>8</td></tr><tr><td>4</td><td>5</td><td>7</td></tr></table></div><div class=\"table-wrap\"><table><caption>π C,B,A (R)</caption><tr><th>C</th><th>B</th><th>A</th></tr><tr><td>8</td><td>4</td><td>1</td></tr><tr><td>9</td><td>6</td><td>2</td></tr><tr><td>8</td><td>5</td><td>3</td></tr><tr><td>7</td><td>5</td><td>4</td></tr></table></div><div class=\"table-wrap\"><table><caption>R ⋈ S</caption><tr><th>A</th><th>B</th><th>C</th></tr><tr><td>3</td><td>5</td><td>8</td></tr></table></div></div><p>R ÷ P 为空集。没有同一个 C 值同时匹配 P 中的 (3,5) 和 (4,5)。</p>", "exp": "", "answerNature": "authored"}, {"qno": "SQL1", "type": "sql", "module": "homework", "moduleLabel": "自评题", "chapter": 3, "chapterLabel": "第3章 关系数据库标准语言SQL", "origNo": "", "question": "<p>表结构：Student(Sno,Sname,Sage,Sdept)，Course(Cno,Cname,Cpno,Ccredit)，SC(Sno,Cno,Grade)。以下按 SQL Server 语法书写。</p><ol><li>编写SQL语句，创建 Student 表：Sno 主码、Sname 非空、Sdept 默认 'CS'、年龄在 15-30 之间。</li><li>编写SQL语句，查询计算机系年龄大于 20 岁的学生姓名、年龄，按年龄升序。</li><li>编写SQL语句，查询选修了“数据库”课程且成绩高于 80 的学生学号、姓名、成绩。</li><li>编写SQL语句，查询平均成绩最高的课程号及课程名（仅一门最高时也适用）。</li></ol>", "options": [], "answer": "见参考解答", "answerFull": "见参考解答", "answerHtml": "<ol><li><pre><code>CREATE TABLE Student(\n    Sno CHAR(9) PRIMARY KEY,\n    Sname NVARCHAR(20) NOT NULL,\n    Sage SMALLINT CHECK(Sage BETWEEN 15 AND 30),\n    Sdept NVARCHAR(20) DEFAULT &#x27;CS&#x27;\n);</code></pre></li><li><pre><code>SELECT Sname, Sage\nFROM Student\nWHERE Sdept = N&#x27;计算机&#x27; AND Sage &gt; 20\nORDER BY Sage ASC;</code></pre></li><li><pre><code>SELECT s.Sno, s.Sname, sc.Grade\nFROM Student s\nJOIN SC sc ON s.Sno = sc.Sno\nJOIN Course c ON sc.Cno = c.Cno\nWHERE c.Cname = N&#x27;数据库&#x27; AND sc.Grade &gt; 80;</code></pre></li><li><pre><code>SELECT c.Cno, c.Cname\nFROM Course c\nJOIN SC sc ON c.Cno = sc.Cno\nGROUP BY c.Cno, c.Cname\nHAVING AVG(sc.Grade) &gt;= ALL (\n    SELECT AVG(sc2.Grade)\n    FROM SC sc2\n    GROUP BY sc2.Cno);</code></pre></li></ol><p>若平均分相同，第 4 问会返回所有并列第一的课程。</p>", "exp": "", "answerNature": "authored"}, {"qno": "SQL2", "type": "sql", "module": "homework", "moduleLabel": "自评题", "chapter": 3, "chapterLabel": "第3章 关系数据库标准语言SQL", "origNo": "", "question": "<p>现有供销数据库（供应商、商品、供货）三张数据表：</p><div class=\"table-wrap\"><table><caption>Supplier（供应商）</caption><tr><th>供应商号 Sno</th><th>供应商名 Sname</th><th>城市 Scity</th><th>联系人 Slink</th></tr><tr><td>S01</td><td>宏达商贸</td><td>南宁</td><td>张三</td></tr><tr><td>S02</td><td>汇通物资</td><td>柳州</td><td>李四</td></tr><tr><td>S03</td><td>恒信工贸</td><td>桂林</td><td>王五</td></tr><tr><td>S04</td><td>盛达货源</td><td>北海</td><td>赵六</td></tr></table></div><div class=\"table-wrap\"><table><caption>Goods（商品）</caption><tr><th>商品号 Gno</th><th>商品名 Gname</th><th>分类 Gtype</th><th>单价 Gprice</th></tr><tr><td>G01</td><td>螺纹钢</td><td>钢材</td><td>4200</td></tr><tr><td>G02</td><td>水泥</td><td>建材</td><td>520</td></tr><tr><td>G03</td><td>防火板</td><td>板材</td><td>85</td></tr><tr><td>G04</td><td>电缆线</td><td>电气</td><td>120</td></tr><tr><td>G05</td><td>排水管</td><td>管材</td><td>36</td></tr></table></div><div class=\"table-wrap\"><table><caption>Supply（供货）</caption><tr><th>供应商号 Sno</th><th>商品号 Gno</th><th>供货数量 Num</th></tr><tr><td>S01</td><td>G01</td><td>200</td></tr><tr><td>S01</td><td>G02</td><td>500</td></tr><tr><td>S01</td><td>G03</td><td>300</td></tr><tr><td>S02</td><td>G02</td><td>800</td></tr><tr><td>S02</td><td>G04</td><td>150</td></tr><tr><td>S03</td><td>G01</td><td>100</td></tr></table></div><ol><li>编写 SQL 语句，查询供应商的名称、所在城市。</li><li>编写 SQL 语句，查询宏达商贸供应的水泥的供货数量。</li></ol>", "options": [], "answer": "见参考解答", "answerFull": "见参考解答", "answerHtml": "<ol><li><pre><code>SELECT Sname, Scity FROM Supplier;</code></pre></li><li><pre><code>（2）SELECT Num\nFROM Supplier, Goods, Supply\nWHERE Supplier.Sno = Supply.Sno\n    AND Goods.Gno = Supply.Gno\n    AND Sname = &#x27;宏达商贸&#x27;\n    AND Gname = &#x27;水泥&#x27;;</code></pre><p>或用JOIN 写法</p><pre><code>SELECT Num\nFROM Supplier\nJOIN Supply ON Supplier.Sno = Supply.Sno\nJOIN Goods ON Goods.Gno = Supply.Gno\nWHERE Sname = &#x27;宏达商贸&#x27; AND Gname = &#x27;水泥&#x27;;</code></pre></li></ol><p>由表中 S01 与 G02 的记录可得 500。</p>", "exp": "", "answerNature": "authored"}, {"qno": "设1", "type": "design", "module": "homework", "moduleLabel": "自评题", "chapter": 7, "chapterLabel": "第7章 数据库设计", "origNo": "", "question": "<p>某校“教师—课程”规则：一位教师可主讲多门课程，一门课程由多位教师共同授课，授课记录含学年、学期、上课地点。请画出 E-R 图要点，并转换为关系模式，标注主外码。</p>", "options": [], "answer": "见参考解答", "answerFull": "见参考解答", "answerHtml": "<p>联系“授课”为 m:n，含属性学年、学期、地点。Teacher(Tno, Tname, …) 主码 Tno；Course(Cno, Cname, …) 主码 Cno；Teach(Tno, Cno, Term, Semester, Place)，主码 (Tno,Cno,Term,Semester)，外码 Tno、Cno。</p>", "exp": "", "answerNature": "authored"}, {"qno": "设2", "type": "design", "module": "homework", "moduleLabel": "自评题", "chapter": 7, "chapterLabel": "第7章 数据库设计", "origNo": "", "question": "<p>将学生、班级、辅导员建模：一个班多名学生；一名辅导员可管理多个班；班级只属于一个系。给出 E-R 设计要点及关系模式，并说明规范化可达几NF。</p>", "options": [], "answer": "见参考解答", "answerFull": "见参考解答", "answerHtml": "<p>Class(Cno主码, Cname, Dept, Mno外码)；Student(Sno主码, Sname, …, Cno外码)；Monitor(Mno主码, Mname)。Class 通过 Mno 参照 Monitor。各关系均原子、非主属性完全依赖候选码且无传递依赖，满足 3NF；若决定因素均为候选码也可达 BCNF。</p>", "exp": "", "answerNature": "authored"}, {"qno": "设3", "type": "design", "module": "homework", "moduleLabel": "自评题", "chapter": 6, "chapterLabel": "第6章 关系数据理论", "origNo": "", "question": "<p>供应关系 SP(Sno,Pno,Qty,SupplierCity,PartColor) 中存在函数依赖：Sno→SupplierCity，Pno→PartColor，(Sno,Pno)→Qty。判断范式并分解。</p>", "options": [], "answer": "见参考解答", "answerFull": "见参考解答", "answerHtml": "<p>候选码 (Sno,Pno)；SupplierCity 部分依赖于 Sno、PartColor 部分依赖于 Pno，只达1NF。分解为 Supplier(Sno,SupplierCity)、Part(Pno,PartColor)、SP(Sno,Pno,Qty)，均达 BCNF。</p>", "exp": "", "answerNature": "authored"}, {"qno": "设4", "type": "design", "module": "homework", "moduleLabel": "自评题", "chapter": 7, "chapterLabel": "第7章 数据库设计", "origNo": "", "question": "<p>网上书店订单业务：顾客可多次下单；每张订单由一名顾客提交；每张订单可含多种图书，明细含数量、售价；图书属于一个出版社。请给出关系模式并说明完整性约束。</p>", "options": [], "answer": "见参考解答", "answerFull": "见参考解答", "answerHtml": "<p>Customer(Cid主码…)、Publisher(Pid主码…)、Book(Bid主码…, Pid外码)、Orders(Oid主码…, Cid外码非空)、OrderDetail(Oid,Bid,Qty,Price)，主码 (Oid,Bid)，外码 Oid、Bid；约束：Orders.Cid NOT NULL 参照 Customer；OrderDetail.Qty&gt;0；Book.Pid 参照 Publisher。</p>", "exp": "", "answerNature": "authored"}, {"qno": "设5", "type": "design", "module": "homework", "moduleLabel": "自评题", "chapter": 7, "chapterLabel": "第7章 数据库设计", "origNo": "", "question": "<p>设计一个简易供销数据库，包含供应商、商品、供货三张核心数据表，要求同一件商品同一时间只能由一个供应商供货（避免重复供货记录），要求：</p><ol><li>写出每张表的字段设计、字段类型及主键；</li><li>说明表与表之间的关联关系；</li><li>三个表满足第三范式设计要求，并给出解释。</li></ol>", "options": [], "answer": "见参考解答", "answerFull": "见参考解答", "answerHtml": "<div class=\"table-wrap\"><table><caption>① 供应商表：Supplier</caption><tr><th>字段名</th><th>字段类型</th><th>说明</th><th>约束</th></tr><tr><td>Sno</td><td>char(6)</td><td>供应商编号</td><td>主键</td></tr><tr><td>Sname</td><td>varchar(30)</td><td>供应商名称</td><td>非空</td></tr><tr><td>Scity</td><td>varchar(20)</td><td>所在城市</td><td></td></tr><tr><td>Scontact</td><td>varchar(20)</td><td>联系人</td><td></td></tr></table></div><p>说明：所有非主属性（Sname、Scity、Scontact）完全依赖主键 Sno，不存在传递依赖。</p><div class=\"table-wrap\"><table><caption>② 商品表：Goods</caption><tr><th>字段名</th><th>字段类型</th><th>说明</th><th>约束</th></tr><tr><td>Gno</td><td>char(6)</td><td>商品编号</td><td>主键</td></tr><tr><td>Gname</td><td>varchar(40)</td><td>商品名称</td><td>非空</td></tr><tr><td>Gtype</td><td>varchar(20)</td><td>商品分类</td><td></td></tr><tr><td>Gprice</td><td>decimal(10,2)</td><td>参考单价</td><td></td></tr></table></div><p>说明：非主属性全部直接依赖商品编号 Gno，无部分、传递依赖。</p><div class=\"table-wrap\"><table><caption>③ 供货表：Supply（联系表，实现多对多约束：同一商品不能多条供货）</caption><tr><th>字段名</th><th>字段类型</th><th>说明</th><th>约束</th></tr><tr><td>Sno</td><td>char(6)</td><td>供应商编号</td><td>外键，参照 Supplier (Sno)</td></tr><tr><td>Gno</td><td>char(6)</td><td>商品编号</td><td>主键，外键，参照 Goods (Gno)</td></tr><tr><td>SupplyDate</td><td>date</td><td>供货日期</td><td></td></tr><tr><td>Num</td><td>int</td><td>供货数量</td><td></td></tr></table></div><p>把 Gno 单独设为主键，天然保证一件商品只有一条供货记录，满足题目的 “同一件商品不能多次供货”；非主属性 SupplyDate、Num 直接依赖主键 Gno，满足 3NF。</p><p>表之间关联关系</p><p>① Supplier（供应商） ↔ Supply（供货）：一对多。一个供应商可以有多条供货记录；一条供货记录只对应一个供应商，Supply.Sno 为外键参照 Supplier.Sno。</p><p>② Goods（商品） ↔ Supply（供货）：一对一（本题约束：同一商品只能一条供货记录）；商品表是主表，Supply.Gno 外键参照 Goods.Gno。</p><p>（3）第三范式说明</p><p>三张表均满足 3NF：</p><p>①消除了部分函数依赖：所有非主属性都完全依赖主键；</p><p>②消除了传递函数依赖：不存在 “非主属性 → 其他非主属性 → 主键” 的传递依赖；</p><p>③所有非主属性都直接依赖于该表主键，不存在冗余字段。</p><p>补充说明：原稿用 Gno 作主键，只允许每种商品保留一条供货记录。若要保留不同时刻的历史记录，应使用 (Gno, SupplyDate) 作联合主键，时间精度按业务要求确定。</p>", "exp": "", "answerNature": "authored"}];
+const LABEL = {"judge": "判断", "single": "单选", "fill": "填空", "short": "简答", "algebra": "关系代数", "sql": "SQL 应用", "design": "数据库设计"};
+const ALL_TYPES = Object.keys(LABEL);
+const ALL_CHS = [1,2,3,4,5,6,7,8];
+const objective = type => type === 'single' || type === 'judge';
+const allowed = t => state.mod === 'all' || objective(t) === (state.mod === 'review');
+const OPT_KEYS = ['A', 'B', 'C', 'D', 'E', 'F'];
+const QMAP = {};
+BANK.forEach(q => QMAP[q.qno] = q);
+
+const PROFILE_KEY = 'db_quiz_profile_v1';
+const DB_KEY = 'db_quiz_db_v1';
+const WRONG_PREFIX = 'db_quiz_wrong_v1_';
+
+let state = {
+  mod: 'all',
+  types: ALL_TYPES.slice(),
+  chapters: ALL_CHS.slice(),
+  counts: {"judge": 2, "single": 2, "fill": 2, "short": 1, "algebra": 1, "sql": 1, "design": 1},
+  shuffleOpts: false,
+  items: [],
+  idx: 0,
+  score: 0,
+  records: [],
+  answered: false,
+  current: null,
+  reviewing: false,
+  reviewReturn: null
+};
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function cleanAnswer(raw) { return String(raw == null ? '' : raw).replace(/[。．.、\s]/g, '').toUpperCase(); }
+
+function loadDB() {
+  try { const x = JSON.parse(localStorage.getItem(DB_KEY) || '{}'); return (x && x.profiles) ? x : { profiles: {} }; }
+  catch (e) { return { profiles: {} }; }
+}
+let db = loadDB();
+let profile = localStorage.getItem(PROFILE_KEY) || '本机';
+function ensureProfile(name) {
+  if (!db.profiles[name]) db.profiles[name] = { favorites: [], auto: false, shuffleOpts: false };
+  if (!Array.isArray(db.profiles[name].favorites)) db.profiles[name].favorites = [];
+  return db.profiles[name];
+}
+function pdata() { return ensureProfile(profile); }
+function saveDB() { try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) {} }
+let wrongBook = [];
+function wrongKey() { return WRONG_PREFIX + profile; }
+function loadWrong() {
+  try {
+    const a = JSON.parse(localStorage.getItem(wrongKey()) || '[]');
+    return Array.isArray(a) ? a.filter(x => x && QMAP[x.qno]) : [];
+  } catch (e) { return []; }
+}
+function saveWrong() { try { localStorage.setItem(wrongKey(), JSON.stringify(wrongBook)); } catch (e) {} }
+
+function isFav(qno) { return pdata().favorites.includes(qno); }
+function toggleFav(qno, force) {
+  const arr = pdata().favorites, i = arr.indexOf(qno), turn = force === undefined ? !isFav(qno) : !!force;
+  if (turn && i < 0) arr.push(qno);
+  if (!turn && i >= 0) arr.splice(i, 1);
+  saveDB(); renderBook(); updateFavBtn();
+}
+function updateFavBtn() {
+  const b = $('#favBtn'); if (!b || !state.current) return;
+  const on = isFav(state.current.qno);
+  b.classList.toggle('on', on);
+  b.textContent = on ? '★ 已收藏' : '☆ 收藏';
+}
+function updateWrong(item, ok) {
+  const qno = item.qno, rec = wrongBook.find(x => x.qno === qno);
+  if (!ok) {
+    if (rec) rec.streak = 0; else wrongBook.push({ qno, streak: 0 });
+    if ($('#autoFav').checked) toggleFav(qno, true);
+  } else if (rec) {
+    rec.streak = (rec.streak || 0) + 1;
+    if (rec.streak >= 3) wrongBook = wrongBook.filter(x => x.qno !== qno);
+  }
+  saveWrong(); renderBook();
+}
+function toggleWrongManual(item) {
+  const i = wrongBook.findIndex(x => x.qno === item.qno);
+  if (i >= 0) wrongBook.splice(i, 1); else wrongBook.push({ qno: item.qno, streak: 0 });
+  saveWrong(); renderBook(); renderTools(item);
+}
+function renderTools(item) {
+  const box = $('#qaTools'); if (!box) return;
+  if (!item) { box.innerHTML = ''; return; }
+  const favOn = isFav(item.qno);
+  const inWrong = wrongBook.some(x => x.qno === item.qno);
+  const wrongLabel = state.answered ? (inWrong ? '移出错题' : '＋ 加入错题') : '＋ 加入错题';
+  box.innerHTML = `<button type="button" class="btn fav-btn ${favOn ? 'on' : ''}" id="favBtn">${favOn ? '★ 已收藏' : '☆ 收藏'}</button>`
+    + `<button type="button" class="btn" id="wrongBtn" ${state.answered ? '' : 'disabled title="答完本题后可加入错题"'}>${wrongLabel}</button>`;
+  $('#favBtn').onclick = () => toggleFav(item.qno);
+  $('#wrongBtn').onclick = () => toggleWrongManual(item);
+}
+function bookItemHtml(item, meta, removable) {
+  const rm = removable === 'fav'
+    ? `<button type="button" class="book-remove" data-remove-fav="${esc(item.qno)}">移除</button>`
+    : `<button type="button" class="book-remove" data-remove-wrong="${esc(item.qno)}">移除</button>`;
+  return `<div class="book-item" data-open-q="${esc(item.qno)}" role="button" tabindex="0"><span class="book-qno">${esc(item.qno)}</span><span class="book-meta">${esc(item.chapterLabel)} · ${LABEL[item.type]}${meta ? ' · ' + esc(meta) : ''}</span>${rm}</div>`;
+}
+function renderBook() {
+  const fav = pdata().favorites.filter(q => QMAP[q]);
+  const wb = wrongBook.filter(x => QMAP[x.qno]);
+  $('#favCount').textContent = fav.length;
+  $('#wrongCount').textContent = wb.length;
+  $('#favList').innerHTML = fav.length ? fav.map(q => bookItemHtml(QMAP[q], '', 'fav')).join('') : '<div class="book-empty">暂无收藏。</div>';
+  $('#wrongBookList').innerHTML = wb.length ? wb.map(x => bookItemHtml(QMAP[x.qno], '已连对 ' + x.streak + '/3', 'wrong')).join('') : '<div class="book-empty">错题单为空。</div>';
+  const fp = $('#favPickCount'), fq = $('#favQuizBtn');
+  fp.max = String(Math.max(1, fav.length));
+  if (!fp.value || Number(fp.value) > fav.length) fp.value = String(Math.min(5, fav.length) || 1);
+  fp.disabled = !fav.length; fq.disabled = !fav.length;
+  const wp = $('#wrongPickCount'), ws = $('#wrongStartBtn');
+  wp.max = String(Math.max(1, wb.length));
+  if (!wp.value || Number(wp.value) > wb.length) wp.value = String(Math.min(5, wb.length) || 1);
+  wp.disabled = !wb.length; ws.disabled = !wb.length;
+}
+
+function poolByType(t) {
+  return BANK.filter(q =>
+    q.type === t &&
+    (state.mod === 'all' || q.module === state.mod) &&
+    state.chapters.includes(q.chapter)
+  );
+}
+function typeMax(t) { return poolByType(t).length; }
+function maxForSelected() { return state.types.reduce((s, t) => s + typeMax(t), 0); }
+
+const COUNT_INPUT = {"judge": "#countJudge", "single": "#countSingle", "fill": "#countFill", "short": "#countShort", "algebra": "#countAlgebra", "sql": "#countSql", "design": "#countDesign"};
+
+function syncShuffleUI() {
+  $('#shuffleOpts').checked = !!state.shuffleOpts;
+  $('#shuffleNote').textContent = state.shuffleOpts
+    ? '已开启：每次抽题、收藏抽题、错题重练均会打乱单选题 A/B/C/D 顺序（判断题保持原序）；交卷后自动标出原题字母。'
+    : '默认关闭（按题库原顺序显示）；开启后每次抽题、收藏抽题、错题重练均会打乱单选题 A/B/C/D 顺序。';
+}
+
+function countSummary() {
+  const parts = []; let total = 0;
+  state.types.forEach(t => {
+    const el = $(COUNT_INPUT[t]);
+    let v = Math.floor(Number(el ? el.value : state.counts[t]));
+    if (!Number.isFinite(v) || v < 0) v = 0;
+    const m = typeMax(t); if (v > m) v = m;
+    if (v > 0) { parts.push(`${LABEL[t]} ${v}`); total += v; }
+  });
+  return { text: parts.length ? `已选：${parts.join(' + ')} = ${total} 题。` : '已选：0 题；请至少给一种题型设置大于 0 的数量。', total };
+}
+function updateCountNote() { $('#countNote').textContent = countSummary().text; }
+function readCounts() {
+  ALL_TYPES.forEach(t => {
+    const el = $(COUNT_INPUT[t]); if (!el) return;
+    let v = Math.floor(Number(el.value));
+    if (!Number.isFinite(v) || v < 0) v = 0;
+    const m = typeMax(t); if (v > m) v = m;
+    el.value = String(v);
+    state.counts[t] = v;
+  });
+  updateCountNote();
+}
+
+function syncSetupUI() {
+  $$('.mod-btn').forEach(b => b.classList.toggle('active', b.dataset.mod === state.mod));
+  $('#modNote').textContent = state.mod === 'review'
+    ? '仅抽单选与判断，提交后自动判分。'
+    : state.mod === 'homework'
+      ? '仅抽自评题，记录作答后可对照答题要点自评。'
+      : '客观题自动判分，自评题提交后对照参考答案评分。';
+
+  const availTypes = ALL_TYPES.filter(allowed);
+  for (const type of ALL_TYPES) {
+    $('#max' + type[0].toUpperCase() + type.slice(1)).textContent = typeMax(type);
+  }
+  $('#maxAll').textContent = availTypes.reduce((n,t) => n + typeMax(t),0);
+  state.types = state.types.filter(t => availTypes.includes(t));
+  if (!state.types.length) state.types = availTypes.slice();
+
+  const allOn = availTypes.every(t => state.types.includes(t));
+  $$('.t-btn').forEach(b => {
+    const t = b.dataset.type;
+    if (t === 'all') {
+      b.classList.toggle('active', allOn);
+    } else {
+      const ok = availTypes.includes(t);
+      b.hidden = !ok;
+      b.classList.toggle('active', ok && state.types.includes(t));
+    }
+  });
+
+  const allCh = state.chapters.length === ALL_CHS.length;
+  $$('.ch-btn').forEach(b => {
+    const ch = b.dataset.ch;
+    b.classList.toggle('active', ch === 'all' ? allCh : state.chapters.includes(Number(ch)));
+  });
+  $('#chNote').textContent = allCh
+    ? '当前范围：第 1～8 章全部章节（可多选）。'
+    : '当前范围：' + state.chapters.map(c => `第${c}章`).join('、') + '。';
+
+  ALL_TYPES.forEach(t => {
+    const el = $(COUNT_INPUT[t]); if (!el) return;
+    const on = state.types.includes(t) && typeMax(t) > 0;
+    el.disabled = !on;
+    el.max = String(typeMax(t));
+    if (!on) { el.value = '0'; }
+    else {
+      if (state.counts[t] > typeMax(t)) state.counts[t] = typeMax(t);
+      el.value = String(state.counts[t]);
+    }
+    const box = el.closest('.count-item');
+    if (box) box.classList.toggle('disabled', !on);
+  });
+
+  const n = maxForSelected();
+  $('#typeNote').textContent = `当前题池共 ${n} 题（${state.types.map(t => LABEL[t]).join(' + ')}）。`;
+  $('#countAllBtn').textContent = `设为全部（${n} 题）`;
+  updateCountNote();
+}
+
+function setModule(mod) {
+  state.mod = mod;
+  state.types = ALL_TYPES.filter(allowed);
+  state.types.forEach(t => state.counts[t] ||= Math.min(2,typeMax(t)));
+  syncSetupUI();
+}
+
+function toggleType(t) {
+  const avail = ALL_TYPES.filter(allowed);
+  if (t === 'all') { state.types = avail.slice(); syncSetupUI(); return; }
+  if (!avail.includes(t)) return;
+  const i = state.types.indexOf(t);
+  if (i >= 0) {
+    if (state.types.length === 1) return;
+    state.types.splice(i, 1);
+  } else {
+    state.types.push(t);
+    if (!state.counts[t]) state.counts[t] = Math.min(5, typeMax(t));
+  }
+  state.types.sort((a, b) => ALL_TYPES.indexOf(a) - ALL_TYPES.indexOf(b));
+  syncSetupUI();
+}
+
+function toggleChapter(ch) {
+  if (ch === 'all') { state.chapters = ALL_CHS.slice(); syncSetupUI(); return; }
+  const n = Number(ch);
+  const i = state.chapters.indexOf(n);
+  if (i >= 0) {
+    if (state.chapters.length === 1) return;
+    state.chapters.splice(i, 1);
+  } else {
+    state.chapters.push(n);
+  }
+  state.chapters.sort((a, b) => a - b);
+  syncSetupUI();
+}
+
+function setAllCounts() {
+  ALL_TYPES.forEach(t => {
+    const v = state.types.includes(t) ? typeMax(t) : 0;
+    state.counts[t] = v;
+    const el = $(COUNT_INPUT[t]); if (el) el.value = String(v);
+  });
+  updateCountNote();
+}
+
+function prepareItem(q) {
+  if (!state.shuffleOpts || q.type !== 'single' || !Array.isArray(q.options) || q.options.length < 2) return q;
+  const origAns = cleanAnswer(q.answer);
+  const mixed = shuffle(q.options.slice());
+  const options = mixed.map((o, i) => ({ key: OPT_KEYS[i], origKey: o.key, text: o.text }));
+  const hit = options.find(o => origAns === o.origKey);
+  const answer = hit ? hit.key : q.answer;
+  const keyMap = options.map(o => `${o.key}=原${o.origKey}`).join(' · ');
+  return { ...q, options, answer, origAnswer: q.answer, keyMap, shuffled: true };
+}
+function mapUserOrigAns(item, userAns) {
+  if (!item || !item.shuffled) return '';
+  const chosen = cleanAnswer(userAns);
+  return item.options.filter(o => chosen.includes(o.key)).map(o => o.origKey).join('');
+}
+function revealOrigKeys(item) {
+  if (!item || !item.shuffled) return;
+  item.options.forEach(o => {
+    const el = document.querySelector(`.option[data-key="${o.key}"] .key`);
+    if (el && o.origKey && !el.querySelector('.orig-key')) {
+      el.insertAdjacentHTML('beforeend', `<span class="orig-key">原${esc(o.origKey)}</span>`);
+    }
+  });
+}
+
+function start() {
+  state.reviewing = false; state.reviewReturn = null;
+  readCounts();
+  const picked = [], seen = new Set();
+  [...new Set(state.types)].forEach(t => {
+    const pool = poolByType(t);
+    const n = Math.min(state.counts[t] || 0, pool.length);
+    if (n <= 0) return;
+    shuffle(pool.slice()).slice(0, n).forEach(q => {
+      if (!seen.has(q.qno)) { seen.add(q.qno); picked.push(q); }
+    });
+  });
+  if (!picked.length) { alert('请至少给一种已选题型设置大于 0 的数量。'); return; }
+  state.items = shuffle(picked).map(prepareItem);
+  state.idx = 0; state.score = 0; state.records = [];
+  $('#setup').hidden = true; $('#profileBar').hidden = true;
+  $('#summary').hidden = true; $('#quiz').hidden = false;
+  paper?.begin();
+  render();
+}
+
+function startBookQuiz(kind) {
+  const isFavBook = kind === 'fav';
+  const rawIds = isFavBook ? pdata().favorites : wrongBook.map(x => x.qno);
+  const src = [...new Set(rawIds)].map(q => QMAP[q]).filter(Boolean);
+  if (!src.length) { alert(isFavBook ? '收藏夹为空，先收藏几道题。' : '错题单为空，先做几道题。'); return; }
+  const inp = isFavBook ? $('#favPickCount') : $('#wrongPickCount');
+  let n = Math.floor(Number(inp.value));
+  if (!Number.isFinite(n) || n < 1) n = Math.min(5, src.length);
+  n = Math.max(1, Math.min(n, src.length));
+  inp.value = String(n);
+  state.reviewing = false; state.reviewReturn = null;
+  state.items = shuffle(src).slice(0, n).map(prepareItem);
+  state.idx = 0; state.score = 0; state.records = [];
+  $('#setup').hidden = true; $('#profileBar').hidden = true;
+  $('#summary').hidden = true; $('#quiz').hidden = false;
+  paper?.begin();
+  render();
+}
+
+function openSaved(qno) {
+  const raw = QMAP[qno]; if (!raw) return;
+  const item = prepareItem(raw);
+  if (!state.reviewing && !$('#quiz').hidden) {
+    state.reviewReturn = { items: state.items.slice(), idx: state.idx, score: state.score, records: state.records.slice() };
+  }
+  state.reviewing = true;
+  state.items = [item]; state.idx = 0; state.score = 0; state.records = [];
+  $('#setup').hidden = true; $('#profileBar').hidden = true;
+  $('#summary').hidden = true; $('#quiz').hidden = false;
+  render();
+  $('#qprogress').textContent = '复习模式';
+  const back = document.createElement('button');
+  back.className = 'btn'; back.type = 'button'; back.textContent = '← 返回抽题';
+  back.onclick = backFromReview;
+  $('#actions').appendChild(back);
+}
+function backFromReview() {
+  state.reviewing = false;
+  if (state.reviewReturn) {
+    const r = state.reviewReturn; state.reviewReturn = null;
+    state.items = r.items; state.idx = r.idx; state.score = r.score; state.records = r.records;
+    $('#setup').hidden = true; $('#summary').hidden = true; $('#quiz').hidden = false;
+    render(); return;
+  }
+  reset();
+}
+
+const paper = window.createPaper?.(() => state, render, finish, LABEL, backFromReview);
+function render() {
+  paper?.mount();
+  renderActive();
+  paper?.restore();
+}
+function renderActive() {
+  const item = state.items[state.idx];
+  state.current = item; state.answered = false;
+  $('#qbadge').textContent = `${item.qno} · ${LABEL[item.type]}`;
+  $('#qbadge').className = 'qbadge ' + item.type;
+  $('#qmod').textContent = item.moduleLabel;
+  $('#qtopic').textContent = item.chapterLabel + (item.origNo ? ` · 原题号 ${item.origNo}` : '');
+  $('#qprogress').textContent = `第 ${state.idx + 1} / ${state.items.length} 题`;
+  $('#progressBar').style.width = (state.items.length ? (state.idx / state.items.length * 100) : 0) + '%';
+  $('#qtext').innerHTML = item.question;
+  $('#feedback').hidden = true; $('#feedback').innerHTML = '';
+  $('#answerArea').innerHTML = ''; $('#actions').innerHTML = '';
+  buildAnswer(item);
+  const rec = state.records[state.idx];
+  if (rec) reviewQuestion(item, rec);
+}
+
+function buildAnswer(item) {
+  const area = $('#answerArea'), acts = $('#actions');
+  if (item.type === 'single') {
+    area.innerHTML = '<div class="options">' + item.options.map(o =>
+      `<label class="option" data-key="${esc(o.key)}"><input type="radio" name="choice" value="${esc(o.key)}"><span class="key">${esc(o.key)}</span><span>${o.text}</span></label>`
+    ).join('') + '</div>';
+    acts.innerHTML = '<button class="btn primary" type="button" id="submitBtn">提交答案</button><span class="muted" style="font-size:12.5px">单选题：选一项</span>';
+    $('#submitBtn').onclick = () => submitSingle(item);
+  } else if (item.type === 'judge') {
+    area.innerHTML = '<div class="options">' + ['正确', '错误'].map((x, i) =>
+      `<label class="option"><input type="radio" name="choice" value="${x}"><span class="key">${i ? '✗' : '✓'}</span><span>${x}</span></label>`
+    ).join('') + '</div>';
+    acts.innerHTML = '<button class="btn primary" type="button" id="submitBtn">提交答案</button>';
+    $('#submitBtn').onclick = () => submitJudge(item);
+  } else {
+    area.innerHTML = '<textarea class="fillbox" id="shortInput" placeholder="先在脑海里梳理要点，或在这里写下你的作答思路，再点击查看参考解答..."></textarea>';
+    acts.innerHTML = '<button class="btn primary" type="button" id="submitBtn">查看参考解答</button><span class="muted" style="font-size:12.5px">自评题由你对照参考解答自评</span>';
+    $('#submitBtn').onclick = () => submitShort(item);
+  }
+  renderTools(item);
+  if (state.idx > 0) {
+    acts.insertAdjacentHTML('afterbegin', '<button class="btn" type="button" id="prevBtn">← 上一题</button>');
+    $('#prevBtn').onclick = () => { state.idx--; render(); };
+  }
+}
+
+function markOptions(item, userAns) {
+  if (item.type === 'single') {
+    const u = cleanAnswer(userAns), t = cleanAnswer(item.answer);
+    item.options.forEach(o => {
+      const el = document.querySelector(`.option[data-key="${o.key}"]`);
+      if (!el) return;
+      if (o.key === t) el.classList.add('correct');
+      else if (o.key === u) el.classList.add('wrong');
+    });
+  } else if (item.type === 'judge') {
+    const t = cleanAnswer(item.answer);
+    $$('.option').forEach(el => {
+      const v = el.querySelector('input').value;
+      if (cleanAnswer(v) === t) el.classList.add('correct');
+      else if (v === userAns) el.classList.add('wrong');
+    });
+  }
+}
+
+function shortAnswerBox(item) {
+  if (item.answerNature === 'authored') {
+    return `<div class="answer-line authored"><span class="authored-note">参考解答（关键步骤）</span>${item.answerHtml}</div>`;
+  }
+  return `<div class="answer-line personal"><span class="personal-note">参考要点（非官方）</span>${item.answerHtml}</div>`;
+}
+
+function showFeedback(ok, item, userAns) {
+  const fb = $('#feedback'); fb.hidden = false;
+  revealOrigKeys(item);
+  if (!objective(item.type)) {
+    fb.innerHTML = `<div class="fb-title ${ok ? 'ok' : 'no'}">${ok ? '✓ 自评：已掌握' : '✗ 自评：需回看（已记入错题单）'}</div>`
+      + `<div class="answer-line"><b>你的思路：</b>${esc((userAns && userAns.trim()) || '（口头思考）')}</div>`
+      + shortAnswerBox(item);
+  } else {
+    const userOrig = mapUserOrigAns(item, userAns);
+    const userTxt = esc(userAns || '（空）') + (item.shuffled && userOrig ? `<span class="orig-note">（原题序：${esc(userOrig)}）</span>` : '');
+    const ansTxt = esc(item.answer) + (item.shuffled ? `<span class="orig-note">（原题序：${esc(item.origAnswer)}）</span>` : '');
+    const mapTip = item.shuffled ? `<div class="orig-map">本次选项已打乱（${esc(item.keyMap)}），下方解析中若提及字母均按原题序。</div>` : '';
+    fb.innerHTML = `<div class="fb-title ${ok ? 'ok' : 'no'}">${ok ? '✓ 答对了' : '✗ 答错了'}</div>`
+      + `<div class="answer-line"><b>你的答案：</b>${userTxt}</div>`
+      + `<div class="answer-line"><b>正确答案：</b>${ansTxt}</div>`
+      + `<div class="explain">${mapTip}<b>解析：</b>${item.exp || '（暂无解析）'}</div>`;
+  }
+  state.answered = true;
+}
+
+function navHtml() {
+  const prev = state.idx > 0 ? '<button class="btn" type="button" id="prevBtn">← 上一题</button>' : '';
+  const next = state.idx < state.items.length - 1
+    ? '<button class="btn primary" type="button" id="nextBtn">下一题 →</button>'
+    : '<button class="btn primary" type="button" id="finishBtn">查看结果 →</button>';
+  return prev + next;
+}
+function bindNav() {
+  const pv = $('#prevBtn'), nx = $('#nextBtn'), fn = $('#finishBtn');
+  if (pv) pv.onclick = () => { state.idx--; render(); };
+  if (nx) nx.onclick = () => { state.idx++; render(); };
+  if (fn) fn.onclick = finish;
+}
+function afterAnswer(item, ok, userAns) {
+  state.score += ok ? 1 : 0;
+  state.records[state.idx] = {
+    qno: item.qno, chapterLabel: item.chapterLabel, type: item.type,
+    userAns, userOrigAns: mapUserOrigAns(item, userAns),
+    answer: item.answer, origAnswer: item.origAnswer || '', shuffled: !!item.shuffled, ok
+  };
+  updateWrong(item, ok);
+  showFeedback(ok, item, userAns);
+  $('#actions').innerHTML = navHtml(); bindNav();
+  renderTools(item);
+  paper?.graded();
+}
+function reviewQuestion(item, rec) {
+  if (!objective(item.type)) {
+    const fi = $('#shortInput'); if (fi) { fi.value = rec.userAns || ''; fi.disabled = true; }
+  } else {
+    $$('input[name="choice"]').forEach(x => { x.disabled = true; if (cleanAnswer(rec.userAns) === cleanAnswer(x.value)) x.checked = true; });
+  }
+  const sb = $('#submitBtn'); if (sb) sb.disabled = true;
+  markOptions(item, rec.userAns);
+  showFeedback(rec.ok, item, rec.userAns);
+  $('#actions').innerHTML = navHtml(); bindNav();
+  renderTools(item);
+}
+function submitSingle(item) {
+  if (state.answered) return;
+  const c = document.querySelector('input[name="choice"]:checked');
+  if (!c) { alert('请先选择一个选项'); return; }
+  const ok = cleanAnswer(c.value) === cleanAnswer(item.answer);
+  $$('input[name="choice"]').forEach(x => x.disabled = true);
+  markOptions(item, c.value);
+  afterAnswer(item, ok, c.value);
+}
+function submitJudge(item) {
+  if (state.answered) return;
+  const c = document.querySelector('input[name="choice"]:checked');
+  if (!c) { alert('请先选择正确或错误'); return; }
+  const ok = cleanAnswer(c.value) === cleanAnswer(item.answer);
+  $$('input[name="choice"]').forEach(x => x.disabled = true);
+  markOptions(item, c.value);
+  afterAnswer(item, ok, c.value);
+}
+function submitShort(item) {
+  if (state.answered) return;
+  const user = $('#shortInput').value.trim();
+  const fb = $('#feedback'); fb.hidden = false;
+  fb.innerHTML = `<div class="answer-line"><b>你的思路：</b>${esc(user || '（口头思考）')}</div>`
+    + shortAnswerBox(item)
+    + `<div class="selfgrade"><button class="btn primary" type="button" id="selfOk">我答对了（已掌握）</button><button class="btn" type="button" id="selfNo">我答错了（加入错题）</button></div>`;
+  $('#shortInput').disabled = true; $('#submitBtn').disabled = true;
+  $('#selfOk').onclick = () => { fb.querySelector('.selfgrade').remove(); afterAnswer(item, true, user); };
+  $('#selfNo').onclick = () => { fb.querySelector('.selfgrade').remove(); afterAnswer(item, false, user); };
+}
+
+function finish() {
+  if (paper && !paper.complete()) return;
+  $('#quiz').hidden = true; $('#summary').hidden = false; $('#profileBar').hidden = false;
+  const total = state.items.length, ok = state.score;
+  $('#scoreBig').textContent = `${ok} / ${total}`;
+  $('#scoreSub').textContent = `正确率 ${total ? Math.round(ok / total * 100) : 0}% · 共 ${total} 题`;
+  const wrong = state.records.filter(r => r && !r.ok);
+  $('#wrongList').innerHTML = wrong.length
+    ? '<h3 style="margin:0 0 6px;font-size:15px">本组错题（需要回看）</h3>' + wrong.map(r => {
+        const u = esc(r.userAns || '（空）') + (r.shuffled && r.userOrigAns ? `（原${esc(r.userOrigAns)}）` : '');
+        const a = !objective(r.type) ? '见参考解答' : (esc(r.answer) + (r.shuffled && r.origAnswer ? `（原${esc(r.origAnswer)}）` : ''));
+        return `<div class="wrong-item"><b>${esc(r.qno)}</b> · ${esc(r.chapterLabel)} · ${LABEL[r.type]}<br>你的作答：${u}　参考答案：${a}</div>`;
+      }).join('')
+    : '<div class="muted">这一组全对！</div>';
+  $('#wrongBookSummary').innerHTML = wrongBook.length
+    ? `当前错题单共 <b>${wrongBook.length}</b> 题；每题连续答对 3 次后自动移出。`
+    : '当前错题单已清空。';
+  renderBook();
+}
+
+function reset() {
+  paper?.close();
+  
+  state.items = []; state.idx = 0; state.score = 0; state.records = [];
+  state.answered = false; state.current = null; state.reviewing = false; state.reviewReturn = null;
+  syncShuffleUI(); syncSetupUI();
+  $('#setup').hidden = false; $('#profileBar').hidden = false;
+  $('#quiz').hidden = true; $('#summary').hidden = true;
+  window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+
+function switchProfile(name) {
+  const n = String(name || '').trim() || '本机';
+  if (!$('#quiz').hidden) { alert('请先结束本组或返回设置，再切换用户。'); return; }
+  profile = n; localStorage.setItem(PROFILE_KEY, profile);
+  ensureProfile(profile); wrongBook = loadWrong();
+  $('#profileInput').value = profile;
+  $('#autoFav').checked = !!pdata().auto;
+  state.shuffleOpts = !!pdata().shuffleOpts;
+  syncShuffleUI(); renderBook();
+}
+function exportJSON() {
+  const payload = { app: 'database-final-review-quiz', version: 1, exportedAt: new Date().toISOString(), profile, favorites: pdata().favorites, auto: !!pdata().auto, shuffleOpts: !!pdata().shuffleOpts, wrongBook };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `数据库-收藏与错题-${profile}-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function importJSON(file) {
+  file.text().then(t => {
+    let obj; try { obj = JSON.parse(t); } catch (e) { alert('JSON 格式错误'); return; }
+    if (obj?.app !== 'database-final-review-quiz') { alert('请选择数据库课程导出的档案。'); return; }
+    const favs = Array.isArray(obj.favorites) ? [...new Set(obj.favorites.filter(q => QMAP[q]))] : [];
+    const wb = Array.isArray(obj.wrongBook) ? obj.wrongBook.filter(x => x && QMAP[x.qno]).map(x => ({ qno: x.qno, streak: Number(x.streak) || 0 })) : [];
+    if (!confirm(`导入到当前用户「${profile}」？\n收藏 ${favs.length} 题，错题 ${wb.length} 题。`)) return;
+    pdata().favorites = favs; pdata().auto = !!obj.auto; pdata().shuffleOpts = !!obj.shuffleOpts;
+    wrongBook = wb; saveDB(); saveWrong();
+    $('#autoFav').checked = !!pdata().auto; state.shuffleOpts = !!pdata().shuffleOpts;
+    syncShuffleUI(); renderBook(); alert('导入完成。');
+  });
+}
+
+$$('.mod-btn').forEach(b => b.onclick = () => setModule(b.dataset.mod));
+$$('.t-btn').forEach(b => b.onclick = () => toggleType(b.dataset.type));
+$$('.ch-btn').forEach(b => b.onclick = () => toggleChapter(b.dataset.ch));
+ALL_TYPES.forEach(t => {
+  const el = $(COUNT_INPUT[t]); if (!el) return;
+  el.addEventListener('input', updateCountNote);
+  el.addEventListener('change', () => { readCounts(); syncSetupUI(); });
+});
+$('#countAllBtn').onclick = setAllCounts;
+$('#startBtn').onclick = start;
+$('#favQuizBtn').onclick = () => startBookQuiz('fav');
+$('#wrongStartBtn').onclick = () => startBookQuiz('wrong');
+$('#againBtn').onclick = start;
+$('#backBtn').onclick = reset;
+$('#profileApply').onclick = () => switchProfile($('#profileInput').value);
+$('#autoFav').onchange = () => { pdata().auto = $('#autoFav').checked; saveDB(); };
+$('#shuffleOpts').onchange = () => { state.shuffleOpts = $('#shuffleOpts').checked; pdata().shuffleOpts = state.shuffleOpts; saveDB(); syncShuffleUI(); };
+$('#exportBtn').onclick = exportJSON;
+$('#importBtn').onclick = () => $('#importFile').click();
+$('#importFile').onchange = e => { const f = e.target.files && e.target.files[0]; if (f) importJSON(f); e.target.value = ''; };
+$('#favList').onclick = e => {
+  const b = e.target.closest('[data-remove-fav]');
+  if (b) { e.stopPropagation(); toggleFav(b.dataset.removeFav, false); return; }
+  const r = e.target.closest('[data-open-q]'); if (r) openSaved(r.dataset.openQ);
+};
+$('#wrongBookList').onclick = e => {
+  const b = e.target.closest('[data-remove-wrong]');
+  if (b) { e.stopPropagation(); wrongBook = wrongBook.filter(x => x.qno !== b.dataset.removeWrong); saveWrong(); renderBook(); return; }
+  const r = e.target.closest('[data-open-q]'); if (r) openSaved(r.dataset.openQ);
+};
+
+const lb = $('#imgLightbox'), lbImg = $('#lightboxImg');
+document.addEventListener('click', e => {
+  const img = e.target.closest('.zoomable-img');
+  if (img) { lbImg.src = img.src; lb.hidden = false; document.body.style.overflow = 'hidden'; }
+});
+function closeLb() { lb.hidden = true; lbImg.src = ''; document.body.style.overflow = ''; }
+lb.addEventListener('click', e => { if (e.target === lb || e.target.id === 'lightboxClose') closeLb(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+
+ensureProfile(profile); wrongBook = loadWrong();
+$('#profileInput').value = profile;
+$('#autoFav').checked = !!pdata().auto;
+state.shuffleOpts = !!pdata().shuffleOpts;
+syncShuffleUI(); renderBook();
+
+const params = new URLSearchParams(location.search);
+const pMod = params.get('module');
+if (pMod && ['all', 'review', 'homework'].includes(pMod)) {
+  setModule(pMod);
+} else {
+  syncSetupUI();
+}
+const pType = params.get('type');
+if (pType && ALL_TYPES.includes(pType)) {
+  state.mod = objective(pType) ? 'review' : 'homework';
+  state.types = [pType];
+  state.counts[pType] = Math.min(10, typeMax(pType));
+  syncSetupUI();
+}
+if (ALL_CHS.includes(Number(params.get('chapter')))) {
+  state.chapters = [Number(params.get('chapter'))];
+  syncSetupUI();
+}
+if (params.get('shuffle') === '1') { state.shuffleOpts = true; syncShuffleUI(); }
+else if (params.get('shuffle') === '0') { state.shuffleOpts = false; syncShuffleUI(); }
+</script>
+<script src="../update.js?v=2026-12-20.42"></script>
+</body>
+</html>

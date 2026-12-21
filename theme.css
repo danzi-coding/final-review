@@ -18,6 +18,8 @@
   --good:#57dab0; --bad:#ff9099; --gold:#ffca75; --air:.48;
   --shadow:0 6px 16px #0002,0 18px 48px #0004;
 }
+[data-subject=database] {--art:211,102,22;--accent:#a4470d}
+[data-theme=dark] [data-subject=database] {--art:255,172,90;--accent:#ffb871}
 [data-subject=learning] {--art:114,75,222;--accent:#6b45cb}
 [data-subject=vision] {--art:0,142,139;--accent:#007573}
 [data-theme=dark] [data-subject=learning] {--art:166,142,255;--accent:#bba4ff}
@@ -119,7 +121,7 @@ img {max-width:100%;height:auto}
 .catalog h2 {display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:22px;font-size:17px;font-weight:570;letter-spacing:.08em}
 .catalog h2::before,.catalog h2::after {content:"";height:1px;width:76px;background:linear-gradient(90deg,transparent,var(--rule))}
 .catalog h2::after {transform:scaleX(-1)}
-#courseGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.4vw,20px);max-width:964px;margin-inline:auto}
+#courseGrid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1184px;margin-inline:auto}
 .course-tile {
   --disc:clamp(52px,5.2vw,60px);
   display:flex;align-items:center;border-radius:100px;border:1px solid rgba(var(--art),.18);
@@ -142,7 +144,16 @@ img {max-width:100%;height:auto}
 .tile-end .ui-icon {width:16px;transform:rotate(-45deg)}
 .tile-end a:hover svg {transform:translate(2px,-2px) rotate(-45deg)}
 
-@media (max-width:979px) {
+@media (min-width:1200px) and (max-width:1300px) {
+  .course-tile {--disc:52px}
+  .tile-main {gap:8px}
+  .tile-copy h3 {font-size:17px}
+  .tile-end a {padding-inline:9px}
+}
+@media (min-width:700px) and (max-width:1199px) {
+  #courseGrid {grid-template-columns:repeat(2,minmax(0,1fr));max-width:688px}
+}
+@media (max-width:699px) {
   #courseGrid {grid-template-columns:minmax(0,340px);justify-content:center}
   .tile-main {padding:7px 0 7px 7px}
   .tile-copy h3 {font-size:17px}
@@ -775,4 +786,40 @@ body:has(.control-paper[open]) {overflow:hidden}
   .desk-side,.paper-bar,.paper-index,.control-draw,.view-switch,.paper-copy button {display:none}
   .control-paper[open] {position:static;width:auto;max-height:none;overflow:visible;border:none}
   body:has(.control-paper[open]) main {display:none!important}
+}
+
+/* Database exercises contain tables, code and multi-part prompts in every view. */
+.database-page .db-tables {display:flex;align-items:start;flex-wrap:wrap;gap:14px;margin:16px 0}
+.database-page .db-tables .table-wrap {margin:0}
+.database-page .db-tables :is(th,td) {min-width:2.05em;text-align:center;padding:6px}
+.database-page .db-tables caption {padding:7px 8px;text-align:center}
+.database-page .quick-cols {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.database-page .quick-block {max-height:340px;margin-block:10px}
+.database-page .quick-block:last-child {grid-column:1/-1}
+.database-page .quick-block h3 {position:sticky;top:0;background:var(--surface)}
+
+@media (max-width:699px) {
+  .database-page .quick-cols {display:block}
+  .database-page .db-tables {gap:8px;font-size:14px}
+  .database-page .db-tables :is(th,td) {padding:5px}
+}
+@media print {
+  .database-page .quick-block {max-height:none}
+}
+.database-page .table-wrap {width:fit-content;max-width:100%;background:var(--surface)}
+.database-page caption {text-align:left;padding:10px 14px;font:600 14px var(--sans);color:var(--accent)}
+.database-page :is(td,th) {white-space:nowrap;padding:8px 12px}
+.database-page :is(.qtext,.qbody,.answer-line,.feedback,.ans-block) {min-width:0;overflow-wrap:anywhere}
+.database-page :is(.answer-line,.qbody,.qtext) ol {padding-left:1.6em}
+.database-page li+li {margin-top:8px}
+.database-page pre {text-align:left;font-size:14px;background:var(--surface);border:1px solid var(--line)}
+.database-page .ans p {margin-block:6px}
+.database-page .ans,.database-page .answer-line {font-weight:400;color:var(--text)}
+.database-page .ans>b {color:var(--accent)}
+.database-page .count-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(154px,1fr));gap:10px 16px}
+.database-page .count-input {width:64px}
+.database-page .quicktable td {white-space:normal}
+.database-page .quicktable a {color:var(--accent);white-space:nowrap}
+@media print {
+  .database-page pre {white-space:pre-wrap}
 }
