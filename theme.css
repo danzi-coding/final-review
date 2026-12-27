@@ -318,6 +318,8 @@ mjx-container svg {max-width:none}
 .qnav-scroll a.active {background:var(--accent);color:var(--bg)}
 
 /* Question bank */
+.action.chapter-next {display:flex;margin:28px auto 0;color:var(--accent);border-color:currentColor;max-width:100%;white-space:normal;text-align:center;line-height:1.5}
+.action.chapter-next:hover {background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
 .filterbar,.quick-answers {border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:21px 24px;margin-bottom:20px;font-size:14px;line-height:1.62}
 .filter-head,.filter-foot,.chips,.filter-tools,.qhead,.type-grid,.qa-tools,.profile-bar,.profile-actions,.count-line,.book-quiz-row,.quiz-top,.quiz-meta,.selfgrade {display:flex;align-items:center;flex-wrap:wrap;gap:9px}
 .filter-head,.filter-foot,.quiz-top {justify-content:space-between}
@@ -696,7 +698,6 @@ input:is([type=checkbox],[type=radio]) {height:17px;width:17px;flex:none;margin:
   .in-session .paper-work {grid-row:1/span 3}
   .paper-index {grid-row:1;grid-column:2;position:sticky;top:calc(var(--bar) + 20px);border-left:1px solid var(--line);padding-left:22px}
   .workspace .profile-bar {border-top:0;padding-top:0}
-  .workspace .filterbar {padding:0 0 18px;border:0;border-bottom:1px solid var(--line);border-radius:0}
 }
 @media screen {
   .answers :is(.qcard,.qbody,.ans-block,.quick-block) {min-width:0;overflow-wrap:anywhere}

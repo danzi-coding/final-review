@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="zh-CN" data-version="2026-12-20.42">
+<html lang="zh-CN" data-version="2026-12-27.43">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>题库练习 · 数据库 · Final Review</title>
 <meta name="description" content="79 道题，按原稿保留题号。单选第 25 题缺题干，未收录。可按题型与章节组合筛选。">
-<link rel="stylesheet" href="../theme.css?v=2026-12-20.42">
-<script src="../courses.js?v=2026-12-20.42"></script>
-<script src="../theme.js?v=2026-12-20.42"></script>
-<script src="../practice.js?v=2026-12-20.42"></script>
+<link rel="stylesheet" href="../theme.css?v=2026-12-27.43">
+<script src="../courses.js?v=2026-12-27.43"></script>
+<script src="../theme.js?v=2026-12-27.43"></script>
+<script src="../practice.js?v=2026-12-27.43"></script>
 
 </head>
 <body class="bank database-page qrail-page workspace" data-subject="database">
@@ -287,12 +287,13 @@ WHERE Sname = &#x27;宏达商贸&#x27; AND Gname = &#x27;水泥&#x27;;</code></p
     const body = document.getElementById('bankBody');
     const pool = document.getElementById('rawPool');
     const qnavList = document.getElementById('qnavList');
+    const chapters = new Set();
     const filtered = allCards.filter(card => {
       if (!matchModule(card, state.module)) return false;
       if (state.type !== 'all' && card.dataset.type !== state.type) return false;
-      if (state.chapter !== 'all' && card.dataset.chapter !== state.chapter) return false;
       if (state.favOnly && !isFav(card.dataset.qno)) return false;
-      return true;
+      chapters.add(card.dataset.chapter);
+      return state.chapter === 'all' || card.dataset.chapter === state.chapter;
     });
 
     allCards.forEach(c => pool.appendChild(c));
@@ -343,6 +344,25 @@ WHERE Sname = &#x27;宏达商贸&#x27; AND Gname = &#x27;水泥&#x27;;</code></p
         });
       });
       qnavList.appendChild(navFrag);
+      // 仅沿有匹配结果的编号章节前进，跳过独立的综述任务。
+      const next = Number(state.chapter) > 0 &&
+        CH_ORDER.find(k => Number(k) > Number(state.chapter) && chapters.has(k));
+      if (next) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'action chapter-next';
+        button.textContent = '下一章 · ' + CH_TITLE[next] + ' →';
+        button.addEventListener('click', () => {
+          state.chapter = next;
+          renderView();
+          qnavList.scrollTop = 0;
+          const title = body.querySelector('h2');
+          title.tabIndex = -1;
+          title.focus({preventScroll:true});
+          title.scrollIntoView({block:'start', behavior:'instant'});
+        });
+        body.appendChild(button);
+      }
     }
 
     document.querySelectorAll('#filterbar [data-filter]').forEach(btn => {
@@ -431,6 +451,6 @@ WHERE Sname = &#x27;宏达商贸&#x27; AND Gname = &#x27;水泥&#x27;;</code></p
   }
 })();
 </script>
-<script src="../update.js?v=2026-12-20.42"></script>
+<script src="../update.js?v=2026-12-27.43"></script>
 </body>
 </html>
