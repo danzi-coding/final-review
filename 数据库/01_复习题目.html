@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="zh-CN" data-version="2026-12-27.43">
+<html lang="zh-CN" data-version="2026-12-27.44">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>题库练习 · 数据库 · Final Review</title>
 <meta name="description" content="79 道题，按原稿保留题号。单选第 25 题缺题干，未收录。可按题型与章节组合筛选。">
-<link rel="stylesheet" href="../theme.css?v=2026-12-27.43">
-<script src="../courses.js?v=2026-12-27.43"></script>
-<script src="../theme.js?v=2026-12-27.43"></script>
-<script src="../practice.js?v=2026-12-27.43"></script>
+<link rel="stylesheet" href="../theme.css?v=2026-12-27.44">
+<script src="../courses.js?v=2026-12-27.44"></script>
+<script src="../theme.js?v=2026-12-27.44"></script>
+<script src="../practice.js?v=2026-12-27.44"></script>
 
 </head>
 <body class="bank database-page qrail-page workspace" data-subject="database">
@@ -344,25 +344,6 @@ WHERE Sname = &#x27;宏达商贸&#x27; AND Gname = &#x27;水泥&#x27;;</code></p
         });
       });
       qnavList.appendChild(navFrag);
-      // 仅沿有匹配结果的编号章节前进，跳过独立的综述任务。
-      const next = Number(state.chapter) > 0 &&
-        CH_ORDER.find(k => Number(k) > Number(state.chapter) && chapters.has(k));
-      if (next) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'action chapter-next';
-        button.textContent = '下一章 · ' + CH_TITLE[next] + ' →';
-        button.addEventListener('click', () => {
-          state.chapter = next;
-          renderView();
-          qnavList.scrollTop = 0;
-          const title = body.querySelector('h2');
-          title.tabIndex = -1;
-          title.focus({preventScroll:true});
-          title.scrollIntoView({block:'start', behavior:'instant'});
-        });
-        body.appendChild(button);
-      }
     }
 
     document.querySelectorAll('#filterbar [data-filter]').forEach(btn => {
@@ -377,6 +358,7 @@ WHERE Sname = &#x27;宏达商贸&#x27; AND Gname = &#x27;水泥&#x27;;</code></p
     });
     const status = document.getElementById('filterStatus');
     if (status) status.textContent = `当前显示 ${filtered.length} / ${allCards.length} 条`;
+    window.reviewFilterNav?.('chapter', chapters);
     refreshFavButtons();
   }
 
@@ -451,6 +433,6 @@ WHERE Sname = &#x27;宏达商贸&#x27; AND Gname = &#x27;水泥&#x27;;</code></p
   }
 })();
 </script>
-<script src="../update.js?v=2026-12-27.43"></script>
+<script src="../update.js?v=2026-12-27.44"></script>
 </body>
 </html>

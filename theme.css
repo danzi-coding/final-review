@@ -318,8 +318,23 @@ mjx-container svg {max-width:none}
 .qnav-scroll a.active {background:var(--accent);color:var(--bg)}
 
 /* Question bank */
-.action.chapter-next {display:flex;margin:28px auto 0;color:var(--accent);border-color:currentColor;max-width:100%;white-space:normal;text-align:center;line-height:1.5}
-.action.chapter-next:hover {background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+.filter-nav {display:flex;justify-content:center;gap:clamp(10px,2vw,24px);margin:28px auto 0;max-width:580px}
+.filter-nav button {position:relative;flex:0 1 50%;min-width:0;padding:12px 32px;border:1px solid var(--rule);border-radius:18px;background:var(--surface);color:var(--accent);line-height:1.5;text-align:center}
+.filter-nav button:hover {border-color:currentColor;background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.filter-nav strong {display:block;font-size:15px}
+.filter-nav span {display:block;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.filter-nav button::before {position:absolute;top:50%;transform:translateY(-50%);font-size:19px}
+.filter-prev::before {content:"←";left:14px}
+.filter-next::before {content:"→";right:14px}
+@media (max-width:600px) {
+  .filter-nav button {padding:10px 18px;border-radius:14px}
+  .filter-nav button:only-child {flex-basis:80%}
+  .filter-nav strong {font-size:14px}
+  .filter-nav button::before {font-size:15px}
+  .filter-prev::before {left:7px}
+  .filter-next::before {right:7px}
+}
+@media print {.filter-nav {display:none}}
 .filterbar,.quick-answers {border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:21px 24px;margin-bottom:20px;font-size:14px;line-height:1.62}
 .filter-head,.filter-foot,.chips,.filter-tools,.qhead,.type-grid,.qa-tools,.profile-bar,.profile-actions,.count-line,.book-quiz-row,.quiz-top,.quiz-meta,.selfgrade {display:flex;align-items:center;flex-wrap:wrap;gap:9px}
 .filter-head,.filter-foot,.quiz-top {justify-content:space-between}

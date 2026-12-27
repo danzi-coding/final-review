@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="zh-CN" data-version="2026-12-27.43">
+<html lang="zh-CN" data-version="2026-12-27.44">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>答案解析 · 计算机视觉 · Final Review</title>
 <meta name="description" content="速查客观题答案，按章节查看官方解析、简答题参考要点与实验要求。">
-<link rel="stylesheet" href="../theme.css?v=2026-12-27.43">
-<script src="../courses.js?v=2026-12-27.43"></script>
-<script src="../theme.js?v=2026-12-27.43"></script>
+<link rel="stylesheet" href="../theme.css?v=2026-12-27.44">
+<script src="../courses.js?v=2026-12-27.44"></script>
+<script src="../theme.js?v=2026-12-27.44"></script>
 
 </head>
 <body class="workspace answers bank cv-page qrail-page" data-subject="vision">
@@ -561,25 +561,6 @@
         });
       });
       qnavList.appendChild(navFrag);
-      // 仅沿有匹配结果的编号章节前进，跳过独立的综述任务。
-      const next = Number(state.chapter) > 0 &&
-        CH_ORDER.find(k => Number(k) > Number(state.chapter) && chapters.has(k));
-      if (next) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'action chapter-next';
-        button.textContent = '下一章 · ' + CH_TITLE[next] + ' →';
-        button.addEventListener('click', () => {
-          state.chapter = next;
-          renderView();
-          qnavList.scrollTop = 0;
-          const title = body.querySelector('h2');
-          title.tabIndex = -1;
-          title.focus({preventScroll:true});
-          title.scrollIntoView({block:'start', behavior:'instant'});
-        });
-        body.appendChild(button);
-      }
     }
 
     document.querySelectorAll('#filterbar [data-filter]').forEach(btn => {
@@ -594,6 +575,7 @@
     });
     const status = document.getElementById('filterStatus');
     if (status) status.textContent = `当前显示 ${filtered.length} / ${allCards.length} 条`;
+    window.reviewFilterNav?.('chapter', chapters);
     refreshFavButtons();
   }
 
@@ -668,6 +650,6 @@
   }
 })();
 </script>
-<script src="../update.js?v=2026-12-27.43"></script>
+<script src="../update.js?v=2026-12-27.44"></script>
 </body>
 </html>

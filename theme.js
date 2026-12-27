@@ -1,4 +1,45 @@
 (() => {
+  // Use the existing filter controls so counts, grouping and navigation stay in sync.
+  window.reviewFilterNav = function (key, available) {
+    document.querySelector('.filter-nav')?.remove();
+    const sections = document.querySelectorAll('.qsection');
+    const first = document.querySelector('.qsection:not([hidden])');
+    if (!first) return;
+    const chapter = key === 'chapter';
+    const chips = [...document.querySelectorAll('#filterbar [data-filter="' + key + '"]')]
+      .filter(chip => available.has(chip.dataset.value) && (!chapter || Number(chip.dataset.value) > 0));
+    const index = chips.findIndex(chip => chip.classList.contains('active'));
+    if (index < 0 || chips.length < 2) return;
+
+    const nav = document.createElement('nav');
+    nav.className = 'filter-nav';
+    nav.setAttribute('aria-label', chapter ? '章节切换' : '知识点切换');
+    for (const step of [-1, 1]) {
+      const chip = chips[index + step];
+      if (!chip) continue;
+      const previous = step < 0;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = previous ? 'filter-prev' : 'filter-next';
+      const label = document.createElement('strong');
+      label.textContent = (previous ? '上一' : '下一') + (chapter ? '章' : '个知识点');
+      const target = document.createElement('span');
+      target.textContent = chip.firstChild.textContent.trim();
+      button.append(label, target);
+      button.addEventListener('click', () => {
+        chip.click();
+        const heading = document.querySelector('.qsection:not([hidden]) h2');
+        if (!heading) return;
+        document.querySelectorAll('.qnav, #qnavList').forEach(el => { el.scrollTop = 0; });
+        heading.tabIndex = -1;
+        heading.focus({preventScroll:true});
+        heading.scrollIntoView({block:'start', behavior:'instant'});
+      });
+      nav.append(button);
+    }
+    sections[sections.length - 1].after(nav);
+  };
+
   const root = document.documentElement;
   const key = 'dsh-theme';
   const media = matchMedia('(prefers-color-scheme: dark)');
