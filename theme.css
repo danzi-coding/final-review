@@ -907,3 +907,12 @@ body:has(.question-sheet[open]) {overflow:hidden}
   .directory-launch:active {transition:none;transform:none}
 }
 @media print {.question-sheet[open] {display:none}}
+
+/* 视觉课后题 · 教师原文独立于批量展开与打印 */
+.cv-original {margin-top:12px;border-top:1px solid rgba(var(--art),.18);color:var(--text);font-weight:400}
+details.cv-original > summary {width:fit-content;min-height:44px;cursor:pointer;color:var(--accent);font-size:14px;font-weight:550;line-height:1.6;padding:11px 0 6px}
+.reveal[open] .cv-original > summary {padding-top:11px}
+.cv-original-text {white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.9;padding:6px 0 8px}
+@media print {
+  .cv-original {display:none!important}
+}
