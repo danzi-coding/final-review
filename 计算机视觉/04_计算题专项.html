@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="zh-CN" data-version="2026-12-28.51">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>计算题专项 · 计算机视觉 · Final Review</title>
+<meta name="description" content="计算机视觉计算题专项。20 道独立模拟题，覆盖角点检测、特征匹配和相机标定，附分步解析与易错点。">
+<link rel="stylesheet" href="../theme.css?v=2026-12-28.51">
+<script src="../courses.js?v=2026-12-28.51"></script>
+<script src="../theme.js?v=2026-12-28.51"></script>
+
+
+<style>
+.drills .filterbar {padding:clamp(14px,2vw,22px);border:1px solid var(--line);border-radius:var(--radius)}
+.drills .filter-tools,.drills .filter-foot {gap:10px}
+.drills .draw-count {width:4.5em;border:1px solid var(--rule);border-radius:var(--small);background:var(--bg);color:var(--ink);font:inherit;padding:7px}
+.drills .qcard {scroll-margin-top:calc(var(--bar) + 14px);overflow-wrap:anywhere}
+.drills .qcard h2 {margin:0 0 10px;font-size:clamp(19px,2vw,23px);line-height:1.45;color:var(--ink);letter-spacing:-.02em}
+.drills .qcard p {margin:0;line-height:1.85}
+.drills .equation {display:inline-block;white-space:nowrap}
+.drills .matrix {display:inline-grid;grid-template-columns:repeat(2,auto);gap:.12em .72em;position:relative;vertical-align:middle;padding:.2em .58em;margin:.25em .22em;text-align:center;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.drills .matrix.cols3 {grid-template-columns:repeat(3,auto)}
+.drills .matrix::before,.drills .matrix::after {content:"";position:absolute;inset:0 auto 0 0;width:.32em;border:1.5px solid currentColor;border-right:none}
+.drills .matrix::after {left:auto;right:0;transform:rotate(180deg)}
+.drills .filter-row:first-child {margin-top:0}
+.drills .draft {display:block;box-sizing:border-box;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);width:100%;padding:12px 16px;margin:18px 0 12px;resize:vertical;border-radius:var(--small);border:1px solid var(--rule)}
+.drills .draft:focus {outline:2px solid var(--accent);outline-offset:2px}
+.drills .solution {background:rgba(var(--art),.055);padding:0 clamp(14px,2vw,22px);border-radius:12px}
+.drills summary {padding:12px 0;font-weight:600;color:var(--accent);cursor:pointer}
+.drills .solution ol {margin:0;padding:0 0 0 1.5em}
+.drills .solution li {padding:10px 0 10px 5px}
+.drills .solution li::marker {color:var(--accent);font-weight:600}
+.drills .solution b {color:var(--ink);margin-right:10px}
+.drills .solution .result {border-top:1px solid var(--line);padding:14px 0 6px;margin-top:10px;color:var(--accent);font-weight:600}
+.drills .pitfall {font-size:.94em}
+.drills .pitfall b {color:var(--gold)}
+.drills .rating {padding:18px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.drills .rating span,.drills .note {font-size:14px;color:var(--muted)}
+.drills .note {margin:12px 0 0}
+.drills .rating-result {color:var(--accent);font-size:14px}
+.drills .rating-result[data-grade="需复习"] {color:var(--gold)}
+.drills #empty {padding:32px 0;text-align:center;color:var(--muted)}
+.drills [hidden] {display:none!important}
+.drills .print-title {display:none}
+@media print {
+  @page {size:A4;margin:14mm}
+  .drills .page-heading,.drills .solution,.drills .draft,.drills .rating-result,.drills .filterbar {display:none!important}
+  .drills .print-title {display:block;font-size:14pt;margin:0 0 4mm}
+  .drills .qcard {box-sizing:border-box;break-inside:avoid;min-height:124mm;margin:0;padding:5mm 0;line-height:1.6;font-size:12pt}
+  .drills .qcard h2 {font-size:13pt;margin:0 0 2mm}
+  .drills .qcard .qhead {margin-bottom:2mm}
+  .drills .qcard p {line-height:1.6}
+}
+</style>
+</head>
+<body class="bank qrail-page workspace drills" data-subject="vision">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="shell bar">
+    <a class="brand" href="../index.html" aria-label="Final Review 首页"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Final Review</a>
+    <nav id="siteNav" aria-label="主导航"></nav>
+    <div class="utilities">
+      <button id="searchToggle" aria-label="搜索课程与知识点"></button>
+      <button type="button" class="print-btn" title="打印或存为 PDF" aria-label="打印或存为 PDF"></button><button id="themeToggle" aria-label="切换主题"></button>
+      <button id="navToggle" aria-label="打开菜单" aria-controls="siteNav"></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section class="page-heading">
+    <a href="index.html">计算机视觉</a>
+    <h1>计算题专项</h1>
+    <p>20 道补充模拟题，独立于老师的原题库。</p>
+  </section>
+  <h1 class="print-title">计算机视觉 · 计算题专项　模拟练习卷（非课程原题）</h1>
+  <div class="filterbar" id="drillFilters" hidden>
+    <div class="filter-row"><span class="filter-label">专题</span><div class="chips"><button class="chip" data-field="chapter" data-value="">全部</button><button class="chip" data-field="chapter" data-value="3">角点检测</button><button class="chip" data-field="chapter" data-value="4">特征匹配</button><button class="chip" data-field="chapter" data-value="5">相机标定</button></div></div>
+    <div class="filter-row"><span class="filter-label">难度</span><div class="chips"><button class="chip" data-field="level" data-value="">全部</button><button class="chip" data-field="level" data-value="基础">基础</button><button class="chip" data-field="level" data-value="进阶">进阶</button><button class="chip" data-field="level" data-value="综合">综合</button></div></div>
+    <div class="filter-row">
+      <span class="filter-label">记录</span>
+      <div class="chips">
+        <button class="chip" id="favorites" aria-pressed="false">只看收藏</button>
+        <button class="chip" id="review" aria-pressed="false">需复习</button>
+        <button class="btn" id="reset">重置筛选</button>
+      </div>
+    </div>
+    <div class="filter-foot">
+      <span role="status" id="drillStatus"></span>
+      <div class="filter-tools">
+        <label>抽取 <input class="draw-count" id="count" type="number" inputmode="numeric" min="1" max="20" value="3" required> 题</label>
+        <button class="btn primary" id="draw">随机抽题</button>
+        <button class="btn" id="back" hidden>返回题单</button>
+        <button class="btn" id="print">打印练习卷</button>
+      </div>
+    </div>
+    <p class="note">草稿仅在本页保留。打印只包含当前题目和手写留白。</p>
+    <p class="note" id="storageHint" role="status" hidden>本机存储不可用，收藏和自评仅在本页有效。</p>
+  </div>
+  <p id="empty" hidden>没有符合条件的模拟题，请调整筛选。</p>
+  <div id="drillList">
+    <article class="qcard" id="sim01" data-chapter="3" data-level="基础">
+      <div class="qhead">
+        <span class="qno">模01</span><span class="qtopic">角点检测</span><span class="qtag">基础</span>
+        <span class="rating-result" aria-live="polite"></span>
+        <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+      </div>
+      <h2>Sobel 水平与垂直梯度</h2>
+      <p>灰度窗口为 <span role="img" aria-label="矩阵 [[1,2,4],[2,4,6],[3,6,9]]" class="matrix cols3"><span>1</span><span>2</span><span>4</span><span>2</span><span>4</span><span>6</span><span>3</span><span>6</span><span>9</span></span>。按给定方向直接套模板，水平用右列减左列，垂直用下行减上行，两者权重均为 [1, 2, 1]。求中心的 Gₓ、Gᵧ 和梯度幅值。</p>
+      <textarea class="draft" rows="2" aria-label="模01 计算草稿" placeholder="写下你的计算过程…" spellcheck="false"></textarea>
+      <details class="solution">
+        <summary>分步解析</summary>
+        <ol>
+          <li><b>看方向</b><p>左右差反映沿 x 的灰度变化，上下差反映沿 y 的变化。中间一行或一列离中心最近，权重取 2。</p></li>
+          <li><b>左右作差</b><p>右列加权和为 4＋2×6＋9＝25，左列为 1＋2×2＋3＝8。故 Gₓ＝25−8＝17。</p></li>
+          <li><b>上下作差</b><p>下行为 3＋2×6＋9＝24，上行为 1＋2×2＋4＝9。故 Gᵧ＝24−9＝15。</p></li>
+          <li><b>合成幅值</b><p>两方向垂直，用勾股定理。√(17²＋15²)＝√514≈22.67。</p></li>
+        </ol>
+        <p class="result"><b>答案</b>Gₓ＝17，Gᵧ＝15，幅值约 22.67。</p>
+        <p class="pitfall"><b>易错点</b>按题目规定的正方向作差。反向模板会改变符号，但不会改变幅值。</p>
+        <div class="rating"><span>自评</span><button class="chip" data-rating="已掌握">已掌握</button><button class="chip" data-rating="需复习">需复习</button></div>
+      </details>
+    </article>
+    <article class="qcard" id="sim02" data-chapter="3" data-level="基础">
+      <div class="qhead">
+        <span class="qno">模02</span><span class="qtopic">角点检测</span><span class="qtag">基础</span>
+        <span class="rating-result" aria-live="polite"></span>
+        <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+      </div>
+      <h2>单点梯度乘积矩阵</h2>
+      <p>窗口内某点的梯度列向量 g＝(−3, 4)ᵀ。求该点的外积 P＝ggᵀ、迹和行列式。能否仅凭该点确认是角点？</p>
+      <textarea class="draft" rows="2" aria-label="模02 计算草稿" placeholder="写下你的计算过程…" spellcheck="false"></textarea>
+      <details class="solution">
+        <summary>分步解析</summary>
+        <ol>
+          <li><b>展开外积</b><p>两行一列乘一行两列，得到 2×2 矩阵。第一行为 [Iₓ², IₓIᵧ]，第二行为 [IₓIᵧ, Iᵧ²]。</p></li>
+          <li><b>逐项相乘</b><p>Iₓ²＝9，Iᵧ²＝16，交叉项为 −3×4＝−12。故 <span class="equation">P＝<span role="img" aria-label="矩阵 [[9, −12], [−12, 16]]" class="matrix cols2"><span>9</span><span>−12</span><span>−12</span><span>16</span></span></span>。</p></li>
+          <li><b>检查方向</b><p>迹为 9＋16＝25，行列式为 9×16−(−12)²＝0。两个特征值的积为零，至少一个方向没有响应。</p></li>
+        </ol>
+        <p class="result"><b>答案</b><span class="equation">P＝<span role="img" aria-label="矩阵 [[9, −12], [−12, 16]]" class="matrix cols2"><span>9</span><span>−12</span><span>−12</span><span>16</span></span></span>，迹 25，行列式 0。单点不足以判角点。</p>
+        <p class="pitfall"><b>易错点</b>gᵀg 只得到标量 25。要保留方向关系，必须算 ggᵀ。</p>
+        <div class="rating"><span>自评</span><button class="chip" data-rating="已掌握">已掌握</button><button class="chip" data-rating="需复习">需复习</button></div>
+      </details>
+    </article>
+    <article class="qcard" id="sim03" data-chapter="3" data-level="进阶">
+      <div class="qhead">
+        <span class="qno">模03</span><span class="qtopic">角点检测</span><span class="qtag">进阶</span>
+        <span class="rating-result" aria-live="polite"></span>
+        <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+      </div>
+      <h2>加权窗口的结构张量</h2>
+      <p>窗口有三个梯度 (2, 1)、(−1, 2)、(1, −1)，对应权重 1、2、1。按加权和构造结构张量 M，不归一化。求 M 并判断它是否满秩。</p>
+      <textarea class="draft" rows="2" aria-label="模03 计算草稿" placeholder="写下你的计算过程…" spellcheck="false"></textarea>
+      <details class="solution">
+        <summary>分步解析</summary>
+        <ol>
+          <li><b>列出求和式</b><p><span class="equation">M＝<span role="img" aria-label="矩阵 [[A, B], [B, C]]" class="matrix cols2"><span>A</span><span>B</span><span>B</span><span>C</span></span></span>。其中 A＝ΣwIₓ²，B＝ΣwIₓIᵧ，C＝ΣwIᵧ²。先在各点相乘，再累加。</p></li>
+          <li><b>算对角线</b><p>A＝1×4＋2×1＋1×1＝7。C＝1×1＋2×4＋1×1＝10。</p></li>
+          <li><b>算交叉项</b><p>B＝1×2×1＋2×(−1)×2＋1×1×(−1)＝2−4−1＝−3。两个非对角元素相同。</p></li>
+          <li><b>验算秩</b><p>det M＝7×10−(−3)²＝61，不为 0，所以这个 2×2 矩阵的秩为 2。</p></li>
+        </ol>
+        <p class="result"><b>答案</b><span class="equation">M＝<span role="img" aria-label="矩阵 [[7, −3], [−3, 10]]" class="matrix cols2"><span>7</span><span>−3</span><span>−3</span><span>10</span></span></span>，满秩。</p>
+        <p class="pitfall"><b>易错点</b>权重乘在梯度乘积外面。先乘权重再平方会把 w 算成 w²。</p>
+        <div class="rating"><span>自评</span><button class="chip" data-rating="已掌握">已掌握</button><button class="chip" data-rating="需复习">需复习</button></div>
+      </details>
+    </article>
+    <article class="qcard" id="sim04" data-chapter="3" data-level="进阶">
+      <div class="qhead">
+        <span class="qno">模04</span><span class="qtopic">角点检测</span><span class="qtag">进阶</span>
+        <span class="rating-result" aria-live="polite"></span>
+        <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+      </div>
+      <h2>Harris 响应与阈值</h2>
+      <p>设 <span class="equation">M＝<span role="img" aria-label="矩阵 [[7, −3], [−3, 10]]" class="matrix cols2"><span>7</span><span>−3</span><span>−3</span><span>10</span></span></span>，Harris 参数 k＝0.04。若 R 大于 45 才列为角点候选，求 R 并判断。还需什么步骤才能去除相邻重复响应？</p>
+      <textarea class="draft" rows="2" aria-label="模04 计算草稿" placeholder="写下你的计算过程…" spellcheck="false"></textarea>
+      <details class="solution">
+        <summary>分步解析</summary>
+        <ol>
+          <li><b>选公式</b><p>R＝det M−k·(tr M)²。行列式反映两方向响应的乘积，迹的平方项用于抑制单方向过强的边缘。</p></li>
+          <li><b>行列式</b><p>对于 <span role="img" aria-label="矩阵 [[a, b], [b, c]]" class="matrix cols2"><span>a</span><span>b</span><span>b</span><span>c</span></span>，行列式为 ac−b²。代入得 7×10−9＝61。</p></li>
+          <li><b>迹与惩罚项</b><p>迹是主对角线之和，tr M＝7＋10＝17。先平方再乘 k，得到 0.04×289＝11.56。</p></li>
+          <li><b>阈值判断</b><p>R＝61−11.56＝49.44，大于 45。再与邻近响应比较，只保留局部极大值。</p></li>
+        </ol>
+        <p class="result"><b>答案</b>R＝49.44，入选候选点。再做非极大值抑制。</p>
+        <p class="pitfall"><b>易错点</b>迹的平方是 (7＋10)²，不是 7²＋10²。超过阈值也不代表一定是局部最大。</p>
+        <div class="rating"><span>自评</span><button class="chip" data-rating="已掌握">已掌握</button><button class="chip" data-rating="需复习">需复习</button></div>
+      </details>
+    </article>
+    <article class="qcard" id="sim05" data-chapter="3" data-level="基础">
+      <div class="qhead">
+        <span class="qno">模05</span><span class="qtopic">角点检测</span><span class="qtag">基础</span>
+        <span class="rating-result" aria-live="polite"></span>
+        <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+      </div>
+      <h2>特征值与区域分类</h2>
+      <p>三个窗口的结构张量特征值分别是 P(0.3, 0.5)、Q(18, 0.4)、S(12, 9)。本题以 5 为界，大于 5 视为强响应。逐一判断平坦区、边缘或角点，并说明理由。</p>
+      <textarea class="draft" rows="2" aria-label="模05 计算草稿" placeholder="写下你的计算过程…" spellcheck="false"></textarea>
+      <details class="solution">
+        <summary>分步解析</summary>
+        <ol>
+          <li><b>建立规则</b><p>特征值描述两个主方向的灰度变化。两小为平坦，一大一小为边缘，两大为角点。</p></li>
+          <li><b>判断 P 和 Q</b><p>P 的两个值都小于 5，往哪边移都变化小。Q 只有 18 大于 5，跨过边缘变化大，沿边缘移动变化小。</p></li>
+          <li><b>判断 S</b><p>12 和 9 都大于 5，沿两个主方向移动均有明显变化，符合角点特征。</p></li>
+        </ol>
+        <p class="result"><b>答案</b>P 为平坦区，Q 为边缘，S 为角点。</p>
+        <p class="pitfall"><b>易错点</b>不能只看最大的特征值。Q 的最大值比 S 大，但另一个方向很弱。</p>
+        <div class="rating"><span>自评</span><button class="chip" data-rating="已掌握">已掌握</button><button class="chip" data-rating="需复习">需复习</button></div>
+      </details>
+    </article>
+    <article class="qcard" id="sim06" data-chapter="3" data-level="综合">
+      <div class="qhead">
+        <span class="qno">模06</span><span class="qtopic">角点检测</span><span class="qtag">综合</span>
+        <span class="rating-result" aria-live="polite"></span>
+        <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+      </div>
+      <h2>Shi–Tomasi 角点筛选</h2>
+      <p>相邻检测点 P、Q 的结构张量分别为 <span role="img" aria-label="矩阵 [[6, 2], [2, 6]]" class="matrix cols2"><span>6</span><span>2</span><span>2</span><span>6</span></span> 和 <span role="img" aria-label="矩阵 [[9, 0], [0, 3]]" class="matrix cols2"><span>9</span><span>0</span><span>0</span><span>3</span></span>。用 Shi–Tomasi 评分，要求分数严格大于 2.5。同一邻域只保留最高分，求最终保留的点。</p>
+      <textarea class="draft" rows="2" aria-label="模06 计算草稿" placeholder="写下你的计算过程…" spellcheck="false"></textarea>
+      <details class="solution">
+        <summary>分步解析</summary>
+        <ol>
+          <li><b>确定评分</b><p>取较小特征值作为分数。只有较弱的方向也足够强，该点才值得保留。</p></li>
+          <li><b>解 P 的特征值</b><p>令 det(M−λI)＝0，得到 (6−λ)²−2²＝0。由 6−λ＝±2 解得 λ＝4、8，故 P 得 4 分。</p></li>
+          <li><b>解 Q 的特征值</b><p>对角矩阵的特征值就是对角元素 9、3，故 Q 得 3 分。</p></li>
+          <li><b>筛选</b><p>4 和 3 都大于 2.5，但两点相邻，比较 4 与 3 后只保留 P。</p></li>
+        </ol>
+        <p class="result"><b>答案</b>P 得 4 分，Q 得 3 分。最终保留 P。</p>
+        <p class="pitfall"><b>易错点</b>取每点的最小特征值，再在邻域内取最高分，两个比较的方向相反。</p>
+        <div class="rating"><span>自评</span><button class="chip" data-rating="已掌握">已掌握</button><button class="chip" data-rating="需复习">需复习</button></div>
+      </details>
+    </article>
+    <article class="qcard" id="sim07" data-chapter="4" data-level="基础">
+      <div class="qhead">
+        <span class="qno">模07</span><span class="qtopic">特征匹配</span><span class="qtag">基础</span>
+        <span class="rating-result" aria-live="polite"></span>
+        <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+      </div>
+      <h2>描述子间的欧氏距离</h2>
+      <p>用三维向量简化 SIFT 描述子。查询向量 q＝(1, 2, 3)，候选 A＝(2, 4, 5)、B＝(1, 2, 5)、C＝(4, 2, 7)。按欧氏距离找最近邻与次近邻。</p>
+      <textarea class="draft" rows="2" aria-label="模07 计算草稿" placeholder="写下你的计算过程…" spellcheck="false"></textarea>
+      <details class="solution">
+        <summary>分步解析</summary>
+        <ol>
+          <li><b>确定度量</b><p>用 d＝√[Σ(qᵢ−pᵢ)²]。把同一维度的差平方后相加，再开方。距离越小，两个描述子越接近。</p></li>
+          <li><b>计算 A</b><p>A−q＝(1, 2, 2)，d<sub>A</sub>＝√(1²＋2²＋2²)＝√9＝3。</p></li>
+          <li><b>计算 B 和 C</b><p>B−q＝(0, 0, 2)，距离为 2。C−q＝(3, 0, 4)，距离为 √(9＋16)＝5。</p></li>
+          <li><b>排序</b><p>2＜3＜5，按接近程度依次为 B、A、C。</p></li>
+        </ol>
+        <p class="result"><b>答案</b>最近邻 B，距离 2。次近邻 A，距离 3。</p>
+        <p class="pitfall"><b>易错点</b>比较大小时可省略开方，但填欧氏距离时要开方。</p>
+        <div class="rating"><span>自评</span><button class="chip" data-rating="已掌握">已掌握</button><button class="chip" data-rating="需复习">需复习</button></div>
+      </details>
+    </article>
+    <article class="qcard" id="sim08" data-chapter="4" data-level="基础">
+      <div class="qhead">
+        <span class="qno">模08</span><span class="qtopic">特征匹配</span><span class="qtag">基础</span>
+        <span class="rating-result" aria-live="polite"></span>
+        <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+      </div>
+      <h2>最近邻比值检验</h2>
+      <p>三个查询点的最近、次近距离依次为 P(3, 5)、Q(6, 8)、R(9, 10)。采用 d₁/d₂＜0.75 的严格判据。哪些匹配通过？为什么要比较两个距离？</p>
+      <textarea class="draft" rows="2" aria-label="模08 计算草稿" placeholder="写下你的计算过程…" spellcheck="false"></textarea>
+      <details class="solution">
+        <summary>分步解析</summary>
+        <ol>
+          <li><b>理解比值</b><p>最近邻相对次近邻越有优势，比值越小。若两者几乎一样近，匹配容易混淆。</p></li>
+          <li><b>计算 P</b><p>3/5＝0.60，小于 0.75，保留。</p></li>
+          <li><b>计算 Q 和 R</b><p>6/8＝0.75，等于阈值，不满足严格小于。9/10＝0.90，大于阈值，也剔除。</p></li>
+        </ol>
+        <p class="result"><b>答案</b>仅 P 通过。比值检验剔除最近邻优势不明显的歧义匹配。</p>
+        <p class="pitfall"><b>易错点</b>若给的是距离平方，应与 0.75² 比较，或先开方再算比值。</p>
+        <div class="rating"><span>自评</span><button class="chip" data-rating="已掌握">已掌握</button><button class="chip" data-rating="需复习">需复习</button></div>
+      </details>
+    </article>
+    <article class="qcard" id="sim09" data-chapter="4" data-level="进阶">
+      <div class="qhead">
+        <span class="qno">模09</span><span class="qtopic">特征匹配</span><span class="qtag">进阶</span>
+        <span class="rating-result" aria-live="polite"></span>
+        <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+      </div>
+      <h2>双向最近邻匹配</h2>
+      <p>图一的 A、B、C 与图二的 1、2、3 构成距离矩阵。各行依次对应 A、B、C，各列依次对应 1、2、3，矩阵为 <span role="img" aria-label="矩阵 [[2,5,6],[1,4,7],[8,3,2]]" class="matrix cols3"><span>2</span><span>5</span><span>6</span><span>1</span><span>4</span><span>7</span><span>8</span><span>3</span><span>2</span></span>。距离越小越好。用双向最近邻法找匹配对。</p>
+      <textarea class="draft" rows="2" aria-label="模09 计算草稿" placeholder="写下你的计算过程…" spellcheck="false"></textarea>
+      <details class="solution">
+        <summary>分步解析</summary>
+        <ol>
+          <li><b>正向按行找最小</b><p>A 行最小值 2 在第 1 列，B 行最小值 1 也在第 1 列，C 行最小值 2 在第 3 列。得到 A→1、B→1、C→3。</p></li>
+          <li><b>反向按列找最小</b><p>第 1 列 [2, 1, 8] 选 B，第 2 列 [5, 4, 3] 选 C，第 3 列 [6, 7, 2] 选 C。</p></li>
+          <li><b>取交集</b><p>A 选 1，但 1 选 B，故 A→1 不通过。B 和 1、C 和 3 都互相选择。</p></li>
+        </ol>
+        <p class="result"><b>答案</b>保留 B↔1、C↔3，共 2 对。</p>
+        <p class="pitfall"><b>易错点</b>反向要固定列。第 2 列选了 C，但 C 选的是 3，不能保留 C↔2。</p>
+        <div class="rating"><span>自评</span><button class="chip" data-rating="已掌握">已掌握</button><button class="chip" data-rating="需复习">需复习</button></div>
+      </details>
+    </article>
+    <article class="qcard" id="sim10" data-chapter="4" data-level="进阶">
+      <div class="qhead">
+        <span class="qno">模10</span><span class="qtopic">特征匹配</span><span class="qtag">进阶</span>
+        <span class="rating-result" aria-live="polite"></span>
+        <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+      </div>
+      <h2>RANSAC 最少迭代次数</h2>
+      <p>估计单应矩阵，每次取 4 对匹配点。已知外点率 50%，希望至少有一次全内点抽样的概率不低于 99%。按独立抽样近似，忽略退化情况，至少迭代几次？</p>
+      <textarea class="draft" rows="2" aria-label="模10 计算草稿" placeholder="写下你的计算过程…" spellcheck="false"></textarea>
+      <details class="solution">
+        <summary>分步解析</summary>
+        <ol>
+          <li><b>单次成功率</b><p>内点率 w＝1−0.5＝0.5。四对全为内点的概率是 w⁴＝0.0625。</p></li>
+          <li><b>多次失败率</b><p>一次失败概率为 1−0.0625＝0.9375。独立做 k 次，次次失败的概率为 0.9375ᵏ。</p></li>
+          <li><b>列不等式</b><p>至少成功一次与全部失败互补，因此 1−0.9375ᵏ≥0.99，即 0.9375ᵏ≤0.01。</p></li>
+          <li><b>取对数</b><p>k·ln(0.9375)≤ln(0.01)。除以负数要反向，k≥ln(0.01)/ln(0.9375)≈(−4.60517)/(−0.06454)≈71.36。</p></li>
+        </ol>
+        <p class="result"><b>答案</b>至少 72 次。</p>
+        <p class="pitfall"><b>易错点</b>最低次数要向上取整。0.99 是整体置信度，不能当成单点内点率。</p>
+        <div class="rating"><span>自评</span><button class="chip" data-rating="已掌握">已掌握</button><button class="chip" data-rating="需复习">需复习</button></div>
+      </details>
+    </article>
+    <article class="qcard" id="sim11" data-chapter="4" data-level="进阶">
+      <div class="qhead">
+        <span class="qno">模11</span><span class="qtopic">特征匹配</span><span class="qtag">进阶</span>
+        <span class="rating-result" aria-live="polite"></span>
+        <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+      </div>
+      <h2>重投影误差与内点</h2>
+      <p>模型为 x′＝x＋2、y′＝y−1。观测匹配为 A(1,2)→(3,1)、B(3,4)→(6,3)、C(2,1)→(4,2)、D(0,3)→(3,3)。以欧氏误差≤1.5 像素为内点，求内点集合和内点率。</p>
+      <textarea class="draft" rows="2" aria-label="模11 计算草稿" placeholder="写下你的计算过程…" spellcheck="false"></textarea>
+      <details class="solution">
+        <summary>分步解析</summary>
+        <ol>
+          <li><b>求模型预测</b><p>依次将左边的坐标代入模型，得 A′(3,1)、B′(5,3)、C′(4,0)、D′(2,2)。</p></li>
+          <li><b>计算残差</b><p>用预测减观测，四个残差向量依次为 (0,0)、(−1,0)、(0,−2)、(−1,−1)。</p></li>
+          <li><b>转为距离</b><p>分别取向量长度，得到 0、1、2、√2≈1.414 像素。只有 C 超过 1.5。</p></li>
+          <li><b>统计</b><p>内点 3 个，总匹配 4 对，内点率 3/4＝75%。</p></li>
+        </ol>
+        <p class="result"><b>答案</b>内点 A、B、D，外点 C，内点率 75%。</p>
+        <p class="pitfall"><b>易错点</b>计算的是目标图中的预测与观测之差，不能直接拿两幅图的原始坐标作差。</p>
+        <div class="rating"><span>自评</span><button class="chip" data-rating="已掌握">已掌握</button><button class="chip" data-rating="需复习">需复习</button></div>
+      </details>
+    </article>
+    <article class="qcard" id="sim12" data-chapter="4" data-level="综合">
+      <div class="qhead">
+        <span class="qno">模12</span><span class="qtopic">特征匹配</span><span class="qtag">综合</span>
+        <span class="rating-result" aria-live="polite"></span>
+        <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+      </div>
+      <h2>三对点求仿射矩阵</h2>
+      <p>设 x′＝ax＋by＋e，y′＝cx＋dy＋f。三对点为 (0,0)→(2,−1)、(1,0)→(4,0)、(0,1)→(3,2)。求 2×3 仿射矩阵，并求 (2,1) 的像点。</p>
+      <textarea class="draft" rows="2" aria-label="模12 计算草稿" placeholder="写下你的计算过程…" spellcheck="false"></textarea>
+      <details class="solution">
+        <summary>分步解析</summary>
+        <ol>
+          <li><b>先找平移</b><p>原点代入后 x、y 项均消失，故 e＝2，f＝−1。</p></li>
+          <li><b>求第一列</b><p>代入 (1,0) 得 a＋2＝4，c−1＝0，故 a＝2、c＝1。</p></li>
+          <li><b>求第二列</b><p>代入 (0,1) 得 b＋2＝3，d−1＝2，故 b＝1、d＝3。</p></li>
+          <li><b>组合验证</b><p>两行依次写 [a,b,e]、[c,d,f]。代入 (2,1)，x′＝2×2＋1＋2＝7，y′＝2＋3×1−1＝4。</p></li>
+        </ol>
+        <p class="result"><b>答案</b>矩阵 <span role="img" aria-label="矩阵 [[2,1,2],[1,3,−1]]" class="matrix cols3"><span>2</span><span>1</span><span>2</span><span>1</span><span>3</span><span>−1</span></span>，像点 (7,4)。</p>
+        <p class="pitfall"><b>易错点</b>一般二维仿射有 6 个未知数，至少需要 3 对源点非共线的对应点，不能漏掉平移列。</p>
+        <div class="rating"><span>自评</span><button class="chip" data-rating="已掌握">已掌握</button><button class="chip" data-rating="需复习">需复习</button></div>
+      </details>
+    </article>
+    <article class="qcard" id="sim13" data-chapter="4" data-level="综合">
+      <div class="qhead">
+        <span class="qno">模13</span><span class="qtopic">特征匹配</span><span class="qtag">综合</span>
+        <span class="rating-result" aria-live="polite"></span>
+        <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+      </div>
+      <h2>单应矩阵与齐次归一化</h2>
+      <p>给定单应矩阵 <span class="equation">H＝<span role="img" aria-label="矩阵 [[2,0,2],[0,3,2],[0.5,0,1]]" class="matrix cols3"><span>2</span><span>0</span><span>2</span><span>0</span><span>3</span><span>2</span><span>0.5</span><span>0</span><span>1</span></span></span>。求 P(2,2) 的目标像素坐标。若 Q(−2,1) 经同一变换，能否得到有限像素坐标？</p>
+      <textarea class="draft" rows="2" aria-label="模13 计算草稿" placeholder="写下你的计算过程…" spellcheck="false"></textarea>
+      <details class="solution">
+        <summary>分步解析</summary>
+        <ol>
+          <li><b>补齐坐标</b><p>将二维点写成列向量 (x,y,1)ᵀ。矩阵乘法给出 X＝2x＋2、Y＝3y＋2、W＝0.5x＋1。</p></li>
+          <li><b>代入 P</b><p>X＝2×2＋2＝6，Y＝3×2＋2＝8，W＝0.5×2＋1＝2。</p></li>
+          <li><b>归一化</b><p>W 不为零时用前两项分别除以 W，得 (6/2,8/2)＝(3,4)。</p></li>
+          <li><b>检查 Q</b><p>X＝−2，Y＝5，W＝0。齐次向量 (−2,5,0)ᵀ 表示无穷远点，无法除以 0。</p></li>
+        </ol>
+        <p class="result"><b>答案</b>P′＝(3,4)。Q′ 没有有限像素坐标。</p>
+        <p class="pitfall"><b>易错点</b>矩阵乘积的前两项不能直接当像素坐标。先看第三项是否为零。</p>
+        <div class="rating"><span>自评</span><button class="chip" data-rating="已掌握">已掌握</button><button class="chip" data-rating="需复习">需复习</button></div>
+      </details>
+    </article>
+    <article class="qcard" id="sim14" data-chapter="5" data-level="基础">
+      <div class="qhead">
+        <span class="qno">模14</span><span class="qtopic">相机标定</span><span class="qtag">基础</span>
+        <span class="rating-result" aria-live="polite"></span>
+        <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+      </div>
+      <h2>世界坐标转相机坐标</h2>
+      <p>采用列向量，世界到相机的外参为 <span class="equation">R＝<span role="img" aria-label="矩阵 [[0,−1,0],[1,0,0],[0,0,1]]" class="matrix cols3"><span>0</span><span>−1</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span></span></span>，t＝(10,20,100)ᵀ mm。世界点 P＝(30,40,500)ᵀ mm，求相机坐标。</p>
+      <textarea class="draft" rows="2" aria-label="模14 计算草稿" placeholder="写下你的计算过程…" spellcheck="false"></textarea>
+      <details class="solution">
+        <summary>分步解析</summary>
+        <ol>
+          <li><b>写明方向</b><p>题目给的是世界到相机的变换，直接用 P<sub>c</sub>＝RP＋t，先旋转再平移。</p></li>
+          <li><b>做旋转</b><p>第一行得到 −40，第二行得到 30，第三行保留 500。故 RP＝(−40,30,500)ᵀ。</p></li>
+          <li><b>加平移</b><p>逐分量相加，X＝−40＋10＝−30，Y＝30＋20＝50，Z＝500＋100＝600。</p></li>
+        </ol>
+        <p class="result"><b>答案</b>相机坐标为 (−30,50,600)ᵀ mm。</p>
+        <p class="pitfall"><b>易错点</b>t 是外参平移向量。若给的是相机中心 C 的世界坐标，则要用 R(P−C)。</p>
+        <div class="rating"><span>自评</span><button class="chip" data-rating="已掌握">已掌握</button><button class="chip" data-rating="需复习">需复习</button></div>
+      </details>
+    </article>
+    <article class="qcard" id="sim15" data-chapter="5" data-level="基础">
+      <div class="qhead">
+        <span class="qno">模15</span><span class="qtopic">相机标定</span><span class="qtag">基础</span>
+        <span class="rating-result" aria-live="polite"></span>
+        <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+      </div>
+      <h2>针孔投影到物理像平面</h2>
+      <p>相机点为 (120,−60,600) mm，焦距 f＝8 mm。忽略畸变，采用光心前方的虚拟像平面，坐标轴与相机 x、y 轴同向。求归一化坐标和物理图像坐标。</p>
+      <textarea class="draft" rows="2" aria-label="模15 计算草稿" placeholder="写下你的计算过程…" spellcheck="false"></textarea>
+      <details class="solution">
+        <summary>分步解析</summary>
+        <ol>
+          <li><b>利用相似三角形</b><p>归一化平面距离光心为 1。空间点沿投影射线缩放到该平面，横纵坐标均除以深度 Z。</p></li>
+          <li><b>归一化</b><p>xₙ＝120/600＝0.2，yₙ＝−60/600＝−0.1，结果无单位。</p></li>
+          <li><b>乘以焦距</b><p>物理像平面距离为 8 mm，故 x＝8×0.2＝1.6 mm，y＝8×(−0.1)＝−0.8 mm。</p></li>
+        </ol>
+        <p class="result"><b>答案</b>归一化坐标 (0.2,−0.1)，物理图像坐标 (1.6,−0.8) mm。</p>
+        <p class="pitfall"><b>易错点</b>此处尚未换算为像素，也不需要加主点偏移。</p>
+        <div class="rating"><span>自评</span><button class="chip" data-rating="已掌握">已掌握</button><button class="chip" data-rating="需复习">需复习</button></div>
+      </details>
+    </article>
+    <article class="qcard" id="sim16" data-chapter="5" data-level="基础">
+      <div class="qhead">
+        <span class="qno">模16</span><span class="qtopic">相机标定</span><span class="qtag">基础</span>
+        <span class="rating-result" aria-live="polite"></span>
+        <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+      </div>
+      <h2>物理图像坐标转像素</h2>
+      <p>以主点为原点的图像坐标为 (1.6,−0.8) mm。每像素宽 0.008 mm、高 0.010 mm。主点为 (320,240) px，两套坐标轴同向且无倾斜。求像素坐标。</p>
+      <textarea class="draft" rows="2" aria-label="模16 计算草稿" placeholder="写下你的计算过程…" spellcheck="false"></textarea>
+      <details class="solution">
+        <summary>分步解析</summary>
+        <ol>
+          <li><b>先换单位</b><p>毫米数除以每像素对应的毫米数，得到相对主点的像素偏移。</p></li>
+          <li><b>分别换算</b><p>横向偏移 1.6/0.008＝200 px，纵向偏移 −0.8/0.010＝−80 px。</p></li>
+          <li><b>移到像素原点</b><p>u＝320＋200＝520，v＝240−80＝160。相对主点向右 200、向上 80。</p></li>
+        </ol>
+        <p class="result"><b>答案</b>像素坐标 (520,160) px。</p>
+        <p class="pitfall"><b>易错点</b>横纵像素尺寸不同，要分别除。题中两坐标轴同向，不额外取反。</p>
+        <div class="rating"><span>自评</span><button class="chip" data-rating="已掌握">已掌握</button><button class="chip" data-rating="需复习">需复习</button></div>
+      </details>
+    </article>
+    <article class="qcard" id="sim17" data-chapter="5" data-level="综合">
+      <div class="qhead">
+        <span class="qno">模17</span><span class="qtopic">相机标定</span><span class="qtag">综合</span>
+        <span class="rating-result" aria-live="polite"></span>
+        <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+      </div>
+      <h2>内外参联合投影</h2>
+      <p>世界点 P＝(1,2,4)ᵀ m。世界到相机的旋转 <span class="equation">R＝<span role="img" aria-label="矩阵 [[0,−1,0],[1,0,0],[0,0,1]]" class="matrix cols3"><span>0</span><span>−1</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span></span></span>，平移 t＝(3,−2,1)ᵀ m。<span class="equation">K＝<span role="img" aria-label="矩阵 [[800,0,320],[0,600,240],[0,0,1]]" class="matrix cols3"><span>800</span><span>0</span><span>320</span><span>0</span><span>600</span><span>240</span><span>0</span><span>0</span><span>1</span></span></span>。忽略畸变，求相机坐标和像素坐标。</p>
+      <textarea class="draft" rows="2" aria-label="模17 计算草稿" placeholder="写下你的计算过程…" spellcheck="false"></textarea>
+      <details class="solution">
+        <summary>分步解析</summary>
+        <ol>
+          <li><b>确定顺序</b><p>先用外参把点送到相机坐标系，再左乘内参。齐次形式为 s(u,v,1)ᵀ＝K(RP＋t)。</p></li>
+          <li><b>计算外参</b><p>RP＝(−2,1,4)ᵀ。再加平移得到 (−2＋3,1−2,4＋1)ᵀ＝(1,−1,5)ᵀ m。</p></li>
+          <li><b>计算内参</b><p>把 K 的每一行与 (1,−1,5)ᵀ 对应相乘后相加。第 1 行为 800×1＋320×5＝2400，第 2 行为 600×(−1)＋240×5＝600，第 3 行为 5。</p></li>
+          <li><b>除以深度</b><p>将 (2400,600,5) 各项除以 5，得到 (480,120,1)。也可用 u＝800×1/5＋320 交叉验证。</p></li>
+        </ol>
+        <p class="result"><b>答案</b>相机坐标 (1,−1,5)ᵀ m，像素坐标 (480,120) px。</p>
+        <p class="pitfall"><b>易错点</b>主点偏移在归一化后只加一次。直接用 K 乘三维点时，主点项要乘深度。</p>
+        <div class="rating"><span>自评</span><button class="chip" data-rating="已掌握">已掌握</button><button class="chip" data-rating="需复习">需复习</button></div>
+      </details>
+    </article>
+    <article class="qcard" id="sim18" data-chapter="5" data-level="进阶">
+      <div class="qhead">
+        <span class="qno">模18</span><span class="qtopic">相机标定</span><span class="qtag">进阶</span>
+        <span class="rating-result" aria-live="polite"></span>
+        <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+      </div>
+      <h2>张正友标定的约束数</h2>
+      <p>每张平面标定图的单应矩阵为 H＝[h₁ h₂ h₃]。设 B＝K⁻ᵀK⁻¹，B 为对称矩阵。说明每张图提供几个内参约束。自由内参为 5 个时，2 张和 5 张图各提供几式？一般至少要几张？</p>
+      <textarea class="draft" rows="2" aria-label="模18 计算草稿" placeholder="写下你的计算过程…" spellcheck="false"></textarea>
+      <details class="solution">
+        <summary>分步解析</summary>
+        <ol>
+          <li><b>数未知量</b><p>对称 3×3 的 B 有 6 个不同元素。方程是齐次的，整体乘同一非零常数仍成立，因此确定比例只需 5 个独立约束。</p></li>
+          <li><b>找约束来源</b><p>旋转矩阵前两列正交、等长。由 h₁＝sKr₁、h₂＝sKr₂ 可知，左乘 K⁻¹ 即得到同尺度的旋转列向量。正交给 h₁ᵀBh₂＝0，等长给 h₁ᵀBh₁−h₂ᵀBh₂＝0。每个姿态给 2 式。</p></li>
+          <li><b>代入张数</b><p>2 张给 4 式，少 1 个独立约束。5 张给 10 式，姿态充分变化、有效约束足够时可以求解。</p></li>
+          <li><b>求下限</b><p>2n≥5，故 n≥3。只有 2 张时，若已知零倾斜，可额外令 B₁₂＝0，非退化时可补足约束。</p></li>
+        </ol>
+        <p class="result"><b>答案</b>每张 2 式，2 张 4 式，5 张 10 式。一般至少 3 个不同的非退化姿态。</p>
+        <p class="pitfall"><b>易错点</b>方程数量不等于独立约束数量。重复拍摄同一姿态不能保证可解。</p>
+        <div class="rating"><span>自评</span><button class="chip" data-rating="已掌握">已掌握</button><button class="chip" data-rating="需复习">需复习</button></div>
+      </details>
+    </article>
+    <article class="qcard" id="sim19" data-chapter="5" data-level="进阶">
+      <div class="qhead">
+        <span class="qno">模19</span><span class="qtopic">相机标定</span><span class="qtag">进阶</span>
+        <span class="rating-result" aria-live="polite"></span>
+        <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+      </div>
+      <h2>双目视差与深度</h2>
+      <p>双目图像已经水平校正，主点一致，焦距 f＝800 px，基线 B＝120 mm。同一点左右横坐标分别是 410、370 px。求深度。若测得视差变为 41 px，深度变化多少？</p>
+      <textarea class="draft" rows="2" aria-label="模19 计算草稿" placeholder="写下你的计算过程…" spellcheck="false"></textarea>
+      <details class="solution">
+        <summary>分步解析</summary>
+        <ol>
+          <li><b>求视差</b><p>用左横坐标减右横坐标，d＝410−370＝40 px。</p></li>
+          <li><b>求深度</b><p>由相似三角形 d/f＝B/Z，所以 Z＝fB/d＝800×120/40＝2400 mm。</p></li>
+          <li><b>代入新视差</b><p>Z′＝800×120/41≈2341.46 mm。视差增大，深度应减小。</p></li>
+          <li><b>比较</b><p>Z′−Z≈2341.46−2400＝−58.54 mm，方向与预期一致。</p></li>
+        </ol>
+        <p class="result"><b>答案</b>视差 40 px，深度 2.4 m。视差多 1 px 时，估计深度减小约 58.54 mm。</p>
+        <p class="pitfall"><b>易错点</b>焦距与视差都以像素表示时，两者单位相消，深度与基线同单位。</p>
+        <div class="rating"><span>自评</span><button class="chip" data-rating="已掌握">已掌握</button><button class="chip" data-rating="需复习">需复习</button></div>
+      </details>
+    </article>
+    <article class="qcard" id="sim20" data-chapter="5" data-level="综合">
+      <div class="qhead">
+        <span class="qno">模20</span><span class="qtopic">相机标定</span><span class="qtag">综合</span>
+        <span class="rating-result" aria-live="polite"></span>
+        <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+      </div>
+      <h2>标定结果的重投影误差</h2>
+      <p>三个标定点的观测像素为 (100,80)、(200,120)、(250,160)，模型投影为 (103,84)、(200,122)、(249,158)。求每点欧氏误差、平均欧氏误差及按点计算的均方根误差 RMSE。若要求 RMSE≤3 px，是否达标？</p>
+      <textarea class="draft" rows="2" aria-label="模20 计算草稿" placeholder="写下你的计算过程…" spellcheck="false"></textarea>
+      <details class="solution">
+        <summary>分步解析</summary>
+        <ol>
+          <li><b>求残差</b><p>按相同点序用投影减观测，依次为 (3,4)、(0,2)、(−1,−2)。正负表示偏移方向。</p></li>
+          <li><b>求每点距离</b><p>平方和分别为 3²＋4²＝25、0²＋2²＝4、(−1)²＋(−2)²＝5。开方得 5、2、√5 px。</p></li>
+          <li><b>先开方再平均</b><p>平均欧氏误差＝(5＋2＋√5)/3≈3.08 px，三个点的误差直接取算术平均。</p></li>
+          <li><b>先平均再开方</b><p>按点 RMSE＝√[(25＋4＋5)/3]＝√(34/3)≈3.37 px。较大误差在平方时权重更高。</p></li>
+        </ol>
+        <p class="result"><b>答案</b>平均误差约 3.08 px，RMSE 约 3.37 px，超过 3 px，未达标。</p>
+        <p class="pitfall"><b>易错点</b>题目要求按点平均，除以 3 个点，不是 6 个坐标分量。</p>
+        <div class="rating"><span>自评</span><button class="chip" data-rating="已掌握">已掌握</button><button class="chip" data-rating="需复习">需复习</button></div>
+      </details>
+    </article>
+  </div>
+  <footer class="footer"><a href="01_复习题目.html?type=calc&group=chapter">查看原题库计算题</a><a href="index.html">返回课程概览</a></footer>
+</main>
+
+<aside class="qnav" id="qnav" aria-label="题号目录">
+  <div class="qnav-head">
+    <span class="qnav-title">题号目录</span>
+    <button class="qnav-close" type="button" id="qnavClose" aria-label="关闭目录">×</button>
+  </div>
+  <div class="qnav-scroll" id="qnavList"></div>
+</aside>
+<button class="qnav-toggle" type="button" id="qnavToggle">题号</button>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const list = byId('drillList');
+  const cards = Array.from(list.children);
+  const chips = [...document.querySelectorAll('[data-field]')];
+  const chapter = new URLSearchParams(location.search).get('chapter');
+  const filters = { chapter: ['3','4','5'].includes(chapter) ? chapter : '', level: '' };
+  let favorites = false, review = false, paper = null;
+  let key, records = {};
+  try {
+    key = 'cv_drill_v1_' + (localStorage.getItem('cv_quiz_profile_v1') || '本机');
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (saved && typeof saved === 'object' && !Array.isArray(saved)) records = saved;
+  } catch {
+    byId('storageHint').hidden = false;
+  }
+
+  function pressed(button, on) {
+    button.classList.toggle('active', on);
+    button.setAttribute('aria-pressed', String(on));
+  }
+  function updateCard(card) {
+    const record = records[card.id] || {};
+    const star = card.querySelector('.fav-btn');
+    star.classList.toggle('on', !!record.star);
+    star.setAttribute('aria-pressed', String(!!record.star));
+    star.textContent = record.star ? '★ 已收藏' : '☆ 收藏';
+    const status = card.querySelector('.rating-result');
+    status.dataset.grade = status.textContent = record.grade || '';
+    card.querySelectorAll('[data-rating]').forEach(btn => pressed(btn, btn.dataset.rating === record.grade));
+  }
+  function matches(card) {
+    const record = records[card.id] || {};
+    return (!filters.chapter || card.dataset.chapter === filters.chapter)
+      && (!filters.level || card.dataset.level === filters.level)
+      && (!favorites || record.star) && (!review || record.grade === '需复习');
+  }
+  function render() {
+    for (const btn of chips) pressed(btn, filters[btn.dataset.field] === btn.dataset.value);
+    pressed(byId('favorites'), favorites);
+    pressed(byId('review'), review);
+    const pool = cards.filter(matches);
+    // Keep a drawn paper stable while the learner rates or unstars questions.
+    const visible = paper || pool;
+    const nav = byId('qnavList');
+    nav.replaceChildren();
+    nav.scrollTop = 0;
+    let group;
+    for (const card of cards) card.hidden = !visible.includes(card);
+    for (const card of visible) {
+      list.append(card);
+      const name = paper ? '本次抽题' : card.querySelector('.qtopic').textContent;
+      if (name !== group) {
+        group = name;
+        const title = document.createElement('span');
+        title.className = 'qnav-sep';
+        title.textContent = name;
+        nav.append(title);
+      }
+      const link = document.createElement('a');
+      link.href = '#' + card.id;
+      link.textContent = card.querySelector('.qno').textContent;
+      link.title = card.querySelector('h2').textContent;
+      nav.append(link);
+    }
+    highlight();
+    const count = byId('count');
+    count.max = String(Math.max(1, pool.length));
+    if (pool.length && count.valueAsNumber > pool.length) count.value = pool.length;
+    count.disabled = byId('draw').disabled = !pool.length;
+    byId('print').disabled = !visible.length;
+    byId('back').hidden = !paper;
+    byId('empty').hidden = !!visible.length;
+    byId('draw').textContent = paper ? '重新抽题' : '随机抽题';
+    byId('drillStatus').textContent = paper ? '本卷 ' + visible.length + ' 题 · 可抽 ' + pool.length + ' 题' : '当前 ' + pool.length + ' / 20 题';
+  }
+  byId('drillFilters').addEventListener('click', event => {
+    const btn = event.target.closest('button');
+    if (!btn) return;
+    if (btn.id === 'print') return window.print();
+    if (btn.id === 'draw') {
+      const count = byId('count');
+      if (!count.reportValidity()) return;
+      const pool = cards.filter(matches);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      paper = pool.slice(0, count.valueAsNumber);
+      for (const card of paper) card.querySelector('details').open = false;
+    } else {
+      paper = null;
+      if (btn.dataset.field) filters[btn.dataset.field] = btn.dataset.value;
+      if (btn.id === 'favorites') favorites = !favorites;
+      if (btn.id === 'review') review = !review;
+      if (btn.id === 'reset') {
+        filters.chapter = filters.level = '';
+        favorites = review = false;
+        byId('count').value = 3;
+      }
+    }
+    render();
+  });
+  list.addEventListener('click', event => {
+    const btn = event.target.closest('button');
+    if (!btn) return;
+    const card = btn.closest('.qcard');
+    const record = records[card.id] || {};
+    if (btn.matches('.fav-btn')) record.star = !record.star;
+    else record.grade = record.grade === btn.dataset.rating ? '' : btn.dataset.rating;
+    records[card.id] = record;
+    try {
+      if (key) localStorage.setItem(key, JSON.stringify(records));
+    } catch {
+      byId('storageHint').hidden = false;
+    }
+    updateCard(card);
+    if (favorites || review) render();
+  });
+  function highlight() {
+    const current = location.hash;
+    for (const link of byId('qnavList').querySelectorAll('a')) link.classList.toggle('active', current === link.hash);
+  }
+  window.addEventListener('hashchange', highlight);
+  cards.forEach(updateCard);
+  byId('drillFilters').hidden = false;
+  render();
+})();
+</script>
+<script src="../update.js?v=2026-12-28.51"></script>
+</body>
+</html>
