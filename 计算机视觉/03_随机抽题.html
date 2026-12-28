@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="zh-CN" data-version="2026-12-28.48">
+<html lang="zh-CN" data-version="2026-12-28.49">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>随机抽题 · 计算机视觉 · Final Review</title>
 <meta name="description" content="从 190 道客观题、25 道文字简答题和 18 道计算题中组合练习，支持按章节抽题。">
-<link rel="stylesheet" href="../theme.css?v=2026-12-28.48">
-<script src="../courses.js?v=2026-12-28.48"></script>
-<script src="../theme.js?v=2026-12-28.48"></script>
-<script src="../practice.js?v=2026-12-28.48"></script>
+<link rel="stylesheet" href="../theme.css?v=2026-12-28.49">
+<script src="../courses.js?v=2026-12-28.49"></script>
+<script src="../theme.js?v=2026-12-28.49"></script>
+<script src="../practice.js?v=2026-12-28.49"></script>
 
 </head>
 <body class="practice quiz-page cv-page workspace" data-subject="vision">
@@ -459,10 +459,22 @@ function prepareItem(q) {
   const origAns = cleanAnswer(q.answer);
   const mixed = shuffle(q.options.slice());
   const options = mixed.map((o, i) => ({ key: OPT_KEYS[i], origKey: o.key, text: o.text }));
+  // 仅重排明确引用其他选项的组合文字，保留公式和原题库中的字母。
+  for (const option of options) {
+    const pair = /^([A-D])和([A-D])都对$/.exec(option.text);
+    if (!pair) continue;
+    const refs = options.filter(o => o.origKey === pair[1] || o.origKey === pair[2]);
+    if (refs.length === 2) option.text = refs.map(o => o.key).join('和') + '都对';
+  }
   const hit = options.find(o => origAns === o.origKey);
   const answer = hit ? hit.key : q.answer;
   const keyMap = options.map(o => `${o.key}=原${o.origKey}`).join(' · ');
-  return { ...q, options, answer, origAnswer: q.answer, keyMap, shuffled: true };
+  const original = q.options.find(o => o.key === origAns);
+  const answerFull = hit && hit.text !== original.text
+    ? answer + '. ' + hit.text
+    : q.answerFull.replace(/^[A-D](?=\.)/, answer);
+  const answerHtml = hit ? '<b>正确答案：</b>' + esc(answerFull) : q.answerHtml;
+  return { ...q, options, answer, answerFull, answerHtml, origAnswer: q.answer, keyMap, shuffled: true };
 }
 function mapUserOrigAns(item, userAns) {
   if (!item || !item.shuffled) return '';
@@ -837,6 +849,6 @@ if (pType && ALL_TYPES.includes(pType)) {
 if (params.get('shuffle') === '1') { state.shuffleOpts = true; syncShuffleUI(); }
 else if (params.get('shuffle') === '0') { state.shuffleOpts = false; syncShuffleUI(); }
 </script>
-<script src="../update.js?v=2026-12-28.48"></script>
+<script src="../update.js?v=2026-12-28.49"></script>
 </body>
 </html>
