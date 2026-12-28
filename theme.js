@@ -46,7 +46,11 @@
     const launch = document.createElement('button');
     launch.type = 'button';
     launch.className = 'directory-launch';
-    launch.textContent = title;
+    launch.setAttribute('aria-label',title);
+    launch.title = title;
+    launch.innerHTML = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">' +
+      '<circle cx="4" cy="6" r="1.4"/><circle cx="4" cy="12" r="1.4"/><circle cx="4" cy="18" r="1.4"/>' +
+      '<path d="M9 6h11M9 12h11M9 18h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
     launch.setAttribute('aria-haspopup','dialog');
     const sheet = document.createElement('dialog');
     sheet.className = 'question-sheet';
@@ -112,7 +116,9 @@
       list.onscroll = sync;
       sync();
     };
-    container.prepend(launch);
+    // The blurred site header would anchor a fixed descendant to itself.
+    if (container.matches('.utilities')) document.body.append(launch);
+    else container.prepend(launch);
     document.body.append(sheet);
   };
 
