@@ -839,3 +839,28 @@ body:has(.control-paper[open]) {overflow:hidden}
 @media print {
   .database-page pre {white-space:pre-wrap}
 }
+
+/* 计算机视觉练习卷：客观题紧排，主观题的空白随题干一起分页。 */
+@media print {
+  .cv-page.bank:not(.answers) .page-heading {margin:0;padding:0 0 2mm}
+  .cv-page.bank:not(.answers) .page-heading h1 {margin:0;font-size:15pt}
+  .cv-page.bank:not(.answers) .page-heading h1::before {content:"计算机视觉 · "}
+  .cv-page.bank:not(.answers) .page-heading p {display:none}
+  .cv-page.bank:not(.answers) .qsection h2 {margin:3mm 0 1mm;padding:0;font-size:13pt}
+  .cv-page.bank:not(.answers) .qcard {padding:1.6mm 0;margin:0;border-color:#ccc;font-size:10.5pt;line-height:1.45}
+  .cv-page.bank:not(.answers) .qcard:is([data-module="review"],[data-module="homework"]) {break-inside:avoid}
+  .cv-page.bank:not(.answers) .qhead {gap:2mm;line-height:1.3;margin:0 0 1mm}
+  .cv-page.bank:not(.answers) .qno {font-size:10.5pt;color:#111}
+  .cv-page.bank:not(.answers) .qbody {font-size:10.5pt;line-height:1.45;color:#111}
+  .cv-page.bank:not(.answers) .qbody p {margin:0 0 1mm}
+  .cv-page.bank:not(.answers) [data-module="review"] :is(.qhead,.qbody,.qbody>p:first-child) {display:inline}
+  .cv-page.bank:not(.answers) [data-module="review"] .qhead :is(.badge,.modtag,.qtag) {display:none}
+  .cv-page.bank:not(.answers) .qno {margin-right:2mm}
+  .cv-page.bank:not(.answers) [data-module="review"] .qbody>p:first-child {font:inherit}
+  .cv-page.bank:not(.answers) .opts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:.7mm 5mm;margin:1mm 0 0}
+  .cv-page.bank:not(.answers) .opt {padding:0;min-height:0;max-width:100%;gap:1.5mm;background:none;font-size:10pt;line-height:1.35;color:#111;overflow-wrap:anywhere}
+  .cv-page.bank:not(.answers) .opt b {color:#111}
+  .cv-page.bank:not(.answers) [data-type="short"].qcard {padding-bottom:28mm}
+  .cv-page.bank:not(.answers) [data-type="calc"].qcard {padding-bottom:40mm}
+  .cv-page.bank:not(.answers) .qbody img {max-width:100%;max-height:100mm;object-fit:contain}
+}
