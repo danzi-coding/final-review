@@ -864,3 +864,30 @@ body:has(.control-paper[open]) {overflow:hidden}
   .cv-page.bank:not(.answers) [data-type="calc"].qcard {padding-bottom:40mm}
   .cv-page.bank:not(.answers) .qbody img {max-width:100%;max-height:100mm;object-fit:contain}
 }
+
+/* Mobile question directory */
+.directory-launch,.utilities .directory-launch {display:none}
+.question-sheet {position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,520px);max-width:100%;max-height:76vh;max-height:76dvh;padding:0 16px max(18px,env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:22px 22px 0 0;background:var(--surface);color:var(--ink);overflow:hidden}
+.question-sheet[open] {display:flex;flex-direction:column}
+.question-sheet::backdrop {background:#0b112866}
+body:has(.question-sheet[open]) {overflow:hidden}
+.question-sheet header {display:flex;align-items:center;justify-content:space-between;padding-block:8px}
+.question-sheet header button {width:44px;height:44px;font-size:24px}
+.question-sheet select {flex:none;width:100%;color:var(--text);background:var(--soft);border:1px solid var(--line);padding:9px;border-radius:10px;font-size:16px}
+.directory-list {overflow:auto;overscroll-behavior:contain;position:relative;padding-bottom:6px}
+.directory-list h3 {font-size:14px;font-weight:550;color:var(--muted);margin:0;padding:16px 0 8px}
+.directory-list .paper-numbers {max-height:none;overflow:visible;margin:0;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:7px}
+.directory-list .paper-numbers button {height:44px;font-size:14px}
+@media screen and (max-width:1099px) {
+  .utilities.has-directory :is(.qnav-toggle,.toc-fab) {display:none}
+  .utilities .directory-launch,.paper-bar .directory-launch {display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:40px;padding:0 10px;border-radius:10px;background:rgba(var(--art),.11);color:var(--accent);font-size:14px;font-weight:600;white-space:nowrap}
+  .paper-bar .directory-launch {order:1;margin-left:auto}
+  .paper-bar .paper-status {margin-left:0}
+}
+@media screen and (max-width:550px) {
+  .paper-work .paper-bar:not([hidden]) {display:grid;grid-template-columns:1fr auto;justify-items:start}
+  .paper-work .paper-bar .directory-launch {grid-area:1/2;justify-self:end}
+  .paper-work .paper-bar .paper-status {grid-area:2/1}
+  .paper-work .paper-bar :is(.paper-jump,.btn) {grid-area:2/2;justify-self:end}
+}
+@media print {.question-sheet[open] {display:none}}

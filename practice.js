@@ -56,6 +56,11 @@
     },'paper-jump');
     status.setAttribute('role','status');
     bar.append(mode,status,resume,results);
+    window.reviewDirectory?.(bar, () => [...numbers.children].map(b => ({
+      group:'本卷题号', label:b.textContent, status:b.dataset.status,
+      description:b.getAttribute('aria-label'), current:b.getAttribute('aria-current')==='true',
+      jump:()=>b.click()
+    })));
     wrap.append(bar,hold,list);
     index.append(node('b','','本卷题号'),numbers);
     quiz.before(wrap);
@@ -344,6 +349,10 @@
     const start = button('开始抽题',draw,'btn primary');
     row.append(title,count,node('span','','题'),initial,start);
     actions.append(mode,step,prev,next,button('结束练习',()=>dialog.close()));
+    window.reviewDirectory?.(actions, () => selected.map((item,i) => ({
+      group:'本卷题号', label:String(i+1), current:i===current,
+      jump:()=>show(i)
+    })));
     dialog.append(actions,list);
     bar.after(row);
     document.body.append(dialog);

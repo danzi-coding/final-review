@@ -40,6 +40,122 @@
     sections[sections.length - 1].after(nav);
   };
 
+  // Read the live, filtered list on each open. The original controls still own quiz state.
+  window.reviewDirectory = function (container, entries, title = '题目目录') {
+    const mobile = matchMedia('(max-width:1099px)');
+    const launch = document.createElement('button');
+    launch.type = 'button';
+    launch.className = 'directory-launch';
+    launch.textContent = title;
+    launch.setAttribute('aria-haspopup','dialog');
+    const sheet = document.createElement('dialog');
+    sheet.className = 'question-sheet';
+    sheet.setAttribute('aria-label',title);
+    sheet.innerHTML = '<header><strong></strong><button type="button" aria-label="关闭目录">×</button></header>' +
+      '<select aria-label="跳转到分组"></select><div class="directory-list"></div>';
+    sheet.querySelector('strong').textContent = title;
+    const picker = sheet.querySelector('select');
+    const list = sheet.querySelector('.directory-list');
+    sheet.querySelector('button').onclick = () => sheet.close();
+    sheet.onclick = e => {
+      if (e.target === sheet && e.clientY < sheet.getBoundingClientRect().top) sheet.close();
+    };
+    mobile.addEventListener('change', () => sheet.close());
+    launch.onclick = () => {
+      const rows = entries();
+      list.replaceChildren();
+      picker.replaceChildren();
+      let grid, group, current;
+      const starts = [];
+      for (const row of rows) {
+        if (!grid || row.group !== group) {
+          group = row.group;
+          const label = document.createElement('h3');
+          label.textContent = group;
+          picker.add(new Option(group,starts.length));
+          starts.push(label);
+          grid = document.createElement('div');
+          grid.className = 'paper-numbers';
+          list.append(label,grid);
+        }
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = row.label;
+        if (row.status) b.dataset.status = row.status;
+        if (row.description) b.setAttribute('aria-label',row.description);
+        if (row.current) {
+          b.setAttribute('aria-current','true');
+          current = b;
+        }
+        b.onclick = () => {
+          sheet.close();
+          row.jump();
+        };
+        grid.append(b);
+      }
+      if (!rows.length) list.textContent = '当前筛选条件下没有题目';
+      picker.hidden = starts.length < 2;
+      picker.onchange = () => {
+        const heading = starts[picker.selectedIndex];
+        list.scrollTop = heading.offsetTop;
+        heading.tabIndex = -1;
+        heading.focus({preventScroll:true});
+      };
+      sheet.showModal();
+      list.scrollTop = 0;
+      if (current) current.scrollIntoView({block:'center',behavior:'instant'});
+      const sync = () => {
+        if (list.scrollTop + list.clientHeight < list.scrollHeight - 1) {
+          picker.selectedIndex = Math.max(0,starts.filter(el => el.offsetTop <= list.scrollTop + 3).length - 1);
+        }
+      };
+      list.onscroll = sync;
+      sync();
+    };
+    container.prepend(launch);
+    document.body.append(sheet);
+  };
+
+  function bankDirectory() {
+    const rail = document.querySelector('.qnav-scroll');
+    const control = document.body.matches('.answers.control-study');
+    if (!rail && !control) return;
+    const tools = document.querySelector('.utilities');
+    tools.classList.add('has-directory');
+    window.reviewDirectory(tools, () => {
+      const rows = [];
+      let group = '题目', active;
+      function add(target,label) {
+        if (!target || target.hidden) return;
+        if (target.getBoundingClientRect().top <= 100) active = rows.length;
+        rows.push({group,label,jump() {
+          target.tabIndex = -1;
+          target.focus({preventScroll:true});
+          target.scrollIntoView({block:'start',behavior:'instant'});
+        }});
+      }
+      if (rail) {
+        for (const el of rail.children) {
+          if (el.hidden) continue;
+          if (el.matches('.qnav-sep')) group = el.textContent.trim();
+          else if (el.matches('a')) add(document.getElementById(decodeURIComponent(el.hash.slice(1))),el.textContent.trim());
+        }
+      } else {
+        for (const el of document.querySelectorAll('article.markdown h2, article.markdown h3, article.markdown p > strong:first-child')) {
+          const text = el.textContent.trim();
+          if (el.matches('h2')) {
+            group = text.split('（')[0];
+            if (el.id === 'check') add(el,'自查');
+          } else if (el.matches('strong') && /^[FC]\d+\.$/.test(text)) add(el.parentElement,text.slice(0,-1));
+          else if (el.matches('h3') && /^[MSR]\d+\s/.test(text)) add(el,text.split(' ')[0]);
+        }
+      }
+      if (active != null) rows[active].current = true;
+      return rows;
+    });
+  }
+  document.addEventListener('DOMContentLoaded', () => queueMicrotask(bankDirectory));
+
   const root = document.documentElement;
   const key = 'dsh-theme';
   const media = matchMedia('(prefers-color-scheme: dark)');
